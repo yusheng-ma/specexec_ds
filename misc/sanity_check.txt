@@ -1,0 +1,9 @@
+python run_exp.py --top_p 0.9 --temperature 0.6 --gen_type SpecExecBase --max_budget="16, 32, 64, 128, 256, 512, 1024" --n_tests=10 --offload --exp_name="SX_sample_offload" # ok
+
+python run_exp.py --top_p 0.9 --temperature 0.6 --offload --zero --n_tests=10 # ok
+
+python run_exp.py --top_p 0.9 --temperature 0.6 --gen_type SpecExecBase --max_budget="16, 32, 64, 128, 256, 512, 1024" --n_tests=10 --exp_name="SX_sample" # ok
+
+python run_exp.py --temperature 0.6 --top_p 0.9 --gen_type SI --max_beam_len="8, 16, 32" --max_n_beams="8, 16, 32" --exp_name="SI_sample" # ok
+
+python run_exp.py --top_p 0.9 --temperature 0.6 --zero --n_tests=10 # ok
