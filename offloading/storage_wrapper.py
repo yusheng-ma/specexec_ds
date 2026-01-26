@@ -1,6 +1,6 @@
 """Wrapper for a module that puts all tensors into a shared storage; based on original work by dvmazur@ and lavawolfiee@"""
 
-from typing import Tuple, Dict
+from typing import Tuple, Dict, Any
 import torch
 import torch.nn as nn
 from itertools import chain
@@ -47,7 +47,7 @@ class ModuleWithStorage(nn.Module):
     def forward(self, *args, **kwargs):
         return self.module(*args, **kwargs)
 
-    def __getattr__(self, name: str) -> torch.Any:
+    def __getattr__(self, name: str) -> Any:
         try:
             return super().__getattr__(name)
         except AttributeError:
