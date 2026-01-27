@@ -21,7 +21,7 @@ class EngineRegular:
         self.max_len = max_len
         self.device = device
         if isinstance(model_name, str):
-            self.model = transformers.AutoModelForCausalLM.from_pretrained(model_name, device_map=device)
+            self.model = transformers.AutoModelForCausalLM.from_pretrained(model_name, device_map=device, trust_remote_code=True)
         else:
             self.model = model_name
         self.config = self.model.config

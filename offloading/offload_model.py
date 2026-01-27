@@ -38,10 +38,10 @@ def load_offloaded_model(model_name, device_size=3, main_device=torch.device("cu
         "model.rotary_emb": "cuda:0",
     }
 
-    model = transformers.AutoModelForCausalLM.from_pretrained(model_name, device_map=device_map, low_cpu_mem_usage=True, torch_dtype=torch.float16)
+    model = transformers.AutoModelForCausalLM.from_pretrained(model_name, device_map=device_map, low_cpu_mem_usage=True, torch_dtype=torch.float16, trust_remote_code=True)
 
     # load config
-    model_config = transformers.AutoConfig.from_pretrained(model_name)
+    model_config = transformers.AutoConfig.from_pretrained(model_name, trust_remote_code=True)
     # model_config = transformers.LlamaModel._autoset_attn_implementation(model_config)  # fix config._attn_implementation  # IS IT NEEDED W/O GPTQ ?
     # should be 'sdpa' if enabled / available, see model._check_and_enable_sdpa(...) also transformers.utils.is_torch_sdpa_available()
 
