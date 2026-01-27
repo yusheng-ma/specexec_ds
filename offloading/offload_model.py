@@ -159,7 +159,7 @@ def load_transformer_layer_gptq(
     new_error_msgs, offload_index, state_dict_index = _load_state_dict_into_meta_model(
         model=layer1,
         state_dict=loaded_layer_state_dict,
-        loaded_state_dict_keys=list(loaded_layer_state_dict.keys()),
+        # loaded_state_dict_keys=list(loaded_layer_state_dict.keys()), # maybe we dont need this? because above already loaded_layer_state_dict
         start_prefix="",
         expected_keys=list(layer1.state_dict().keys()),
         device_map={"": device},
