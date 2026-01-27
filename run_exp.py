@@ -108,7 +108,7 @@ def create_spec_generator(
             model_1 = load_offloaded_model(model_name_1, device_size=device_size, main_device=device)
 
     else:
-        model_1 = transformers.AutoModelForCausalLM.from_pretrained(model_name_1, device_map=device, torch_dtype=torch.float16, revision=rev_1)
+        model_1 = transformers.AutoModelForCausalLM.from_pretrained(model_name_1, device_map=device, torch_dtype=torch.float16, revision=rev_1, trust_remote_code=True)
 
         if "gptq" in model_name_1.lower():
             model_1_config = transformers.AutoConfig.from_pretrained(model_name_1)
