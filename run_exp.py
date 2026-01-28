@@ -105,7 +105,7 @@ def create_spec_generator(
         if "gptq" in model_name_1.lower():
             model_1 = load_gptq_offloaded_model(model_name_1, device_size=device_size, main_device=device, max_input_length=gptq_max_input_length)
         elif "deepseek" in model_name_1.lower():
-            model_1 = load_ds_offloaded_model()
+            model_1 = load_ds_offloaded_model(model_name_1, device_size=device_size, main_device=device)
         else:
             model_1 = load_offloaded_model(model_name_1, device_size=device_size, main_device=device)
 

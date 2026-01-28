@@ -271,5 +271,122 @@ def post_init_model_patched(self, model):
 # Deepseek-related code:
 
 
-def load_ds_offloaded_model():
-    raise NotImplementedError
+def load_ds_offloaded_model(
+    model_name: str,
+    device_size: int = 3,
+    main_device: torch.device = torch.device("cuda"),
+    main_dtype: torch.dtype = torch.float16,
+):
+    """
+    Load a DeepSeek MoE model (e.g., DeepSeek-V2-Lite) with CPU offloading.
+    Handles heterogeneous architecture: layer 0 is dense, layers 1+ are MoE.
+    """
+
+    # --- Step 1: Load model with meta layers ---
+    device_map = {
+        "model.embed_tokens": "cuda:0",
+        "model.layers": "meta",
+        "model.norm": "cuda:0",
+        "lm_head": "cuda:0",
+    }
+
+    model = transformers.AutoModelForCausalLM.from_pretrained(
+        model_name,
+        device_map=device_map,
+        low_cpu_mem_usage=True,
+        torch_dtype=main_dtype,
+        trust_remote_code=True,
+    )
+
+    config = transformers.AutoConfig.from_pretrained(model_name, trust_remote_code=True)
+    num_layers = config.num_hidden_layers
+
+    # --- Step 2: Determine layer types ---
+    # DeepSeek-V2-Lite: layer 0 is dense, others are MoE
+    dense_layer_indices = [0]
+    moe_layer_indices = list(range(1, num_layers))
+
+    loader = Loader(model_name)
+
+    # --- Step 3: Build cache for dense layers (usually just layer 0) ---
+    if dense_layer_indices:
+        def make_dense_module():
+            with torch.device(main_device):
+                original_dtype = torch.get_default_dtype()
+                torch.set_default_dtype(torch.float16)
+                module = type(model.model.layers[0])(config, layer_idx=0)
+                torch.set_default_dtype(original_dtype)
+
+            # module = deepcopy(sample_layer)
+            module.layer_idx = None
+            return ModuleWithStorage(module.to(device=main_device, dtype=main_dtype))
+
+        dense_cache = OffoadingCache(make_dense_module, device_size=min(1, device_size))
+        dense_offsets = dense_cache.all_device_buffers[0].offsets
+        for layer_idx in dense_layer_indices:
+            layer_ = type(model.model.layers[0])(config, layer_idx=0)
+            loader.fill_layer(layer_, layer_idx)
+            module = ModuleWithStorage(layer_.to(dtype=main_dtype), offsets=dense_offsets)
+            dense_cache.add_module(uid=layer_idx, module=module)
+            del layer_
+    else:
+        dense_cache = None
+
+    # --- Step 4: Build cache for MoE layers ---
+    if moe_layer_indices:
+        def make_moe_module():
+            with torch.device(main_device):
+                original_dtype = torch.get_default_dtype()
+                torch.set_default_dtype(torch.float16)
+                module = type(model.model.layers[1])(config, layer_idx=1) # [1] should be the same with [0], layer_idx whatsever
+                torch.set_default_dtype(original_dtype)
+
+            # module = deepcopy(sample_layer)
+            module.layer_idx = None
+            return ModuleWithStorage(module.to(device=main_device, dtype=main_dtype))
+
+        moe_device_size = max(1, device_size - (1 if dense_cache else 0))
+        moe_cache = OffoadingCache(make_moe_module, device_size=moe_device_size)
+        moe_offsets = moe_cache.all_device_buffers[0].offsets # its first in cache
+        for layer_idx in moe_layer_indices:
+            layer_ = type(model.model.layers[1])(config, layer_idx=1)
+            loader.fill_layer(layer_, layer_idx)
+            module = ModuleWithStorage(layer_.to(dtype=main_dtype), offsets=moe_offsets)
+            moe_cache.add_module(uid=layer_idx, module=module)
+            del layer_
+    else:
+        moe_cache = None
+
+    # --- Step 5: Wrap into a heterogeneous iterator ---
+    model.model.layers = HeterogeneousOffloadedLayerIter(
+        dense_cache=dense_cache,
+        moe_cache=moe_cache,
+        total_layers=num_layers,
+    )
+
+    return model
+
+
+class HeterogeneousOffloadedLayerIter(torch.nn.Module):
+    def __init__(self, dense_cache, moe_cache, total_layers: int):
+        super().__init__()
+        self.dense_cache = dense_cache
+        self.moe_cache = moe_cache
+        self.total_layers = total_layers
+
+    def __iter__(self):
+        for layer_idx in range(self.total_layers):
+            if layer_idx == 0 and self.dense_cache is not None:
+                cache = self.dense_cache
+            else:
+                cache = self.moe_cache
+
+            # Load the specific layer
+            for uid, module in cache.load_modules(layer_idx):
+                assert uid == layer_idx
+                module.module.self_attn.layer_idx = layer_idx
+                yield module
+
+    def __getitem__(self, idx):
+        # Optional: support indexing if needed
+        raise NotImplementedError("Indexing not supported in heterogeneous offload")

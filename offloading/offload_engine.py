@@ -48,6 +48,7 @@ class OffoadingCache(torch.nn.Module):
 
     def _check_module(self, module: ModuleWithStorage):
         assert isinstance(module.storage, torch.UntypedStorage)
+        logger.debug(f"here check module and give device to {module.storage.device} (module.storage.device)")
         if self.module_type is None:
             self.module_type = type(module)
             self.module_size = len(module.storage)
