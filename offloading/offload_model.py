@@ -266,3 +266,10 @@ def post_init_model_patched(self, model):
     ):
         model = exllama_set_max_input_length(model, self.max_input_length)
     return model
+
+
+# Deepseek-related code:
+
+
+def load_ds_offloaded_model():
+    raise NotImplementedError
