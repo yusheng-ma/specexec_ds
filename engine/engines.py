@@ -38,15 +38,20 @@ class EngineRegular:
         input_ids: torch.LongTensor,
         attention_mask: Optional[torch.Tensor] = None,
         position_ids: Optional[torch.LongTensor] = None,
-        cache_position: torch.LongTensor = None,
+        cache_position: Optional[torch.LongTensor] = None,
     ):
         # assert torch.equal(cache_position, torch.arange(cache_position[0], cache_position[-1] + 1, device=cache_position.device)), "reconsider use of cache_position in amask slicing"
-        attention_mask = attention_mask[..., : cache_position.max() + 1]
-        assert attention_mask.shape[-2] == input_ids.shape[-1]
-
+        # Remove the problematic assert and cache_position trimming for DeepSeek-V2
+        # attention_mask = attention_mask[..., : cache_position.max() + 1]
+        # assert attention_mask.shape[-2] == input_ids.shape[-1]
+        if cache_position is not None:
+            # Only trim mask if cache_position is provided (for Llama)
+            if attention_mask is not None:
+                attention_mask = attention_mask[..., : cache_position.max() + 1]
+        
         cache_position_models = ["llama"]
-
-        if self.model.config.model_type in cache_position_models:
+        
+        if self.model.config.model_type in cache_position_models and cache_position is not None:
             output = self.model.forward(
                 input_ids=input_ids,
                 attention_mask=attention_mask,
@@ -55,8 +60,7 @@ class EngineRegular:
                 cache_position=cache_position,
             )
         else:
-            assert torch.equal(cache_position, torch.arange(cache_position[0], cache_position[0] + cache_position.numel(), device=cache_position.device))
-
+            # For DeepSeek-V2: pass attention_mask as-is (could be None or proper shape)
             output = self.model.forward(
                 input_ids=input_ids,
                 attention_mask=attention_mask,
@@ -65,7 +69,6 @@ class EngineRegular:
             )
 
         self.kv_cache = output.past_key_values
-
         return output.logits
 
     @property

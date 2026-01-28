@@ -1,1 +1,1 @@
-python run_exp.py --offload --zero --n_tests=10 --loglevel DEBUG
+python run_exp.py --gen_type SpecExecBase --max_budget="16" --n_tests=1 --offload --exp_name="random" --loglevel DEBUG # llama pick_best is true

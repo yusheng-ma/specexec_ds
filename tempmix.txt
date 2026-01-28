@@ -1,0 +1,975 @@
+[16:51:06.380] WARNING: Starting test with models TinyLlama/TinyLlama-1.1B-Chat-v1.0, TheBloke/Mixtral-8x7B-Instruct-v0.1-GPTQ
+[16:51:06.381] DEBUG: Starting new HTTPS connection (1): huggingface.co:443
+[16:51:06.618] DEBUG: https://huggingface.co:443 "HEAD /TinyLlama/TinyLlama-1.1B-Chat-v1.0/resolve/main/tokenizer_config.json HTTP/1.1" 307 0
+[16:51:06.624] DEBUG: https://huggingface.co:443 "HEAD /api/resolve-cache/models/TinyLlama/TinyLlama-1.1B-Chat-v1.0/fe8a4ea1ffedaf415f4da2f062534de366a451e6/tokenizer_config.json HTTP/1.1" 200 0
+[16:51:06.668] INFO: Loading Model 0: `TinyLlama/TinyLlama-1.1B-Chat-v1.0`, draft_engine_class='EngineRegular'
+[16:51:06.866] DEBUG: https://huggingface.co:443 "HEAD /TinyLlama/TinyLlama-1.1B-Chat-v1.0/resolve/main/config.json HTTP/1.1" 307 0
+[16:51:06.871] DEBUG: https://huggingface.co:443 "HEAD /api/resolve-cache/models/TinyLlama/TinyLlama-1.1B-Chat-v1.0/fe8a4ea1ffedaf415f4da2f062534de366a451e6/config.json HTTP/1.1" 200 0
+[16:51:08.442] DEBUG: https://huggingface.co:443 "HEAD /TinyLlama/TinyLlama-1.1B-Chat-v1.0/resolve/main/generation_config.json HTTP/1.1" 307 0
+[16:51:08.447] DEBUG: https://huggingface.co:443 "HEAD /api/resolve-cache/models/TinyLlama/TinyLlama-1.1B-Chat-v1.0/fe8a4ea1ffedaf415f4da2f062534de366a451e6/generation_config.json HTTP/1.1" 200 0
+[16:51:08.454] INFO: Loading Model 1: `TheBloke/Mixtral-8x7B-Instruct-v0.1-GPTQ`
+[16:51:08.691] DEBUG: https://huggingface.co:443 "HEAD /TheBloke/Mixtral-8x7B-Instruct-v0.1-GPTQ/resolve/main/config.json HTTP/1.1" 307 0
+[16:51:08.697] DEBUG: https://huggingface.co:443 "HEAD /api/resolve-cache/models/TheBloke/Mixtral-8x7B-Instruct-v0.1-GPTQ/0f81ba4680ccd2bce163334b93305d40b9e27b09/config.json HTTP/1.1" 200 0
+[16:51:08.906] DEBUG: https://huggingface.co:443 "HEAD /TheBloke/Mixtral-8x7B-Instruct-v0.1-GPTQ/resolve/main/config.json HTTP/1.1" 307 0
+[16:51:08.914] DEBUG: https://huggingface.co:443 "HEAD /api/resolve-cache/models/TheBloke/Mixtral-8x7B-Instruct-v0.1-GPTQ/0f81ba4680ccd2bce163334b93305d40b9e27b09/config.json HTTP/1.1" 200 0
+[16:51:09.099] INFO: Quantization disabled for model.layers.0.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.1.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.2.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.3.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.4.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.5.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.6.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.7.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.8.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.9.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.10.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.11.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.12.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.13.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.099] INFO: Quantization disabled for model.layers.14.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.15.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.16.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.17.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.18.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.19.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.20.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.21.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.22.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.23.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.24.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.25.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.26.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.27.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.28.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.29.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.30.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:09.100] INFO: Quantization disabled for model.layers.31.block_sparse_moe.gate (only modules_in_block_to_quantize=[['self_attn.k_proj', 'self_attn.v_proj', 'self_attn.q_proj'], ['self_attn.o_proj'], ['block_sparse_moe.experts.0.w1', 'block_sparse_moe.experts.0.w2', 'block_sparse_moe.experts.0.w3'], ['block_sparse_moe.experts.1.w1', 'block_sparse_moe.experts.1.w2', 'block_sparse_moe.experts.1.w3'], ['block_sparse_moe.experts.2.w1', 'block_sparse_moe.experts.2.w2', 'block_sparse_moe.experts.2.w3'], ['block_sparse_moe.experts.3.w1', 'block_sparse_moe.experts.3.w2', 'block_sparse_moe.experts.3.w3'], ['block_sparse_moe.experts.4.w1', 'block_sparse_moe.experts.4.w2', 'block_sparse_moe.experts.4.w3'], ['block_sparse_moe.experts.5.w1', 'block_sparse_moe.experts.5.w2', 'block_sparse_moe.experts.5.w3'], ['block_sparse_moe.experts.6.w1', 'block_sparse_moe.experts.6.w2', 'block_sparse_moe.experts.6.w3'], ['block_sparse_moe.experts.7.w1', 'block_sparse_moe.experts.7.w2', 'block_sparse_moe.experts.7.w3']] are quantized)
+[16:51:11.734] DEBUG: https://huggingface.co:443 "HEAD /TheBloke/Mixtral-8x7B-Instruct-v0.1-GPTQ/resolve/main/generation_config.json HTTP/1.1" 307 0
+[16:51:11.742] DEBUG: https://huggingface.co:443 "HEAD /api/resolve-cache/models/TheBloke/Mixtral-8x7B-Instruct-v0.1-GPTQ/0f81ba4680ccd2bce163334b93305d40b9e27b09/generation_config.json HTTP/1.1" 200 0
+[16:51:12.134] DEBUG: https://huggingface.co:443 "HEAD /TheBloke/Mixtral-8x7B-Instruct-v0.1-GPTQ/resolve/main/model.safetensors HTTP/1.1" 302 0
+[16:51:12.273] DEBUG: storage created, size=743,941,248 bytes
+[16:51:12.281] DEBUG: storage filled
+[16:51:12.281] DEBUG: here check module and give device to cuda:0 (module.storage.device)
+[16:51:12.369] DEBUG: storage created, size=743,941,248 bytes
+[16:51:12.376] DEBUG: storage filled
+[16:51:12.376] DEBUG: here check module and give device to cuda:0 (module.storage.device)
+[16:51:12.426] DEBUG: storage created, size=743,941,248 bytes
+[16:51:12.450] DEBUG: storage filled
+[16:51:12.739] DEBUG: storage created, size=743,941,248 bytes
+[16:51:12.763] DEBUG: storage filled
+[16:51:13.044] DEBUG: storage created, size=743,941,248 bytes
+[16:51:13.068] DEBUG: storage filled
+[16:51:13.347] DEBUG: storage created, size=743,941,248 bytes
+[16:51:13.371] DEBUG: storage filled
+[16:51:13.651] DEBUG: storage created, size=743,941,248 bytes
+[16:51:13.674] DEBUG: storage filled
+[16:51:13.951] DEBUG: storage created, size=743,941,248 bytes
+[16:51:13.975] DEBUG: storage filled
+[16:51:14.252] DEBUG: storage created, size=743,941,248 bytes
+[16:51:14.276] DEBUG: storage filled
+[16:51:14.551] DEBUG: storage created, size=743,941,248 bytes
+[16:51:14.575] DEBUG: storage filled
+[16:51:14.850] DEBUG: storage created, size=743,941,248 bytes
+[16:51:14.873] DEBUG: storage filled
+[16:51:15.150] DEBUG: storage created, size=743,941,248 bytes
+[16:51:15.174] DEBUG: storage filled
+[16:51:15.448] DEBUG: storage created, size=743,941,248 bytes
+[16:51:15.472] DEBUG: storage filled
+[16:51:15.747] DEBUG: storage created, size=743,941,248 bytes
+[16:51:15.771] DEBUG: storage filled
+[16:51:16.045] DEBUG: storage created, size=743,941,248 bytes
+[16:51:16.069] DEBUG: storage filled
+[16:51:16.343] DEBUG: storage created, size=743,941,248 bytes
+[16:51:16.367] DEBUG: storage filled
+[16:51:16.644] DEBUG: storage created, size=743,941,248 bytes
+[16:51:16.668] DEBUG: storage filled
+[16:51:16.941] DEBUG: storage created, size=743,941,248 bytes
+[16:51:16.965] DEBUG: storage filled
+[16:51:17.240] DEBUG: storage created, size=743,941,248 bytes
+[16:51:17.263] DEBUG: storage filled
+[16:51:17.538] DEBUG: storage created, size=743,941,248 bytes
+[16:51:17.562] DEBUG: storage filled
+[16:51:17.837] DEBUG: storage created, size=743,941,248 bytes
+[16:51:17.861] DEBUG: storage filled
+[16:51:18.135] DEBUG: storage created, size=743,941,248 bytes
+[16:51:18.159] DEBUG: storage filled
+[16:51:18.432] DEBUG: storage created, size=743,941,248 bytes
+[16:51:18.456] DEBUG: storage filled
+[16:51:18.729] DEBUG: storage created, size=743,941,248 bytes
+[16:51:18.753] DEBUG: storage filled
+[16:51:19.027] DEBUG: storage created, size=743,941,248 bytes
+[16:51:19.051] DEBUG: storage filled
+[16:51:19.327] DEBUG: storage created, size=743,941,248 bytes
+[16:51:19.350] DEBUG: storage filled
+[16:51:19.625] DEBUG: storage created, size=743,941,248 bytes
+[16:51:19.649] DEBUG: storage filled
+[16:51:19.922] DEBUG: storage created, size=743,941,248 bytes
+[16:51:19.946] DEBUG: storage filled
+[16:51:20.221] DEBUG: storage created, size=743,941,248 bytes
+[16:51:20.245] DEBUG: storage filled
+[16:51:20.518] DEBUG: storage created, size=743,941,248 bytes
+[16:51:20.541] DEBUG: storage filled
+[16:51:20.816] DEBUG: storage created, size=743,941,248 bytes
+[16:51:20.840] DEBUG: storage filled
+[16:51:21.114] DEBUG: storage created, size=743,941,248 bytes
+[16:51:21.137] DEBUG: storage filled
+[16:51:21.413] DEBUG: storage created, size=743,941,248 bytes
+[16:51:21.437] DEBUG: storage filled
+[16:51:21.713] DEBUG: storage created, size=743,941,248 bytes
+[16:51:21.736] DEBUG: storage filled
+[16:51:21.990] INFO: Created spec_generator of type SpecExecBase; Models: TinyLlama/TinyLlama-1.1B-Chat-v1.0, TheBloke/Mixtral-8x7B-Instruct-v0.1-GPTQ
+[16:51:21.990] DEBUG: mem use 0
+[16:51:21.990] WARNING: loading OASST-based prompts set
+
+[16:51:21.992] DEBUG: Found unused kwargs={'max_n_beams': 128, 'max_beam_len': 32, 'branching': None, 'max_budget': 16, 'max_branch_width': 32, 'replacement': False, 'verbose': False, 'temperature': 1.0, 'draft_temperature': None, 'top_p': 1.0, 'min_log_prob': None, 'tree_max_len': 4096}
+[16:51:21.993] INFO: SpecExecBase starting generation.
+[16:51:21.993] DEBUG: Prompt: '[INST] <<SYS>>
+You are a helpful, respectful and honest assistant. Always answer as helpfully as possible, while being safe. Your answers should not include any harmful, unethical, racist, sexist, toxic, dangerous, or illegal content. Please ensure that your responses are socially unbiased and positive in nature.
+If a question does not make any sense, or is not factually coherent, explain why instead of answering something not correct. If you don't know the answer to a question, please don't share false information.
+<</SYS>
+
+
+What is a Dyson Sphere? [\INST]
+'
+[16:51:21.993] INFO: Max_len reset: draft_max_len=514, target_max_len=258
+[16:51:22.960] DEBUG: =====  W A R M U P  ========
+[16:51:22.960] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:22.960] DEBUG: next_position=146 ----------------------- self.tree.end=146
+[16:51:23.067] DEBUG: Draft Engine forward() call 0.0890  input_ids.shape=torch.Size([1, 146])
+[16:51:23.068] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=146
+[16:51:23.077] DEBUG: next_position=147 ----------------------- self.tree.end=162
+[16:51:23.117] DEBUG: Draft Engine forward() call 0.0395  input_ids.shape=torch.Size([1, 16])
+[16:51:23.117] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=162
+[16:51:23.118] DEBUG: next_position=148 ----------------------- self.tree.end=168
+[16:51:23.142] DEBUG: Draft Engine forward() call 0.0238  input_ids.shape=torch.Size([1, 6])
+[16:51:23.143] DEBUG: after process_candidates draft_logits.shape=torch.Size([6, 32000]), self.tree.end=168
+[16:51:23.143] DEBUG: next_position=149 ----------------------- self.tree.end=172
+[16:51:23.168] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 4])
+[16:51:23.168] DEBUG: after process_candidates draft_logits.shape=torch.Size([4, 32000]), self.tree.end=172
+[16:51:23.169] DEBUG: next_position=150 ----------------------- self.tree.end=175
+[16:51:23.194] DEBUG: Draft Engine forward() call 0.0249  input_ids.shape=torch.Size([1, 3])
+[16:51:23.194] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=175
+[16:51:23.195] DEBUG: next_position=151 ----------------------- self.tree.end=177
+[16:51:23.219] DEBUG: Draft Engine forward() call 0.0239  input_ids.shape=torch.Size([1, 2])
+[16:51:23.219] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=177
+[16:51:23.220] DEBUG: next_position=152 ----------------------- self.tree.end=179
+[16:51:23.243] DEBUG: Draft Engine forward() call 0.0237  input_ids.shape=torch.Size([1, 2])
+[16:51:23.244] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=179
+[16:51:23.244] DEBUG: next_position=153 ----------------------- self.tree.end=180
+[16:51:23.269] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 1])
+[16:51:23.269] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=180
+[16:51:23.270] DEBUG: next_position=154 ----------------------- self.tree.end=181
+[16:51:23.292] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:51:23.292] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=181
+[16:51:23.292] DEBUG: no children offered
+[16:51:23.292] DEBUG: Have to trim: Draft token count: 35 > max_budget 16
+[16:51:23.295] DEBUG: input_tokens_count: 35, [16, 6, 4, 3, 2, 2, 1, 1, 0]
+[16:51:23.300] DEBUG: tree layer sizes: [4, 3, 2, 2, 2, 1, 1, 1]
+[16:51:23.300] INFO: {'tree_w': 4, 'tree_h': 8, 'tree_size': 16, 'input_len_0': 35, 'draft_iters': 9, 'lowest_cum_log_prob': -3.246}
+[16:51:23.300] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:23.300] INFO: VAL | input_ids.shape=torch.Size([1, 162]), kv_len_used=0, prefix_len=146, tree_end=162, cache_position=[0, 1, 2, 3, 4]...[157, 158, 159, 160, 161]
+[16:51:23.300] INFO: Before target forward: kv_len_used=0
+[16:51:25.474] INFO: Accepted tokens: 1 | '
+'
+[16:51:25.480] DEBUG: warmup time=2.514; generated 1 tokens.
+[16:51:25.480] DEBUG: =====  I T E R  1  ========
+[16:51:25.480] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:25.480] DEBUG: next_position=147 ----------------------- self.tree.end=147
+[16:51:25.503] DEBUG: Draft Engine forward() call 0.0221  input_ids.shape=torch.Size([1, 1])
+[16:51:25.503] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=147
+[16:51:25.503] DEBUG: next_position=148 ----------------------- self.tree.end=163
+[16:51:25.528] DEBUG: Draft Engine forward() call 0.0244  input_ids.shape=torch.Size([1, 16])
+[16:51:25.528] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=163
+[16:51:25.529] DEBUG: next_position=149 ----------------------- self.tree.end=170
+[16:51:25.553] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 7])
+[16:51:25.553] DEBUG: after process_candidates draft_logits.shape=torch.Size([7, 32000]), self.tree.end=170
+[16:51:25.554] DEBUG: next_position=150 ----------------------- self.tree.end=174
+[16:51:25.579] DEBUG: Draft Engine forward() call 0.0243  input_ids.shape=torch.Size([1, 4])
+[16:51:25.579] DEBUG: after process_candidates draft_logits.shape=torch.Size([4, 32000]), self.tree.end=174
+[16:51:25.580] DEBUG: next_position=151 ----------------------- self.tree.end=178
+[16:51:25.604] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 4])
+[16:51:25.604] DEBUG: after process_candidates draft_logits.shape=torch.Size([4, 32000]), self.tree.end=178
+[16:51:25.605] DEBUG: next_position=152 ----------------------- self.tree.end=181
+[16:51:25.629] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 3])
+[16:51:25.629] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=181
+[16:51:25.630] DEBUG: next_position=153 ----------------------- self.tree.end=183
+[16:51:25.654] DEBUG: Draft Engine forward() call 0.0239  input_ids.shape=torch.Size([1, 2])
+[16:51:25.654] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=183
+[16:51:25.655] DEBUG: next_position=154 ----------------------- self.tree.end=184
+[16:51:25.677] DEBUG: Draft Engine forward() call 0.0214  input_ids.shape=torch.Size([1, 1])
+[16:51:25.677] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=184
+[16:51:25.677] DEBUG: next_position=155 ----------------------- self.tree.end=185
+[16:51:25.700] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:51:25.700] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=185
+[16:51:25.700] DEBUG: no children offered
+[16:51:25.700] DEBUG: Have to trim: Draft token count: 38 > max_budget 16
+[16:51:25.703] DEBUG: input_tokens_count: 38, [16, 7, 4, 4, 3, 2, 1, 1, 0]
+[16:51:25.703] DEBUG: tree layer sizes: [3, 3, 2, 2, 2, 2, 1, 1]
+[16:51:25.703] INFO: {'tree_w': 3, 'tree_h': 8, 'tree_size': 16, 'input_len_0': 38, 'draft_iters': 9, 'lowest_cum_log_prob': -2.8031}
+[16:51:25.703] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:25.704] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=146, prefix_len=147, tree_end=163, cache_position=[146, 147, 148, 149, 150]...[158, 159, 160, 161, 162]
+[16:51:25.704] INFO: Before target forward: kv_len_used=146
+[16:51:27.779] INFO: Accepted tokens: 1 | '
+'
+[16:51:27.785] INFO:   1.  Draft: 0.223s, 3w/8h/16size;  Target: 2.076s, +1 tokens: ['<0x0A>'];  inp1:17
+[16:51:27.785] DEBUG: =====  I T E R  2  ========
+[16:51:27.785] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:27.785] DEBUG: next_position=148 ----------------------- self.tree.end=148
+[16:51:27.807] DEBUG: Draft Engine forward() call 0.0216  input_ids.shape=torch.Size([1, 1])
+[16:51:27.807] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=148
+[16:51:27.808] DEBUG: next_position=149 ----------------------- self.tree.end=164
+[16:51:27.832] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 16])
+[16:51:27.833] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=164
+[16:51:27.833] DEBUG: next_position=150 ----------------------- self.tree.end=169
+[16:51:27.858] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 5])
+[16:51:27.858] DEBUG: after process_candidates draft_logits.shape=torch.Size([5, 32000]), self.tree.end=169
+[16:51:27.859] DEBUG: next_position=151 ----------------------- self.tree.end=172
+[16:51:27.883] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 3])
+[16:51:27.883] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=172
+[16:51:27.884] DEBUG: next_position=152 ----------------------- self.tree.end=174
+[16:51:27.908] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 2])
+[16:51:27.908] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=174
+[16:51:27.909] DEBUG: next_position=153 ----------------------- self.tree.end=176
+[16:51:27.933] DEBUG: Draft Engine forward() call 0.0234  input_ids.shape=torch.Size([1, 2])
+[16:51:27.933] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=176
+[16:51:27.933] DEBUG: next_position=154 ----------------------- self.tree.end=178
+[16:51:27.958] DEBUG: Draft Engine forward() call 0.0239  input_ids.shape=torch.Size([1, 2])
+[16:51:27.958] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=178
+[16:51:27.958] DEBUG: next_position=155 ----------------------- self.tree.end=180
+[16:51:27.983] DEBUG: Draft Engine forward() call 0.0239  input_ids.shape=torch.Size([1, 2])
+[16:51:27.983] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=180
+[16:51:27.983] DEBUG: next_position=156 ----------------------- self.tree.end=181
+[16:51:28.006] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:51:28.006] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=181
+[16:51:28.006] DEBUG: no children offered
+[16:51:28.006] DEBUG: Have to trim: Draft token count: 33 > max_budget 16
+[16:51:28.009] DEBUG: input_tokens_count: 33, [16, 5, 3, 2, 2, 2, 2, 1, 0]
+[16:51:28.009] DEBUG: tree layer sizes: [3, 2, 2, 2, 2, 2, 2, 1]
+[16:51:28.009] INFO: {'tree_w': 3, 'tree_h': 8, 'tree_size': 16, 'input_len_0': 33, 'draft_iters': 9, 'lowest_cum_log_prob': -3.0608}
+[16:51:28.009] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:28.009] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=147, prefix_len=148, tree_end=164, cache_position=[147, 148, 149, 150, 151]...[159, 160, 161, 162, 163]
+[16:51:28.009] INFO: Before target forward: kv_len_used=147
+[16:51:30.085] INFO: Accepted tokens: 1 | 'or'
+[16:51:30.091] INFO:   2.  Draft: 0.223s, 3w/8h/16size;  Target: 2.076s, +1 tokens: ['or'];  inp1:17
+[16:51:30.091] DEBUG: =====  I T E R  3  ========
+[16:51:30.091] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:30.091] DEBUG: next_position=149 ----------------------- self.tree.end=149
+[16:51:30.113] DEBUG: Draft Engine forward() call 0.0216  input_ids.shape=torch.Size([1, 1])
+[16:51:30.113] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=149
+[16:51:30.114] DEBUG: next_position=150 ----------------------- self.tree.end=165
+[16:51:30.138] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 16])
+[16:51:30.138] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=165
+[16:51:30.139] DEBUG: next_position=151 ----------------------- self.tree.end=172
+[16:51:30.164] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 7])
+[16:51:30.164] DEBUG: after process_candidates draft_logits.shape=torch.Size([7, 32000]), self.tree.end=172
+[16:51:30.164] DEBUG: next_position=152 ----------------------- self.tree.end=178
+[16:51:30.189] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 6])
+[16:51:30.189] DEBUG: after process_candidates draft_logits.shape=torch.Size([6, 32000]), self.tree.end=178
+[16:51:30.190] DEBUG: next_position=153 ----------------------- self.tree.end=181
+[16:51:30.214] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 3])
+[16:51:30.214] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=181
+[16:51:30.215] DEBUG: next_position=154 ----------------------- self.tree.end=182
+[16:51:30.237] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:51:30.237] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=182
+[16:51:30.238] DEBUG: no children offered
+[16:51:30.238] DEBUG: Have to trim: Draft token count: 33 > max_budget 16
+[16:51:30.240] DEBUG: input_tokens_count: 33, [16, 7, 6, 3, 1, 0]
+[16:51:30.240] DEBUG: tree layer sizes: [5, 3, 4, 3, 1]
+[16:51:30.240] INFO: {'tree_w': 5, 'tree_h': 5, 'tree_size': 16, 'input_len_0': 33, 'draft_iters': 6, 'lowest_cum_log_prob': -3.5757}
+[16:51:30.241] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:30.241] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=148, prefix_len=149, tree_end=165, cache_position=[148, 149, 150, 151, 152]...[160, 161, 162, 163, 164]
+[16:51:30.241] INFO: Before target forward: kv_len_used=148
+[16:51:32.319] INFO: Accepted tokens: 1 | '}$.'
+[16:51:32.325] INFO:   3.  Draft: 0.149s, 5w/5h/16size;  Target: 2.078s, +1 tokens: ['}$.'];  inp1:17
+[16:51:32.325] DEBUG: =====  I T E R  4  ========
+[16:51:32.325] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:32.325] DEBUG: next_position=150 ----------------------- self.tree.end=150
+[16:51:32.346] DEBUG: Draft Engine forward() call 0.0215  input_ids.shape=torch.Size([1, 1])
+[16:51:32.347] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=150
+[16:51:32.347] DEBUG: next_position=151 ----------------------- self.tree.end=166
+[16:51:32.372] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 16])
+[16:51:32.372] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=166
+[16:51:32.373] DEBUG: next_position=152 ----------------------- self.tree.end=170
+[16:51:32.397] DEBUG: Draft Engine forward() call 0.0243  input_ids.shape=torch.Size([1, 4])
+[16:51:32.397] DEBUG: after process_candidates draft_logits.shape=torch.Size([4, 32000]), self.tree.end=170
+[16:51:32.398] DEBUG: next_position=153 ----------------------- self.tree.end=173
+[16:51:32.422] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 3])
+[16:51:32.422] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=173
+[16:51:32.423] DEBUG: no children offered
+[16:51:32.423] DEBUG: Have to trim: Draft token count: 23 > max_budget 16
+[16:51:32.425] DEBUG: input_tokens_count: 23, [16, 4, 3, 0]
+[16:51:32.426] DEBUG: tree layer sizes: [9, 4, 3]
+[16:51:32.426] INFO: {'tree_w': 9, 'tree_h': 3, 'tree_size': 16, 'input_len_0': 23, 'draft_iters': 4, 'lowest_cum_log_prob': -4.3268}
+[16:51:32.426] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:32.426] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=149, prefix_len=150, tree_end=166, cache_position=[149, 150, 151, 152, 153]...[161, 162, 163, 164, 165]
+[16:51:32.426] INFO: Before target forward: kv_len_used=149
+[16:51:34.504] INFO: Accepted tokens: 1 | 'argued'
+[16:51:34.510] INFO:   4.  Draft: 0.101s, 9w/3h/16size;  Target: 2.078s, +1 tokens: ['▁argued'];  inp1:17
+[16:51:34.510] DEBUG: =====  I T E R  5  ========
+[16:51:34.510] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:34.510] DEBUG: next_position=151 ----------------------- self.tree.end=151
+[16:51:34.532] DEBUG: Draft Engine forward() call 0.0217  input_ids.shape=torch.Size([1, 1])
+[16:51:34.532] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=151
+[16:51:34.532] DEBUG: next_position=152 ----------------------- self.tree.end=167
+[16:51:34.557] DEBUG: Draft Engine forward() call 0.0243  input_ids.shape=torch.Size([1, 16])
+[16:51:34.557] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=167
+[16:51:34.558] DEBUG: next_position=153 ----------------------- self.tree.end=172
+[16:51:34.582] DEBUG: Draft Engine forward() call 0.0243  input_ids.shape=torch.Size([1, 5])
+[16:51:34.583] DEBUG: after process_candidates draft_logits.shape=torch.Size([5, 32000]), self.tree.end=172
+[16:51:34.583] DEBUG: next_position=154 ----------------------- self.tree.end=175
+[16:51:34.608] DEBUG: Draft Engine forward() call 0.0243  input_ids.shape=torch.Size([1, 3])
+[16:51:34.608] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=175
+[16:51:34.609] DEBUG: next_position=155 ----------------------- self.tree.end=176
+[16:51:34.630] DEBUG: Draft Engine forward() call 0.0214  input_ids.shape=torch.Size([1, 1])
+[16:51:34.630] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=176
+[16:51:34.631] DEBUG: next_position=156 ----------------------- self.tree.end=177
+[16:51:34.653] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:51:34.654] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=177
+[16:51:34.654] DEBUG: next_position=157 ----------------------- self.tree.end=178
+[16:51:34.676] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:51:34.677] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=178
+[16:51:34.677] DEBUG: next_position=158 ----------------------- self.tree.end=179
+[16:51:34.699] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:51:34.700] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=179
+[16:51:34.700] DEBUG: no children offered
+[16:51:34.700] DEBUG: Have to trim: Draft token count: 28 > max_budget 16
+[16:51:34.703] DEBUG: input_tokens_count: 28, [16, 5, 3, 1, 1, 1, 1, 0]
+[16:51:34.703] DEBUG: tree layer sizes: [6, 4, 2, 1, 1, 1, 1]
+[16:51:34.703] INFO: {'tree_w': 6, 'tree_h': 7, 'tree_size': 16, 'input_len_0': 28, 'draft_iters': 8, 'lowest_cum_log_prob': -4.2459}
+[16:51:34.703] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:34.703] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=150, prefix_len=151, tree_end=167, cache_position=[150, 151, 152, 153, 154]...[162, 163, 164, 165, 166]
+[16:51:34.703] INFO: Before target forward: kv_len_used=150
+[16:51:36.780] INFO: Accepted tokens: 1 | '�'
+[16:51:36.786] INFO:   5.  Draft: 0.193s, 6w/7h/16size;  Target: 2.077s, +1 tokens: ['<0xE0>'];  inp1:17
+[16:51:36.786] DEBUG: =====  I T E R  6  ========
+[16:51:36.786] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:36.786] DEBUG: next_position=152 ----------------------- self.tree.end=152
+[16:51:36.807] DEBUG: Draft Engine forward() call 0.0211  input_ids.shape=torch.Size([1, 1])
+[16:51:36.807] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=152
+[16:51:36.808] DEBUG: next_position=153 ----------------------- self.tree.end=168
+[16:51:36.832] DEBUG: Draft Engine forward() call 0.0236  input_ids.shape=torch.Size([1, 16])
+[16:51:36.832] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=168
+[16:51:36.833] DEBUG: next_position=154 ----------------------- self.tree.end=176
+[16:51:36.857] DEBUG: Draft Engine forward() call 0.0238  input_ids.shape=torch.Size([1, 8])
+[16:51:36.857] DEBUG: after process_candidates draft_logits.shape=torch.Size([8, 32000]), self.tree.end=176
+[16:51:36.857] DEBUG: no children offered
+[16:51:36.857] DEBUG: Have to trim: Draft token count: 24 > max_budget 16
+[16:51:36.860] DEBUG: input_tokens_count: 24, [16, 8, 0]
+[16:51:36.860] DEBUG: tree layer sizes: [8, 8]
+[16:51:36.860] INFO: {'tree_w': 8, 'tree_h': 2, 'tree_size': 16, 'input_len_0': 24, 'draft_iters': 3, 'lowest_cum_log_prob': -4.026}
+[16:51:36.860] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:36.861] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=151, prefix_len=152, tree_end=168, cache_position=[151, 152, 153, 154, 155]...[163, 164, 165, 166, 167]
+[16:51:36.861] INFO: Before target forward: kv_len_used=151
+[16:51:38.919] INFO: Accepted tokens: 1 | '�'
+[16:51:38.925] INFO:   6.  Draft: 0.074s, 8w/2h/16size;  Target: 2.059s, +1 tokens: ['<0xB9>'];  inp1:17
+[16:51:38.925] DEBUG: =====  I T E R  7  ========
+[16:51:38.925] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:38.925] DEBUG: next_position=153 ----------------------- self.tree.end=153
+[16:51:38.947] DEBUG: Draft Engine forward() call 0.0216  input_ids.shape=torch.Size([1, 1])
+[16:51:38.947] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=153
+[16:51:38.948] DEBUG: next_position=154 ----------------------- self.tree.end=169
+[16:51:38.972] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 16])
+[16:51:38.972] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=169
+[16:51:38.973] DEBUG: next_position=155 ----------------------- self.tree.end=177
+[16:51:38.997] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 8])
+[16:51:38.997] DEBUG: after process_candidates draft_logits.shape=torch.Size([8, 32000]), self.tree.end=177
+[16:51:38.998] DEBUG: next_position=156 ----------------------- self.tree.end=178
+[16:51:39.020] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:51:39.020] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=178
+[16:51:39.021] DEBUG: no children offered
+[16:51:39.021] DEBUG: Have to trim: Draft token count: 25 > max_budget 16
+[16:51:39.023] DEBUG: input_tokens_count: 25, [16, 8, 1, 0]
+[16:51:39.024] DEBUG: tree layer sizes: [8, 7, 1]
+[16:51:39.024] INFO: {'tree_w': 8, 'tree_h': 3, 'tree_size': 16, 'input_len_0': 25, 'draft_iters': 4, 'lowest_cum_log_prob': -4.0401}
+[16:51:39.024] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:39.024] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=152, prefix_len=153, tree_end=169, cache_position=[152, 153, 154, 155, 156]...[164, 165, 166, 167, 168]
+[16:51:39.024] INFO: Before target forward: kv_len_used=152
+[16:51:41.091] INFO: Accepted tokens: 1 | '�'
+[16:51:41.097] INFO:   7.  Draft: 0.099s, 8w/3h/16size;  Target: 2.067s, +1 tokens: ['<0x95>'];  inp1:17
+[16:51:41.097] DEBUG: =====  I T E R  8  ========
+[16:51:41.097] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:41.097] DEBUG: next_position=154 ----------------------- self.tree.end=154
+[16:51:41.119] DEBUG: Draft Engine forward() call 0.0216  input_ids.shape=torch.Size([1, 1])
+[16:51:41.119] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=154
+[16:51:41.120] DEBUG: next_position=155 ----------------------- self.tree.end=170
+[16:51:41.144] DEBUG: Draft Engine forward() call 0.0243  input_ids.shape=torch.Size([1, 16])
+[16:51:41.144] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=170
+[16:51:41.145] DEBUG: next_position=156 ----------------------- self.tree.end=173
+[16:51:41.169] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 3])
+[16:51:41.170] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=173
+[16:51:41.170] DEBUG: next_position=157 ----------------------- self.tree.end=175
+[16:51:41.194] DEBUG: Draft Engine forward() call 0.0238  input_ids.shape=torch.Size([1, 2])
+[16:51:41.194] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=175
+[16:51:41.195] DEBUG: no children offered
+[16:51:41.195] DEBUG: Have to trim: Draft token count: 21 > max_budget 16
+[16:51:41.198] DEBUG: input_tokens_count: 21, [16, 3, 2, 0]
+[16:51:41.198] DEBUG: tree layer sizes: [11, 3, 2]
+[16:51:41.198] INFO: {'tree_w': 11, 'tree_h': 3, 'tree_size': 16, 'input_len_0': 21, 'draft_iters': 4, 'lowest_cum_log_prob': -4.3871}
+[16:51:41.198] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:41.198] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=153, prefix_len=154, tree_end=170, cache_position=[153, 154, 155, 156, 157]...[165, 166, 167, 168, 169]
+[16:51:41.198] INFO: Before target forward: kv_len_used=153
+[16:51:43.272] INFO: Accepted tokens: 1 | 'stored'
+[16:51:43.279] INFO:   8.  Draft: 0.101s, 11w/3h/16size;  Target: 2.075s, +1 tokens: ['▁stored'];  inp1:17
+[16:51:43.279] DEBUG: =====  I T E R  9  ========
+[16:51:43.279] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:43.279] DEBUG: next_position=155 ----------------------- self.tree.end=155
+[16:51:43.301] DEBUG: Draft Engine forward() call 0.0218  input_ids.shape=torch.Size([1, 1])
+[16:51:43.301] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=155
+[16:51:43.301] DEBUG: next_position=156 ----------------------- self.tree.end=171
+[16:51:43.326] DEBUG: Draft Engine forward() call 0.0240  input_ids.shape=torch.Size([1, 16])
+[16:51:43.326] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=171
+[16:51:43.327] DEBUG: next_position=157 ----------------------- self.tree.end=176
+[16:51:43.350] DEBUG: Draft Engine forward() call 0.0235  input_ids.shape=torch.Size([1, 5])
+[16:51:43.351] DEBUG: after process_candidates draft_logits.shape=torch.Size([5, 32000]), self.tree.end=176
+[16:51:43.351] DEBUG: next_position=158 ----------------------- self.tree.end=179
+[16:51:43.376] DEBUG: Draft Engine forward() call 0.0243  input_ids.shape=torch.Size([1, 3])
+[16:51:43.376] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=179
+[16:51:43.376] DEBUG: no children offered
+[16:51:43.376] DEBUG: Have to trim: Draft token count: 24 > max_budget 16
+[16:51:43.379] DEBUG: input_tokens_count: 24, [16, 5, 3, 0]
+[16:51:43.379] DEBUG: tree layer sizes: [8, 5, 3]
+[16:51:43.379] INFO: {'tree_w': 8, 'tree_h': 3, 'tree_size': 16, 'input_len_0': 24, 'draft_iters': 4, 'lowest_cum_log_prob': -4.5619}
+[16:51:43.379] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:43.380] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=154, prefix_len=155, tree_end=171, cache_position=[154, 155, 156, 157, 158]...[166, 167, 168, 169, 170]
+[16:51:43.380] INFO: Before target forward: kv_len_used=154
+[16:51:45.462] INFO: Accepted tokens: 1 | '","'
+[16:51:45.467] INFO:   9.  Draft: 0.101s, 8w/3h/16size;  Target: 2.082s, +1 tokens: ['▁","'];  inp1:17
+[16:51:45.467] DEBUG: =====  I T E R  10  ========
+[16:51:45.468] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:45.468] DEBUG: next_position=156 ----------------------- self.tree.end=156
+[16:51:45.489] DEBUG: Draft Engine forward() call 0.0216  input_ids.shape=torch.Size([1, 1])
+[16:51:45.489] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=156
+[16:51:45.490] DEBUG: next_position=157 ----------------------- self.tree.end=172
+[16:51:45.515] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 16])
+[16:51:45.515] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=172
+[16:51:45.515] DEBUG: next_position=158 ----------------------- self.tree.end=174
+[16:51:45.539] DEBUG: Draft Engine forward() call 0.0239  input_ids.shape=torch.Size([1, 2])
+[16:51:45.540] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=174
+[16:51:45.540] DEBUG: next_position=159 ----------------------- self.tree.end=175
+[16:51:45.563] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:51:45.563] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=175
+[16:51:45.563] DEBUG: no children offered
+[16:51:45.563] DEBUG: Have to trim: Draft token count: 19 > max_budget 16
+[16:51:45.566] DEBUG: input_tokens_count: 19, [16, 2, 1, 0]
+[16:51:45.566] DEBUG: tree layer sizes: [13, 2, 1]
+[16:51:45.566] INFO: {'tree_w': 13, 'tree_h': 3, 'tree_size': 16, 'input_len_0': 19, 'draft_iters': 4, 'lowest_cum_log_prob': -4.9195}
+[16:51:45.566] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:45.566] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=155, prefix_len=156, tree_end=172, cache_position=[155, 156, 157, 158, 159]...[167, 168, 169, 170, 171]
+[16:51:45.566] INFO: Before target forward: kv_len_used=155
+[16:51:47.644] INFO: Accepted tokens: 1 | 'skie'
+[16:51:47.647] INFO:  10.  Draft: 0.098s, 13w/3h/16size;  Target: 2.078s, +1 tokens: ['skie'];  inp1:17
+[16:51:47.647] DEBUG: =====  I T E R  11  ========
+[16:51:47.647] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:47.647] DEBUG: next_position=157 ----------------------- self.tree.end=157
+[16:51:47.669] DEBUG: Draft Engine forward() call 0.0216  input_ids.shape=torch.Size([1, 1])
+[16:51:47.669] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=157
+[16:51:47.669] DEBUG: next_position=158 ----------------------- self.tree.end=173
+[16:51:47.694] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 16])
+[16:51:47.694] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=173
+[16:51:47.695] DEBUG: next_position=159 ----------------------- self.tree.end=174
+[16:51:47.717] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:51:47.717] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=174
+[16:51:47.717] DEBUG: no children offered
+[16:51:47.717] DEBUG: Have to trim: Draft token count: 17 > max_budget 16
+[16:51:47.720] DEBUG: input_tokens_count: 17, [16, 1, 0]
+[16:51:47.720] DEBUG: tree layer sizes: [15, 1]
+[16:51:47.720] INFO: {'tree_w': 15, 'tree_h': 2, 'tree_size': 16, 'input_len_0': 17, 'draft_iters': 3, 'lowest_cum_log_prob': -4.9114}
+[16:51:47.720] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:47.721] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=156, prefix_len=157, tree_end=173, cache_position=[156, 157, 158, 159, 160]...[168, 169, 170, 171, 172]
+[16:51:47.721] INFO: Before target forward: kv_len_used=156
+[16:51:49.796] INFO: Accepted tokens: 2 | '
+ fut'
+[16:51:49.801] INFO:  11.  Draft: 0.073s, 15w/2h/16size;  Target: 2.076s, +2 tokens: ['<0x0A>', '▁fut'];  inp1:17
+[16:51:49.802] DEBUG: =====  I T E R  12  ========
+[16:51:49.802] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:49.802] DEBUG: next_position=159 ----------------------- self.tree.end=159
+[16:51:49.823] DEBUG: Draft Engine forward() call 0.0216  input_ids.shape=torch.Size([1, 1])
+[16:51:49.824] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=159
+[16:51:49.824] DEBUG: next_position=160 ----------------------- self.tree.end=175
+[16:51:49.849] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 16])
+[16:51:49.849] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=175
+[16:51:49.849] DEBUG: next_position=161 ----------------------- self.tree.end=180
+[16:51:49.874] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 5])
+[16:51:49.874] DEBUG: after process_candidates draft_logits.shape=torch.Size([5, 32000]), self.tree.end=180
+[16:51:49.875] DEBUG: next_position=162 ----------------------- self.tree.end=183
+[16:51:49.899] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 3])
+[16:51:49.899] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=183
+[16:51:49.900] DEBUG: no children offered
+[16:51:49.900] DEBUG: Have to trim: Draft token count: 24 > max_budget 16
+[16:51:49.902] DEBUG: input_tokens_count: 24, [16, 5, 3, 0]
+[16:51:49.902] DEBUG: tree layer sizes: [11, 2, 3]
+[16:51:49.902] INFO: {'tree_w': 11, 'tree_h': 3, 'tree_size': 16, 'input_len_0': 24, 'draft_iters': 4, 'lowest_cum_log_prob': -5.0387}
+[16:51:49.902] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:49.903] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=158, prefix_len=159, tree_end=175, cache_position=[158, 159, 160, 161, 162]...[170, 171, 172, 173, 174]
+[16:51:49.903] INFO: Before target forward: kv_len_used=158
+[16:51:51.979] INFO: Accepted tokens: 2 | '
+atar'
+[16:51:51.985] INFO:  12.  Draft: 0.101s, 11w/3h/16size;  Target: 2.077s, +2 tokens: ['<0x0A>', 'atar'];  inp1:17
+[16:51:51.985] DEBUG: =====  I T E R  13  ========
+[16:51:51.985] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:51.985] DEBUG: next_position=161 ----------------------- self.tree.end=161
+[16:51:52.007] DEBUG: Draft Engine forward() call 0.0217  input_ids.shape=torch.Size([1, 1])
+[16:51:52.007] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=161
+[16:51:52.008] DEBUG: next_position=162 ----------------------- self.tree.end=177
+[16:51:52.032] DEBUG: Draft Engine forward() call 0.0240  input_ids.shape=torch.Size([1, 16])
+[16:51:52.032] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=177
+[16:51:52.033] DEBUG: next_position=163 ----------------------- self.tree.end=181
+[16:51:52.057] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 4])
+[16:51:52.057] DEBUG: after process_candidates draft_logits.shape=torch.Size([4, 32000]), self.tree.end=181
+[16:51:52.058] DEBUG: next_position=164 ----------------------- self.tree.end=182
+[16:51:52.080] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:51:52.080] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=182
+[16:51:52.081] DEBUG: next_position=165 ----------------------- self.tree.end=183
+[16:51:52.103] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:51:52.104] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=183
+[16:51:52.104] DEBUG: next_position=166 ----------------------- self.tree.end=184
+[16:51:52.126] DEBUG: Draft Engine forward() call 0.0214  input_ids.shape=torch.Size([1, 1])
+[16:51:52.126] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=184
+[16:51:52.127] DEBUG: next_position=167 ----------------------- self.tree.end=185
+[16:51:52.149] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:51:52.149] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=185
+[16:51:52.149] DEBUG: no children offered
+[16:51:52.149] DEBUG: Have to trim: Draft token count: 24 > max_budget 16
+[16:51:52.152] DEBUG: input_tokens_count: 24, [16, 4, 1, 1, 1, 1, 0]
+[16:51:52.152] DEBUG: tree layer sizes: [8, 4, 1, 1, 1, 1]
+[16:51:52.152] INFO: {'tree_w': 8, 'tree_h': 6, 'tree_size': 16, 'input_len_0': 24, 'draft_iters': 7, 'lowest_cum_log_prob': -4.8349}
+[16:51:52.152] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:52.153] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=160, prefix_len=161, tree_end=177, cache_position=[160, 161, 162, 163, 164]...[172, 173, 174, 175, 176]
+[16:51:52.153] INFO: Before target forward: kv_len_used=160
+[16:51:54.233] INFO: Accepted tokens: 1 | 'ess'
+[16:51:54.239] INFO:  13.  Draft: 0.167s, 8w/6h/16size;  Target: 2.081s, +1 tokens: ['▁ess'];  inp1:17
+[16:51:54.239] DEBUG: =====  I T E R  14  ========
+[16:51:54.239] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:54.239] DEBUG: next_position=162 ----------------------- self.tree.end=162
+[16:51:54.261] DEBUG: Draft Engine forward() call 0.0217  input_ids.shape=torch.Size([1, 1])
+[16:51:54.261] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=162
+[16:51:54.262] DEBUG: next_position=163 ----------------------- self.tree.end=178
+[16:51:54.286] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 16])
+[16:51:54.286] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=178
+[16:51:54.287] DEBUG: next_position=164 ----------------------- self.tree.end=182
+[16:51:54.311] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 4])
+[16:51:54.311] DEBUG: after process_candidates draft_logits.shape=torch.Size([4, 32000]), self.tree.end=182
+[16:51:54.312] DEBUG: next_position=165 ----------------------- self.tree.end=183
+[16:51:54.334] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:51:54.334] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=183
+[16:51:54.335] DEBUG: no children offered
+[16:51:54.335] DEBUG: Have to trim: Draft token count: 21 > max_budget 16
+[16:51:54.337] DEBUG: input_tokens_count: 21, [16, 4, 1, 0]
+[16:51:54.337] DEBUG: tree layer sizes: [11, 4, 1]
+[16:51:54.338] INFO: {'tree_w': 11, 'tree_h': 3, 'tree_size': 16, 'input_len_0': 21, 'draft_iters': 4, 'lowest_cum_log_prob': -4.94}
+[16:51:54.338] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:54.338] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=161, prefix_len=162, tree_end=178, cache_position=[161, 162, 163, 164, 165]...[173, 174, 175, 176, 177]
+[16:51:54.338] INFO: Before target forward: kv_len_used=161
+[16:51:56.412] INFO: Accepted tokens: 2 | '
+ would'
+[16:51:56.419] INFO:  14.  Draft: 0.099s, 11w/3h/16size;  Target: 2.075s, +2 tokens: ['<0x0A>', '▁would'];  inp1:17
+[16:51:56.419] DEBUG: =====  I T E R  15  ========
+[16:51:56.419] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:56.419] DEBUG: next_position=164 ----------------------- self.tree.end=164
+[16:51:56.441] DEBUG: Draft Engine forward() call 0.0217  input_ids.shape=torch.Size([1, 1])
+[16:51:56.441] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=164
+[16:51:56.441] DEBUG: next_position=165 ----------------------- self.tree.end=180
+[16:51:56.466] DEBUG: Draft Engine forward() call 0.0244  input_ids.shape=torch.Size([1, 16])
+[16:51:56.466] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=180
+[16:51:56.467] DEBUG: next_position=166 ----------------------- self.tree.end=185
+[16:51:56.491] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 5])
+[16:51:56.491] DEBUG: after process_candidates draft_logits.shape=torch.Size([5, 32000]), self.tree.end=185
+[16:51:56.492] DEBUG: next_position=167 ----------------------- self.tree.end=187
+[16:51:56.516] DEBUG: Draft Engine forward() call 0.0238  input_ids.shape=torch.Size([1, 2])
+[16:51:56.516] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=187
+[16:51:56.517] DEBUG: next_position=168 ----------------------- self.tree.end=188
+[16:51:56.539] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:51:56.539] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=188
+[16:51:56.540] DEBUG: next_position=169 ----------------------- self.tree.end=189
+[16:51:56.562] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:51:56.562] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=189
+[16:51:56.563] DEBUG: next_position=170 ----------------------- self.tree.end=190
+[16:51:56.585] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:51:56.585] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=190
+[16:51:56.586] DEBUG: next_position=171 ----------------------- self.tree.end=191
+[16:51:56.608] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:51:56.608] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=191
+[16:51:56.609] DEBUG: next_position=172 ----------------------- self.tree.end=192
+[16:51:56.630] DEBUG: Draft Engine forward() call 0.0213  input_ids.shape=torch.Size([1, 1])
+[16:51:56.630] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=192
+[16:51:56.631] DEBUG: no children offered
+[16:51:56.631] DEBUG: Have to trim: Draft token count: 28 > max_budget 16
+[16:51:56.634] DEBUG: input_tokens_count: 28, [16, 5, 2, 1, 1, 1, 1, 1, 0]
+[16:51:56.634] DEBUG: tree layer sizes: [5, 5, 1, 1, 1, 1, 1, 1]
+[16:51:56.634] INFO: {'tree_w': 5, 'tree_h': 8, 'tree_size': 16, 'input_len_0': 28, 'draft_iters': 9, 'lowest_cum_log_prob': -4.6949}
+[16:51:56.634] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:56.634] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=163, prefix_len=164, tree_end=180, cache_position=[163, 164, 165, 166, 167]...[175, 176, 177, 178, 179]
+[16:51:56.634] INFO: Before target forward: kv_len_used=163
+[16:51:58.715] INFO: Accepted tokens: 1 | 'шње'
+[16:51:58.721] INFO:  15.  Draft: 0.215s, 5w/8h/16size;  Target: 2.081s, +1 tokens: ['шње'];  inp1:17
+[16:51:58.721] DEBUG: =====  I T E R  16  ========
+[16:51:58.721] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:51:58.721] DEBUG: next_position=165 ----------------------- self.tree.end=165
+[16:51:58.743] DEBUG: Draft Engine forward() call 0.0217  input_ids.shape=torch.Size([1, 1])
+[16:51:58.743] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=165
+[16:51:58.744] DEBUG: next_position=166 ----------------------- self.tree.end=181
+[16:51:58.768] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 16])
+[16:51:58.769] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=181
+[16:51:58.769] DEBUG: next_position=167 ----------------------- self.tree.end=188
+[16:51:58.794] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 7])
+[16:51:58.794] DEBUG: after process_candidates draft_logits.shape=torch.Size([7, 32000]), self.tree.end=188
+[16:51:58.795] DEBUG: next_position=168 ----------------------- self.tree.end=191
+[16:51:58.819] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 3])
+[16:51:58.819] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=191
+[16:51:58.820] DEBUG: next_position=169 ----------------------- self.tree.end=192
+[16:51:58.841] DEBUG: Draft Engine forward() call 0.0213  input_ids.shape=torch.Size([1, 1])
+[16:51:58.841] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=192
+[16:51:58.842] DEBUG: next_position=170 ----------------------- self.tree.end=193
+[16:51:58.864] DEBUG: Draft Engine forward() call 0.0221  input_ids.shape=torch.Size([1, 1])
+[16:51:58.865] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=193
+[16:51:58.865] DEBUG: next_position=171 ----------------------- self.tree.end=194
+[16:51:58.888] DEBUG: Draft Engine forward() call 0.0221  input_ids.shape=torch.Size([1, 1])
+[16:51:58.888] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=194
+[16:51:58.888] DEBUG: next_position=172 ----------------------- self.tree.end=195
+[16:51:58.911] DEBUG: Draft Engine forward() call 0.0221  input_ids.shape=torch.Size([1, 1])
+[16:51:58.911] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=195
+[16:51:58.912] DEBUG: next_position=173 ----------------------- self.tree.end=196
+[16:51:58.934] DEBUG: Draft Engine forward() call 0.0221  input_ids.shape=torch.Size([1, 1])
+[16:51:58.934] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=196
+[16:51:58.935] DEBUG: next_position=174 ----------------------- self.tree.end=197
+[16:51:58.957] DEBUG: Draft Engine forward() call 0.0224  input_ids.shape=torch.Size([1, 1])
+[16:51:58.957] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=197
+[16:51:58.958] DEBUG: next_position=175 ----------------------- self.tree.end=198
+[16:51:58.981] DEBUG: Draft Engine forward() call 0.0223  input_ids.shape=torch.Size([1, 1])
+[16:51:58.981] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=198
+[16:51:58.981] DEBUG: no children offered
+[16:51:58.981] DEBUG: Have to trim: Draft token count: 33 > max_budget 16
+[16:51:58.984] DEBUG: input_tokens_count: 33, [16, 7, 3, 1, 1, 1, 1, 1, 1, 1, 0]
+[16:51:58.984] DEBUG: tree layer sizes: [3, 4, 2, 1, 1, 1, 1, 1, 1, 1]
+[16:51:58.984] INFO: {'tree_w': 4, 'tree_h': 10, 'tree_size': 16, 'input_len_0': 33, 'draft_iters': 11, 'lowest_cum_log_prob': -4.5334}
+[16:51:58.984] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:51:58.985] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=164, prefix_len=165, tree_end=181, cache_position=[164, 165, 166, 167, 168]...[176, 177, 178, 179, 180]
+[16:51:58.985] INFO: Before target forward: kv_len_used=164
+[16:52:01.067] INFO: Accepted tokens: 1 | '....'
+[16:52:01.073] INFO:  16.  Draft: 0.263s, 4w/10h/16size;  Target: 2.082s, +1 tokens: ['....'];  inp1:17
+[16:52:01.073] DEBUG: =====  I T E R  17  ========
+[16:52:01.073] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:52:01.073] DEBUG: next_position=166 ----------------------- self.tree.end=166
+[16:52:01.095] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:52:01.095] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=166
+[16:52:01.096] DEBUG: next_position=167 ----------------------- self.tree.end=182
+[16:52:01.121] DEBUG: Draft Engine forward() call 0.0246  input_ids.shape=torch.Size([1, 16])
+[16:52:01.121] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=182
+[16:52:01.122] DEBUG: next_position=168 ----------------------- self.tree.end=189
+[16:52:01.146] DEBUG: Draft Engine forward() call 0.0246  input_ids.shape=torch.Size([1, 7])
+[16:52:01.147] DEBUG: after process_candidates draft_logits.shape=torch.Size([7, 32000]), self.tree.end=189
+[16:52:01.147] DEBUG: next_position=169 ----------------------- self.tree.end=192
+[16:52:01.171] DEBUG: Draft Engine forward() call 0.0238  input_ids.shape=torch.Size([1, 3])
+[16:52:01.171] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=192
+[16:52:01.172] DEBUG: next_position=170 ----------------------- self.tree.end=193
+[16:52:01.194] DEBUG: Draft Engine forward() call 0.0221  input_ids.shape=torch.Size([1, 1])
+[16:52:01.195] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=193
+[16:52:01.195] DEBUG: next_position=171 ----------------------- self.tree.end=194
+[16:52:01.218] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:52:01.218] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=194
+[16:52:01.218] DEBUG: next_position=172 ----------------------- self.tree.end=195
+[16:52:01.241] DEBUG: Draft Engine forward() call 0.0221  input_ids.shape=torch.Size([1, 1])
+[16:52:01.241] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=195
+[16:52:01.242] DEBUG: next_position=173 ----------------------- self.tree.end=196
+[16:52:01.264] DEBUG: Draft Engine forward() call 0.0221  input_ids.shape=torch.Size([1, 1])
+[16:52:01.264] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=196
+[16:52:01.265] DEBUG: next_position=174 ----------------------- self.tree.end=197
+[16:52:01.287] DEBUG: Draft Engine forward() call 0.0221  input_ids.shape=torch.Size([1, 1])
+[16:52:01.287] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=197
+[16:52:01.288] DEBUG: no children offered
+[16:52:01.288] DEBUG: Have to trim: Draft token count: 31 > max_budget 16
+[16:52:01.290] DEBUG: input_tokens_count: 31, [16, 7, 3, 1, 1, 1, 1, 1, 0]
+[16:52:01.290] DEBUG: tree layer sizes: [5, 4, 2, 1, 1, 1, 1, 1]
+[16:52:01.290] INFO: {'tree_w': 5, 'tree_h': 8, 'tree_size': 16, 'input_len_0': 31, 'draft_iters': 9, 'lowest_cum_log_prob': -4.0382}
+[16:52:01.290] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:52:01.291] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=165, prefix_len=166, tree_end=182, cache_position=[165, 166, 167, 168, 169]...[177, 178, 179, 180, 181]
+[16:52:01.291] INFO: Before target forward: kv_len_used=165
+[16:52:03.371] INFO: Accepted tokens: 1 | '''
+[16:52:03.377] INFO:  17.  Draft: 0.218s, 5w/8h/16size;  Target: 2.080s, +1 tokens: ["▁'"];  inp1:17
+[16:52:03.377] DEBUG: =====  I T E R  18  ========
+[16:52:03.377] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:52:03.377] DEBUG: next_position=167 ----------------------- self.tree.end=167
+[16:52:03.399] DEBUG: Draft Engine forward() call 0.0217  input_ids.shape=torch.Size([1, 1])
+[16:52:03.399] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=167
+[16:52:03.400] DEBUG: next_position=168 ----------------------- self.tree.end=183
+[16:52:03.424] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 16])
+[16:52:03.424] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=183
+[16:52:03.425] DEBUG: next_position=169 ----------------------- self.tree.end=186
+[16:52:03.449] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 3])
+[16:52:03.449] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=186
+[16:52:03.450] DEBUG: next_position=170 ----------------------- self.tree.end=187
+[16:52:03.472] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:52:03.473] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=187
+[16:52:03.473] DEBUG: next_position=171 ----------------------- self.tree.end=188
+[16:52:03.495] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:52:03.495] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=188
+[16:52:03.496] DEBUG: next_position=172 ----------------------- self.tree.end=189
+[16:52:03.518] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:52:03.518] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=189
+[16:52:03.519] DEBUG: next_position=173 ----------------------- self.tree.end=190
+[16:52:03.541] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:52:03.541] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=190
+[16:52:03.542] DEBUG: next_position=174 ----------------------- self.tree.end=191
+[16:52:03.564] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:52:03.564] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=191
+[16:52:03.565] DEBUG: no children offered
+[16:52:03.565] DEBUG: Have to trim: Draft token count: 24 > max_budget 16
+[16:52:03.567] DEBUG: input_tokens_count: 24, [16, 3, 1, 1, 1, 1, 1, 0]
+[16:52:03.568] DEBUG: tree layer sizes: [8, 3, 1, 1, 1, 1, 1]
+[16:52:03.568] INFO: {'tree_w': 8, 'tree_h': 7, 'tree_size': 16, 'input_len_0': 24, 'draft_iters': 8, 'lowest_cum_log_prob': -4.6885}
+[16:52:03.568] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:52:03.568] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=166, prefix_len=167, tree_end=183, cache_position=[166, 167, 168, 169, 170]...[178, 179, 180, 181, 182]
+[16:52:03.568] INFO: Before target forward: kv_len_used=166
+[16:52:05.647] INFO: Accepted tokens: 1 | ' '
+[16:52:05.654] INFO:  18.  Draft: 0.191s, 8w/7h/16size;  Target: 2.080s, +1 tokens: ['▁▁'];  inp1:17
+[16:52:05.654] DEBUG: =====  I T E R  19  ========
+[16:52:05.654] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:52:05.654] DEBUG: next_position=168 ----------------------- self.tree.end=168
+[16:52:05.675] DEBUG: Draft Engine forward() call 0.0211  input_ids.shape=torch.Size([1, 1])
+[16:52:05.675] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=168
+[16:52:05.676] DEBUG: next_position=169 ----------------------- self.tree.end=184
+[16:52:05.700] DEBUG: Draft Engine forward() call 0.0237  input_ids.shape=torch.Size([1, 16])
+[16:52:05.700] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=184
+[16:52:05.701] DEBUG: next_position=170 ----------------------- self.tree.end=187
+[16:52:05.725] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 3])
+[16:52:05.725] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=187
+[16:52:05.726] DEBUG: next_position=171 ----------------------- self.tree.end=188
+[16:52:05.748] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:52:05.748] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=188
+[16:52:05.749] DEBUG: no children offered
+[16:52:05.749] DEBUG: Have to trim: Draft token count: 20 > max_budget 16
+[16:52:05.751] DEBUG: input_tokens_count: 20, [16, 3, 1, 0]
+[16:52:05.751] DEBUG: tree layer sizes: [12, 3, 1]
+[16:52:05.752] INFO: {'tree_w': 12, 'tree_h': 3, 'tree_size': 16, 'input_len_0': 20, 'draft_iters': 4, 'lowest_cum_log_prob': -4.8332}
+[16:52:05.752] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:52:05.752] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=167, prefix_len=168, tree_end=184, cache_position=[167, 168, 169, 170, 171]...[179, 180, 181, 182, 183]
+[16:52:05.752] INFO: Before target forward: kv_len_used=167
+[16:52:07.823] INFO: Accepted tokens: 1 | 'un'
+[16:52:07.829] INFO:  19.  Draft: 0.098s, 12w/3h/16size;  Target: 2.071s, +1 tokens: ['▁un'];  inp1:17
+[16:52:07.829] DEBUG: =====  I T E R  20  ========
+[16:52:07.829] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:52:07.829] DEBUG: next_position=169 ----------------------- self.tree.end=169
+[16:52:07.851] DEBUG: Draft Engine forward() call 0.0216  input_ids.shape=torch.Size([1, 1])
+[16:52:07.851] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=169
+[16:52:07.852] DEBUG: next_position=170 ----------------------- self.tree.end=185
+[16:52:07.876] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 16])
+[16:52:07.876] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=185
+[16:52:07.877] DEBUG: next_position=171 ----------------------- self.tree.end=190
+[16:52:07.901] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 5])
+[16:52:07.901] DEBUG: after process_candidates draft_logits.shape=torch.Size([5, 32000]), self.tree.end=190
+[16:52:07.902] DEBUG: next_position=172 ----------------------- self.tree.end=191
+[16:52:07.924] DEBUG: Draft Engine forward() call 0.0219  input_ids.shape=torch.Size([1, 1])
+[16:52:07.924] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=191
+[16:52:07.925] DEBUG: no children offered
+[16:52:07.925] DEBUG: Have to trim: Draft token count: 22 > max_budget 16
+[16:52:07.928] DEBUG: input_tokens_count: 22, [16, 5, 1, 0]
+[16:52:07.928] DEBUG: tree layer sizes: [10, 5, 1]
+[16:52:07.928] INFO: {'tree_w': 10, 'tree_h': 3, 'tree_size': 16, 'input_len_0': 22, 'draft_iters': 4, 'lowest_cum_log_prob': -5.2098}
+[16:52:07.928] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:52:07.928] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=168, prefix_len=169, tree_end=185, cache_position=[168, 169, 170, 171, 172]...[180, 181, 182, 183, 184]
+[16:52:07.928] INFO: Before target forward: kv_len_used=168
+[16:52:09.998] INFO: Accepted tokens: 1 | 'Den'
+[16:52:10.005] INFO:  20.  Draft: 0.099s, 10w/3h/16size;  Target: 2.071s, +1 tokens: ['Den'];  inp1:17
+[16:52:10.005] DEBUG: =====  I T E R  21  ========
+[16:52:10.005] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:52:10.005] DEBUG: next_position=170 ----------------------- self.tree.end=170
+[16:52:10.027] DEBUG: Draft Engine forward() call 0.0217  input_ids.shape=torch.Size([1, 1])
+[16:52:10.027] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=170
+[16:52:10.027] DEBUG: next_position=171 ----------------------- self.tree.end=186
+[16:52:10.052] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 16])
+[16:52:10.052] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=186
+[16:52:10.053] DEBUG: next_position=172 ----------------------- self.tree.end=190
+[16:52:10.077] DEBUG: Draft Engine forward() call 0.0240  input_ids.shape=torch.Size([1, 4])
+[16:52:10.077] DEBUG: after process_candidates draft_logits.shape=torch.Size([4, 32000]), self.tree.end=190
+[16:52:10.078] DEBUG: next_position=173 ----------------------- self.tree.end=192
+[16:52:10.101] DEBUG: Draft Engine forward() call 0.0234  input_ids.shape=torch.Size([1, 2])
+[16:52:10.102] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=192
+[16:52:10.102] DEBUG: next_position=174 ----------------------- self.tree.end=193
+[16:52:10.125] DEBUG: Draft Engine forward() call 0.0221  input_ids.shape=torch.Size([1, 1])
+[16:52:10.125] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=193
+[16:52:10.125] DEBUG: next_position=175 ----------------------- self.tree.end=194
+[16:52:10.148] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:52:10.148] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=194
+[16:52:10.148] DEBUG: no children offered
+[16:52:10.148] DEBUG: Have to trim: Draft token count: 24 > max_budget 16
+[16:52:10.151] DEBUG: input_tokens_count: 24, [16, 4, 2, 1, 1, 0]
+[16:52:10.151] DEBUG: tree layer sizes: [8, 4, 2, 1, 1]
+[16:52:10.151] INFO: {'tree_w': 8, 'tree_h': 5, 'tree_size': 16, 'input_len_0': 24, 'draft_iters': 6, 'lowest_cum_log_prob': -5.003}
+[16:52:10.151] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:52:10.151] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=169, prefix_len=170, tree_end=186, cache_position=[169, 170, 171, 172, 173]...[181, 182, 183, 184, 185]
+[16:52:10.151] INFO: Before target forward: kv_len_used=169
+[16:52:12.226] INFO: Accepted tokens: 1 | 'zeti'
+[16:52:12.232] INFO:  21.  Draft: 0.146s, 8w/5h/16size;  Target: 2.075s, +1 tokens: ['zeti'];  inp1:17
+[16:52:12.232] DEBUG: =====  I T E R  22  ========
+[16:52:12.232] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:52:12.232] DEBUG: next_position=171 ----------------------- self.tree.end=171
+[16:52:12.254] DEBUG: Draft Engine forward() call 0.0216  input_ids.shape=torch.Size([1, 1])
+[16:52:12.254] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=171
+[16:52:12.255] DEBUG: next_position=172 ----------------------- self.tree.end=187
+[16:52:12.279] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 16])
+[16:52:12.279] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=187
+[16:52:12.280] DEBUG: next_position=173 ----------------------- self.tree.end=191
+[16:52:12.304] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 4])
+[16:52:12.304] DEBUG: after process_candidates draft_logits.shape=torch.Size([4, 32000]), self.tree.end=191
+[16:52:12.305] DEBUG: next_position=174 ----------------------- self.tree.end=193
+[16:52:12.329] DEBUG: Draft Engine forward() call 0.0239  input_ids.shape=torch.Size([1, 2])
+[16:52:12.329] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=193
+[16:52:12.330] DEBUG: next_position=175 ----------------------- self.tree.end=194
+[16:52:12.352] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:52:12.352] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=194
+[16:52:12.353] DEBUG: next_position=176 ----------------------- self.tree.end=195
+[16:52:12.375] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:52:12.376] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=195
+[16:52:12.376] DEBUG: no children offered
+[16:52:12.376] DEBUG: Have to trim: Draft token count: 24 > max_budget 16
+[16:52:12.379] DEBUG: input_tokens_count: 24, [16, 4, 2, 1, 1, 0]
+[16:52:12.379] DEBUG: tree layer sizes: [8, 4, 2, 1, 1]
+[16:52:12.379] INFO: {'tree_w': 8, 'tree_h': 5, 'tree_size': 16, 'input_len_0': 24, 'draft_iters': 6, 'lowest_cum_log_prob': -4.8065}
+[16:52:12.379] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:52:12.379] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=170, prefix_len=171, tree_end=187, cache_position=[170, 171, 172, 173, 174]...[182, 183, 184, 185, 186]
+[16:52:12.379] INFO: Before target forward: kv_len_used=170
+[16:52:14.455] INFO: Accepted tokens: 1 | 'with'
+[16:52:14.461] INFO:  22.  Draft: 0.147s, 8w/5h/16size;  Target: 2.076s, +1 tokens: ['▁with'];  inp1:17
+[16:52:14.461] DEBUG: =====  I T E R  23  ========
+[16:52:14.461] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:52:14.461] DEBUG: next_position=172 ----------------------- self.tree.end=172
+[16:52:14.483] DEBUG: Draft Engine forward() call 0.0217  input_ids.shape=torch.Size([1, 1])
+[16:52:14.483] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=172
+[16:52:14.483] DEBUG: next_position=173 ----------------------- self.tree.end=188
+[16:52:14.508] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 16])
+[16:52:14.508] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=188
+[16:52:14.509] DEBUG: next_position=174 ----------------------- self.tree.end=192
+[16:52:14.533] DEBUG: Draft Engine forward() call 0.0236  input_ids.shape=torch.Size([1, 4])
+[16:52:14.533] DEBUG: after process_candidates draft_logits.shape=torch.Size([4, 32000]), self.tree.end=192
+[16:52:14.533] DEBUG: next_position=175 ----------------------- self.tree.end=193
+[16:52:14.556] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:52:14.556] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=193
+[16:52:14.556] DEBUG: no children offered
+[16:52:14.556] DEBUG: Have to trim: Draft token count: 21 > max_budget 16
+[16:52:14.559] DEBUG: input_tokens_count: 21, [16, 4, 1, 0]
+[16:52:14.559] DEBUG: tree layer sizes: [11, 4, 1]
+[16:52:14.559] INFO: {'tree_w': 11, 'tree_h': 3, 'tree_size': 16, 'input_len_0': 21, 'draft_iters': 4, 'lowest_cum_log_prob': -5.1185}
+[16:52:14.559] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:52:14.559] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=171, prefix_len=172, tree_end=188, cache_position=[171, 172, 173, 174, 175]...[183, 184, 185, 186, 187]
+[16:52:14.560] INFO: Before target forward: kv_len_used=171
+[16:52:16.633] INFO: Accepted tokens: 1 | 'req'
+[16:52:16.639] INFO:  23.  Draft: 0.098s, 11w/3h/16size;  Target: 2.074s, +1 tokens: ['req'];  inp1:17
+[16:52:16.639] DEBUG: =====  I T E R  24  ========
+[16:52:16.639] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:52:16.639] DEBUG: next_position=173 ----------------------- self.tree.end=173
+[16:52:16.661] DEBUG: Draft Engine forward() call 0.0216  input_ids.shape=torch.Size([1, 1])
+[16:52:16.661] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=173
+[16:52:16.662] DEBUG: next_position=174 ----------------------- self.tree.end=189
+[16:52:16.686] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 16])
+[16:52:16.686] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=189
+[16:52:16.687] DEBUG: next_position=175 ----------------------- self.tree.end=192
+[16:52:16.711] DEBUG: Draft Engine forward() call 0.0236  input_ids.shape=torch.Size([1, 3])
+[16:52:16.711] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=192
+[16:52:16.711] DEBUG: no children offered
+[16:52:16.711] DEBUG: Have to trim: Draft token count: 19 > max_budget 16
+[16:52:16.714] DEBUG: input_tokens_count: 19, [16, 3, 0]
+[16:52:16.714] DEBUG: tree layer sizes: [13, 3]
+[16:52:16.714] INFO: {'tree_w': 13, 'tree_h': 2, 'tree_size': 16, 'input_len_0': 19, 'draft_iters': 3, 'lowest_cum_log_prob': -4.7685}
+[16:52:16.714] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:52:16.715] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=172, prefix_len=173, tree_end=189, cache_position=[172, 173, 174, 175, 176]...[184, 185, 186, 187, 188]
+[16:52:16.715] INFO: Before target forward: kv_len_used=172
+[16:52:18.787] INFO: Accepted tokens: 1 | 'la'
+[16:52:18.793] INFO:  24.  Draft: 0.075s, 13w/2h/16size;  Target: 2.072s, +1 tokens: ['▁la'];  inp1:17
+[16:52:18.793] DEBUG: =====  I T E R  25  ========
+[16:52:18.793] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:52:18.793] DEBUG: next_position=174 ----------------------- self.tree.end=174
+[16:52:18.815] DEBUG: Draft Engine forward() call 0.0217  input_ids.shape=torch.Size([1, 1])
+[16:52:18.815] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=174
+[16:52:18.816] DEBUG: next_position=175 ----------------------- self.tree.end=190
+[16:52:18.840] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 16])
+[16:52:18.840] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=190
+[16:52:18.841] DEBUG: next_position=176 ----------------------- self.tree.end=192
+[16:52:18.864] DEBUG: Draft Engine forward() call 0.0233  input_ids.shape=torch.Size([1, 2])
+[16:52:18.864] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=192
+[16:52:18.865] DEBUG: no children offered
+[16:52:18.865] DEBUG: Have to trim: Draft token count: 18 > max_budget 16
+[16:52:18.868] DEBUG: input_tokens_count: 18, [16, 2, 0]
+[16:52:18.868] DEBUG: tree layer sizes: [14, 2]
+[16:52:18.868] INFO: {'tree_w': 14, 'tree_h': 2, 'tree_size': 16, 'input_len_0': 18, 'draft_iters': 3, 'lowest_cum_log_prob': -5.1324}
+[16:52:18.868] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:52:18.868] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=173, prefix_len=174, tree_end=190, cache_position=[173, 174, 175, 176, 177]...[185, 186, 187, 188, 189]
+[16:52:18.868] INFO: Before target forward: kv_len_used=173
+[16:52:20.940] INFO: Accepted tokens: 1 | 'Phil'
+[16:52:20.946] INFO:  25.  Draft: 0.075s, 14w/2h/16size;  Target: 2.072s, +1 tokens: ['▁Phil'];  inp1:17
+[16:52:20.946] DEBUG: =====  I T E R  26  ========
+[16:52:20.946] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:52:20.946] DEBUG: next_position=175 ----------------------- self.tree.end=175
+[16:52:20.968] DEBUG: Draft Engine forward() call 0.0216  input_ids.shape=torch.Size([1, 1])
+[16:52:20.968] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=175
+[16:52:20.969] DEBUG: next_position=176 ----------------------- self.tree.end=191
+[16:52:20.993] DEBUG: Draft Engine forward() call 0.0241  input_ids.shape=torch.Size([1, 16])
+[16:52:20.994] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=191
+[16:52:20.994] DEBUG: next_position=177 ----------------------- self.tree.end=194
+[16:52:21.019] DEBUG: Draft Engine forward() call 0.0242  input_ids.shape=torch.Size([1, 3])
+[16:52:21.019] DEBUG: after process_candidates draft_logits.shape=torch.Size([3, 32000]), self.tree.end=194
+[16:52:21.019] DEBUG: no children offered
+[16:52:21.019] DEBUG: Have to trim: Draft token count: 19 > max_budget 16
+[16:52:21.022] DEBUG: input_tokens_count: 19, [16, 3, 0]
+[16:52:21.022] DEBUG: tree layer sizes: [13, 3]
+[16:52:21.022] INFO: {'tree_w': 13, 'tree_h': 2, 'tree_size': 16, 'input_len_0': 19, 'draft_iters': 3, 'lowest_cum_log_prob': -5.0231}
+[16:52:21.022] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:52:21.023] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=174, prefix_len=175, tree_end=191, cache_position=[174, 175, 176, 177, 178]...[186, 187, 188, 189, 190]
+[16:52:21.023] INFO: Before target forward: kv_len_used=174
+[16:52:23.102] INFO: Accepted tokens: 1 | 'réseau'
+[16:52:23.109] INFO:  26.  Draft: 0.076s, 13w/2h/16size;  Target: 2.080s, +1 tokens: ['▁réseau'];  inp1:17
+[16:52:23.109] DEBUG: =====  I T E R  27  ========
+[16:52:23.109] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:52:23.109] DEBUG: next_position=176 ----------------------- self.tree.end=176
+[16:52:23.130] DEBUG: Draft Engine forward() call 0.0212  input_ids.shape=torch.Size([1, 1])
+[16:52:23.130] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=176
+[16:52:23.131] DEBUG: next_position=177 ----------------------- self.tree.end=192
+[16:52:23.155] DEBUG: Draft Engine forward() call 0.0237  input_ids.shape=torch.Size([1, 16])
+[16:52:23.155] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=192
+[16:52:23.156] DEBUG: next_position=178 ----------------------- self.tree.end=196
+[16:52:23.180] DEBUG: Draft Engine forward() call 0.0243  input_ids.shape=torch.Size([1, 4])
+[16:52:23.180] DEBUG: after process_candidates draft_logits.shape=torch.Size([4, 32000]), self.tree.end=196
+[16:52:23.181] DEBUG: no children offered
+[16:52:23.181] DEBUG: Have to trim: Draft token count: 20 > max_budget 16
+[16:52:23.184] DEBUG: input_tokens_count: 20, [16, 4, 0]
+[16:52:23.184] DEBUG: tree layer sizes: [12, 4]
+[16:52:23.184] INFO: {'tree_w': 12, 'tree_h': 2, 'tree_size': 16, 'input_len_0': 20, 'draft_iters': 3, 'lowest_cum_log_prob': -5.2102}
+[16:52:23.184] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:52:23.184] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=175, prefix_len=176, tree_end=192, cache_position=[175, 176, 177, 178, 179]...[187, 188, 189, 190, 191]
+[16:52:23.184] INFO: Before target forward: kv_len_used=175
+[16:52:25.261] INFO: Accepted tokens: 1 | 'os'
+[16:52:25.268] INFO:  27.  Draft: 0.075s, 12w/2h/16size;  Target: 2.078s, +1 tokens: ['os'];  inp1:17
+[16:52:25.268] DEBUG: =====  I T E R  28  ========
+[16:52:25.268] DEBUG: =================  G R O W  SpecExecBase  ================================================== 
+[16:52:25.268] DEBUG: next_position=177 ----------------------- self.tree.end=177
+[16:52:25.290] DEBUG: Draft Engine forward() call 0.0220  input_ids.shape=torch.Size([1, 1])
+[16:52:25.290] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=177
+[16:52:25.291] DEBUG: next_position=178 ----------------------- self.tree.end=193
+[16:52:25.315] DEBUG: Draft Engine forward() call 0.0244  input_ids.shape=torch.Size([1, 16])
+[16:52:25.316] DEBUG: after process_candidates draft_logits.shape=torch.Size([16, 32000]), self.tree.end=193
+[16:52:25.316] DEBUG: next_position=179 ----------------------- self.tree.end=195
+[16:52:25.341] DEBUG: Draft Engine forward() call 0.0240  input_ids.shape=torch.Size([1, 2])
+[16:52:25.341] DEBUG: after process_candidates draft_logits.shape=torch.Size([2, 32000]), self.tree.end=195
+[16:52:25.341] DEBUG: no children offered
+[16:52:25.341] DEBUG: Have to trim: Draft token count: 18 > max_budget 16
+[16:52:25.344] DEBUG: input_tokens_count: 18, [16, 2, 0]
+[16:52:25.344] DEBUG: tree layer sizes: [14, 2]
+[16:52:25.344] INFO: {'tree_w': 14, 'tree_h': 2, 'tree_size': 16, 'input_len_0': 18, 'draft_iters': 3, 'lowest_cum_log_prob': -5.3572}
+[16:52:25.344] DEBUG: =================  V A L I D A T E   SpecExecBase   ============================
+[16:52:25.345] INFO: VAL | input_ids.shape=torch.Size([1, 17]), kv_len_used=176, prefix_len=177, tree_end=193, cache_position=[176, 177, 178, 179, 180]...[188, 189, 190, 191, 192]
+[16:52:25.345] INFO: Before target forward: kv_len_used=176
+[16:52:27.418] INFO: Accepted tokens: 2 | 'tum'
+[16:52:27.424] INFO:  28.  Draft: 0.076s, 14w/2h/16size;  Target: 2.073s, +2 tokens: ['▁t', 'um'];  inp1:17
+[16:52:27.425] DEBUG: 
+Result tokens: [1, 518, 25580, 29962, 3532, 14816, 29903, 6778, 13, 3492, 526, 263, 8444, 29892, 3390, 1319, 322, 15993, 20255, 29889, 29849, 1234, 408, 1371, 3730, 408, 1950, 29892, 1550, 1641, 9109, 29889, 3575, 6089, 881, 451, 3160, 738, 10311, 1319, 29892, 443, 621, 936, 29892, 11021, 391, 29892, 7916, 391, 29892, 304, 27375, 29892, 18215, 29892, 470, 27302, 2793, 29889, 3529, 9801, 393, 596, 20890, 526, 5374, 635, 443, 5365, 1463, 322, 6374, 297, 5469, 29889, 13, 3644, 263, 1139, 947, 451, 1207, 738, 4060, 29892, 470, 338, 451, 2114, 1474, 16165, 261, 296, 29892, 5649, 2020, 2012, 310, 22862, 1554, 451, 1959, 29889, 960, 366, 1016, 29915, 29873, 1073, 278, 1234, 304, 263, 1139, 29892, 3113, 1016, 29915, 29873, 6232, 2089, 2472, 29889, 13, 29966, 829, 14816, 29903, 29958, 13, 13, 13, 5618, 338, 263, 360, 952, 265, 317, 9085, 29973, 12452, 25580, 29962, 13, 13, 13, 272, 4311, 28705, 227, 188, 152, 6087, 28796, 3941, 13, 3105, 13, 14873, 3686, 13, 723, 14572, 3045, 525, 259, 443, 29315, 21047, 411, 7971, 425, 5241, 28710, 359, 260, 398]
+ string:  '<s> [INST] <<SYS>>\nYou are a helpful, respectful and honest assistant. Always answer as helpfully as possible, while being safe. Your answers should not include any harmful, unethical, racist, sexist, toxic, dangerous, or illegal content. Please ensure that your responses are socially unbiased and positive in nature.\nIf a question does not make any sense, or is not factually coherent, explain why instead of answering something not correct. If you don\'t know the answer to a question, please don\'t share false information.\n<</SYS>\n\n\nWhat is a Dyson Sphere? [\\INST]\n\n\nor}$. argued๕ stored ","skie\n fut\natar ess\n wouldшње.... \'   unDenzeti withreq la Phil réseauos tum'
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+       A R G U M E N T S   random
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+Namespace(exp_name='random', save_dir='logs', model_0='TinyLlama/TinyLlama-1.1B-Chat-v1.0', model_1='TheBloke/Mixtral-8x7B-Instruct-v0.1-GPTQ', dataset='oasst', dataset_start_index=0, gen_type='SpecExecBase', temperature=1.0, top_p=1.0, temp=None, n_tests=1, max_n_beams='128', max_beam_len='32', branching=None, max_budget='16', max_branch_width='32', tree_max_len=4096, replacement=False, repack=False, max_new_tokens=32, min_log_prob=None, verbose=False, loglevel='DEBUG', debug=False, seed=0, offload=True, device_size=2, wandb=False, draft_temperature=None, wandb_project='spec_trees', zero=False, draft_engine_class='EngineRegular')
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+       S U M M A R Y   R E S U L T S   random 
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+   beams  max_h  budget minLP  branch      t0      t1  tree_h  tree_size  min_CLP  exp_time  gen_rate  gen_speed  mem_use
+0    128     32      16  None      32  0.1314  2.0757     4.3       16.0    -4.57     65.43      1.14       0.52     6.29
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+[16:52:27.434] INFO: tests completed in 81.1 s.

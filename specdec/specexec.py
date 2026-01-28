@@ -52,11 +52,37 @@ class SpecExecBase(SpecBase):
         input_tokens_count = []  # for logging
         self.max_budget = max_budget
         pick_best = self.draft_engine.config.model_type in ["llama"]  # list models that support `cache_position` argument
+        # TypeError: DeepseekV2ForCausalLM.forward() got an unexpected keyword argument 'cache_position'
+        logger.debug(f"{self.draft_engine.config.model_type=}, {pick_best=}")
+
+        # ===== DEEPSEEK-V2 WARMUP =====
+        if (self.draft_engine.config.model_type == "deepseek_v2" 
+            and self.draft_engine.kv_len_used == 0):
+            prompt_ids = self.tree.tokens[:self.tree.prefix_len].unsqueeze(0)
+            pos_ids = self.tree.positions[:self.tree.prefix_len].unsqueeze(0)
+            L = self.tree.prefix_len
+            
+            # Build square causal mask [1, 1, L, L]
+            attention_mask = torch.tril(torch.ones(L, L, dtype=torch.float16, device=self.device))
+            attention_mask = attention_mask.unsqueeze(0).unsqueeze(0)
+            
+            _ = self.draft_engine.forward(
+                input_ids=prompt_ids,
+                attention_mask=attention_mask,
+                position_ids=pos_ids,
+                cache_position=None,
+            )
+            logger.info(f"✅ DeepSeek-V2 warmup completed, kv_len_used={self.draft_engine.kv_len_used}")
 
         for next_position in range(self.tree.prefix_len, self.tree.prefix_len + max_beam_len):
             logger.debug(f"{next_position=} ----------------------- {self.tree.end=}")
 
             draft_logits, parent_indices, parent_scores, parent_positions = self.tree.process_candidates(lim=max_n_beams, pick_best=pick_best)
+
+            # debug for DS
+            logger.debug(f"draft_logits stats: min={draft_logits.min().item():.3f}, max={draft_logits.max().item():.3f}, "
+                        f"has_nan={torch.isnan(draft_logits).any().item()}, has_inf={torch.isinf(draft_logits).any().item()}")
+            logger.debug(f"{parent_scores=}, {parent_indices=}, {parent_positions=}")
 
             logger.debug(f"after process_candidates {draft_logits.shape=}, {self.tree.end=}")
 
@@ -109,13 +135,14 @@ class SpecExecBase(SpecBase):
     def validate_tree(self, temperature=1.0, top_p=1.0, **kwargs):
         """validation of the generated sequences with Target model"""
         logger.debug(f"=================  V A L I D A T E   {self.__class__.__name__}   ============================")
-        target_token_map_bool = self.tree.status[: self.tree.end] >= self.tree.PROCESSED  # tokens generated in the current iteration
-        target_token_map_bool[: self.tree.prefix_len] = False  # addresses problem of the last prefix token status
+        
+        target_token_map_bool = self.tree.status[: self.tree.end] >= self.tree.PROCESSED
+        target_token_map_bool[: self.tree.prefix_len] = False
         target_token_idxs = torch.where(target_token_map_bool)[0]
         target_parent_idxs = self.tree.parents[: self.tree.end][target_token_map_bool]
 
-        input_token_map_bool = target_token_map_bool.clone()  # tokens needed as target_engine forward inputs
-        input_token_map_bool[target_parent_idxs] = True  # inputs for fwd
+        input_token_map_bool = target_token_map_bool.clone()
+        input_token_map_bool[target_parent_idxs] = True
         if self.target_engine.kv_len_used == 0:
             input_token_map_bool[: self.tree.prefix_len] = True
 
@@ -125,18 +152,65 @@ class SpecExecBase(SpecBase):
 
         input_ids = self.tree.tokens[input_token_map_bool].unsqueeze(0)
         cache_position = torch.where(input_token_map_bool)[0]
-        amask_target = self.tree.amask[:, :, cache_position, : self.target_engine.max_len]  # clipping to target max_len
         position_ids = self.tree.positions[input_token_map_bool].unsqueeze(0)
-        logger.info(f"VAL {input_ids.shape=}, {amask_target.shape=}, {self.target_engine.kv_len_used=}, {self.tree.prefix_len=}, {self.tree.end=}")
 
-        target_logits = self.target_engine.forward(
-            input_ids=input_ids,
-            attention_mask=self.tree.invert_mask(amask_target, dtype=self.target_engine.model.dtype),
-            position_ids=position_ids,
-            cache_position=cache_position,
+        logger.info(
+            f"VAL | input_ids.shape={input_ids.shape}, "
+            f"kv_len_used={self.target_engine.kv_len_used}, "
+            f"prefix_len={self.tree.prefix_len}, tree_end={self.tree.end}, "
+            f"cache_position={cache_position[:5].tolist()}...{cache_position[-5:].tolist() if len(cache_position)>5 else []}"
         )
-        target_logits = target_logits.squeeze(0)  # remove batch dim
-        all_target_token_choices, all_target_token_logprobs = self.sampler_from_logits(logits=target_logits, temperature=temperature, top_p=top_p)
+
+        # Get target model type for conditional logic
+        target_model_type = getattr(self.target_engine.config, "model_type", "").lower()
+        
+        if target_model_type == "deepseek_v2":
+            # ===== DEEPSEEK-V2 SPECIFIC LOGIC =====
+            num_tokens = input_ids.shape[1]
+            total_len = self.target_engine.kv_len_used + num_tokens
+            
+            # Build attention mask: [1, 1, num_tokens, total_len]
+            attention_mask = torch.zeros(
+                1, 1, num_tokens, total_len,
+                dtype=torch.float16,
+                device=self.device
+            )
+            for i, pos in enumerate(self.tree.positions[input_token_map_bool]):
+                attention_mask[0, 0, i, :pos + 1] = 1.0
+
+            logger.debug(f"[Target DeepSeek-V2] input_ids.shape={input_ids.shape}, total_len={total_len}")
+
+            target_logits = self.target_engine.forward(
+                input_ids=input_ids,
+                attention_mask=attention_mask,
+                position_ids=position_ids,
+                cache_position=None,  # Not supported
+            )
+            
+        else:
+            # ===== ORIGINAL LOGIC FOR OTHER MODELS =====
+            amask_target = self.tree.amask[:, :, cache_position, : self.target_engine.max_len]
+            target_logits = self.target_engine.forward(
+                input_ids=input_ids,
+                attention_mask=self.tree.invert_mask(amask_target, dtype=self.target_engine.model.dtype),
+                position_ids=position_ids,
+                cache_position=cache_position,
+            )
+
+        target_logits = target_logits.squeeze(0)
+
+        # --- [NEW] Check logits for NaN/Inf ---
+        if torch.isnan(target_logits).any() or torch.isinf(target_logits).any():
+            logger.info(
+                f"⚠️ TARGET LOGITS contain NaN/Inf! "
+                f"min={target_logits.min().item():.3f}, max={target_logits.max().item():.3f}, "
+                f"has_nan={torch.isnan(target_logits).any().item()}, "
+                f"has_inf={torch.isinf(target_logits).any().item()}"
+            )
+
+        all_target_token_choices, all_target_token_logprobs = self.sampler_from_logits(
+            logits=target_logits, temperature=temperature, top_p=top_p
+        )
 
         # Matching target and draft choices to find the longest accepted sequence
         interim_t = torch.ones_like(self.tree.tokens)
@@ -144,22 +218,32 @@ class SpecExecBase(SpecBase):
 
         draft_token_choices = self.tree.tokens[target_token_map_bool]
         target_token_choices = interim_t[target_parent_idxs]
+        accept_flags = draft_token_choices == target_token_choices
+        accept_idxs = target_token_idxs[accept_flags]
 
-        # get accept_mask
-        accept_flags = draft_token_choices == target_token_choices  # flags of positions where draft & target match in <target_token_idxs space>
-        accept_idxs = target_token_idxs[accept_flags]  # indices of positions where draft & target match
+        accept_mask = torch.zeros(self.tree.end, device=self.device)
+        accept_mask[: self.tree.prefix_len] = 1
+        accept_mask[accept_idxs] = 1
+        
+        # Use tree's amask for legacy models, but for DeepSeek-V2 we don't need it for acceptance logic
+        if target_model_type != "deepseek_v2":
+            amask_target = self.tree.amask[:, :, cache_position, : self.tree.end]
+            accepted_amask = amask_target[0, 0, :, : self.tree.end] * accept_mask
+            mask_row_sums = amask_target[0, 0, :, : self.tree.end].sum(axis=1)
+        else:
+            # For DeepSeek-V2, create a simple causal mask for acceptance logic
+            seq_len = self.tree.end
+            causal_mask = torch.tril(torch.ones(seq_len, seq_len, device=self.device))
+            accepted_amask = causal_mask * accept_mask
+            mask_row_sums = causal_mask.sum(axis=1)
 
-        accept_mask = torch.zeros(self.tree.end, device=self.device)  # mask for selecting rows from amask
-        accept_mask[: self.tree.prefix_len] = 1  # assume whole prefix accepted
-        accept_mask[accept_idxs] = 1  # add accepted idxs based on draft==target
-        accepted_amask = amask_target[0, 0, :, : self.tree.end] * accept_mask
-
-        mask_row_sums = amask_target[0, 0, :, : self.tree.end].sum(axis=1)
-
-        # get the best sequence
         seq_lengths = accepted_amask.sum(axis=1)
         best_sequence_index = (mask_row_sums * (mask_row_sums == seq_lengths)).argmax()
-        best_sequence_mask = amask_target[0, 0, best_sequence_index, : self.tree.end].to(torch.bool)
+        
+        if target_model_type != "deepseek_v2":
+            best_sequence_mask = self.tree.amask[0, 0, best_sequence_index, : self.tree.end].to(torch.bool)
+        else:
+            best_sequence_mask = (torch.arange(self.tree.end, device=self.device) <= best_sequence_index)
 
         fresh_token_idxs = torch.where(best_sequence_mask[self.tree.prefix_len :])[0] + self.tree.prefix_len
         fresh_token_ids = self.tree.tokens[fresh_token_idxs].tolist()
@@ -167,8 +251,7 @@ class SpecExecBase(SpecBase):
         last_accepted_token_position = fresh_token_idxs[-1] if fresh_token_idxs.numel() else self.tree.prefix_len - 1
         self.tree.reset_to_sequence(best_sequence_mask, target_engine=self.target_engine)
 
-        # Generate one extra token based on target model logits
-        extra_token_id = interim_t[last_accepted_token_position]  # all_target_token_choices[last_accepted_token_position - logits_offset]
+        extra_token_id = interim_t[last_accepted_token_position]
         self.tree.add(
             token_ids=extra_token_id,
             positions=self.tree.positions[self.tree.size - 1] + 1,
@@ -181,11 +264,14 @@ class SpecExecBase(SpecBase):
 
         fresh_token_ids.append(extra_token_id.item())
 
-        if logger.level <= logging.DEBUG:
-            logger.debug(f"{extra_token_id=}, '{self.tokenizer.convert_ids_to_tokens(extra_token_id.item())}'")
-            logger.debug(f"sampled {len(fresh_token_ids)} tokens: {fresh_token_ids} {self.tokenizer.convert_ids_to_tokens(fresh_token_ids)}")
-        stats = {"input_len_1": input_ids.shape[-1], "cache_len_1": self.target_engine.kv_len_used, "accepted_tokens": len(fresh_token_ids)}
+        if logger.level <= logging.INFO:
+            logger.info(f"Accepted tokens: {len(fresh_token_ids)} | '{self.tokenizer.decode(fresh_token_ids)}'")
 
+        stats = {
+            "input_len_1": input_ids.shape[-1],
+            "cache_len_1": self.target_engine.kv_len_used,
+            "accepted_tokens": len(fresh_token_ids),
+        }
         return stats, fresh_token_ids
 
     @staticmethod
@@ -201,36 +287,43 @@ class SpecExecBase(SpecBase):
         Returns: Tuple[torch.Tensor, torch.Tensor]: Indices and log probabilities of selected tokens.
         """
 
+        # --- [ADDED] Diagnostic info logging (non-intrusive) ---
+        if torch.isnan(logits).any() or torch.isinf(logits).any():
+            logger.info(
+                f"⚠️ Logits contain NaN/Inf | min={logits.min().item():.3f}, max={logits.max().item():.3f}"
+            )
+
         if temperature > 0:
             if temperature != 1:
-                scores = logits / temperature  # Apply temperature scaling
+                scores = logits / temperature
             else:
                 scores = logits
 
             if top_p != 1.0:
-                # Sort scores in descending order for top-p sampling
                 sorted_logits, sorted_indices = torch.sort(scores, descending=True)
                 cumulative_probs = torch.softmax(sorted_logits, dim=-1).cumsum(dim=-1)
-
-                # Create a mask to remove logits not in the top-p
                 sorted_indices_to_remove = cumulative_probs <= (1 - top_p)
-                sorted_indices_to_remove[..., -min_tokens_to_keep:] = 0  # Keep at least min_tokens_to_keep tokens
-
-                # Scatter the indices to the original order and mask the logits
+                sorted_indices_to_remove[..., -min_tokens_to_keep:] = 0
                 indices_to_remove = sorted_indices_to_remove.scatter(1, sorted_indices, sorted_indices_to_remove)
                 scores.masked_fill_(indices_to_remove, -float("inf"))
 
-            # Sampling from the filtered logits
             probs = torch.softmax(scores, dim=-1)
+
+            # --- [ADDED] Safety check before multinomial ---
+            if (probs < 0).any() or torch.isnan(probs).any() or torch.isinf(probs).any() or (probs.sum(dim=-1) == 0).any():
+                logger.info(
+                    f"⚠️ Invalid probs | min={probs.min().item():.6f}, max={probs.max().item():.6f}, "
+                    f"has_neg={(probs < 0).any().item()}, has_nan={torch.isnan(probs).any().item()}, "
+                    f"zero_row={(probs.sum(dim=-1) == 0).any().item()}"
+                )
+
             _ = torch.multinomial(probs, 1)[:, 0]  # warmup
             selection = torch.multinomial(probs, 1)[:, 0]
 
-            # Compute log probabilities
             logprobs = torch.log_softmax(scores, dim=-1)
             logprobs = torch.index_select(logprobs, 1, selection).diag()
 
         else:
-            # Greedy selection
             selection = torch.argmax(logits, dim=-1)
             logprobs = torch.zeros_like(selection)
 
@@ -280,6 +373,14 @@ class SpecExecBase(SpecBase):
 
         best_parent_idxs = parent_idxs[best_hypo_ids]
         best_child_pos = parent_pos[best_hypo_ids] + 1
+
+        logger.debug(f"[get_next_beams] logits shape: {logits.shape}")
+        logger.debug(f"beam_scores: {beam_scores}")
+        logger.debug(f"leaves_p min/max: {leaves_p.min().item():.3f} ~ {leaves_p.max().item():.3f}")
+        logger.debug(f"flat_incoming_probs top5: {flat_incoming_probs.topk(5).values}")
+        logger.debug(f"joint_probs length: {joint_probs.shape[0]}, num_beams: {num_beams}")
+        if joint_probs.shape[0] > num_beams:
+            logger.debug(f"min_joint_prob: {min_joint_prob:.3f}")
 
         return best_child_token_ids, best_child_pos, best_parent_idxs, flat_best_probs
 

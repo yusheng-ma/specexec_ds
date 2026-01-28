@@ -1,5 +1,5 @@
 """
-Better tree. Version 4b
+Better tree. Version 4b (DeepSeek-V2 compatible)
 """
 
 import logging
@@ -38,8 +38,9 @@ class Tree:
         # create empty tensors for the tree data
         self.data = torch.zeros(4, self.max_len, dtype=torch.int64, device=self.device)
         self.log_probs = torch.zeros(self.max_len, dtype=torch.float32, device=self.device)
+        # NOTE: We won't use amask for DeepSeek-V2, but keep it for compatibility
         self.amask = torch.zeros((1, 1, self.max_len, self.max_len), dtype=torch.float16, device=self.device)
-        self.q_probs: Dict[int, torch.tensor] = {}  # used by SpecInfer and related methods
+        self.q_probs: Dict[int, torch.tensor] = {}
 
         # fill the tree tensors with prefix data
         if isinstance(prefix_tokens, list):
@@ -47,10 +48,12 @@ class Tree:
         self.prefix_len = prefix_tokens.flatten().shape[-1]
         self.data[TOKENS, : self.prefix_len] = prefix_tokens.flatten()
         self.data[POSITIONS, : self.prefix_len] = torch.arange(self.prefix_len, device=self.device)
-        self.data[PARENTS, 1 : self.prefix_len] = torch.arange(self.prefix_len - 1, device=self.device)  # first token parent idx stays zero
+        self.data[PARENTS, 1 : self.prefix_len] = torch.arange(self.prefix_len - 1, device=self.device)
         self.data[STATUS, : self.prefix_len - 1] = self.PROMPT
-        self.data[STATUS, self.prefix_len - 1] = self.CANDIDATE  # last token is the candidate for the next children generation
+        self.data[STATUS, self.prefix_len - 1] = self.CANDIDATE
         self.end = self.prefix_len
+        
+        # Initialize amask for legacy models
         self.reset_amask_to_prefix_len(self.prefix_len)
 
     def reset_amask_to_prefix_len(self, px_len=None):
@@ -61,7 +64,8 @@ class Tree:
 
     @torch.inference_mode()
     def process_candidates(self, lim=None, pick_best=False):
-
+        logger.debug(f"[Tree.process_candidates] START | tree.end={self.end}, prefix_len={self.prefix_len}")
+        
         candidate_idxs = torch.where(self.data[STATUS, : self.end] == self.CANDIDATE)[0]
         assert candidate_idxs.numel() > 0, "this tree has no valid candidates left"
 
@@ -74,41 +78,88 @@ class Tree:
             else:
                 candidate_idxs = candidate_idxs[:lim]
 
-        if self.engine.kv_len_used < candidate_idxs.min():
-            input_idxs = torch.cat([torch.arange(self.engine.kv_len_used, candidate_idxs.min(), device=self.device), candidate_idxs])
-        else:
+        # Get model type for conditional logic
+        model_type = getattr(self.engine.config, "model_type", "").lower()
+
+        if model_type == "deepseek_v2":
+            # ==================== DeepSeek-V2 SPECIFIC LOGIC ====================
             input_idxs = candidate_idxs
+            input_ids = self.data[TOKENS, input_idxs].unsqueeze(0)  # [1, num_cand]
+            position_ids = self.data[POSITIONS, input_idxs].unsqueeze(0)  # [1, num_cand]
+            num_candidates = input_ids.shape[1]
+            
+            # Current KV cache length (should be equal to prefix_len initially)
+            current_kv_len = self.engine.kv_len_used
+            total_len = current_kv_len + num_candidates
+            
+            # Build attention mask: [1, 1, num_candidates, total_len]
+            attention_mask = torch.zeros(
+                1, 1, num_candidates, total_len,
+                dtype=torch.float16,
+                device=self.device
+            )
+            # Each candidate can attend to all tokens from 0 to its absolute position
+            for i, pos in enumerate(self.data[POSITIONS, input_idxs]):
+                attention_mask[0, 0, i, :pos + 1] = 1.0
 
-        input_ids = self.data[TOKENS, input_idxs].unsqueeze(0)
-        position_ids = self.data[POSITIONS, input_idxs].unsqueeze(0)
-        attention_mask = self.amask[..., input_idxs, :]
+            logger.debug(f"[DeepSeek-V2 mode] input_ids.shape={input_ids.shape}, "
+                        f"current_kv_len={current_kv_len}, total_len={total_len}")
 
-        with utils.Timing(synchronize=(logger.level <= logging.DEBUG)) as t:
+            # Forward without cache_position
             logits = self.engine.forward(
                 input_ids=input_ids,
-                attention_mask=self.invert_mask(attention_mask, dtype=self.engine.model.dtype),
+                attention_mask=attention_mask,
                 position_ids=position_ids,
-                cache_position=input_idxs,
+                cache_position=None,
             )
-        logger.debug(f"Draft Engine forward() call {t.elapsed:.4f}  {input_ids.shape=}")
+            
+        else:
+            # ==================== ORIGINAL LOGIC FOR OTHER MODELS ====================
+            if self.engine.kv_len_used < candidate_idxs.min():
+                input_idxs = torch.cat([
+                    torch.arange(self.engine.kv_len_used, candidate_idxs.min(), device=self.device),
+                    candidate_idxs
+                ])
+            else:
+                input_idxs = candidate_idxs
 
+            input_ids = self.data[TOKENS, input_idxs].unsqueeze(0)
+            position_ids = self.data[POSITIONS, input_idxs].unsqueeze(0)
+            attention_mask = self.amask[..., input_idxs, :]
+
+            logger.debug(f"[Other model mode] input_ids.shape={input_ids.shape}")
+
+            forward_kwargs = {
+                "input_ids": input_ids,
+                "attention_mask": self.invert_mask(attention_mask, dtype=self.engine.model.dtype),
+                "position_ids": position_ids,
+            }
+            if pick_best:
+                forward_kwargs["cache_position"] = input_idxs
+
+            logits = self.engine.forward(**forward_kwargs)
+
+        # Mark candidates as processed
         self.data[STATUS, candidate_idxs] = self.PROCESSED
         beam_scores = self.log_probs[candidate_idxs]
         beam_positions = self.data[POSITIONS, candidate_idxs]
-        out_logits = logits[0, -candidate_idxs.shape[-1] :, :]
+
+        # Extract logits for candidates only
+        if model_type == "deepseek_v2":
+            out_logits = logits.squeeze(0)  # [num_cand, vocab]
+        else:
+            out_logits = logits[0, -candidate_idxs.shape[-1] :, :]
 
         return (
             out_logits,
             candidate_idxs,
             beam_scores,
             beam_positions,
-        )  # assumes that the needed logits are in the end of the logits tensor
+        )
 
     def add(self, token_ids, positions, parent_idxs, log_probs, new_status=None):
         """adds new tokens with attributes to the tree"""
-
         new_status = self.CANDIDATE if new_status is None else new_status
-
         add_size = token_ids.numel()
 
         if add_size > self.max_len - self.end:
@@ -119,9 +170,9 @@ class Tree:
         self.data[POSITIONS, self.end : self.end + add_size] = positions.view(-1)
         self.data[PARENTS, self.end : self.end + add_size] = parent_idxs.view(-1)
         self.data[STATUS, self.end : self.end + add_size] = new_status
-
         self.log_probs[self.end : self.end + add_size] = log_probs.view(-1)
 
+        # Update amask for legacy compatibility
         amask_draft = self.amask[..., parent_idxs.view(-1), : self.end]
         new_amask_eye = torch.eye(add_size, device=self.device)[None, None, ...]
         amask_draft = torch.cat((amask_draft, new_amask_eye), dim=-1)
