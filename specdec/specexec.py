@@ -227,7 +227,7 @@ class SpecExecBase(SpecBase):
         
         # Use tree's amask for legacy models, but for DeepSeek-V2 we don't need it for acceptance logic
         if target_model_type != "deepseek_v2":
-            amask_target = self.tree.amask[:, :, cache_position, : self.tree.end]
+            amask_target = self.tree.amask[:, :, cache_position, : self.target_engine.max_len]  # clipping to target max_len
             accepted_amask = amask_target[0, 0, :, : self.tree.end] * accept_mask
             mask_row_sums = amask_target[0, 0, :, : self.tree.end].sum(axis=1)
         else:
@@ -241,7 +241,7 @@ class SpecExecBase(SpecBase):
         best_sequence_index = (mask_row_sums * (mask_row_sums == seq_lengths)).argmax()
         
         if target_model_type != "deepseek_v2":
-            best_sequence_mask = self.tree.amask[0, 0, best_sequence_index, : self.tree.end].to(torch.bool)
+            best_sequence_mask = amask_target[0, 0, best_sequence_index, : self.tree.end].to(torch.bool)
         else:
             best_sequence_mask = (torch.arange(self.tree.end, device=self.device) <= best_sequence_index)
 
