@@ -390,3 +390,104 @@ class HeterogeneousOffloadedLayerIter(torch.nn.Module):
     def __getitem__(self, idx):
         # Optional: support indexing if needed
         raise NotImplementedError("Indexing not supported in heterogeneous offload")
+
+
+def load_ds_offloaded_model_v2(
+    model_name: str,
+    device_size: int = 3,  # number of MoE layers to keep on GPU simultaneously
+    main_device: torch.device = torch.device("cuda:0"),
+    main_dtype: torch.dtype = torch.float16,
+):
+    """
+    Load a DeepSeek MoE model (e.g., DeepSeek-V2-Lite) with:
+      - Layer 0 (dense) always kept on GPU via device_map
+      - Layers 1+ (MoE) offloaded to CPU and managed by OffoadingCache
+    """
+    config = transformers.AutoConfig.from_pretrained(model_name, trust_remote_code=True)
+    num_layers = config.num_hidden_layers
+
+    # --- Step 1: Build precise device_map ---
+    device_map = {
+        "model.embed_tokens": str(main_device),
+        "model.norm": str(main_device),
+        "lm_head": str(main_device),
+    }
+    # Explicitly place layer 0 on GPU, others on meta
+    for i in range(num_layers):
+        if i == 0:
+            device_map[f"model.layers.{i}"] = str(main_device)
+        else:
+            device_map[f"model.layers.{i}"] = "meta"
+
+    # --- Step 2: Load model with precise device placement ---
+    model = transformers.AutoModelForCausalLM.from_pretrained(
+        model_name,
+        device_map=device_map,
+        low_cpu_mem_usage=True,
+        torch_dtype=main_dtype,
+        trust_remote_code=True,
+    )
+
+    # --- Step 3: Prepare OffoadingCache for MoE layers (1 to num_layers-1) ---
+    loader = Loader(model_name)
+    moe_layer_indices = list(range(1, num_layers))
+
+    if not moe_layer_indices:
+        # Edge case: no MoE layers
+        return model
+
+    # Create template for MoE layer
+    def make_moe_module():
+        with torch.device(main_device):
+            original_dtype = torch.get_default_dtype()
+            torch.set_default_dtype(torch.float16)
+            module = type(model.model.layers[1])(config, layer_idx=1)
+            torch.set_default_dtype(original_dtype)
+        module.layer_idx = None
+        return ModuleWithStorage(module.to(device=main_device, dtype=main_dtype))
+
+    moe_cache = OffoadingCache(make_moe_module, device_size=device_size)
+    moe_offsets = moe_cache.all_device_buffers[0].offsets
+
+    # Fill MoE layers into CPU storage
+    for layer_idx in trange(1, num_layers, desc="Filling MoE layers"):
+        with accelerate.init_empty_weights():
+            layer_ = type(model.model.layers[1])(config, layer_idx=layer_idx)
+        loader.fill_layer(layer_, layer_idx)
+        module = ModuleWithStorage(layer_.to(dtype=main_dtype), offsets=moe_offsets)
+        moe_cache.add_module(uid=layer_idx, module=module)
+        del layer_
+
+    # --- Step 4: Replace layers with hybrid iterator ---
+    model.model.layers = HeterogeneousOffloadedLayerIterV2(
+        dense_layer=model.model.layers[0],  # already on GPU!
+        moe_cache=moe_cache,
+        total_layers=num_layers,
+    )
+
+    return model
+
+
+class HeterogeneousOffloadedLayerIterV2(torch.nn.Module):
+    def __init__(self, dense_layer, moe_cache, total_layers: int):
+        super().__init__()
+        self.dense_layer = dense_layer  # real module on GPU
+        self.moe_cache = moe_cache
+        self.total_layers = total_layers
+
+    def __iter__(self):
+        yield self.dense_layer
+        if self.moe_cache is not None:
+            moe_uids = list(range(1, self.total_layers))
+            for uid, module in self.moe_cache.load_modules(*moe_uids):
+                module.module.self_attn.layer_idx = uid
+                yield module
+
+    def __len__(self):
+        return self.total_layers
+
+    def __getitem__(self, idx):
+        if idx == 0:
+            return self.dense_layer
+        else:
+            raise NotImplementedError("Indexing not supported for offloaded MoE layers. Use iteration.")
