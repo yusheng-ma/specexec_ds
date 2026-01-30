@@ -3,18 +3,40 @@ import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # add repo root to path
 
 import torch
-from transformers import AutoModelForCausalLM, AutoConfig
+import torch.nn as nn
+import torch.nn.functional as F
+from transformers import AutoModelForCausalLM, AutoConfig, AutoTokenizer
 from copy import deepcopy
 
+# --- Import your offloading components ---
 from offloading.offload_engine import OffoadingCache
 from offloading.storage_wrapper import ModuleWithStorage
 
-# ============
 
+# ======================
+# Config
+# ======================
 model_name = "deepseek-ai/DeepSeek-V2-Lite"
 main_device = torch.device("cuda:0")
-layer_on_device = list(range(0, 2))
+target_layer_id = 1  # offload experts in this layer
 
+# ======================
+# Step 1: Load full model to extract real weights
+# ======================
+print("Loading full model to extract real weights...")
+full_model = AutoModelForCausalLM.from_pretrained(
+    model_name,
+    device_map="cpu",
+    low_cpu_mem_usage=True,
+    torch_dtype=torch.float16,
+    trust_remote_code=True,
+)
+main_dtype = torch.float16
+real_moe_layer = full_model.model.layers[target_layer_id].mlp
+
+# ======================
+# Step 2: Load main model with cpu init
+# ======================
 config = AutoConfig.from_pretrained(model_name, trust_remote_code=True)
 num_layers = config.num_hidden_layers
 
@@ -24,104 +46,200 @@ device_map = {
     "lm_head": str(main_device),
 }
 for i in range(num_layers):
-    if i in layer_on_device:
-        device_map[f"model.layers.{i}"] = str(main_device)
-    else:
-        device_map[f"model.layers.{i}"] = "meta"
+    device_map[f"model.layers.{i}"] = "cpu"
 
-# --- Step 2: Load model with precise device placement ---
+print("Loading model with cpu initialization...")
 model = AutoModelForCausalLM.from_pretrained(
     model_name,
     device_map=device_map,
     low_cpu_mem_usage=True,
-    torch_dtype="auto",
+    torch_dtype=main_dtype,
     trust_remote_code=True,
 )
 
-main_dtype = next(model.parameters()).dtype
-# ==========
-
-def make_device_module(): # expertly
-    module = deepcopy(model.model.layers[1].mlp.experts[0])
+# ======================
+# Step 3: Prepare Expert Cache
+# ======================
+def make_device_module():
+    module = deepcopy(real_moe_layer.experts[0])
     return ModuleWithStorage(module.to(device=main_device, dtype=main_dtype))
 
-cache = OffoadingCache(make_device_module, device_size=2) # keep 2 experts?
+cache = OffoadingCache(make_device_module, device_size=4)
 
-expert_idx = 0
-module = ModuleWithStorage(deepcopy(model.model.layers[1].mlp.experts[expert_idx]).to(dtype=main_dtype))
-cache.add_module(uid=expert_idx, module=module)
+num_experts = len(real_moe_layer.experts)
+for eid in range(num_experts):
+    expert_module = deepcopy(real_moe_layer.experts[eid]).to(dtype=main_dtype)
+    uid = (target_layer_id, eid)
+    cache.add_module(uid=uid, module=ModuleWithStorage(expert_module))
 
-expert_idx = 1
-module = ModuleWithStorage(deepcopy(model.model.layers[1].mlp.experts[expert_idx]).to(dtype=main_dtype))
-cache.add_module(uid=expert_idx, module=module)
+# ======================
+# Step 4: Define Offload Wrapper
+# ======================
+class MoELayerWithOffload(nn.Module):
+    def __init__(self, real_moe_layer, layer_id, expert_cache, device, dtype):
+        super().__init__()
+        self.config = real_moe_layer.config
+        self.num_experts_per_tok = real_moe_layer.num_experts_per_tok
+        self.layer_id = layer_id
+        self.expert_cache = expert_cache
+        self.num_experts = len(real_moe_layer.experts)
+
+        # Clone and move gate to GPU
+        self.gate = deepcopy(real_moe_layer.gate).to(device, dtype)
+        assert next(self.gate.parameters()).device == device, "Gate not on correct device!"
+
+        if hasattr(real_moe_layer, 'shared_experts') and real_moe_layer.shared_experts is not None:
+            self.shared_experts = deepcopy(real_moe_layer.shared_experts).to(device, dtype)
+        else:
+            self.shared_experts = None
+
+    def forward(self, hidden_states, *args, **kwargs):
+        identity = hidden_states
+        orig_shape = hidden_states.shape
+        topk_idx, topk_weight, aux_loss = self.gate(hidden_states)
+        hidden_states = hidden_states.view(-1, hidden_states.shape[-1])
+
+        if self.training:
+            raise NotImplementedError("Inference only.")
+
+        return self.moe_infer_offloaded(hidden_states, topk_idx, topk_weight, orig_shape, identity)
+
+    @torch.no_grad()
+    def moe_infer_offloaded(self, x, topk_ids, topk_weight, orig_shape, identity):
+        # Ensure tensors are on real device (defensive)
+        x = x.to(x.device)
+        topk_ids = topk_ids.to(x.device)
+        topk_weight = topk_weight.to(x.device)
+
+        # ✅ SAFE: Avoid torch.unique to bypass meta tensor issue
+        unique_eids = sorted(set(topk_ids.cpu().flatten().tolist()))
+        if not unique_eids:
+            return torch.zeros_like(x).view(*orig_shape)
+
+        loaded_experts = {}
+        uids_to_load = [(self.layer_id, eid) for eid in unique_eids]
+        for uid, module in self.expert_cache.load_modules(*uids_to_load):
+            _, eid = uid
+            loaded_experts[eid] = module
+
+        cnts = topk_ids.new_zeros((topk_ids.shape[0], self.num_experts))
+        cnts.scatter_(1, topk_ids, 1)
+        tokens_per_expert = cnts.sum(dim=0)
+        idxs = topk_ids.view(-1).argsort()
+        sorted_tokens = x[idxs // topk_ids.shape[1]]
+
+        outputs = []
+        start_idx = 0
+        for eid, num_tokens in enumerate(tokens_per_expert.cpu().tolist()):
+            end_idx = start_idx + num_tokens
+            if num_tokens == 0 or eid not in loaded_experts:
+                continue
+            expert_out = loaded_experts[eid](sorted_tokens[start_idx:end_idx])
+            outputs.append(expert_out)
+            start_idx = end_idx
+
+        if outputs:
+            outs = torch.cat(outputs, dim=0)
+            new_x = torch.empty_like(outs)
+            new_x[idxs] = outs
+            final_out = (
+                new_x.view(*topk_ids.shape, -1)
+                .type(topk_weight.dtype)
+                .mul_(topk_weight.unsqueeze(-1))
+                .sum(dim=1)
+                .type(new_x.dtype)
+            )
+        else:
+            final_out = torch.zeros_like(x).view(*topk_ids.shape, -1).sum(dim=1)
+
+        if self.shared_experts is not None:
+            final_out = final_out + self.shared_experts(identity)
+
+        return final_out.view(*orig_shape)
 
 
-# ========
-# Get device and dtype from parameters
-param = next(model.parameters())
-B, L = 2, 8
-hidden_size = model.config.hidden_size
-x = torch.randn(B, L, hidden_size, dtype=param.dtype, device=param.device)
+# ======================
+# Step 5: Replace Target Layer & Set Eval Mode
+# ======================
+print(f"Replacing MoE layer {target_layer_id} with offload wrapper...")
+model.model.layers[target_layer_id].mlp = MoELayerWithOffload(
+    real_moe_layer=real_moe_layer,
+    layer_id=target_layer_id,
+    expert_cache=cache,
+    device=main_device,
+    dtype=main_dtype
+).to(main_device)
+
+model.eval()  # Critical for inference mode
+print("✅ Replacement done.")
 
 
-with torch.no_grad(): # 幹所以這邊變成sequential 去處理experts...?
-    # process 0 and 1
-    y_ref = x
-    expert = deepcopy(model.model.layers[1].mlp.experts[0]).to(dtype=main_dtype, device=main_device)
-    y_ref = expert(y_ref)
-    expert = deepcopy(model.model.layers[1].mlp.experts[1]).to(dtype=main_dtype, device=main_device)
-    y_ref = expert(y_ref)
+# ======================
+# Step 6: Manual Generation
+# ======================
+tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
 
-    y = x
-    for expert_idx, module in cache.load_modules(*[0, 1]):
-        y = module(y)
+prompt = """[INST] <<SYS>>
+You are a helpful, respectful and honest assistant.
+<</SYS>>
 
-    assert torch.allclose(y, y_ref)
+What is a Dyson Sphere? [/INST]
+"""
 
-print("yeah above shows 幹所以這邊變成sequential 去處理experts")
-# ========
-expert1 = ModuleWithStorage(model.model.layers[1].mlp.experts[0])
-expert2 = ModuleWithStorage(model.model.layers[1].mlp.experts[1])
+input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(main_device)
+prompt_len = input_ids.shape[1]
+max_new_tokens = 20
 
-# print("Expert1:", expert1)
-# print("Expert2:", expert2)
+print(f"✅ Prompt length: {prompt_len}")
+print("📝 Starting manual generation with expert offload...\n")
 
-# Get device and dtype from parameters
-param = next(expert1.parameters())
-B, L = 2, 8
-hidden_size = model.config.hidden_size
-x = torch.randn(B, L, hidden_size, dtype=param.dtype, device=param.device)
+# === First forward ===
+position_ids = torch.arange(prompt_len, device=main_device).unsqueeze(0)
+attention_mask = torch.tril(torch.ones(prompt_len, prompt_len, dtype=main_dtype, device=main_device))
+attention_mask = attention_mask.unsqueeze(0).unsqueeze(0)
 
-# Forward
 with torch.no_grad():
-    out1 = expert1(x)
-    out2 = expert2(x)
+    outputs = model(
+        input_ids=input_ids,
+        attention_mask=attention_mask,
+        position_ids=position_ids,
+        use_cache=True,
+    )
 
-assert not torch.all(out1 == out2)
+generated_ids = input_ids.clone()
+past_key_values = outputs.past_key_values
+total_len = prompt_len
 
-expert1.storage.copy_(expert2.storage)
+next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
+generated_ids = torch.cat([generated_ids, next_token], dim=1)
+total_len += 1
+print(tokenizer.decode([next_token.item()], skip_special_tokens=True), end="", flush=True)
 
-with torch.no_grad():
-    out1_new = expert1(x)
-    out2_new = expert2(x)
+# === Incremental decoding ===
+for step in range(1, max_new_tokens):
+    new_token_id = generated_ids[:, -1:]
+    new_position_id = torch.tensor([[total_len - 1]], device=main_device)
+    incremental_mask = torch.ones(1, total_len, dtype=main_dtype, device=main_device)
+    attention_mask = incremental_mask.unsqueeze(0).unsqueeze(0)
 
-assert not torch.all(out1_new == out1)
-assert torch.all(out1_new == out2_new)
-assert torch.all(out2_new == out2)
+    with torch.no_grad():
+        outputs = model(
+            input_ids=new_token_id,
+            attention_mask=attention_mask,
+            position_ids=new_position_id,
+            past_key_values=past_key_values,
+            use_cache=True,
+        )
 
-print(f"Input shape:   {x.shape}")
-print(f"Output1 shape: {out1.shape}")
-print(f"Output2 shape: {out2.shape}")
-print("✅ Expert forward succeeded!")
+    next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
+    generated_ids = torch.cat([generated_ids, next_token], dim=1)
+    past_key_values = outputs.past_key_values
+    total_len += 1
 
-import inspect
+    token_str = tokenizer.decode([next_token.item()], skip_special_tokens=True)
+    print(token_str, end="", flush=True)
 
-# Get the original expert (not wrapped)
-original_expert = model.model.layers[1].mlp.experts[0]
+    if next_token.item() == tokenizer.eos_token_id:
+        break
 
-print("Expert type:", type(original_expert))
-try:
-    file_path = inspect.getfile(original_expert.__class__)
-    print("Defined in:", file_path)
-except TypeError:
-    print("Could not determine source file (possibly built-in or dynamic).")
+print("\n\n✅ Done.")
