@@ -1,23 +1,20 @@
+#!/usr/bin/env python3
+"""
+Multi-layer Expert Offloading for DeepSeek-V2-Lite (fixed MoE layers: 1~26).
+"""
+
 import sys
 import os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # add repo root to path
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoConfig, AutoTokenizer
 from copy import deepcopy
-from typing import Any, Callable, Dict, List, Optional  # ← 新增這行
+from typing import Any, Callable, Dict, List, Optional
 
 # --- Import your offloading components ---
 from offloading.storage_wrapper import ModuleWithStorage
-
-# ======================
-# Config
-# ======================
-model_name = "deepseek-ai/DeepSeek-V2-Lite"
-main_device = torch.device("cuda:0")
-target_layer_id = 1  # offload experts in this layer
 
 # ======================
 # Helper: deepcopy without device issue
@@ -29,7 +26,7 @@ def deepcopy_module(module: nn.Module) -> nn.Module:
     return cpu_copy.to(original_device)
 
 # ======================
-# Expert Offloading Cache (Backend)
+# Expert Offloading Cache (Shared Across Layers)
 # ======================
 
 ModuleUID = Any
@@ -118,7 +115,11 @@ class ExpertOffloadingCache(nn.Module):
                         break
 
             free_indices = [i for i, uid in enumerate(self.buffer_uids) if uid is None]
-            assert len(free_indices) >= len(missing_uids), "Not enough buffers after eviction"
+            if len(free_indices) < len(missing_uids):
+                raise RuntimeError(
+                    f"Cannot load {len(missing_uids)} experts with only {len(self.device_buffers)} buffers. "
+                    f"Consider increasing device_buffer_size."
+                )
 
             for i, uid in enumerate(missing_uids):
                 buf_idx = free_indices[i]
@@ -141,7 +142,7 @@ class ExpertOffloadingCache(nn.Module):
             self._active = False
 
 # ======================
-# MoE Layer Wrapper (Frontend)
+# MoE Layer Wrapper (Supports Any Layer ID)
 # ======================
 
 class MoELayerWithOffload(nn.Module):
@@ -223,140 +224,157 @@ class MoELayerWithOffload(nn.Module):
         return final_out.view(*orig_shape)
 
 # ======================
-# Step 1: Load full model to extract real weights
+# Main Script
 # ======================
-print("Loading full model to extract real weights...")
-full_model = AutoModelForCausalLM.from_pretrained(
-    model_name,
-    device_map="cpu",
-    low_cpu_mem_usage=True,
-    torch_dtype=torch.float16,
-    trust_remote_code=True,
-)
-main_dtype = torch.float16
-real_moe_layer = full_model.model.layers[target_layer_id].mlp
 
-# ======================
-# Step 2: Load main model with cpu init
-# ======================
-config = AutoConfig.from_pretrained(model_name, trust_remote_code=True)
-num_layers = config.num_hidden_layers
+def main():
+    model_name = "deepseek-ai/DeepSeek-V2-Lite"
+    main_device = torch.device("cuda:0")
+    main_dtype = torch.float16
 
-device_map = {
-    "model.embed_tokens": str(main_device),
-    "model.norm": str(main_device),
-    "lm_head": str(main_device),
-}
-for i in range(num_layers):
-    device_map[f"model.layers.{i}"] = "cpu"
+    print("Loading full model to extract real weights...")
+    full_model = AutoModelForCausalLM.from_pretrained(
+        model_name,
+        device_map="cpu",
+        low_cpu_mem_usage=True,
+        torch_dtype=main_dtype,
+        trust_remote_code=True,
+    )
 
-print("Loading model with cpu initialization...")
-model = AutoModelForCausalLM.from_pretrained(
-    model_name,
-    device_map=device_map,
-    low_cpu_mem_usage=True,
-    torch_dtype=main_dtype,
-    trust_remote_code=True,
-)
+    config = AutoConfig.from_pretrained(model_name, trust_remote_code=True)
+    num_layers = config.num_hidden_layers  # should be 50
 
-# ======================
-# Step 3: Prepare Expert Cache
-# ======================
-def make_device_module():
-    module = deepcopy(real_moe_layer.experts[0])
-    return ModuleWithStorage(module.to(device=main_device, dtype=main_dtype))
+    # === Hard-coded MoE layers for DeepSeek-V2-Lite ===
+    moe_layer_ids = list(range(1, 27))  # layers 1 to 26 inclusive
+    print(f"Using hard-coded MoE layers: {moe_layer_ids} (total: {len(moe_layer_ids)})")
 
-cache = ExpertOffloadingCache(
-    make_device_module=make_device_module,
-    device_buffer_size=64,
-    device=main_device,
-)
+    # === Load main model with CPU init ===
+    device_map = {
+        "model.embed_tokens": str(main_device),
+        "model.norm": str(main_device),
+        "lm_head": str(main_device),
+    }
+    for i in range(num_layers):
+        device_map[f"model.layers.{i}"] = "cpu"
 
-num_experts = len(real_moe_layer.experts)
-for eid in range(num_experts):
-    expert_module = deepcopy(real_moe_layer.experts[eid]).to(dtype=main_dtype)
-    uid = (target_layer_id, eid)
-    cache.add_module(uid=uid, module=ModuleWithStorage(expert_module))
+    print("Loading model with CPU initialization...")
+    model = AutoModelForCausalLM.from_pretrained(
+        model_name,
+        device_map=device_map,
+        low_cpu_mem_usage=True,
+        torch_dtype=main_dtype,
+        trust_remote_code=True,
+    )
 
-# ======================
-# Step 5: Replace Target Layer & Set Eval Mode
-# ======================
-print(f"Replacing MoE layer {target_layer_id} with offload wrapper...")
-model.model.layers[target_layer_id].mlp = MoELayerWithOffload(
-    real_moe_layer=real_moe_layer,
-    layer_id=target_layer_id,
-    expert_cache=cache,
-    device=main_device,
-    dtype=main_dtype
-).to(main_device)
+    # === Prepare shared expert cache ===
+    sample_moe_layer = full_model.model.layers[moe_layer_ids[0]].mlp
+    num_experts = len(sample_moe_layer.experts)
+    num_experts_per_tok = getattr(sample_moe_layer, 'num_experts_per_tok', 2)
 
-model.eval()
-print("✅ Replacement done.")
+    def make_device_module():
+        module = deepcopy(sample_moe_layer.experts[0])
+        return ModuleWithStorage(module.to(device=main_device, dtype=main_dtype))
 
-# ======================
-# Step 6: Manual Generation
-# ======================
-tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
+    # Estimate buffer size: assume worst-case unique experts across all MoE layers
+    estimated_unique_per_forward = len(moe_layer_ids) * num_experts_per_tok * 2
+    device_buffer_size = max(64, min(num_experts, estimated_unique_per_forward))
+    print(f"Using device_buffer_size = {device_buffer_size}")
 
-prompt = """[INST] <<SYS>>
+    cache = ExpertOffloadingCache(
+        make_device_module=make_device_module,
+        device_buffer_size=device_buffer_size,
+        device=main_device,
+    )
+
+    # Register all experts from all MoE layers
+    for layer_id in moe_layer_ids:
+        real_moe_layer = full_model.model.layers[layer_id].mlp
+        for eid in range(num_experts):
+            expert_module = deepcopy(real_moe_layer.experts[eid]).to(dtype=main_dtype)
+            uid = (layer_id, eid)
+            cache.add_module(uid=uid, module=ModuleWithStorage(expert_module))
+
+    # Replace all MoE layers
+    for layer_id in moe_layer_ids:
+        real_moe_layer = full_model.model.layers[layer_id].mlp
+        model.model.layers[layer_id].mlp = MoELayerWithOffload(
+            real_moe_layer=real_moe_layer,
+            layer_id=layer_id,
+            expert_cache=cache,
+            device=main_device,
+            dtype=main_dtype,
+        ).to(main_device)
+        print(f"Replaced MoE layer {layer_id}")
+
+    model.eval()
+    print("✅ All MoE layers (1-26) replaced with offload wrappers.")
+
+    # === Generation ===
+    tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
+
+    prompt = """[INST] <<SYS>>
 You are a helpful, respectful and honest assistant.
 <</SYS>>
 
 What is a Dyson Sphere? [/INST]
 """
 
-input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(main_device)
-prompt_len = input_ids.shape[1]
-max_new_tokens = 20
+    input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(main_device)
+    prompt_len = input_ids.shape[1]
+    max_new_tokens = 20
 
-print(f"✅ Prompt length: {prompt_len}")
-print("📝 Starting manual generation with expert offload...\n")
+    print(f"✅ Prompt length: {prompt_len}")
+    print("📝 Starting generation with multi-layer expert offload...\n")
 
-position_ids = torch.arange(prompt_len, device=main_device).unsqueeze(0)
-attention_mask = torch.tril(torch.ones(prompt_len, prompt_len, dtype=main_dtype, device=main_device))
-attention_mask = attention_mask.unsqueeze(0).unsqueeze(0)
-
-with torch.no_grad():
-    outputs = model(
-        input_ids=input_ids,
-        attention_mask=attention_mask,
-        position_ids=position_ids,
-        use_cache=True,
-    )
-
-generated_ids = input_ids.clone()
-past_key_values = outputs.past_key_values
-total_len = prompt_len
-
-next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
-generated_ids = torch.cat([generated_ids, next_token], dim=1)
-total_len += 1
-print(tokenizer.decode([next_token.item()], skip_special_tokens=True), end="", flush=True)
-
-for step in range(1, max_new_tokens):
-    new_token_id = generated_ids[:, -1:]
-    new_position_id = torch.tensor([[total_len - 1]], device=main_device)
-    incremental_mask = torch.ones(1, total_len, dtype=main_dtype, device=main_device)
-    attention_mask = incremental_mask.unsqueeze(0).unsqueeze(0)
+    position_ids = torch.arange(prompt_len, device=main_device).unsqueeze(0)
+    attention_mask = torch.tril(torch.ones(prompt_len, prompt_len, dtype=main_dtype, device=main_device))
+    attention_mask = attention_mask.unsqueeze(0).unsqueeze(0)
 
     with torch.no_grad():
         outputs = model(
-            input_ids=new_token_id,
+            input_ids=input_ids,
             attention_mask=attention_mask,
-            position_ids=new_position_id,
-            past_key_values=past_key_values,
+            position_ids=position_ids,
             use_cache=True,
         )
 
+    generated_ids = input_ids.clone()
+    past_key_values = outputs.past_key_values
+    total_len = prompt_len
+
     next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
     generated_ids = torch.cat([generated_ids, next_token], dim=1)
-    past_key_values = outputs.past_key_values
     total_len += 1
+    print(tokenizer.decode([next_token.item()], skip_special_tokens=True), end="", flush=True)
 
-    token_str = tokenizer.decode([next_token.item()], skip_special_tokens=True)
-    print(token_str, end="", flush=True)
+    for step in range(1, max_new_tokens):
+        new_token_id = generated_ids[:, -1:]
+        new_position_id = torch.tensor([[total_len - 1]], device=main_device)
+        incremental_mask = torch.ones(1, total_len, dtype=main_dtype, device=main_device)
+        attention_mask = incremental_mask.unsqueeze(0).unsqueeze(0)
 
-    if next_token.item() == tokenizer.eos_token_id:
-        break
+        with torch.no_grad():
+            outputs = model(
+                input_ids=new_token_id,
+                attention_mask=attention_mask,
+                position_ids=new_position_id,
+                past_key_values=past_key_values,
+                use_cache=True,
+            )
 
-print("\n\n✅ Done.")
+        next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
+        generated_ids = torch.cat([generated_ids, next_token], dim=1)
+        past_key_values = outputs.past_key_values
+        total_len += 1
+
+        token_str = tokenizer.decode([next_token.item()], skip_special_tokens=True)
+        print(token_str, end="", flush=True)
+
+        if next_token.item() == tokenizer.eos_token_id:
+            break
+
+    print("\n\n✅ Done.")
+
+
+if __name__ == "__main__":
+    main()
