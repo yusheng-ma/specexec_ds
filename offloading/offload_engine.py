@@ -412,6 +412,14 @@ class MoELayerWithOffload(nn.Module):
 
         # Debug: Compare with ground truth
         if logger.isEnabledFor(10) and hasattr(self, '_debug_full_moe'):
+            # Check one expert weight norm
+            orig_expert = self._debug_full_moe.experts[0]
+            loaded_expert = loaded_experts.get((self.layer_id, 0))
+            if loaded_expert is not None:
+                orig_norm = torch.norm(list(orig_expert.parameters())[0]).item()
+                loaded_norm = torch.norm(list(loaded_expert.module.parameters())[0]).item()
+                logger.debug(f"Layer {self.layer_id} Expert 0 weight norm: orig={orig_norm:.4f}, loaded={loaded_norm:.4f}")
+
             with torch.no_grad():
                 gt_out = self._debug_full_moe(hidden_states.view(*orig_shape))
             diff = torch.abs(final_out - gt_out).max().item()

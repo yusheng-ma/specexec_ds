@@ -495,15 +495,28 @@ class HeterogeneousOffloadedLayerIterV2(torch.nn.Module):
 
 def load_ds_offloaded_model_v3(
     model_name: str,
-    device_buffer_size: int = 16,  # small buffer pool (16~32 is enough)
+    device_buffer_size: int = 16,
     main_device: torch.device = torch.device("cuda:0"),
     main_dtype: torch.dtype = torch.float16,
 ):
+    # --- Step 0: Load full model on CPU to extract real weights ---
+    print("Loading full model to CPU for weight extraction...")
+    full_model = transformers.AutoModelForCausalLM.from_pretrained(
+        model_name,
+        device_map="cpu",
+        low_cpu_mem_usage=True,
+        torch_dtype=main_dtype,
+        trust_remote_code=True,
+    )
+
     config = transformers.AutoConfig.from_pretrained(model_name, trust_remote_code=True)
     num_layers = config.num_hidden_layers
     assert num_layers == 27, f"Expected 27 layers for DeepSeek-V2, got {num_layers}"
 
-    # Load model with CPU init
+    # Hard-coded MoE layers for DeepSeek-V2 (Lite)
+    moe_layer_ids = list(range(1, num_layers))  # layers 1 to 26
+
+    # --- Step 1: Load base model with CPU init (non-MoE parts on GPU) ---
     device_map = {
         "model.embed_tokens": str(main_device),
         "model.norm": str(main_device),
@@ -520,21 +533,19 @@ def load_ds_offloaded_model_v3(
         trust_remote_code=True,
     )
 
-    moe_layer_ids = list(range(1, num_layers))  # DeepSeek-V2-Lite: layers 1-26 are MoE
-
-    # Load one real MoE layer to get structure
-    loader = Loader(model_name)
-    with accelerate.init_empty_weights():
-        temp_layer = type(model.model.layers[1])(config, layer_idx=1)
-    loader.fill_layer(temp_layer, layer_index=1)
-    real_sample_moe_layer = temp_layer.mlp
-    del temp_layer
-
-    num_experts = len(real_sample_moe_layer.experts)
+    # --- Step 2: Prepare expert cache ---
+    sample_moe_layer = full_model.model.layers[moe_layer_ids[0]].mlp
+    num_experts = len(sample_moe_layer.experts)
 
     def make_device_module():
-        expert = deepcopy(real_sample_moe_layer.experts[0])
-        return ModuleWithStorage(expert.to(device=main_device, dtype=main_dtype))
+        module = deepcopy(sample_moe_layer.experts[0])
+        return ModuleWithStorage(module.to(device=main_device, dtype=main_dtype))
+
+    # Optional: auto-tune buffer size like in main()
+    if device_buffer_size is None:
+        num_experts_per_tok = getattr(sample_moe_layer, 'num_experts_per_tok', 2)
+        estimated_unique = len(moe_layer_ids) * num_experts_per_tok * 2
+        device_buffer_size = max(64, min(num_experts, estimated_unique))
 
     expert_cache = ExpertOffloadingCache(
         make_device_module=make_device_module,
@@ -542,33 +553,28 @@ def load_ds_offloaded_model_v3(
         device=main_device,
     )
 
-    # Register all experts
-    for layer_id in trange(1, num_layers, desc="Registering experts"):
-        with accelerate.init_empty_weights():
-            temp_layer = type(model.model.layers[layer_id])(config, layer_idx=layer_id)
-        loader.fill_layer(temp_layer, layer_id)
-        moe_layer = temp_layer.mlp
+    # --- Step 3: Register all experts from full_model ---
+    for layer_id in trange(moe_layer_ids[0], moe_layer_ids[-1] + 1, desc="Registering experts"):
+        real_moe_layer = full_model.model.layers[layer_id].mlp
         for eid in range(num_experts):
-            expert_module = deepcopy(moe_layer.experts[eid])
+            expert_module = deepcopy(real_moe_layer.experts[eid]).to(dtype=main_dtype)
             uid = (layer_id, eid)
-            expert_cache.add_module(uid=uid, module=ModuleWithStorage(expert_module.to(dtype=main_dtype)))
-        del temp_layer, moe_layer
+            expert_cache.add_module(uid=uid, module=ModuleWithStorage(expert_module))
 
-    # Replace MoE layers
+    # --- Step 4: Replace MoE layers with offload wrapper ---
     for layer_id in moe_layer_ids:
-        with accelerate.init_empty_weights():
-            temp_layer = type(model.model.layers[layer_id])(config, layer_idx=layer_id)
-        loader.fill_layer(temp_layer, layer_id)
-        real_gate = temp_layer.mlp.gate
+        real_moe_layer = full_model.model.layers[layer_id].mlp
+        real_gate = real_moe_layer.gate  # Important: preserve gate!
+
         model.model.layers[layer_id].mlp = MoELayerWithOffload(
-            real_moe_layer=real_sample_moe_layer,
+            real_moe_layer=real_moe_layer,
             layer_id=layer_id,
             expert_cache=expert_cache,
             device=main_device,
             dtype=main_dtype,
             real_gate=real_gate,
         ).to(main_device)
-        del temp_layer
 
     model.eval()
+    del full_model  # Free CPU memory
     return model
