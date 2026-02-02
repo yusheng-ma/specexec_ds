@@ -1,10 +1,13 @@
 """Engine for speculative offloading; based on original work by dvmazur@ and lavawolfiee@"""
 import sys
-from collections import deque
+from collections import deque, OrderedDict
 # from itertools import chain
-from typing import Any, Callable, Deque, Dict, Iterator, Optional, Tuple
+from typing import Any, Callable, Deque, Dict, Iterator, Optional, Tuple, List
 
 import torch
+import torch.nn as nn
+
+from copy import deepcopy
 
 from offloading.storage_wrapper import ModuleWithStorage
 
@@ -121,3 +124,268 @@ class OffoadingCache(torch.nn.Module):
                     [(module_buffer, None, torch.cuda.Stream()) for module_buffer in self.all_device_buffers]
                 )
             self.active = False
+
+
+# Deepseek expert offload relative code
+
+# ======================
+# Helper: deepcopy without device issue
+# ======================
+
+def deepcopy_module(module: nn.Module) -> nn.Module:
+    original_device = next(module.parameters()).device
+    cpu_copy = deepcopy(module.to("cpu"))
+    return cpu_copy.to(original_device)
+
+# ======================
+# Expert Offloading Cache (Shared Across Layers)
+# ======================
+
+class ExpertOffloadingCache(nn.Module):
+    def __init__(
+        self,
+        make_device_module: Callable[[], ModuleWithStorage],
+        device_buffer_size: int,
+        device: Optional[torch.device] = None,
+    ):
+        super().__init__()
+        assert device_buffer_size > 0
+        self.module_type = self.module_size = self.device = None
+        self._active = False
+
+        first_module = self._check_module(make_device_module())
+        if device is None:
+            device = self.device
+        self.device = device
+
+        self.device_buffers: List[ModuleWithStorage] = [first_module]
+        self.buffer_streams: List[torch.cuda.Stream] = [torch.cuda.Stream(device=device)]
+        for _ in range(device_buffer_size - 1):
+            mod = self._check_module(make_device_module())
+            self.device_buffers.append(mod)
+            self.buffer_streams.append(torch.cuda.Stream(device=device))
+
+        self.buffer_uids: List[Optional[ModuleUID]] = [None] * device_buffer_size
+        self.offloaded_storages: Dict[ModuleUID, torch.UntypedStorage] = {}
+        self.lru_order = OrderedDict()  # uid -> access order
+
+    def _check_module(self, module: ModuleWithStorage) -> ModuleWithStorage:
+        assert isinstance(module.storage, torch.UntypedStorage)
+        if self.module_type is None:
+            self.module_type = type(module)
+            self.module_size = len(module.storage)
+            self.device = module.storage.device
+        else:
+            assert isinstance(module, self.module_type)
+            assert len(module.storage) == self.module_size
+            assert module.storage.device == self.device
+        return module
+
+    def add_module(self, uid: ModuleUID, module: ModuleWithStorage):
+        assert uid is not None
+        assert uid not in self.offloaded_storages
+        self.add_module_by_storage(uid, module.storage)
+
+    def add_module_by_storage(self, uid: ModuleUID, storage: torch.UntypedStorage):
+        assert uid is not None
+        assert uid not in self.offloaded_storages
+        assert isinstance(storage, torch.UntypedStorage)
+        assert len(storage) == self.module_size
+        self.offloaded_storages[uid] = storage.cpu().pin_memory(self.device)
+
+    def get_experts(self, uids: List[ModuleUID]) -> Dict[ModuleUID, ModuleWithStorage]:
+        if not uids:
+            return {}
+
+        assert not self._active, "Concurrent get_experts() calls are not allowed"
+        self._active = True
+
+        try:
+            seen = set()
+            unique_uids = []
+            for uid in uids:
+                if uid not in seen:
+                    unique_uids.append(uid)
+                    seen.add(uid)
+
+            # Build current mapping
+            uid_to_buffer_idx = {
+                uid: i for i, uid in enumerate(self.buffer_uids) if uid is not None
+            }
+            missing_uids = [uid for uid in unique_uids if uid not in uid_to_buffer_idx]
+
+            if not missing_uids:
+                # All hits
+                result = {}
+                for buf_idx, uid in enumerate(self.buffer_uids):
+                    if uid is not None and uid in seen:
+                        torch.cuda.default_stream(self.device).wait_stream(self.buffer_streams[buf_idx])
+                        result[uid] = self.device_buffers[buf_idx]
+                # Update LRU
+                for uid in uids:
+                    if uid in self.lru_order:
+                        self.lru_order.move_to_end(uid)
+                return result
+
+            num_free = sum(1 for uid in self.buffer_uids if uid is None)
+            num_needed = len(missing_uids)
+
+            # Evict LRU if needed
+            if num_needed > num_free:
+                num_evict = num_needed - num_free
+                evicted_count = 0
+                lru_items = list(self.lru_order.keys())
+                for uid in lru_items:
+                    if evicted_count >= num_evict:
+                        break
+                    # Find buffer index
+                    buf_idx = None
+                    for i, buf_uid in enumerate(self.buffer_uids):
+                        if buf_uid == uid:
+                            buf_idx = i
+                            break
+                    if buf_idx is not None:
+                        self.buffer_uids[buf_idx] = None
+                        self.lru_order.pop(uid)
+                        evicted_count += 1
+
+            free_indices = [i for i, uid in enumerate(self.buffer_uids) if uid is None]
+            if len(free_indices) < len(missing_uids):
+                raise RuntimeError(f"Not enough buffers after eviction: free={len(free_indices)}, need={len(missing_uids)}")
+
+            # Load missing experts
+            for i, uid in enumerate(missing_uids):
+                buf_idx = free_indices[i]
+                stream = self.buffer_streams[buf_idx]
+                with torch.cuda.stream(stream):
+                    self.device_buffers[buf_idx].storage.copy_(
+                        self.offloaded_storages[uid], non_blocking=True
+                    )
+                self.buffer_uids[buf_idx] = uid
+
+            # Wait and build result
+            result = {}
+            for buf_idx, uid in enumerate(self.buffer_uids):
+                if uid is not None and uid in seen:
+                    torch.cuda.default_stream(self.device).wait_stream(self.buffer_streams[buf_idx])
+                    result[uid] = self.device_buffers[buf_idx]
+
+            # Update LRU order
+            for uid in uids:
+                if uid in self.lru_order:
+                    self.lru_order.move_to_end(uid)
+                else:
+                    self.lru_order[uid] = True
+
+            return result
+
+        finally:
+            self._active = False
+
+# ======================
+# MoE Layer Wrapper (Supports Any Layer ID)
+# ======================
+
+class MoELayerWithOffload(nn.Module):
+    def __init__(
+        self,
+        real_moe_layer: nn.Module,
+        layer_id: int,
+        expert_cache: ExpertOffloadingCache,
+        device: torch.device,
+        dtype: torch.dtype,
+        real_gate: Optional[nn.Module] = None,
+    ):
+        super().__init__()
+        self.layer_id = layer_id
+        self.expert_cache = expert_cache
+        self.num_experts = len(real_moe_layer.experts)
+        self.num_experts_per_tok = getattr(real_moe_layer, "num_experts_per_tok", 2)
+
+        if real_gate is not None:
+            self.gate = deepcopy_module(real_gate).to(device=device, dtype=dtype)
+        else:
+            self.gate = deepcopy_module(real_moe_layer.gate).to(device=device, dtype=dtype)
+        assert next(self.gate.parameters()).device == device
+
+        if hasattr(real_moe_layer, "shared_experts") and real_moe_layer.shared_experts is not None:
+            self.shared_experts = deepcopy_module(real_moe_layer.shared_experts).to(device=device, dtype=dtype)
+        else:
+            self.shared_experts = None
+
+    @torch.no_grad()
+    def forward(self, hidden_states, *args, **kwargs):
+        identity = hidden_states
+        orig_shape = hidden_states.shape
+        topk_idx, topk_weight, _ = self.gate(hidden_states)
+        hidden_states = hidden_states.view(-1, hidden_states.shape[-1])  # (total_tokens, hidden_size)
+
+        if self.training:
+            raise NotImplementedError("Inference only.")
+
+        assert topk_idx.dim() == 2, f"Expected 2D topk_idx, got {topk_idx.shape}"
+        total_tokens, k = topk_idx.shape
+        hidden_size = hidden_states.shape[-1]
+
+        # Safety check
+        assert topk_idx.min() >= 0, f"topk_idx contains negative indices: {topk_idx.min().item()}"
+        assert topk_idx.max() < self.num_experts, (
+            f"topk_idx out of bounds: max={topk_idx.max().item()}, num_experts={self.num_experts}"
+        )
+
+        unique_eids = sorted(set(topk_idx.cpu().flatten().tolist()))
+        if not unique_eids:
+            return torch.zeros_like(identity)
+
+        uids = [(self.layer_id, eid) for eid in unique_eids]
+        loaded_experts = self.expert_cache.get_experts(uids)
+
+        # Verify all requested experts are loaded
+        for uid in uids:
+            if uid not in loaded_experts:
+                raise RuntimeError(f"Requested expert {uid} not loaded by cache!")
+
+        # Count tokens per expert
+        cnts = topk_idx.new_zeros((total_tokens, self.num_experts))
+        cnts.scatter_(1, topk_idx, 1)
+        tokens_per_expert = cnts.sum(dim=0)  # (num_experts,)
+
+        # Sort tokens by expert assignment
+        flat_topk_idx = topk_idx.view(-1)  # (total_tokens * k,)
+        idxs = flat_topk_idx.argsort()      # (total_tokens * k,)
+        sorted_tokens = hidden_states[idxs // k]  # (total_tokens * k, hidden_size)
+
+        # Dispatch to experts
+        outputs = []
+        start_idx = 0
+        for eid in range(self.num_experts):
+            num_tokens = tokens_per_expert[eid].item()
+            if num_tokens == 0:
+                continue
+            end_idx = start_idx + num_tokens
+            uid = (self.layer_id, eid)
+            expert_module = loaded_experts[uid]
+            expert_input = sorted_tokens[start_idx:end_idx]
+            expert_output = expert_module(expert_input)
+            outputs.append(expert_output)
+            start_idx = end_idx
+
+        # Reconstruct output
+        outs = torch.cat(outputs, dim=0)
+        assert outs.shape[0] == total_tokens * k, f"outs length {outs.shape[0]} != {total_tokens * k}"
+
+        new_x = torch.empty(total_tokens * k, hidden_size, dtype=outs.dtype, device=outs.device)
+        new_x[idxs] = outs
+
+        final_out = (
+            new_x.view(total_tokens, k, hidden_size)
+            .type(topk_weight.dtype)
+            .mul_(topk_weight.unsqueeze(-1))
+            .sum(dim=1)
+            .type(new_x.dtype)
+        )
+
+        if self.shared_experts is not None:
+            final_out = final_out + self.shared_experts(identity)
+
+        return final_out.view(*orig_shape)

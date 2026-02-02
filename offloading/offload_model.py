@@ -1,4 +1,4 @@
-# from copy import deepcopy
+from copy import deepcopy
 
 import copy
 
@@ -19,7 +19,7 @@ from transformers.modeling_utils import _load_state_dict_into_meta_model
 from transformers.utils.quantization_config import GPTQConfig
 
 from offloading.model_loader import Loader
-from offloading.offload_engine import OffoadingCache
+from offloading.offload_engine import OffoadingCache, ExpertOffloadingCache, MoELayerWithOffload
 from offloading.storage_wrapper import ModuleWithStorage
 
 from specdec import utils
@@ -491,3 +491,84 @@ class HeterogeneousOffloadedLayerIterV2(torch.nn.Module):
             return self.dense_layer
         else:
             raise NotImplementedError("Indexing not supported for offloaded MoE layers. Use iteration.")
+
+
+def load_ds_offloaded_model_v3(
+    model_name: str,
+    device_buffer_size: int = 16,  # small buffer pool (16~32 is enough)
+    main_device: torch.device = torch.device("cuda:0"),
+    main_dtype: torch.dtype = torch.float16,
+):
+    config = transformers.AutoConfig.from_pretrained(model_name, trust_remote_code=True)
+    num_layers = config.num_hidden_layers
+    assert num_layers == 27, f"Expected 27 layers for DeepSeek-V2, got {num_layers}"
+
+    # Load model with CPU init
+    device_map = {
+        "model.embed_tokens": str(main_device),
+        "model.norm": str(main_device),
+        "lm_head": str(main_device),
+    }
+    for i in range(num_layers):
+        device_map[f"model.layers.{i}"] = "cpu"
+
+    model = transformers.AutoModelForCausalLM.from_pretrained(
+        model_name,
+        device_map=device_map,
+        low_cpu_mem_usage=True,
+        torch_dtype=main_dtype,
+        trust_remote_code=True,
+    )
+
+    moe_layer_ids = list(range(1, num_layers))  # DeepSeek-V2-Lite: layers 1-26 are MoE
+
+    # Load one real MoE layer to get structure
+    loader = Loader(model_name)
+    with accelerate.init_empty_weights():
+        temp_layer = type(model.model.layers[1])(config, layer_idx=1)
+    loader.fill_layer(temp_layer, layer_index=1)
+    real_sample_moe_layer = temp_layer.mlp
+    del temp_layer
+
+    num_experts = len(real_sample_moe_layer.experts)
+
+    def make_device_module():
+        expert = deepcopy(real_sample_moe_layer.experts[0])
+        return ModuleWithStorage(expert.to(device=main_device, dtype=main_dtype))
+
+    expert_cache = ExpertOffloadingCache(
+        make_device_module=make_device_module,
+        device_buffer_size=device_buffer_size,
+        device=main_device,
+    )
+
+    # Register all experts
+    for layer_id in trange(1, num_layers, desc="Registering experts"):
+        with accelerate.init_empty_weights():
+            temp_layer = type(model.model.layers[layer_id])(config, layer_idx=layer_id)
+        loader.fill_layer(temp_layer, layer_id)
+        moe_layer = temp_layer.mlp
+        for eid in range(num_experts):
+            expert_module = deepcopy(moe_layer.experts[eid])
+            uid = (layer_id, eid)
+            expert_cache.add_module(uid=uid, module=ModuleWithStorage(expert_module.to(dtype=main_dtype)))
+        del temp_layer, moe_layer
+
+    # Replace MoE layers
+    for layer_id in moe_layer_ids:
+        with accelerate.init_empty_weights():
+            temp_layer = type(model.model.layers[layer_id])(config, layer_idx=layer_id)
+        loader.fill_layer(temp_layer, layer_id)
+        real_gate = temp_layer.mlp.gate
+        model.model.layers[layer_id].mlp = MoELayerWithOffload(
+            real_moe_layer=real_sample_moe_layer,
+            layer_id=layer_id,
+            expert_cache=expert_cache,
+            device=main_device,
+            dtype=main_dtype,
+            real_gate=real_gate,
+        ).to(main_device)
+        del temp_layer
+
+    model.eval()
+    return model
