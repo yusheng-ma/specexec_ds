@@ -13,7 +13,7 @@ import torch
 import transformers
 from tqdm.auto import tqdm
 
-from offloading.offload_model import load_gptq_offloaded_model, load_offloaded_model, load_ds_offloaded_model_v3
+from offloading.offload_model import load_gptq_offloaded_model, load_offloaded_model, load_ds_offloaded_model, load_ds_offloaded_model_v2, load_ds_offloaded_model_v3
 from specdec import SpecExecBeams, SpecExecBase, SpecInfer, utils
 import engine
 from specdec.utils import colored
@@ -31,6 +31,7 @@ def create_spec_generator(
     draft_engine_class,
     gen_type="SX",
     offload=False,
+    ds_off_type="v3",
     device_size=_DEFAULT_DEVICE_SIZE,
     check_tokenizer=False,
 ):
@@ -105,7 +106,14 @@ def create_spec_generator(
         if "gptq" in model_name_1.lower():
             model_1 = load_gptq_offloaded_model(model_name_1, device_size=device_size, main_device=device, max_input_length=gptq_max_input_length)
         elif "deepseek" in model_name_1.lower():
-            model_1 = load_ds_offloaded_model_v3(model_name_1, device_buffer_size=device_size, main_device=device) # note: now means #experts, not #layers!
+            if ds_off_type == "v1":
+                model_1 = load_ds_offloaded_model(model_name_1, device_size=device_size, main_device=device)
+            elif ds_off_type == "v2":
+                model_1 = load_ds_offloaded_model_v2(model_name_1, device_size=device_size, main_device=device)
+            elif ds_off_type == "v3":
+                model_1 = load_ds_offloaded_model_v3(model_name_1, device_buffer_size=device_size, main_device=device) # note: now means #experts, not #layers!
+            else:
+                raise ValueError(f"unknown {ds_off_type=} for deepseek offloading")
         else:
             model_1 = load_offloaded_model(model_name_1, device_size=device_size, main_device=device)
 
@@ -314,6 +322,7 @@ def main(args):
         draft_engine_class=args.draft_engine_class,
         gen_type=args.gen_type,
         offload=args.offload,
+        ds_off_type=args.ds_off_type,
         device_size=args.device_size,
         check_tokenizer=False,
     )
@@ -533,8 +542,12 @@ if __name__ == "__main__":
     parser.add_argument("--wandb_project", help="Wandb project name", default="spec_trees")
     parser.add_argument("--zero", help="zero speculation", action="store_true")
     parser.add_argument("--draft_engine_class", "--draft_engine", help="EngineStatic or other class", default="EngineRegular")
+    parser.add_argument("--ds_off_type", help="Offload type of deepseek when --offload is enabled (now has v1, v2, v3)", default=None)
 
     args = parser.parse_args()
+
+    if args.offload and args.ds_off_type is None:
+        parser.error("--offload requires --off_type to be specified.")
 
     logger.setLevel(getattr(logging, args.loglevel.upper(), logging.INFO))
 
