@@ -11,4 +11,4 @@ python run_exp.py \
     --offload \
     --exp_name="default_offload_v3" \
     --device_size 64 \
-    --loglevel INFO
+    --loglevel DEBUG

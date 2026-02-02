@@ -191,6 +191,22 @@ class ExpertOffloadingCache(nn.Module):
         assert uid not in self.offloaded_storages
         assert isinstance(storage, torch.UntypedStorage)
         assert len(storage) == self.module_size
+
+        # Debug: check weight norm (using a sample expert if available)
+        if logger.isEnabledFor(10) and not hasattr(self, '_sample_norm'):
+            try:
+                # Try to create a temporary tensor from storage
+                # Method 1: Use torch.ByteTensor and view as float16
+                byte_tensor = torch.ByteTensor(storage)
+                if byte_tensor.numel() % 2 == 0:  # float16 is 2 bytes
+                    temp_tensor = byte_tensor.view(torch.float16)
+                    self._sample_norm = torch.norm(temp_tensor).item()
+                    logger.debug(f"Sample expert norm: {self._sample_norm:.2f}")
+                else:
+                    logger.debug("Cannot compute norm: storage size not divisible by 2")
+            except Exception as e:
+                logger.debug(f"Failed to compute expert norm: {e}")
+    
         self.offloaded_storages[uid] = storage.cpu().pin_memory(self.device)
 
     def get_experts(self, uids: List[ModuleUID]) -> Dict[ModuleUID, ModuleWithStorage]:
@@ -313,6 +329,12 @@ class MoELayerWithOffload(nn.Module):
         else:
             self.shared_experts = None
 
+        # === DEBUG: Only initialize CERTAIN debug copy to avoid OOM ===
+        if logger.isEnabledFor(10) and layer_id in [1, 2]:
+            logger.debug(f"Initializing debug copy for layer {layer_id}")
+            self._debug_full_moe = deepcopy(real_moe_layer).to(device=device, dtype=dtype)
+            # else: skip debug copy for other layers
+
     @torch.no_grad()
     def forward(self, hidden_states, *args, **kwargs):
         identity = hidden_states
@@ -387,5 +409,15 @@ class MoELayerWithOffload(nn.Module):
 
         if self.shared_experts is not None:
             final_out = final_out + self.shared_experts(identity)
+
+        # Debug: Compare with ground truth
+        if logger.isEnabledFor(10) and hasattr(self, '_debug_full_moe'):
+            with torch.no_grad():
+                gt_out = self._debug_full_moe(hidden_states.view(*orig_shape))
+            diff = torch.abs(final_out - gt_out).max().item()
+            mean_diff = torch.abs(final_out - gt_out).mean().item()
+            logger.debug(f"Layer {self.layer_id} | Max diff: {diff:.2e}, Mean diff: {mean_diff:.2e}")
+            if diff > 1e-3:
+                logger.warning(f"Large numerical difference in layer {self.layer_id}! Max diff: {diff:.2e}")
 
         return final_out.view(*orig_shape)
