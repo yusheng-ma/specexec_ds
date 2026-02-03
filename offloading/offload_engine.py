@@ -311,12 +311,14 @@ class MoELayerWithOffload(nn.Module):
         device: torch.device,
         dtype: torch.dtype,
         real_gate: Optional[nn.Module] = None,
+        enable_trace: bool = False,
     ):
         super().__init__()
         self.layer_id = layer_id
         self.expert_cache = expert_cache
         self.num_experts = len(real_moe_layer.experts)
         self.num_experts_per_tok = getattr(real_moe_layer, "num_experts_per_tok", 2)
+        self.enable_trace = enable_trace
 
         if real_gate is not None:
             self.gate = deepcopy_module(real_gate).to(device=device, dtype=dtype)
@@ -337,6 +339,7 @@ class MoELayerWithOffload(nn.Module):
 
     @torch.no_grad()
     def forward(self, hidden_states, *args, **kwargs):
+        print(f"Layer {self.layer_id} forward called. enable_trace={getattr(self, 'enable_trace', False)}")
         identity = hidden_states
         orig_shape = hidden_states.shape
         topk_idx, topk_weight, _ = self.gate(hidden_states)
@@ -344,6 +347,30 @@ class MoELayerWithOffload(nn.Module):
 
         if self.training:
             raise NotImplementedError("Inference only.")
+
+        # === TRACE LOGIC ===
+        if getattr(self, 'enable_trace', False):
+            total_tokens = topk_idx.size(0)
+            step_type = "prefill" if total_tokens > 1 else "decode"
+            
+            # Dynamically get save_routing_event from main module
+            try:
+                import sys
+                main_module = sys.modules["__main__"]
+                save_fn = getattr(main_module, "save_routing_event", None)
+                if save_fn is not None:
+                    save_fn(
+                        layer_id=self.layer_id,
+                        step_type=step_type,
+                        batch_size=1,
+                        seq_len=total_tokens,
+                        topk_idx=topk_idx.cpu().tolist(),
+                        topk_weight=topk_weight.cpu().tolist()
+                    )
+                else:
+                    print(f"[WARNING] save_routing_event not found in __main__")
+            except Exception as e:
+                print(f"[ERROR] Failed to log routing event: {e}")
 
         assert topk_idx.dim() == 2, f"Expected 2D topk_idx, got {topk_idx.shape}"
         total_tokens, k = topk_idx.shape

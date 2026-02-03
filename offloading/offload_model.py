@@ -2,6 +2,7 @@ from copy import deepcopy
 
 import copy
 
+import os
 import accelerate
 import optimum
 import safetensors
