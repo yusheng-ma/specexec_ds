@@ -298,6 +298,73 @@ class ExpertOffloadingCache(nn.Module):
         finally:
             self._active = False
 
+    def _evict_lru(self, num_to_evict: int):
+        """Evict LRU experts to free up buffers."""
+        evicted_count = 0
+        lru_items = list(self.lru_order.keys())
+        for uid in lru_items:
+            if evicted_count >= num_to_evict:
+                break
+            # Find buffer index
+            buf_idx = None
+            for i, buf_uid in enumerate(self.buffer_uids):
+                if buf_uid == uid:
+                    buf_idx = i
+                    break
+            if buf_idx is not None:
+                self.buffer_uids[buf_idx] = None
+                self.lru_order.pop(uid)
+                evicted_count += 1
+
+    def prefetch_experts(self, uids: List[ModuleUID]):
+        """Start async copy of experts to device buffers (non-blocking)."""
+        if not uids:
+            return
+
+        # Remove duplicates while preserving order
+        seen = set()
+        unique_uids = []
+        for uid in uids:
+            if uid not in seen:
+                unique_uids.append(uid)
+                seen.add(uid)
+
+        # Check which are already in buffer
+        uid_to_buffer_idx = {
+            uid: i for i, uid in enumerate(self.buffer_uids) if uid is not None
+        }
+        missing_uids = [uid for uid in unique_uids if uid not in uid_to_buffer_idx]
+
+        if not missing_uids:
+            # All already loaded
+            for uid in uids:
+                if uid in self.lru_order:
+                    self.lru_order.move_to_end(uid)
+            return
+
+        num_free = sum(1 for uid in self.buffer_uids if uid is None)
+        num_needed = len(missing_uids)
+
+        # Evict LRU if needed
+        if num_needed > num_free:
+            self._evict_lru(num_needed - num_free)
+            num_free = sum(1 for uid in self.buffer_uids if uid is None)
+
+        free_indices = [i for i, uid in enumerate(self.buffer_uids) if uid is None]
+        if len(free_indices) < len(missing_uids):
+            raise RuntimeError(f"Not enough buffers after eviction: free={len(free_indices)}, need={len(missing_uids)}")
+
+        # Start async copy
+        for i, uid in enumerate(missing_uids):
+            buf_idx = free_indices[i]
+            stream = self.buffer_streams[buf_idx]
+            with torch.cuda.stream(stream):
+                self.device_buffers[buf_idx].storage.copy_(
+                    self.offloaded_storages[uid], non_blocking=True
+                )
+            self.buffer_uids[buf_idx] = uid
+            self.lru_order[uid] = True  # Mark as recently used
+
 # ======================
 # MoE Layer Wrapper (Supports Any Layer ID)
 # ======================
