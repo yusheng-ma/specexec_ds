@@ -49,13 +49,16 @@ def build_prefetch_plan(trace_path: str):
 def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype):
     """Run with device_map='auto' — no offload, ideal baseline."""
     print("Loading model with device_map='auto' (ideal baseline)...")
+    max_memory = {0: "23GiB", 1: "23GiB"}
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
         device_map="auto",
+        max_memory=max_memory,
         torch_dtype=main_dtype,
         trust_remote_code=True,
     )
     model.eval()
+    print(f"{model.hf_device_map=}")
 
     input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(model.device)
     prompt_len = input_ids.shape[1]
@@ -128,6 +131,93 @@ def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype)
     total_time = prefill_time + total_decode_time
 
     print("\n\n📊 Timing Report (device_map='auto'):")
+    print(f"   Prefill time:     {prefill_time:.3f}s")
+    print(f"   Total decode time: {total_decode_time:.3f}s")
+    print(f"   Avg decode time:   {avg_decode_time:.3f}s per token")
+    print(f"   Total time:        {total_time:.3f}s")
+    print(f"   Tokens generated:  {len(decode_times)}")
+    print("\n✅ Done.")
+
+
+def run_cpu_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype):
+    """Run with entire model on CPU — pure CPU baseline."""
+    print("Loading model with device_map='cpu' (pure CPU baseline)...")
+    model = AutoModelForCausalLM.from_pretrained(
+        model_name,
+        device_map="cpu",
+        torch_dtype=main_dtype,
+        trust_remote_code=True,
+    )
+    model.eval()
+    print(f"{model.hf_device_map=}")
+
+    input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to("cpu")
+    prompt_len = input_ids.shape[1]
+
+    print(f"✅ Prompt length: {prompt_len}")
+    print("📝 Running with device_map='cpu' (pure CPU inference)...\n")
+
+    # Prefill
+    position_ids = torch.arange(prompt_len, device="cpu").unsqueeze(0)
+    attention_mask = torch.tril(torch.ones(prompt_len, prompt_len, dtype=main_dtype, device="cpu"))
+    attention_mask = attention_mask.unsqueeze(0).unsqueeze(0)
+
+    start_time = time.time()
+    with torch.no_grad():
+        outputs = model(
+            input_ids=input_ids,
+            attention_mask=attention_mask,
+            position_ids=position_ids,
+            use_cache=True,
+        )
+    prefill_time = time.time() - start_time
+    print(f"⏱️  Prefill time: {prefill_time:.3f}s")
+
+    generated_ids = input_ids.clone()
+    past_key_values = outputs.past_key_values
+    total_len = prompt_len
+
+    next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
+    generated_ids = torch.cat([generated_ids, next_token], dim=1)
+    total_len += 1
+    print(tokenizer.decode([next_token.item()], skip_special_tokens=True), end="", flush=True)
+
+    # Decode
+    decode_times = []
+    for step in range(1, max_new_tokens + 1):
+        new_token_id = generated_ids[:, -1:]
+        new_position_id = torch.tensor([[total_len - 1]], device="cpu")
+        incremental_mask = torch.ones(1, total_len, dtype=main_dtype, device="cpu")
+        attention_mask = incremental_mask.unsqueeze(0).unsqueeze(0)
+
+        step_start = time.time()
+        with torch.no_grad():
+            outputs = model(
+                input_ids=new_token_id,
+                attention_mask=attention_mask,
+                position_ids=new_position_id,
+                past_key_values=past_key_values,
+                use_cache=True,
+            )
+        step_time = time.time() - step_start
+        decode_times.append(step_time)
+
+        next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
+        generated_ids = torch.cat([generated_ids, next_token], dim=1)
+        past_key_values = outputs.past_key_values
+        total_len += 1
+
+        token_str = tokenizer.decode([next_token.item()], skip_special_tokens=True)
+        print(token_str, end="", flush=True)
+
+        if next_token.item() == tokenizer.eos_token_id:
+            break
+
+    total_decode_time = sum(decode_times)
+    avg_decode_time = total_decode_time / len(decode_times) if decode_times else 0
+    total_time = prefill_time + total_decode_time
+
+    print("\n\n📊 Timing Report (device_map='cpu'):")
     print(f"   Prefill time:     {prefill_time:.3f}s")
     print(f"   Total decode time: {total_decode_time:.3f}s")
     print(f"   Avg decode time:   {avg_decode_time:.3f}s per token")
@@ -346,7 +436,7 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
 def main():
     parser = argparse.ArgumentParser(description="Compare DeepSeek-V2-Lite inference modes.")
     parser.add_argument("--prefetch", action="store_true", help="Enable offline expert prefetch")
-    parser.add_argument("--baseline", choices=["auto"], help="Run ideal baseline (device_map='auto')")
+    parser.add_argument("--baseline", choices=["auto", "cpu"], help="Run baseline: 'auto' for GPU-only, 'cpu' for pure CPU")
     parser.add_argument("--report-hit-rate", action="store_true", help="Report expert cache hit rate (offload mode only)")
     parser.add_argument("--max-new-tokens", type=int, default=20, help="Max tokens to generate")
     args = parser.parse_args()
@@ -368,6 +458,8 @@ What is a Dyson Sphere? [\INST]
 
     if args.baseline == "auto":
         run_auto_baseline(model_name, tokenizer, prompt, args.max_new_tokens, main_dtype)
+    elif args.baseline == "cpu":
+        run_cpu_baseline(model_name, tokenizer, prompt, args.max_new_tokens, main_dtype)
     else:
         if args.report_hit_rate and not args.prefetch:
             print("⚠️  Note: --report-hit-rate works in both prefetch and non-prefetch offload modes.")
