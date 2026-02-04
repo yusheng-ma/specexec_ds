@@ -2,6 +2,7 @@
 """
 DeepSeek-V2-Lite: Compare 3 modes with device map and hit rate reporting.
 FIXED: Only MoE layers (1-26) are offloaded to CPU; layer 0 and others stay on GPU.
+Enhanced with fine-grained timing profiling and removed redundant synchronizations.
 """
 
 import sys
@@ -46,8 +47,38 @@ def build_prefetch_plan(trace_path: str):
     return {step: experts for step, experts in plan.items()}
 
 
+def profile_run(model, input_ids, attention_mask, position_ids, past_key_values=None, use_cache=True, device=torch.device("cuda:0")):
+    """Profile a single forward pass without extra synchronization."""
+    if device.type == "cuda":
+        start_evt = torch.cuda.Event(enable_timing=True)
+        end_evt = torch.cuda.Event(enable_timing=True)
+        start_evt.record()
+        with torch.no_grad():
+            outputs = model(
+                input_ids=input_ids,
+                attention_mask=attention_mask,
+                position_ids=position_ids,
+                past_key_values=past_key_values,
+                use_cache=use_cache,
+            )
+        end_evt.record()
+        torch.cuda.synchronize()  # Only sync once at the end for timing
+        forward_time = start_evt.elapsed_time(end_evt) / 1000.0  # seconds
+    else:
+        t0 = time.perf_counter()
+        with torch.no_grad():
+            outputs = model(
+                input_ids=input_ids,
+                attention_mask=attention_mask,
+                position_ids=position_ids,
+                past_key_values=past_key_values,
+                use_cache=use_cache,
+            )
+        forward_time = time.perf_counter() - t0
+    return outputs, forward_time
+
+
 def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype):
-    """Run with device_map='auto' — no offload, ideal baseline."""
     print("Loading model with device_map='auto' (ideal baseline)...")
     max_memory = {0: "23GiB", 1: "23GiB"}
     model = AutoModelForCausalLM.from_pretrained(
@@ -58,31 +89,36 @@ def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype)
         trust_remote_code=True,
     )
     model.eval()
+    device = model.device
     print(f"{model.hf_device_map=}")
 
-    input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(model.device)
+    input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(device)
     prompt_len = input_ids.shape[1]
 
     print(f"✅ Prompt length: {prompt_len}")
     print("📝 Running with device_map='auto' (no offload)...\n")
 
-    # Prefill
-    position_ids = torch.arange(prompt_len, device=input_ids.device).unsqueeze(0)
-    attention_mask = torch.tril(torch.ones(prompt_len, prompt_len, dtype=main_dtype, device=input_ids.device))
+    # --- Prefill ---
+    setup_start = time.perf_counter()
+    position_ids = torch.arange(prompt_len, device=device).unsqueeze(0)
+    attention_mask = torch.tril(torch.ones(prompt_len, prompt_len, dtype=main_dtype, device=device))
     attention_mask = attention_mask.unsqueeze(0).unsqueeze(0)
+    setup_time = time.perf_counter() - setup_start
 
-    torch.cuda.synchronize()
-    start_time = time.time()
-    with torch.no_grad():
-        outputs = model(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-            position_ids=position_ids,
-            use_cache=True,
-        )
-    torch.cuda.synchronize()
-    prefill_time = time.time() - start_time
-    print(f"⏱️  Prefill time: {prefill_time:.3f}s")
+    # Device check
+    assert input_ids.device == device
+    assert attention_mask.device == device
+    assert position_ids.device == device
+
+    outputs, prefill_forward_time = profile_run(
+        model, input_ids, attention_mask, position_ids, use_cache=True, device=device
+    )
+    prefill_total_time = setup_time + prefill_forward_time
+
+    print(f"⏱️  Prefill breakdown:")
+    print(f"     Setup:      {setup_time:.4f}s")
+    print(f"     Forward:    {prefill_forward_time:.4f}s")
+    print(f"     Total:      {prefill_total_time:.4f}s")
 
     generated_ids = input_ids.clone()
     past_key_values = outputs.past_key_values
@@ -93,27 +129,32 @@ def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype)
     total_len += 1
     print(tokenizer.decode([next_token.item()], skip_special_tokens=True), end="", flush=True)
 
-    # Decode
-    decode_times = []
-    for step in range(1, max_new_tokens + 1):
-        new_token_id = generated_ids[:, -1:]
-        new_position_id = torch.tensor([[total_len - 1]], device=input_ids.device)
-        incremental_mask = torch.ones(1, total_len, dtype=main_dtype, device=input_ids.device)
-        attention_mask = incremental_mask.unsqueeze(0).unsqueeze(0)
+    # --- Decode ---
+    decode_setup_times = []
+    decode_forward_times = []
 
-        torch.cuda.synchronize()
-        step_start = time.time()
-        with torch.no_grad():
-            outputs = model(
-                input_ids=new_token_id,
-                attention_mask=attention_mask,
-                position_ids=new_position_id,
-                past_key_values=past_key_values,
-                use_cache=True,
-            )
-        torch.cuda.synchronize()
-        step_time = time.time() - step_start
-        decode_times.append(step_time)
+    for step in range(1, max_new_tokens + 1):
+        setup_start = time.perf_counter()
+        new_token_id = generated_ids[:, -1:]
+        new_position_id = torch.tensor([[total_len - 1]], device=device)
+        incremental_mask = torch.ones(1, total_len, dtype=main_dtype, device=device)
+        attention_mask = incremental_mask.unsqueeze(0).unsqueeze(0)
+        setup_time = time.perf_counter() - setup_start
+
+        # Device check
+        assert new_token_id.device == device
+        assert attention_mask.device == device
+        assert new_position_id.device == device
+        for kv in past_key_values:
+            assert kv[0].device == device, f"KV cache on {kv[0].device}"
+
+        outputs, forward_time = profile_run(
+            model, new_token_id, attention_mask, new_position_id,
+            past_key_values=past_key_values, use_cache=True, device=device
+        )
+
+        decode_setup_times.append(setup_time)
+        decode_forward_times.append(forward_time)
 
         next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
         generated_ids = torch.cat([generated_ids, next_token], dim=1)
@@ -126,21 +167,28 @@ def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype)
         if next_token.item() == tokenizer.eos_token_id:
             break
 
-    total_decode_time = sum(decode_times)
-    avg_decode_time = total_decode_time / len(decode_times) if decode_times else 0
-    total_time = prefill_time + total_decode_time
+    total_decode_setup = sum(decode_setup_times)
+    total_decode_forward = sum(decode_forward_times)
+    avg_decode_setup = total_decode_setup / len(decode_forward_times) if decode_forward_times else 0
+    avg_decode_forward = total_decode_forward / len(decode_forward_times) if decode_forward_times else 0
+    total_decode_time = total_decode_setup + total_decode_forward
+
+    total_time = prefill_total_time + total_decode_time
 
     print("\n\n📊 Timing Report (device_map='auto'):")
-    print(f"   Prefill time:     {prefill_time:.3f}s")
-    print(f"   Total decode time: {total_decode_time:.3f}s")
-    print(f"   Avg decode time:   {avg_decode_time:.3f}s per token")
-    print(f"   Total time:        {total_time:.3f}s")
-    print(f"   Tokens generated:  {len(decode_times)}")
+    print(f"Prefill:")
+    print(f"  - Setup:      {setup_time:.4f}s")
+    print(f"  - Forward:    {prefill_forward_time:.4f}s")
+    print(f"Decode ({len(decode_forward_times)} steps):")
+    print(f"  - Avg Setup/step:   {avg_decode_setup:.4f}s")
+    print(f"  - Avg Forward/step: {avg_decode_forward:.4f}s")
+    print(f"Total Forward Time:   {prefill_forward_time + total_decode_forward:.4f}s")
+    print(f"Total Inference Time: {total_time:.4f}s")
+    print(f"Tokens generated:     {len(decode_forward_times)}")
     print("\n✅ Done.")
 
 
 def run_cpu_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype):
-    """Run with entire model on CPU — pure CPU baseline."""
     print("Loading model with device_map='cpu' (pure CPU baseline)...")
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
@@ -149,29 +197,31 @@ def run_cpu_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype):
         trust_remote_code=True,
     )
     model.eval()
+    device = torch.device("cpu")
     print(f"{model.hf_device_map=}")
 
-    input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to("cpu")
+    input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(device)
     prompt_len = input_ids.shape[1]
 
     print(f"✅ Prompt length: {prompt_len}")
     print("📝 Running with device_map='cpu' (pure CPU inference)...\n")
 
-    # Prefill
-    position_ids = torch.arange(prompt_len, device="cpu").unsqueeze(0)
-    attention_mask = torch.tril(torch.ones(prompt_len, prompt_len, dtype=main_dtype, device="cpu"))
+    # --- Prefill ---
+    setup_start = time.perf_counter()
+    position_ids = torch.arange(prompt_len, device=device).unsqueeze(0)
+    attention_mask = torch.tril(torch.ones(prompt_len, prompt_len, dtype=main_dtype, device=device))
     attention_mask = attention_mask.unsqueeze(0).unsqueeze(0)
+    setup_time = time.perf_counter() - setup_start
 
-    start_time = time.time()
-    with torch.no_grad():
-        outputs = model(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-            position_ids=position_ids,
-            use_cache=True,
-        )
-    prefill_time = time.time() - start_time
-    print(f"⏱️  Prefill time: {prefill_time:.3f}s")
+    outputs, prefill_forward_time = profile_run(
+        model, input_ids, attention_mask, position_ids, use_cache=True, device=device
+    )
+    prefill_total_time = setup_time + prefill_forward_time
+
+    print(f"⏱️  Prefill breakdown:")
+    print(f"     Setup:      {setup_time:.4f}s")
+    print(f"     Forward:    {prefill_forward_time:.4f}s")
+    print(f"     Total:      {prefill_total_time:.4f}s")
 
     generated_ids = input_ids.clone()
     past_key_values = outputs.past_key_values
@@ -182,25 +232,25 @@ def run_cpu_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype):
     total_len += 1
     print(tokenizer.decode([next_token.item()], skip_special_tokens=True), end="", flush=True)
 
-    # Decode
-    decode_times = []
-    for step in range(1, max_new_tokens + 1):
-        new_token_id = generated_ids[:, -1:]
-        new_position_id = torch.tensor([[total_len - 1]], device="cpu")
-        incremental_mask = torch.ones(1, total_len, dtype=main_dtype, device="cpu")
-        attention_mask = incremental_mask.unsqueeze(0).unsqueeze(0)
+    # --- Decode ---
+    decode_setup_times = []
+    decode_forward_times = []
 
-        step_start = time.time()
-        with torch.no_grad():
-            outputs = model(
-                input_ids=new_token_id,
-                attention_mask=attention_mask,
-                position_ids=new_position_id,
-                past_key_values=past_key_values,
-                use_cache=True,
-            )
-        step_time = time.time() - step_start
-        decode_times.append(step_time)
+    for step in range(1, max_new_tokens + 1):
+        setup_start = time.perf_counter()
+        new_token_id = generated_ids[:, -1:]
+        new_position_id = torch.tensor([[total_len - 1]], device=device)
+        incremental_mask = torch.ones(1, total_len, dtype=main_dtype, device=device)
+        attention_mask = incremental_mask.unsqueeze(0).unsqueeze(0)
+        setup_time = time.perf_counter() - setup_start
+
+        outputs, forward_time = profile_run(
+            model, new_token_id, attention_mask, new_position_id,
+            past_key_values=past_key_values, use_cache=True, device=device
+        )
+
+        decode_setup_times.append(setup_time)
+        decode_forward_times.append(forward_time)
 
         next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
         generated_ids = torch.cat([generated_ids, next_token], dim=1)
@@ -213,21 +263,28 @@ def run_cpu_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype):
         if next_token.item() == tokenizer.eos_token_id:
             break
 
-    total_decode_time = sum(decode_times)
-    avg_decode_time = total_decode_time / len(decode_times) if decode_times else 0
-    total_time = prefill_time + total_decode_time
+    total_decode_setup = sum(decode_setup_times)
+    total_decode_forward = sum(decode_forward_times)
+    avg_decode_setup = total_decode_setup / len(decode_forward_times) if decode_forward_times else 0
+    avg_decode_forward = total_decode_forward / len(decode_forward_times) if decode_forward_times else 0
+    total_decode_time = total_decode_setup + total_decode_forward
+
+    total_time = prefill_total_time + total_decode_time
 
     print("\n\n📊 Timing Report (device_map='cpu'):")
-    print(f"   Prefill time:     {prefill_time:.3f}s")
-    print(f"   Total decode time: {total_decode_time:.3f}s")
-    print(f"   Avg decode time:   {avg_decode_time:.3f}s per token")
-    print(f"   Total time:        {total_time:.3f}s")
-    print(f"   Tokens generated:  {len(decode_times)}")
+    print(f"Prefill:")
+    print(f"  - Setup:      {setup_time:.4f}s")
+    print(f"  - Forward:    {prefill_forward_time:.4f}s")
+    print(f"Decode ({len(decode_forward_times)} steps):")
+    print(f"  - Avg Setup/step:   {avg_decode_setup:.4f}s")
+    print(f"  - Avg Forward/step: {avg_decode_forward:.4f}s")
+    print(f"Total Forward Time:   {prefill_forward_time + total_decode_forward:.4f}s")
+    print(f"Total Inference Time: {total_time:.4f}s")
+    print(f"Tokens generated:     {len(decode_forward_times)}")
     print("\n✅ Done.")
 
 
 def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtype):
-    """Run with expert offloading (with or without prefetch)."""
     from offloading.storage_wrapper import ModuleWithStorage
     from offloading.offload_engine import ExpertOffloadingCache, MoELayerWithOffload
 
@@ -240,32 +297,24 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
     )
 
     config = AutoConfig.from_pretrained(model_name, trust_remote_code=True)
-    num_layers = config.num_hidden_layers
     moe_layer_ids_set = set(range(1, 27))  # ONLY layers 1-26 are MoE
 
-    # 精細 device map 設定 (hard-coded for 27-layer model with MoE layers 1-26)
     device_map = {
         "model.embed_tokens": 0,
         "model.norm": 0,
         "lm_head": 0,
-        "model.layers.0": 0,  # 整個 layer 0 放 GPU
+        "model.layers.0": 0,
     }
 
-    # 處理 MoE layers (1-26): 拆分 GPU/CPU 子模組
-    for i in range(1, 27):  # layers 1 to 26 inclusive
+    for i in range(1, 27):
         layer_prefix = f"model.layers.{i}"
-        
-        # GPU 子模組 (self-attention + shared components)
         device_map[f"{layer_prefix}.self_attn"] = 0
         device_map[f"{layer_prefix}.mlp.gate"] = 0
         device_map[f"{layer_prefix}.mlp.shared_experts"] = 0
-        device_map[f"{layer_prefix}.input_layernorm"] = 0  # 修正拼寫: input_layernorm (非 nput_layernorm)
+        device_map[f"{layer_prefix}.input_layernorm"] = 0
         device_map[f"{layer_prefix}.post_attention_layernorm"] = 0
-        
-        # CPU 子模組 (MoE experts)
         device_map[f"{layer_prefix}.mlp.experts"] = "cpu"
 
-    # 驗證: 總共應有 1 (embed) + 1 (norm) + 1 (lm_head) + 1 (layer0) + 26*6 = 161 個 mapping 項目
     print(f"Generated device_map with {len(device_map)} entries")
 
     model = AutoModelForCausalLM.from_pretrained(
@@ -277,7 +326,7 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
     )
     print(model.hf_device_map)
 
-    sample_moe_layer = full_model.model.layers[1].mlp  # layer 1 is MoE
+    sample_moe_layer = full_model.model.layers[1].mlp
     num_experts = len(sample_moe_layer.experts)
     num_experts_per_tok = getattr(sample_moe_layer, 'num_experts_per_tok', 2)
 
@@ -294,17 +343,14 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
         device=main_device,
     )
 
-    # Initialize hit counters
     if args.report_hit_rate:
         cache.total_requests = 0
         cache.cache_hits = 0
 
-        # Monkey-patch get_experts to count hits
         original_get_experts = cache.get_experts
         def get_experts_with_stats(uids):
             cache.total_requests += len(uids)
             result = original_get_experts(uids)
-            # Count how many were already in buffer (hit)
             uid_to_buffer_idx = {
                 uid: i for i, uid in enumerate(cache.buffer_uids) if uid is not None
             }
@@ -313,7 +359,6 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
             return result
         cache.get_experts = get_experts_with_stats
 
-    # Register all MoE experts
     for layer_id in moe_layer_ids_set:
         real_moe_layer = full_model.model.layers[layer_id].mlp
         for eid in range(num_experts):
@@ -321,7 +366,6 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
             uid = (layer_id, eid)
             cache.add_module(uid=uid, module=ModuleWithStorage(expert_module))
 
-    # Replace MoE layers with offload wrapper
     for layer_id in moe_layer_ids_set:
         real_moe_layer = full_model.model.layers[layer_id].mlp
         model.model.layers[layer_id].mlp = MoELayerWithOffload(
@@ -348,26 +392,34 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
     print(f"✅ Prompt length: {prompt_len}")
     print(f"📝 Starting generation {mode_str}...\n")
 
-    # Prefill
+    # --- Prefill ---
+    prefetch_time = 0.0
     if args.prefetch and 0 in prefetch_plan:
+        pf_start = time.perf_counter()
         cache.prefetch_experts(list(prefetch_plan[0]))
+        prefetch_time = time.perf_counter() - pf_start
 
+    setup_start = time.perf_counter()
     position_ids = torch.arange(prompt_len, device=main_device).unsqueeze(0)
     attention_mask = torch.tril(torch.ones(prompt_len, prompt_len, dtype=main_dtype, device=main_device))
     attention_mask = attention_mask.unsqueeze(0).unsqueeze(0)
+    setup_time = time.perf_counter() - setup_start
 
-    torch.cuda.synchronize()
-    start_time = time.time()
-    with torch.no_grad():
-        outputs = model(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-            position_ids=position_ids,
-            use_cache=True,
-        )
-    torch.cuda.synchronize()
-    prefill_time = time.time() - start_time
-    print(f"⏱️  Prefill time: {prefill_time:.3f}s")
+    # Critical: Ensure all tensors are on GPU
+    assert input_ids.device == main_device
+    assert attention_mask.device == main_device
+    assert position_ids.device == main_device
+
+    outputs, prefill_forward_time = profile_run(
+        model, input_ids, attention_mask, position_ids, use_cache=True, device=main_device
+    )
+    prefill_total_time = setup_time + prefetch_time + prefill_forward_time
+
+    print(f"⏱️  Prefill breakdown:")
+    print(f"     Setup:      {setup_time:.4f}s")
+    print(f"     Prefetch:   {prefetch_time:.4f}s")
+    print(f"     Forward:    {prefill_forward_time:.4f}s")
+    print(f"     Total:      {prefill_total_time:.4f}s")
 
     generated_ids = input_ids.clone()
     past_key_values = outputs.past_key_values
@@ -378,30 +430,40 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
     total_len += 1
     print(tokenizer.decode([next_token.item()], skip_special_tokens=True), end="", flush=True)
 
-    # Decode
-    decode_times = []
-    for step in range(1, args.max_new_tokens + 1):
-        if args.prefetch and step in prefetch_plan:
-            cache.prefetch_experts(list(prefetch_plan[step]))
+    # --- Decode ---
+    decode_prefetch_times = []
+    decode_setup_times = []
+    decode_forward_times = []
 
+    for step in range(1, args.max_new_tokens + 1):
+        pf_time = 0.0
+        if args.prefetch and step in prefetch_plan:
+            pf_start = time.perf_counter()
+            cache.prefetch_experts(list(prefetch_plan[step]))
+            pf_time = time.perf_counter() - pf_start
+
+        setup_start = time.perf_counter()
         new_token_id = generated_ids[:, -1:]
         new_position_id = torch.tensor([[total_len - 1]], device=main_device)
         incremental_mask = torch.ones(1, total_len, dtype=main_dtype, device=main_device)
         attention_mask = incremental_mask.unsqueeze(0).unsqueeze(0)
+        setup_time = time.perf_counter() - setup_start
 
-        torch.cuda.synchronize()
-        step_start = time.time()
-        with torch.no_grad():
-            outputs = model(
-                input_ids=new_token_id,
-                attention_mask=attention_mask,
-                position_ids=new_position_id,
-                past_key_values=past_key_values,
-                use_cache=True,
-            )
-        torch.cuda.synchronize()
-        step_time = time.time() - step_start
-        decode_times.append(step_time)
+        # Critical: Check device placement
+        assert new_token_id.device == main_device
+        assert attention_mask.device == main_device
+        assert new_position_id.device == main_device
+        for kv in past_key_values:
+            assert kv[0].device == main_device, f"KV cache on {kv[0].device}"
+
+        outputs, forward_time = profile_run(
+            model, new_token_id, attention_mask, new_position_id,
+            past_key_values=past_key_values, use_cache=True, device=main_device
+        )
+
+        decode_prefetch_times.append(pf_time)
+        decode_setup_times.append(setup_time)
+        decode_forward_times.append(forward_time)
 
         next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
         generated_ids = torch.cat([generated_ids, next_token], dim=1)
@@ -414,22 +476,34 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
         if next_token.item() == tokenizer.eos_token_id:
             break
 
-    total_decode_time = sum(decode_times)
-    avg_decode_time = total_decode_time / len(decode_times) if decode_times else 0
-    total_time = prefill_time + total_decode_time
+    total_decode_prefetch = sum(decode_prefetch_times)
+    total_decode_setup = sum(decode_setup_times)
+    total_decode_forward = sum(decode_forward_times)
+    steps = len(decode_forward_times)
+    avg_decode_prefetch = total_decode_prefetch / steps if steps else 0
+    avg_decode_setup = total_decode_setup / steps if steps else 0
+    avg_decode_forward = total_decode_forward / steps if steps else 0
+    total_decode_time = total_decode_prefetch + total_decode_setup + total_decode_forward
 
-    # Report hit rate if enabled
+    total_time = prefill_total_time + total_decode_time
+
     if args.report_hit_rate:
         hit_rate = cache.cache_hits / cache.total_requests if cache.total_requests > 0 else 0
         print(f"\n🔍 Expert Cache Hit Rate: {cache.cache_hits}/{cache.total_requests} = {hit_rate:.2%}")
 
     mode_label = " (with prefetch)" if args.prefetch else " (without prefetch)"
     print("\n\n📊 Timing Report" + mode_label + ":")
-    print(f"   Prefill time:     {prefill_time:.3f}s")
-    print(f"   Total decode time: {total_decode_time:.3f}s")
-    print(f"   Avg decode time:   {avg_decode_time:.3f}s per token")
-    print(f"   Total time:        {total_time:.3f}s")
-    print(f"   Tokens generated:  {len(decode_times)}")
+    print(f"Prefill:")
+    print(f"  - Setup:      {setup_time:.4f}s")
+    print(f"  - Prefetch:   {prefetch_time:.4f}s")
+    print(f"  - Forward:    {prefill_forward_time:.4f}s")
+    print(f"Decode ({steps} steps):")
+    print(f"  - Avg Prefetch/step: {avg_decode_prefetch:.4f}s")
+    print(f"  - Avg Setup/step:    {avg_decode_setup:.4f}s")
+    print(f"  - Avg Forward/step:  {avg_decode_forward:.4f}s")
+    print(f"Total Forward Time:    {prefill_forward_time + total_decode_forward:.4f}s")
+    print(f"Total Inference Time:  {total_time:.4f}s")
+    print(f"Tokens generated:      {steps}")
     print("\n✅ Done.")
 
 
