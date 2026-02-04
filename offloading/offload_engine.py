@@ -434,21 +434,21 @@ class MoELayerWithOffload(nn.Module):
             if uid not in loaded_experts:
                 raise RuntimeError(f"Requested expert {uid} not loaded by cache!")
 
-        # Count tokens per expert
+        # === OPTIMIZED: Count tokens per expert and move to CPU once ===
         cnts = topk_idx.new_zeros((total_tokens, self.num_experts))
         cnts.scatter_(1, topk_idx, 1)
-        tokens_per_expert = cnts.sum(dim=0)  # (num_experts,)
+        tokens_per_expert_cpu = cnts.sum(dim=0).cpu().tolist()  # ✅ Critical: avoid .item() in loop
 
         # Sort tokens by expert assignment
         flat_topk_idx = topk_idx.view(-1)  # (total_tokens * k,)
         idxs = flat_topk_idx.argsort()      # (total_tokens * k,)
         sorted_tokens = hidden_states[idxs // k]  # (total_tokens * k, hidden_size)
 
-        # Dispatch to experts
+        # Dispatch to experts — ONLY non-zero ones
         outputs = []
         start_idx = 0
         for eid in range(self.num_experts):
-            num_tokens = tokens_per_expert[eid].item()
+            num_tokens = tokens_per_expert_cpu[eid]  # ✅ Pure Python int, no sync
             if num_tokens == 0:
                 continue
             end_idx = start_idx + num_tokens
@@ -460,7 +460,7 @@ class MoELayerWithOffload(nn.Module):
             start_idx = end_idx
 
         # Reconstruct output
-        outs = torch.cat(outputs, dim=0)
+        outs = torch.cat(outputs, dim=0) if outputs else sorted_tokens.new_empty(0, hidden_size)
         assert outs.shape[0] == total_tokens * k, f"outs length {outs.shape[0]} != {total_tokens * k}"
 
         new_x = torch.empty(total_tokens * k, hidden_size, dtype=outs.dtype, device=outs.device)
