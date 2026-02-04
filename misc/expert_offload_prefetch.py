@@ -46,21 +46,7 @@ def build_prefetch_plan(trace_path: str):
     return {step: experts for step, experts in plan.items()}
 
 
-def print_model_device_map(model, title="Model Device Map"):
-    """Print where each submodule is located."""
-    print(f"\n{title}:")
-    print("-" * 50)
-    printed = set()
-    for name, module in model.named_modules():
-        if len(list(module.children())) == 0:  # leaf module
-            device = next(module.parameters(), torch.tensor(0)).device
-            if device.type != 'meta' and name not in printed:
-                print(f"{name:<40} {device}")
-                printed.add(name)
-    print("-" * 50)
-
-
-def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype, show_device_map):
+def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype):
     """Run with device_map='auto' — no offload, ideal baseline."""
     print("Loading model with device_map='auto' (ideal baseline)...")
     model = AutoModelForCausalLM.from_pretrained(
@@ -70,9 +56,6 @@ def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype,
         trust_remote_code=True,
     )
     model.eval()
-
-    if show_device_map:
-        print_model_device_map(model, "Baseline (device_map='auto')")
 
     input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(model.device)
     prompt_len = input_ids.shape[1]
@@ -170,17 +153,30 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
     num_layers = config.num_hidden_layers
     moe_layer_ids_set = set(range(1, 27))  # ONLY layers 1-26 are MoE
 
-    # ✅ FIXED: Only MoE layers on CPU; everything else on GPU (including layer 0!)
+    # 精細 device map 設定 (hard-coded for 27-layer model with MoE layers 1-26)
     device_map = {
         "model.embed_tokens": 0,
         "model.norm": 0,
         "lm_head": 0,
+        "model.layers.0": 0,  # 整個 layer 0 放 GPU
     }
-    for i in range(num_layers):
-        if i in moe_layer_ids_set:
-            device_map[f"model.layers.{i}"] = "cpu"
-        else:
-            device_map[f"model.layers.{i}"] = 0
+
+    # 處理 MoE layers (1-26): 拆分 GPU/CPU 子模組
+    for i in range(1, 27):  # layers 1 to 26 inclusive
+        layer_prefix = f"model.layers.{i}"
+        
+        # GPU 子模組 (self-attention + shared components)
+        device_map[f"{layer_prefix}.self_attn"] = 0
+        device_map[f"{layer_prefix}.mlp.gate"] = 0
+        device_map[f"{layer_prefix}.mlp.shared_experts"] = 0
+        device_map[f"{layer_prefix}.input_layernorm"] = 0  # 修正拼寫: input_layernorm (非 nput_layernorm)
+        device_map[f"{layer_prefix}.post_attention_layernorm"] = 0
+        
+        # CPU 子模組 (MoE experts)
+        device_map[f"{layer_prefix}.mlp.experts"] = "cpu"
+
+    # 驗證: 總共應有 1 (embed) + 1 (norm) + 1 (lm_head) + 1 (layer0) + 26*6 = 161 個 mapping 項目
+    print(f"Generated device_map with {len(device_map)} entries")
 
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
@@ -189,9 +185,7 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
         torch_dtype=main_dtype,
         trust_remote_code=True,
     )
-
-    if args.show_device_map:
-        print_model_device_map(model, "Offload Mode Device Map")
+    print(model.hf_device_map)
 
     sample_moe_layer = full_model.model.layers[1].mlp  # layer 1 is MoE
     num_experts = len(sample_moe_layer.experts)
@@ -353,7 +347,6 @@ def main():
     parser = argparse.ArgumentParser(description="Compare DeepSeek-V2-Lite inference modes.")
     parser.add_argument("--prefetch", action="store_true", help="Enable offline expert prefetch")
     parser.add_argument("--baseline", choices=["auto"], help="Run ideal baseline (device_map='auto')")
-    parser.add_argument("--show-device-map", action="store_true", help="Show model device placement")
     parser.add_argument("--report-hit-rate", action="store_true", help="Report expert cache hit rate (offload mode only)")
     parser.add_argument("--max-new-tokens", type=int, default=20, help="Max tokens to generate")
     args = parser.parse_args()
@@ -374,7 +367,7 @@ What is a Dyson Sphere? [\INST]
 """
 
     if args.baseline == "auto":
-        run_auto_baseline(model_name, tokenizer, prompt, args.max_new_tokens, main_dtype, args.show_device_map)
+        run_auto_baseline(model_name, tokenizer, prompt, args.max_new_tokens, main_dtype)
     else:
         if args.report_hit_rate and not args.prefetch:
             print("⚠️  Note: --report-hit-rate works in both prefetch and non-prefetch offload modes.")
