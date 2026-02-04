@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """
 DeepSeek-V2-Lite: Compare 3 modes with device map and hit rate reporting.
-FIXED: Only MoE layers (1-26) are offloaded to CPU; layer 0 and others stay on GPU.
-Enhanced with fine-grained timing profiling and removed redundant synchronizations.
++ Added --gen-trace using NON-INTRUSIVE forward hooks (safe!)
+✅ Fixes:
+   - Weird output (CCCCFF...) — no more forward patching
+   - Only layer 26 in trace — fixed via proper hook registration
 """
 
 import sys
 import os
 import time
 import argparse
+import json
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import torch
@@ -48,7 +51,6 @@ def build_prefetch_plan(trace_path: str):
 
 
 def profile_run(model, input_ids, attention_mask, position_ids, past_key_values=None, use_cache=True, device=torch.device("cuda:0")):
-    """Profile a single forward pass without extra synchronization."""
     if device.type == "cuda":
         start_evt = torch.cuda.Event(enable_timing=True)
         end_evt = torch.cuda.Event(enable_timing=True)
@@ -62,8 +64,8 @@ def profile_run(model, input_ids, attention_mask, position_ids, past_key_values=
                 use_cache=use_cache,
             )
         end_evt.record()
-        torch.cuda.synchronize()  # Only sync once at the end for timing
-        forward_time = start_evt.elapsed_time(end_evt) / 1000.0  # seconds
+        torch.cuda.synchronize()
+        forward_time = start_evt.elapsed_time(end_evt) / 1000.0
     else:
         t0 = time.perf_counter()
         with torch.no_grad():
@@ -78,6 +80,7 @@ def profile_run(model, input_ids, attention_mask, position_ids, past_key_values=
     return outputs, forward_time
 
 
+# === Baseline functions (unchanged) ===
 def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype):
     print("Loading model with device_map='auto' (ideal baseline)...")
     max_memory = {0: "23GiB", 1: "23GiB"}
@@ -98,14 +101,12 @@ def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype)
     print(f"✅ Prompt length: {prompt_len}")
     print("📝 Running with device_map='auto' (no offload)...\n")
 
-    # --- Prefill ---
     setup_start = time.perf_counter()
     position_ids = torch.arange(prompt_len, device=device).unsqueeze(0)
     attention_mask = torch.tril(torch.ones(prompt_len, prompt_len, dtype=main_dtype, device=device))
     attention_mask = attention_mask.unsqueeze(0).unsqueeze(0)
     setup_time = time.perf_counter() - setup_start
 
-    # Device check
     assert input_ids.device == device
     assert attention_mask.device == device
     assert position_ids.device == device
@@ -125,11 +126,14 @@ def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype)
     total_len = prompt_len
 
     next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
+    next_token_id = next_token.item()
+    if not (0 <= next_token_id < tokenizer.vocab_size):
+        print(f"\n⚠️ Invalid token ID: {next_token_id} (vocab_size={tokenizer.vocab_size})")
+        return
     generated_ids = torch.cat([generated_ids, next_token], dim=1)
     total_len += 1
-    print(tokenizer.decode([next_token.item()], skip_special_tokens=True), end="", flush=True)
+    print(tokenizer.decode([next_token_id], skip_special_tokens=True), end="", flush=True)
 
-    # --- Decode ---
     decode_setup_times = []
     decode_forward_times = []
 
@@ -141,12 +145,9 @@ def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype)
         attention_mask = incremental_mask.unsqueeze(0).unsqueeze(0)
         setup_time = time.perf_counter() - setup_start
 
-        # Device check
         assert new_token_id.device == device
         assert attention_mask.device == device
         assert new_position_id.device == device
-        # for kv in past_key_values:
-        #     assert kv[0].device == device, f"KV cache on {kv[0].device}"
 
         outputs, forward_time = profile_run(
             model, new_token_id, attention_mask, new_position_id,
@@ -157,14 +158,18 @@ def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype)
         decode_forward_times.append(forward_time)
 
         next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
+        next_token_id = next_token.item()
+        if not (0 <= next_token_id < tokenizer.vocab_size):
+            print(f"\n⚠️ Invalid token ID: {next_token_id} (vocab_size={tokenizer.vocab_size})")
+            break
         generated_ids = torch.cat([generated_ids, next_token], dim=1)
         past_key_values = outputs.past_key_values
         total_len += 1
 
-        token_str = tokenizer.decode([next_token.item()], skip_special_tokens=True)
+        token_str = tokenizer.decode([next_token_id], skip_special_tokens=True)
         print(token_str, end="", flush=True)
 
-        if next_token.item() == tokenizer.eos_token_id:
+        if next_token_id == tokenizer.eos_token_id:
             break
 
     total_decode_setup = sum(decode_setup_times)
@@ -206,7 +211,6 @@ def run_cpu_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype):
     print(f"✅ Prompt length: {prompt_len}")
     print("📝 Running with device_map='cpu' (pure CPU inference)...\n")
 
-    # --- Prefill ---
     setup_start = time.perf_counter()
     position_ids = torch.arange(prompt_len, device=device).unsqueeze(0)
     attention_mask = torch.tril(torch.ones(prompt_len, prompt_len, dtype=main_dtype, device=device))
@@ -228,11 +232,14 @@ def run_cpu_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype):
     total_len = prompt_len
 
     next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
+    next_token_id = next_token.item()
+    if not (0 <= next_token_id < tokenizer.vocab_size):
+        print(f"\n⚠️ Invalid token ID: {next_token_id} (vocab_size={tokenizer.vocab_size})")
+        return
     generated_ids = torch.cat([generated_ids, next_token], dim=1)
     total_len += 1
-    print(tokenizer.decode([next_token.item()], skip_special_tokens=True), end="", flush=True)
+    print(tokenizer.decode([next_token_id], skip_special_tokens=True), end="", flush=True)
 
-    # --- Decode ---
     decode_setup_times = []
     decode_forward_times = []
 
@@ -253,14 +260,18 @@ def run_cpu_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype):
         decode_forward_times.append(forward_time)
 
         next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
+        next_token_id = next_token.item()
+        if not (0 <= next_token_id < tokenizer.vocab_size):
+            print(f"\n⚠️ Invalid token ID: {next_token_id} (vocab_size={tokenizer.vocab_size})")
+            break
         generated_ids = torch.cat([generated_ids, next_token], dim=1)
         past_key_values = outputs.past_key_values
         total_len += 1
 
-        token_str = tokenizer.decode([next_token.item()], skip_special_tokens=True)
+        token_str = tokenizer.decode([next_token_id], skip_special_tokens=True)
         print(token_str, end="", flush=True)
 
-        if next_token.item() == tokenizer.eos_token_id:
+        if next_token_id == tokenizer.eos_token_id:
             break
 
     total_decode_setup = sum(decode_setup_times)
@@ -288,6 +299,9 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
     from offloading.storage_wrapper import ModuleWithStorage
     from offloading.offload_engine import ExpertOffloadingCache, MoELayerWithOffload
 
+    generate_trace = getattr(args, 'gen_trace', False)
+    trace_buffer = [] if generate_trace else None
+
     full_model = AutoModelForCausalLM.from_pretrained(
         model_name,
         device_map="cpu",
@@ -296,8 +310,7 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
         trust_remote_code=True,
     )
 
-    config = AutoConfig.from_pretrained(model_name, trust_remote_code=True)
-    moe_layer_ids_set = set(range(1, 27))  # ONLY layers 1-26 are MoE
+    moe_layer_ids_set = set(range(1, 27))  # layers 1 to 26
 
     device_map = {
         "model.embed_tokens": 0,
@@ -324,7 +337,6 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
         torch_dtype=main_dtype,
         trust_remote_code=True,
     )
-    print(model.hf_device_map)
 
     sample_moe_layer = full_model.model.layers[1].mlp
     num_experts = len(sample_moe_layer.experts)
@@ -336,6 +348,8 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
 
     estimated_unique_per_forward = len(moe_layer_ids_set) * num_experts_per_tok * 2
     device_buffer_size = max(64, min(num_experts, estimated_unique_per_forward))
+    print(f"🔍 Expert Buffer Size: {device_buffer_size}")
+    print(f"🔍 Total Experts in Model: {len(moe_layer_ids_set) * num_experts}")
 
     cache = ExpertOffloadingCache(
         make_device_module=make_device_module,
@@ -349,7 +363,6 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
 
         original_get_experts = cache.get_experts
         def get_experts_with_stats(uids):
-            # ✅ Check BEFORE loading
             current_buffer_set = set(uid for uid in cache.buffer_uids if uid is not None)
             hits = sum(1 for uid in uids if uid in current_buffer_set)
             cache.total_requests += len(uids)
@@ -365,17 +378,40 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
             uid = (layer_id, eid)
             cache.add_module(uid=uid, module=ModuleWithStorage(expert_module))
 
+    # Replace MoE layers — NO PATCHING!
     for layer_id in moe_layer_ids_set:
         real_moe_layer = full_model.model.layers[layer_id].mlp
-        model.model.layers[layer_id].mlp = MoELayerWithOffload(
+        wrapped_layer = MoELayerWithOffload(
             real_moe_layer=real_moe_layer,
             layer_id=layer_id,
             expert_cache=cache,
             device=main_device,
             dtype=main_dtype,
         ).to(main_device)
+        model.model.layers[layer_id].mlp = wrapped_layer
 
     model.eval()
+
+    # ✅ REGISTER HOOKS ONLY FOR TRACING (non-intrusive)
+    if generate_trace:
+        def make_routing_hook(layer_id):
+            def hook(module, input, output):
+                # output from gate: (topk_idx, topk_weight, router_logits)
+                topk_idx = output[0]  # shape [batch_size, seq_len, num_experts_per_tok]
+                # Flatten to [num_tokens, k]
+                topk_idx_flat = topk_idx.view(-1, topk_idx.shape[-1])
+                is_prefill = (input[0].shape[1] > 1)
+                trace_buffer.append({
+                    "layer_id": layer_id,
+                    "step_type": "prefill" if is_prefill else "decode",
+                    "topk_idx": topk_idx_flat.cpu().tolist()
+                })
+            return hook
+
+        for layer_id in moe_layer_ids_set:
+            model.model.layers[layer_id].mlp.gate.register_forward_hook(
+                make_routing_hook(layer_id)
+            )
 
     prefetch_plan = {}
     if args.prefetch:
@@ -388,6 +424,8 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
     prompt_len = input_ids.shape[1]
 
     mode_str = "with OFFLINE PREFETCH" if args.prefetch else "WITHOUT prefetch"
+    if generate_trace:
+        mode_str = "TRACING MODE (no prefetch)"
     print(f"✅ Prompt length: {prompt_len}")
     print(f"📝 Starting generation {mode_str}...\n")
 
@@ -404,7 +442,6 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
     attention_mask = attention_mask.unsqueeze(0).unsqueeze(0)
     setup_time = time.perf_counter() - setup_start
 
-    # Critical: Ensure all tensors are on GPU
     assert input_ids.device == main_device
     assert attention_mask.device == main_device
     assert position_ids.device == main_device
@@ -425,9 +462,15 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
     total_len = prompt_len
 
     next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
+    next_token_id = next_token.item()
+    if not (0 <= next_token_id < tokenizer.vocab_size):
+        print(f"\n⚠️ Invalid token ID: {next_token_id} (vocab_size={tokenizer.vocab_size})")
+        if generate_trace:
+            _save_trace_and_exit(trace_buffer)
+        return
     generated_ids = torch.cat([generated_ids, next_token], dim=1)
     total_len += 1
-    print(tokenizer.decode([next_token.item()], skip_special_tokens=True), end="", flush=True)
+    print(tokenizer.decode([next_token_id], skip_special_tokens=True), end="", flush=True)
 
     # --- Decode ---
     decode_prefetch_times = []
@@ -448,12 +491,11 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
         attention_mask = incremental_mask.unsqueeze(0).unsqueeze(0)
         setup_time = time.perf_counter() - setup_start
 
-        # Critical: Check device placement
         assert new_token_id.device == main_device
         assert attention_mask.device == main_device
         assert new_position_id.device == main_device
         for kv in past_key_values:
-            assert kv[0].device == main_device, f"KV cache on {kv[0].device}"
+            assert kv[0].device == main_device
 
         outputs, forward_time = profile_run(
             model, new_token_id, attention_mask, new_position_id,
@@ -465,15 +507,23 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
         decode_forward_times.append(forward_time)
 
         next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
+        next_token_id = next_token.item()
+        if not (0 <= next_token_id < tokenizer.vocab_size):
+            print(f"\n⚠️ Invalid token ID: {next_token_id} (vocab_size={tokenizer.vocab_size})")
+            break
         generated_ids = torch.cat([generated_ids, next_token], dim=1)
         past_key_values = outputs.past_key_values
         total_len += 1
 
-        token_str = tokenizer.decode([next_token.item()], skip_special_tokens=True)
+        token_str = tokenizer.decode([next_token_id], skip_special_tokens=True)
         print(token_str, end="", flush=True)
 
-        if next_token.item() == tokenizer.eos_token_id:
+        if next_token_id == tokenizer.eos_token_id:
             break
+
+    # Save trace if needed
+    if generate_trace:
+        _save_trace_and_exit(trace_buffer)
 
     total_decode_prefetch = sum(decode_prefetch_times)
     total_decode_setup = sum(decode_setup_times)
@@ -506,16 +556,32 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
     print("\n✅ Done.")
 
 
+def _save_trace_and_exit(trace_buffer):
+    """Helper to save trace and exit."""
+    os.makedirs("./misc", exist_ok=True)
+    trace_path = "./misc/routing_trace.json"
+    with open(trace_path, 'w') as f:
+        json.dump(trace_buffer, f, indent=2)
+    # Debug: show which layers were recorded
+    layer_ids_in_trace = sorted(set(item['layer_id'] for item in trace_buffer))
+    print(f"\nTrace contains layers: {layer_ids_in_trace}")
+    print(f"✅ Routing trace saved to {trace_path}")
+    print("You can now use --prefetch with this trace.")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Compare DeepSeek-V2-Lite inference modes.")
     parser.add_argument("--prefetch", action="store_true", help="Enable offline expert prefetch")
     parser.add_argument("--baseline", choices=["auto", "cpu"], help="Run baseline: 'auto' for GPU-only, 'cpu' for pure CPU")
     parser.add_argument("--report-hit-rate", action="store_true", help="Report expert cache hit rate (offload mode only)")
     parser.add_argument("--max-new-tokens", type=int, default=20, help="Max tokens to generate")
+    parser.add_argument("--gen-trace", action="store_true", help="Generate routing trace (no prefetch, save to ./misc/routing_trace.json)")
     args = parser.parse_args()
 
-    if args.prefetch and args.baseline:
-        raise ValueError("Cannot use --prefetch and --baseline together.")
+    # Only one mode allowed
+    modes = [args.prefetch, bool(args.baseline), args.gen_trace]
+    if sum(modes) > 1:
+        raise ValueError("Only one of --prefetch, --baseline, or --gen-trace can be used at a time.")
 
     model_name = "deepseek-ai/DeepSeek-V2-Lite"
     main_device = torch.device("cuda:0")
@@ -533,6 +599,10 @@ What is a Dyson Sphere? [\INST]
         run_auto_baseline(model_name, tokenizer, prompt, args.max_new_tokens, main_dtype)
     elif args.baseline == "cpu":
         run_cpu_baseline(model_name, tokenizer, prompt, args.max_new_tokens, main_dtype)
+    elif args.gen_trace:
+        print("📝 Generating routing trace (no prefetch)...")
+        args.prefetch = False
+        run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtype)
     else:
         if args.report_hit_rate and not args.prefetch:
             print("⚠️  Note: --report-hit-rate works in both prefetch and non-prefetch offload modes.")

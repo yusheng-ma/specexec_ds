@@ -384,6 +384,7 @@ class MoELayerWithOffload(nn.Module):
         self.expert_cache = expert_cache
         self.num_experts = len(real_moe_layer.experts)
         self.num_experts_per_tok = getattr(real_moe_layer, "num_experts_per_tok", 2)
+        self._capture_routing = False  # for tracing
 
         if real_gate is not None:
             self.gate = deepcopy_module(real_gate).to(device=device, dtype=dtype)
@@ -396,11 +397,10 @@ class MoELayerWithOffload(nn.Module):
         else:
             self.shared_experts = None
 
-        # === DEBUG: Only initialize CERTAIN debug copy to avoid OOM ===
+        # Debug copy (optional)
         if logger.isEnabledFor(10) and layer_id in [1, 2]:
             logger.debug(f"Initializing debug copy for layer {layer_id}")
             self._debug_full_moe = deepcopy(real_moe_layer).to(device=device, dtype=dtype)
-            # else: skip debug copy for other layers
 
     @torch.no_grad()
     def forward(self, hidden_states, *args, **kwargs):
@@ -416,11 +416,17 @@ class MoELayerWithOffload(nn.Module):
         total_tokens, k = topk_idx.shape
         hidden_size = hidden_states.shape[-1]
 
-        # Safety check
+        # Safety checks
         assert topk_idx.min() >= 0, f"topk_idx contains negative indices: {topk_idx.min().item()}"
         assert topk_idx.max() < self.num_experts, (
             f"topk_idx out of bounds: max={topk_idx.max().item()}, num_experts={self.num_experts}"
         )
+
+        # ➕ Capture routing for tracing
+        if self._capture_routing:
+            self._last_routing = topk_idx.cpu().tolist()
+        else:
+            self._last_routing = None
 
         unique_eids = sorted(set(topk_idx.cpu().flatten().tolist()))
         if not unique_eids:
@@ -429,26 +435,23 @@ class MoELayerWithOffload(nn.Module):
         uids = [(self.layer_id, eid) for eid in unique_eids]
         loaded_experts = self.expert_cache.get_experts(uids)
 
-        # Verify all requested experts are loaded
         for uid in uids:
             if uid not in loaded_experts:
                 raise RuntimeError(f"Requested expert {uid} not loaded by cache!")
 
-        # === OPTIMIZED: Count tokens per expert and move to CPU once ===
+        # === Dispatch to experts ===
         cnts = topk_idx.new_zeros((total_tokens, self.num_experts))
         cnts.scatter_(1, topk_idx, 1)
-        tokens_per_expert_cpu = cnts.sum(dim=0).cpu().tolist()  # ✅ Critical: avoid .item() in loop
+        tokens_per_expert_cpu = cnts.sum(dim=0).cpu().tolist()
 
-        # Sort tokens by expert assignment
-        flat_topk_idx = topk_idx.view(-1)  # (total_tokens * k,)
-        idxs = flat_topk_idx.argsort()      # (total_tokens * k,)
-        sorted_tokens = hidden_states[idxs // k]  # (total_tokens * k, hidden_size)
+        flat_topk_idx = topk_idx.view(-1)
+        idxs = flat_topk_idx.argsort()
+        sorted_tokens = hidden_states[idxs // k]
 
-        # Dispatch to experts — ONLY non-zero ones
         outputs = []
         start_idx = 0
         for eid in range(self.num_experts):
-            num_tokens = tokens_per_expert_cpu[eid]  # ✅ Pure Python int, no sync
+            num_tokens = tokens_per_expert_cpu[eid]
             if num_tokens == 0:
                 continue
             end_idx = start_idx + num_tokens
@@ -459,9 +462,8 @@ class MoELayerWithOffload(nn.Module):
             outputs.append(expert_output)
             start_idx = end_idx
 
-        # Reconstruct output
         outs = torch.cat(outputs, dim=0) if outputs else sorted_tokens.new_empty(0, hidden_size)
-        assert outs.shape[0] == total_tokens * k, f"outs length {outs.shape[0]} != {total_tokens * k}"
+        assert outs.shape[0] == total_tokens * k
 
         new_x = torch.empty(total_tokens * k, hidden_size, dtype=outs.dtype, device=outs.device)
         new_x[idxs] = outs
@@ -477,9 +479,12 @@ class MoELayerWithOffload(nn.Module):
         if self.shared_experts is not None:
             final_out = final_out + self.shared_experts(identity)
 
-        # Debug: Compare with ground truth
+        # ➕ NaN/Inf check
+        if torch.isnan(final_out).any() or torch.isinf(final_out).any():
+            print(f"⚠️ NaN/Inf detected in MoE output at layer {self.layer_id}")
+
+        # Debug comparison (optional)
         if logger.isEnabledFor(10) and hasattr(self, '_debug_full_moe'):
-            # Check one expert weight norm
             orig_expert = self._debug_full_moe.experts[0]
             loaded_expert = loaded_experts.get((self.layer_id, 0))
             if loaded_expert is not None:
