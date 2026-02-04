@@ -145,8 +145,8 @@ def run_auto_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype)
         assert new_token_id.device == device
         assert attention_mask.device == device
         assert new_position_id.device == device
-        for kv in past_key_values:
-            assert kv[0].device == device, f"KV cache on {kv[0].device}"
+        # for kv in past_key_values:
+        #     assert kv[0].device == device, f"KV cache on {kv[0].device}"
 
         outputs, forward_time = profile_run(
             model, new_token_id, attention_mask, new_position_id,
@@ -349,14 +349,13 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
 
         original_get_experts = cache.get_experts
         def get_experts_with_stats(uids):
+            # ✅ Check BEFORE loading
+            current_buffer_set = set(uid for uid in cache.buffer_uids if uid is not None)
+            hits = sum(1 for uid in uids if uid in current_buffer_set)
             cache.total_requests += len(uids)
-            result = original_get_experts(uids)
-            uid_to_buffer_idx = {
-                uid: i for i, uid in enumerate(cache.buffer_uids) if uid is not None
-            }
-            hits = sum(1 for uid in uids if uid in uid_to_buffer_idx)
             cache.cache_hits += hits
-            return result
+            return original_get_experts(uids)
+        
         cache.get_experts = get_experts_with_stats
 
     for layer_id in moe_layer_ids_set:

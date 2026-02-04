@@ -4,92 +4,106 @@ model.hf_device_map={'model.embed_tokens': 0, 'model.layers.0': 0, 'model.layers
 📝 Running with device_map='auto' (no offload)...
 
 ⏱️  Prefill breakdown:
-     Setup:      0.0108s
-     Forward:    0.3089s
-     Total:      0.3198s
+     Setup:      0.0107s
+     Forward:    0.3029s
+     Total:      0.3137s
 
+A Dyson Sphere is a hypothetical megastructure that completely encompasses a star and uses all of its
+
+📊 Timing Report (device_map='auto'):
+Prefill:
+  - Setup:      0.0000s
+  - Forward:    0.3029s
+Decode (20 steps):
+  - Avg Setup/step:   0.0001s
+  - Avg Forward/step: 0.0472s
+Total Forward Time:   1.2466s
+Total Inference Time: 1.2583s
+Tokens generated:     20
+
+✅ Done.
 Loading model with device_map='cpu' (pure CPU baseline)...
 model.hf_device_map={'': device(type='cpu')}
 ✅ Prompt length: 37
 📝 Running with device_map='cpu' (pure CPU inference)...
 
 ⏱️  Prefill breakdown:
-     Setup:      0.0068s
-     Forward:    1.0466s
-     Total:      1.0534s
+     Setup:      0.0066s
+     Forward:    0.9837s
+     Total:      0.9903s
 
 A Dyson Sphere is a hypothetical megastructure that completely encompasses a star and uses all of its
 
 📊 Timing Report (device_map='cpu'):
 Prefill:
   - Setup:      0.0000s
-  - Forward:    1.0466s
+  - Forward:    0.9837s
 Decode (20 steps):
-  - Avg Setup/step:   0.0001s
-  - Avg Forward/step: 0.0985s
-Total Forward Time:   3.0163s
-Total Inference Time: 3.0243s
+  - Avg Setup/step:   0.0000s
+  - Avg Forward/step: 0.1003s
+Total Forward Time:   2.9898s
+Total Inference Time: 2.9974s
 Tokens generated:     20
 
 ✅ Done.
 Generated device_map with 160 entries
-[16:40:05.714] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
+[01:47:12.132] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
 {'model.embed_tokens': 0, 'model.norm': 0, 'lm_head': 0, 'model.layers.0': 0, 'model.layers.1.self_attn': 0, 'model.layers.1.mlp.gate': 0, 'model.layers.1.mlp.shared_experts': 0, 'model.layers.1.input_layernorm': 0, 'model.layers.1.post_attention_layernorm': 0, 'model.layers.1.mlp.experts': 'cpu', 'model.layers.2.self_attn': 0, 'model.layers.2.mlp.gate': 0, 'model.layers.2.mlp.shared_experts': 0, 'model.layers.2.input_layernorm': 0, 'model.layers.2.post_attention_layernorm': 0, 'model.layers.2.mlp.experts': 'cpu', 'model.layers.3.self_attn': 0, 'model.layers.3.mlp.gate': 0, 'model.layers.3.mlp.shared_experts': 0, 'model.layers.3.input_layernorm': 0, 'model.layers.3.post_attention_layernorm': 0, 'model.layers.3.mlp.experts': 'cpu', 'model.layers.4.self_attn': 0, 'model.layers.4.mlp.gate': 0, 'model.layers.4.mlp.shared_experts': 0, 'model.layers.4.input_layernorm': 0, 'model.layers.4.post_attention_layernorm': 0, 'model.layers.4.mlp.experts': 'cpu', 'model.layers.5.self_attn': 0, 'model.layers.5.mlp.gate': 0, 'model.layers.5.mlp.shared_experts': 0, 'model.layers.5.input_layernorm': 0, 'model.layers.5.post_attention_layernorm': 0, 'model.layers.5.mlp.experts': 'cpu', 'model.layers.6.self_attn': 0, 'model.layers.6.mlp.gate': 0, 'model.layers.6.mlp.shared_experts': 0, 'model.layers.6.input_layernorm': 0, 'model.layers.6.post_attention_layernorm': 0, 'model.layers.6.mlp.experts': 'cpu', 'model.layers.7.self_attn': 0, 'model.layers.7.mlp.gate': 0, 'model.layers.7.mlp.shared_experts': 0, 'model.layers.7.input_layernorm': 0, 'model.layers.7.post_attention_layernorm': 0, 'model.layers.7.mlp.experts': 'cpu', 'model.layers.8.self_attn': 0, 'model.layers.8.mlp.gate': 0, 'model.layers.8.mlp.shared_experts': 0, 'model.layers.8.input_layernorm': 0, 'model.layers.8.post_attention_layernorm': 0, 'model.layers.8.mlp.experts': 'cpu', 'model.layers.9.self_attn': 0, 'model.layers.9.mlp.gate': 0, 'model.layers.9.mlp.shared_experts': 0, 'model.layers.9.input_layernorm': 0, 'model.layers.9.post_attention_layernorm': 0, 'model.layers.9.mlp.experts': 'cpu', 'model.layers.10.self_attn': 0, 'model.layers.10.mlp.gate': 0, 'model.layers.10.mlp.shared_experts': 0, 'model.layers.10.input_layernorm': 0, 'model.layers.10.post_attention_layernorm': 0, 'model.layers.10.mlp.experts': 'cpu', 'model.layers.11.self_attn': 0, 'model.layers.11.mlp.gate': 0, 'model.layers.11.mlp.shared_experts': 0, 'model.layers.11.input_layernorm': 0, 'model.layers.11.post_attention_layernorm': 0, 'model.layers.11.mlp.experts': 'cpu', 'model.layers.12.self_attn': 0, 'model.layers.12.mlp.gate': 0, 'model.layers.12.mlp.shared_experts': 0, 'model.layers.12.input_layernorm': 0, 'model.layers.12.post_attention_layernorm': 0, 'model.layers.12.mlp.experts': 'cpu', 'model.layers.13.self_attn': 0, 'model.layers.13.mlp.gate': 0, 'model.layers.13.mlp.shared_experts': 0, 'model.layers.13.input_layernorm': 0, 'model.layers.13.post_attention_layernorm': 0, 'model.layers.13.mlp.experts': 'cpu', 'model.layers.14.self_attn': 0, 'model.layers.14.mlp.gate': 0, 'model.layers.14.mlp.shared_experts': 0, 'model.layers.14.input_layernorm': 0, 'model.layers.14.post_attention_layernorm': 0, 'model.layers.14.mlp.experts': 'cpu', 'model.layers.15.self_attn': 0, 'model.layers.15.mlp.gate': 0, 'model.layers.15.mlp.shared_experts': 0, 'model.layers.15.input_layernorm': 0, 'model.layers.15.post_attention_layernorm': 0, 'model.layers.15.mlp.experts': 'cpu', 'model.layers.16.self_attn': 0, 'model.layers.16.mlp.gate': 0, 'model.layers.16.mlp.shared_experts': 0, 'model.layers.16.input_layernorm': 0, 'model.layers.16.post_attention_layernorm': 0, 'model.layers.16.mlp.experts': 'cpu', 'model.layers.17.self_attn': 0, 'model.layers.17.mlp.gate': 0, 'model.layers.17.mlp.shared_experts': 0, 'model.layers.17.input_layernorm': 0, 'model.layers.17.post_attention_layernorm': 0, 'model.layers.17.mlp.experts': 'cpu', 'model.layers.18.self_attn': 0, 'model.layers.18.mlp.gate': 0, 'model.layers.18.mlp.shared_experts': 0, 'model.layers.18.input_layernorm': 0, 'model.layers.18.post_attention_layernorm': 0, 'model.layers.18.mlp.experts': 'cpu', 'model.layers.19.self_attn': 0, 'model.layers.19.mlp.gate': 0, 'model.layers.19.mlp.shared_experts': 0, 'model.layers.19.input_layernorm': 0, 'model.layers.19.post_attention_layernorm': 0, 'model.layers.19.mlp.experts': 'cpu', 'model.layers.20.self_attn': 0, 'model.layers.20.mlp.gate': 0, 'model.layers.20.mlp.shared_experts': 0, 'model.layers.20.input_layernorm': 0, 'model.layers.20.post_attention_layernorm': 0, 'model.layers.20.mlp.experts': 'cpu', 'model.layers.21.self_attn': 0, 'model.layers.21.mlp.gate': 0, 'model.layers.21.mlp.shared_experts': 0, 'model.layers.21.input_layernorm': 0, 'model.layers.21.post_attention_layernorm': 0, 'model.layers.21.mlp.experts': 'cpu', 'model.layers.22.self_attn': 0, 'model.layers.22.mlp.gate': 0, 'model.layers.22.mlp.shared_experts': 0, 'model.layers.22.input_layernorm': 0, 'model.layers.22.post_attention_layernorm': 0, 'model.layers.22.mlp.experts': 'cpu', 'model.layers.23.self_attn': 0, 'model.layers.23.mlp.gate': 0, 'model.layers.23.mlp.shared_experts': 0, 'model.layers.23.input_layernorm': 0, 'model.layers.23.post_attention_layernorm': 0, 'model.layers.23.mlp.experts': 'cpu', 'model.layers.24.self_attn': 0, 'model.layers.24.mlp.gate': 0, 'model.layers.24.mlp.shared_experts': 0, 'model.layers.24.input_layernorm': 0, 'model.layers.24.post_attention_layernorm': 0, 'model.layers.24.mlp.experts': 'cpu', 'model.layers.25.self_attn': 0, 'model.layers.25.mlp.gate': 0, 'model.layers.25.mlp.shared_experts': 0, 'model.layers.25.input_layernorm': 0, 'model.layers.25.post_attention_layernorm': 0, 'model.layers.25.mlp.experts': 'cpu', 'model.layers.26.self_attn': 0, 'model.layers.26.mlp.gate': 0, 'model.layers.26.mlp.shared_experts': 0, 'model.layers.26.input_layernorm': 0, 'model.layers.26.post_attention_layernorm': 0, 'model.layers.26.mlp.experts': 'cpu'}
 ✅ Prompt length: 37
 📝 Starting generation with OFFLINE PREFETCH...
 
 ⏱️  Prefill breakdown:
-     Setup:      0.0567s
-     Prefetch:   0.0052s
-     Forward:    1.1873s
-     Total:      1.2491s
+     Setup:      0.0476s
+     Prefetch:   0.0030s
+     Forward:    1.2384s
+     Total:      1.2890s
 
 A Dyson Sphere is a hypothetical megastructure that completely encompasses a star and uses all of its
-🔍 Expert Cache Hit Rate: 4326/4326 = 100.00%
+🔍 Expert Cache Hit Rate: 65/4326 = 1.50%
 
 
 📊 Timing Report (with prefetch):
 Prefill:
   - Setup:      0.0001s
-  - Prefetch:   0.0052s
-  - Forward:    1.1873s
+  - Prefetch:   0.0030s
+  - Forward:    1.2384s
 Decode (20 steps):
   - Avg Prefetch/step: 0.0004s
   - Avg Setup/step:    0.0001s
-  - Avg Forward/step:  0.1953s
-Total Forward Time:    5.0936s
-Total Inference Time:  5.1649s
+  - Avg Forward/step:  0.1950s
+Total Forward Time:    5.1377s
+Total Inference Time:  5.1978s
 Tokens generated:      20
 
 ✅ Done.
 ⚠️  Note: --report-hit-rate works in both prefetch and non-prefetch offload modes.
 Generated device_map with 160 entries
-[16:41:35.769] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
+[01:48:37.838] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
 {'model.embed_tokens': 0, 'model.norm': 0, 'lm_head': 0, 'model.layers.0': 0, 'model.layers.1.self_attn': 0, 'model.layers.1.mlp.gate': 0, 'model.layers.1.mlp.shared_experts': 0, 'model.layers.1.input_layernorm': 0, 'model.layers.1.post_attention_layernorm': 0, 'model.layers.1.mlp.experts': 'cpu', 'model.layers.2.self_attn': 0, 'model.layers.2.mlp.gate': 0, 'model.layers.2.mlp.shared_experts': 0, 'model.layers.2.input_layernorm': 0, 'model.layers.2.post_attention_layernorm': 0, 'model.layers.2.mlp.experts': 'cpu', 'model.layers.3.self_attn': 0, 'model.layers.3.mlp.gate': 0, 'model.layers.3.mlp.shared_experts': 0, 'model.layers.3.input_layernorm': 0, 'model.layers.3.post_attention_layernorm': 0, 'model.layers.3.mlp.experts': 'cpu', 'model.layers.4.self_attn': 0, 'model.layers.4.mlp.gate': 0, 'model.layers.4.mlp.shared_experts': 0, 'model.layers.4.input_layernorm': 0, 'model.layers.4.post_attention_layernorm': 0, 'model.layers.4.mlp.experts': 'cpu', 'model.layers.5.self_attn': 0, 'model.layers.5.mlp.gate': 0, 'model.layers.5.mlp.shared_experts': 0, 'model.layers.5.input_layernorm': 0, 'model.layers.5.post_attention_layernorm': 0, 'model.layers.5.mlp.experts': 'cpu', 'model.layers.6.self_attn': 0, 'model.layers.6.mlp.gate': 0, 'model.layers.6.mlp.shared_experts': 0, 'model.layers.6.input_layernorm': 0, 'model.layers.6.post_attention_layernorm': 0, 'model.layers.6.mlp.experts': 'cpu', 'model.layers.7.self_attn': 0, 'model.layers.7.mlp.gate': 0, 'model.layers.7.mlp.shared_experts': 0, 'model.layers.7.input_layernorm': 0, 'model.layers.7.post_attention_layernorm': 0, 'model.layers.7.mlp.experts': 'cpu', 'model.layers.8.self_attn': 0, 'model.layers.8.mlp.gate': 0, 'model.layers.8.mlp.shared_experts': 0, 'model.layers.8.input_layernorm': 0, 'model.layers.8.post_attention_layernorm': 0, 'model.layers.8.mlp.experts': 'cpu', 'model.layers.9.self_attn': 0, 'model.layers.9.mlp.gate': 0, 'model.layers.9.mlp.shared_experts': 0, 'model.layers.9.input_layernorm': 0, 'model.layers.9.post_attention_layernorm': 0, 'model.layers.9.mlp.experts': 'cpu', 'model.layers.10.self_attn': 0, 'model.layers.10.mlp.gate': 0, 'model.layers.10.mlp.shared_experts': 0, 'model.layers.10.input_layernorm': 0, 'model.layers.10.post_attention_layernorm': 0, 'model.layers.10.mlp.experts': 'cpu', 'model.layers.11.self_attn': 0, 'model.layers.11.mlp.gate': 0, 'model.layers.11.mlp.shared_experts': 0, 'model.layers.11.input_layernorm': 0, 'model.layers.11.post_attention_layernorm': 0, 'model.layers.11.mlp.experts': 'cpu', 'model.layers.12.self_attn': 0, 'model.layers.12.mlp.gate': 0, 'model.layers.12.mlp.shared_experts': 0, 'model.layers.12.input_layernorm': 0, 'model.layers.12.post_attention_layernorm': 0, 'model.layers.12.mlp.experts': 'cpu', 'model.layers.13.self_attn': 0, 'model.layers.13.mlp.gate': 0, 'model.layers.13.mlp.shared_experts': 0, 'model.layers.13.input_layernorm': 0, 'model.layers.13.post_attention_layernorm': 0, 'model.layers.13.mlp.experts': 'cpu', 'model.layers.14.self_attn': 0, 'model.layers.14.mlp.gate': 0, 'model.layers.14.mlp.shared_experts': 0, 'model.layers.14.input_layernorm': 0, 'model.layers.14.post_attention_layernorm': 0, 'model.layers.14.mlp.experts': 'cpu', 'model.layers.15.self_attn': 0, 'model.layers.15.mlp.gate': 0, 'model.layers.15.mlp.shared_experts': 0, 'model.layers.15.input_layernorm': 0, 'model.layers.15.post_attention_layernorm': 0, 'model.layers.15.mlp.experts': 'cpu', 'model.layers.16.self_attn': 0, 'model.layers.16.mlp.gate': 0, 'model.layers.16.mlp.shared_experts': 0, 'model.layers.16.input_layernorm': 0, 'model.layers.16.post_attention_layernorm': 0, 'model.layers.16.mlp.experts': 'cpu', 'model.layers.17.self_attn': 0, 'model.layers.17.mlp.gate': 0, 'model.layers.17.mlp.shared_experts': 0, 'model.layers.17.input_layernorm': 0, 'model.layers.17.post_attention_layernorm': 0, 'model.layers.17.mlp.experts': 'cpu', 'model.layers.18.self_attn': 0, 'model.layers.18.mlp.gate': 0, 'model.layers.18.mlp.shared_experts': 0, 'model.layers.18.input_layernorm': 0, 'model.layers.18.post_attention_layernorm': 0, 'model.layers.18.mlp.experts': 'cpu', 'model.layers.19.self_attn': 0, 'model.layers.19.mlp.gate': 0, 'model.layers.19.mlp.shared_experts': 0, 'model.layers.19.input_layernorm': 0, 'model.layers.19.post_attention_layernorm': 0, 'model.layers.19.mlp.experts': 'cpu', 'model.layers.20.self_attn': 0, 'model.layers.20.mlp.gate': 0, 'model.layers.20.mlp.shared_experts': 0, 'model.layers.20.input_layernorm': 0, 'model.layers.20.post_attention_layernorm': 0, 'model.layers.20.mlp.experts': 'cpu', 'model.layers.21.self_attn': 0, 'model.layers.21.mlp.gate': 0, 'model.layers.21.mlp.shared_experts': 0, 'model.layers.21.input_layernorm': 0, 'model.layers.21.post_attention_layernorm': 0, 'model.layers.21.mlp.experts': 'cpu', 'model.layers.22.self_attn': 0, 'model.layers.22.mlp.gate': 0, 'model.layers.22.mlp.shared_experts': 0, 'model.layers.22.input_layernorm': 0, 'model.layers.22.post_attention_layernorm': 0, 'model.layers.22.mlp.experts': 'cpu', 'model.layers.23.self_attn': 0, 'model.layers.23.mlp.gate': 0, 'model.layers.23.mlp.shared_experts': 0, 'model.layers.23.input_layernorm': 0, 'model.layers.23.post_attention_layernorm': 0, 'model.layers.23.mlp.experts': 'cpu', 'model.layers.24.self_attn': 0, 'model.layers.24.mlp.gate': 0, 'model.layers.24.mlp.shared_experts': 0, 'model.layers.24.input_layernorm': 0, 'model.layers.24.post_attention_layernorm': 0, 'model.layers.24.mlp.experts': 'cpu', 'model.layers.25.self_attn': 0, 'model.layers.25.mlp.gate': 0, 'model.layers.25.mlp.shared_experts': 0, 'model.layers.25.input_layernorm': 0, 'model.layers.25.post_attention_layernorm': 0, 'model.layers.25.mlp.experts': 'cpu', 'model.layers.26.self_attn': 0, 'model.layers.26.mlp.gate': 0, 'model.layers.26.mlp.shared_experts': 0, 'model.layers.26.input_layernorm': 0, 'model.layers.26.post_attention_layernorm': 0, 'model.layers.26.mlp.experts': 'cpu'}
 ✅ Prompt length: 37
 📝 Starting generation WITHOUT prefetch...
 
 ⏱️  Prefill breakdown:
-     Setup:      0.0185s
+     Setup:      0.0220s
      Prefetch:   0.0000s
-     Forward:    1.2217s
-     Total:      1.2402s
+     Forward:    1.1873s
+     Total:      1.2093s
 
 A Dyson Sphere is a hypothetical megastructure that completely encompasses a star and uses all of its
-🔍 Expert Cache Hit Rate: 4326/4326 = 100.00%
+🔍 Expert Cache Hit Rate: 0/4326 = 0.00%
 
 
 📊 Timing Report (without prefetch):
 Prefill:
   - Setup:      0.0001s
   - Prefetch:   0.0000s
-  - Forward:    1.2217s
+  - Forward:    1.1873s
 Decode (20 steps):
   - Avg Prefetch/step: 0.0000s
   - Avg Setup/step:    0.0001s
-  - Avg Forward/step:  0.1653s
-Total Forward Time:    4.5273s
-Total Inference Time:  4.5472s
+  - Avg Forward/step:  0.1894s
+Total Forward Time:    4.9753s
+Total Inference Time:  4.9992s
 Tokens generated:      20
 
 ✅ Done.
