@@ -1,4 +1,5 @@
 """Engine for speculative offloading; based on original work by dvmazur@ and lavawolfiee@"""
+import os
 import sys
 from collections import deque, OrderedDict
 # from itertools import chain
@@ -230,6 +231,16 @@ class ExpertOffloadingCache(nn.Module):
             }
             missing_uids = [uid for uid in unique_uids if uid not in uid_to_buffer_idx]
 
+            target_uid = (5, 49)
+            if os.getenv("DEBUG_GET_EXPERT") and target_uid in uids:
+                print(f"[DEBUG] === get_experts called with uids containing {target_uid} ===")
+                print(f"[DEBUG] Current buffer_uids (non-None): {[u for u in self.buffer_uids if u is not None]}")
+                print(f"[DEBUG] uid_to_buffer_idx keys: {list(uid_to_buffer_idx.keys())}")
+                print(f"[DEBUG] Is {target_uid} in buffer? {target_uid in uid_to_buffer_idx}")
+                print(f"[DEBUG] Missing uids: {missing_uids}")
+                if target_uid in missing_uids:
+                    print(f"[DEBUG] ⚠️ {target_uid} is MISSING! Will try to load it.")
+
             if not missing_uids:
                 # All hits
                 result = {}
@@ -241,19 +252,29 @@ class ExpertOffloadingCache(nn.Module):
                 for uid in uids:
                     if uid in self.lru_order:
                         self.lru_order.move_to_end(uid)
+                if os.getenv("DEBUG_GET_EXPERT") and target_uid in uids:
+                    print(f"[DEBUG] All hits path. Result keys: {list(result.keys())}")
+                    if target_uid not in result:
+                        print(f"[DEBUG] ❗ ERROR: {target_uid} was in buffer but NOT in result!")
                 return result
 
             num_free = sum(1 for uid in self.buffer_uids if uid is None)
             num_needed = len(missing_uids)
 
-            # Evict LRU if needed
+            # Evict LRU if needed, but DO NOT evict any uid in unique_uids
             if num_needed > num_free:
                 num_evict = num_needed - num_free
+                if os.getenv("DEBUG_GET_EXPERT") and target_uid in uids:
+                    print(f"[DEBUG] Need to evict {num_evict} experts. Current LRU order: {list(self.lru_order.keys())[:10]}...")
+                
                 evicted_count = 0
                 lru_items = list(self.lru_order.keys())
                 for uid in lru_items:
                     if evicted_count >= num_evict:
                         break
+                    # 🔥 CRITICAL FIX: Skip eviction if uid is in current request
+                    if uid in unique_uids:
+                        continue
                     # Find buffer index
                     buf_idx = None
                     for i, buf_uid in enumerate(self.buffer_uids):
@@ -261,9 +282,16 @@ class ExpertOffloadingCache(nn.Module):
                             buf_idx = i
                             break
                     if buf_idx is not None:
+                        if os.getenv("DEBUG_GET_EXPERT") and target_uid in uids and uid == target_uid:
+                            print(f"[DEBUG] ❗ EVICTING TARGET {target_uid}!!!")
                         self.buffer_uids[buf_idx] = None
                         self.lru_order.pop(uid)
                         evicted_count += 1
+
+                # After eviction, update num_free
+                num_free = sum(1 for uid in self.buffer_uids if uid is None)
+                if num_free < num_needed:
+                    raise RuntimeError(f"Still not enough free buffers after eviction: free={num_free}, need={num_needed}")
 
             free_indices = [i for i, uid in enumerate(self.buffer_uids) if uid is None]
             if len(free_indices) < len(missing_uids):
@@ -278,6 +306,8 @@ class ExpertOffloadingCache(nn.Module):
                         self.offloaded_storages[uid], non_blocking=True
                     )
                 self.buffer_uids[buf_idx] = uid
+                if os.getenv("DEBUG_GET_EXPERT") and target_uid in uids and uid == target_uid:
+                    print(f"[DEBUG] ✅ Loaded {target_uid} into buffer slot {buf_idx}")
 
             # Wait and build result
             result = {}
@@ -292,6 +322,13 @@ class ExpertOffloadingCache(nn.Module):
                     self.lru_order.move_to_end(uid)
                 else:
                     self.lru_order[uid] = True
+
+            if os.getenv("DEBUG_GET_EXPERT") and target_uid in uids:
+                print(f"[DEBUG] Final result keys: {list(result.keys())}")
+                if target_uid not in result:
+                    print(f"[DEBUG] ❗ CRITICAL: {target_uid} was requested but NOT in final result!")
+                    print(f"[DEBUG] Current buffer_uids after load: {[u for u in self.buffer_uids if u is not None]}")
+                    print(f"[DEBUG] Is {target_uid} in offloaded_storages? {target_uid in self.offloaded_storages}")
 
             return result
 
@@ -336,23 +373,47 @@ class ExpertOffloadingCache(nn.Module):
         missing_uids = [uid for uid in unique_uids if uid not in uid_to_buffer_idx]
 
         if not missing_uids:
-            # All already loaded
+            # All already loaded; just update LRU
             for uid in uids:
                 if uid in self.lru_order:
                     self.lru_order.move_to_end(uid)
+                else:
+                    self.lru_order[uid] = True
             return
 
         num_free = sum(1 for uid in self.buffer_uids if uid is None)
         num_needed = len(missing_uids)
 
-        # Evict LRU if needed
+        # Evict LRU if needed, but DO NOT evict any uid in unique_uids
         if num_needed > num_free:
-            self._evict_lru(num_needed - num_free)
+            num_evict = num_needed - num_free
+            evicted_count = 0
+            lru_items = list(self.lru_order.keys())
+            for uid in lru_items:
+                if evicted_count >= num_evict:
+                    break
+                # 🔥 FIX: Never evict an expert that we are trying to prefetch
+                if uid in unique_uids:
+                    continue
+                # Find buffer index
+                buf_idx = None
+                for i, buf_uid in enumerate(self.buffer_uids):
+                    if buf_uid == uid:
+                        buf_idx = i
+                        break
+                if buf_idx is not None:
+                    self.buffer_uids[buf_idx] = None
+                    self.lru_order.pop(uid)
+                    evicted_count += 1
+
+            # Re-check free slots after eviction
             num_free = sum(1 for uid in self.buffer_uids if uid is None)
+            if num_free < num_needed:
+                raise RuntimeError(f"Not enough buffers after eviction in prefetch: free={num_free}, need={num_needed}")
 
         free_indices = [i for i, uid in enumerate(self.buffer_uids) if uid is None]
         if len(free_indices) < len(missing_uids):
-            raise RuntimeError(f"Not enough buffers after eviction: free={len(free_indices)}, need={len(missing_uids)}")
+            raise RuntimeError(f"Not enough free buffers after eviction: free={len(free_indices)}, need={len(missing_uids)}")
 
         # Start async copy
         for i, uid in enumerate(missing_uids):
@@ -363,7 +424,11 @@ class ExpertOffloadingCache(nn.Module):
                     self.offloaded_storages[uid], non_blocking=True
                 )
             self.buffer_uids[buf_idx] = uid
-            self.lru_order[uid] = True  # Mark as recently used
+            # Mark as recently used (add or move to end)
+            if uid in self.lru_order:
+                self.lru_order.move_to_end(uid)
+            else:
+                self.lru_order[uid] = True
 
 # ======================
 # MoE Layer Wrapper (Supports Any Layer ID)
@@ -432,8 +497,15 @@ class MoELayerWithOffload(nn.Module):
         if not unique_eids:
             return torch.zeros_like(identity)
 
-        uids = [(self.layer_id, eid) for eid in unique_eids]
+        uids = [(int(self.layer_id), int(eid)) for eid in unique_eids]
+        if os.getenv("DEBUG_GET_EXPERT"):
+            if (5, 49) in uids:
+                print(f"[DEBUG] Requesting expert (5, 49) in uids: {uids}")
+
         loaded_experts = self.expert_cache.get_experts(uids)
+        if os.getenv("DEBUG_GET_EXPERT"):
+            if (5, 49) in uids:
+                print(f"[DEBUG] Request result: Keys in loaded_experts: {list(loaded_experts.keys())}")
 
         for uid in uids:
             if uid not in loaded_experts:

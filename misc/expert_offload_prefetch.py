@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """
 DeepSeek-V2-Lite: Compare 3 modes with device map and hit rate reporting.
-+ Added --gen-trace using NON-INTRUSIVE forward hooks (safe!)
-✅ Fixes:
-   - Weird output (CCCCFF...) — no more forward patching
-   - Only layer 26 in trace — fixed via proper hook registration
+✅ Achieve 100% hit rate via offline trace-based buffer sizing.
 """
 
 import sys
@@ -12,6 +9,7 @@ import os
 import time
 import argparse
 import json
+from collections import OrderedDict
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import torch
@@ -295,6 +293,42 @@ def run_cpu_baseline(model_name, tokenizer, prompt, max_new_tokens, main_dtype):
     print("\n✅ Done.")
 
 
+def _save_trace_and_exit(trace_buffer):
+    """Helper to save trace and compute stats."""
+    os.makedirs("./misc", exist_ok=True)
+    
+    # Save trace
+    trace_path = "./misc/routing_trace.json"
+    with open(trace_path, 'w') as f:
+        json.dump(trace_buffer, f, indent=2)
+    
+    # Compute stats
+    unique_experts = set()
+    for item in trace_buffer:
+        for token_experts in item["topk_idx"]:
+            for eid in token_experts:
+                unique_experts.add((item["layer_id"], eid))
+    
+    stats = {
+        "total_unique_experts": len(unique_experts),
+        "layers": sorted(set(item["layer_id"] for item in trace_buffer)),
+        "max_experts_per_step": max(
+            len(set(eid for token in item["topk_idx"] for eid in token))
+            for item in trace_buffer
+        ) if trace_buffer else 0
+    }
+    
+    stats_path = "./misc/trace_stats.json"
+    with open(stats_path, 'w') as f:
+        json.dump(stats, f, indent=2)
+    
+    print(f"\nTrace contains layers: {stats['layers']}")
+    print(f"Total unique experts: {stats['total_unique_experts']}")
+    print(f"Max experts per step: {stats['max_experts_per_step']}")
+    print(f"✅ Routing trace saved to {trace_path}")
+    print(f"✅ Trace stats saved to {stats_path}")
+
+
 def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtype):
     from offloading.storage_wrapper import ModuleWithStorage
     from offloading.offload_engine import ExpertOffloadingCache, MoELayerWithOffload
@@ -346,10 +380,31 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
         module = deepcopy(sample_moe_layer.experts[0])
         return ModuleWithStorage(module.to(device=main_device, dtype=main_dtype))
 
-    estimated_unique_per_forward = len(moe_layer_ids_set) * num_experts_per_tok * 2
-    device_buffer_size = max(64, min(num_experts, estimated_unique_per_forward))
-    print(f"🔍 Expert Buffer Size: {device_buffer_size}")
-    print(f"🔍 Total Experts in Model: {len(moe_layer_ids_set) * num_experts}")
+    # ✅ DETERMINE BUFFER SIZE: explicit > trace-based > estimate
+    device_buffer_size = None
+
+    if args.device_buffer_size is not None:
+        # Highest priority: user-specified
+        device_buffer_size = args.device_buffer_size
+        print(f"🎯 Using user-specified device buffer size: {device_buffer_size}")
+    elif args.prefetch:
+        # Second priority: trace-based (for 100% hit rate)
+        trace_path = "./misc/routing_trace.json"
+        stats_path = "./misc/trace_stats.json"
+        if not os.path.exists(trace_path) or not os.path.exists(stats_path):
+            raise FileNotFoundError("Trace or stats not found. Run --gen-trace first.")
+        with open(stats_path, 'r') as f:
+            trace_stats = json.load(f)
+        device_buffer_size = trace_stats["total_unique_experts"]
+        print(f"🎯 Using trace-based buffer size: {device_buffer_size} (for 100% hit rate)")
+    else:
+        # Fallback: conservative estimate
+        estimated_unique_per_forward = len(moe_layer_ids_set) * num_experts_per_tok * 2
+        total_experts_in_model = len(moe_layer_ids_set) * num_experts
+        device_buffer_size = min(256, total_experts_in_model)  # cap at 256 unless model is tiny
+        print(f"🔍 Using estimated buffer size: {device_buffer_size}")
+
+    assert device_buffer_size is not None and device_buffer_size > 0, "Buffer size must be positive"
 
     cache = ExpertOffloadingCache(
         make_device_module=make_device_module,
@@ -396,9 +451,7 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
     if generate_trace:
         def make_routing_hook(layer_id):
             def hook(module, input, output):
-                # output from gate: (topk_idx, topk_weight, router_logits)
-                topk_idx = output[0]  # shape [batch_size, seq_len, num_experts_per_tok]
-                # Flatten to [num_tokens, k]
+                topk_idx = output[0]
                 topk_idx_flat = topk_idx.view(-1, topk_idx.shape[-1])
                 is_prefill = (input[0].shape[1] > 1)
                 trace_buffer.append({
@@ -556,19 +609,6 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
     print("\n✅ Done.")
 
 
-def _save_trace_and_exit(trace_buffer):
-    """Helper to save trace and exit."""
-    os.makedirs("./misc", exist_ok=True)
-    trace_path = "./misc/routing_trace.json"
-    with open(trace_path, 'w') as f:
-        json.dump(trace_buffer, f, indent=2)
-    # Debug: show which layers were recorded
-    layer_ids_in_trace = sorted(set(item['layer_id'] for item in trace_buffer))
-    print(f"\nTrace contains layers: {layer_ids_in_trace}")
-    print(f"✅ Routing trace saved to {trace_path}")
-    print("You can now use --prefetch with this trace.")
-
-
 def main():
     parser = argparse.ArgumentParser(description="Compare DeepSeek-V2-Lite inference modes.")
     parser.add_argument("--prefetch", action="store_true", help="Enable offline expert prefetch")
@@ -576,6 +616,7 @@ def main():
     parser.add_argument("--report-hit-rate", action="store_true", help="Report expert cache hit rate (offload mode only)")
     parser.add_argument("--max-new-tokens", type=int, default=20, help="Max tokens to generate")
     parser.add_argument("--gen-trace", action="store_true", help="Generate routing trace (no prefetch, save to ./misc/routing_trace.json)")
+    parser.add_argument("--device_buffer_size", type=int, default=None, help="Explicitly set the device expert buffer size (overrides trace-based sizing).")
     args = parser.parse_args()
 
     # Only one mode allowed

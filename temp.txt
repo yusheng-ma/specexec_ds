@@ -1,56 +1,109 @@
-DeepseekV2ForCausalLM(
-  (model): DeepseekV2Model(
-    (embed_tokens): Embedding(102400, 2048)
-    (layers): ModuleList(
-      (0): DeepseekV2DecoderLayer(
-        (self_attn): DeepseekV2Attention(
-          (q_proj): Linear(in_features=2048, out_features=3072, bias=False)
-          (kv_a_proj_with_mqa): Linear(in_features=2048, out_features=576, bias=False)
-          (kv_a_layernorm): DeepseekV2RMSNorm()
-          (kv_b_proj): Linear(in_features=512, out_features=4096, bias=False)
-          (o_proj): Linear(in_features=2048, out_features=2048, bias=False)
-          (rotary_emb): DeepseekV2YarnRotaryEmbedding()
-        )
-        (mlp): DeepseekV2MLP(
-          (gate_proj): Linear(in_features=2048, out_features=10944, bias=False)
-          (up_proj): Linear(in_features=2048, out_features=10944, bias=False)
-          (down_proj): Linear(in_features=10944, out_features=2048, bias=False)
-          (act_fn): SiLU()
-        )
-        (input_layernorm): DeepseekV2RMSNorm()
-        (post_attention_layernorm): DeepseekV2RMSNorm()
-      )
-      (1-26): 26 x DeepseekV2DecoderLayer(
-        (self_attn): DeepseekV2Attention(
-          (q_proj): Linear(in_features=2048, out_features=3072, bias=False)
-          (kv_a_proj_with_mqa): Linear(in_features=2048, out_features=576, bias=False)
-          (kv_a_layernorm): DeepseekV2RMSNorm()
-          (kv_b_proj): Linear(in_features=512, out_features=4096, bias=False)
-          (o_proj): Linear(in_features=2048, out_features=2048, bias=False)
-          (rotary_emb): DeepseekV2YarnRotaryEmbedding()
-        )
-        (mlp): DeepseekV2MoE(
-          (experts): ModuleList(
-            (0-63): 64 x DeepseekV2MLP(
-              (gate_proj): Linear(in_features=2048, out_features=1408, bias=False)
-              (up_proj): Linear(in_features=2048, out_features=1408, bias=False)
-              (down_proj): Linear(in_features=1408, out_features=2048, bias=False)
-              (act_fn): SiLU()
-            )
-          )
-          (gate): MoEGate()
-          (shared_experts): DeepseekV2MLP(
-            (gate_proj): Linear(in_features=2048, out_features=2816, bias=False)
-            (up_proj): Linear(in_features=2048, out_features=2816, bias=False)
-            (down_proj): Linear(in_features=2816, out_features=2048, bias=False)
-            (act_fn): SiLU()
-          )
-        )
-        (input_layernorm): DeepseekV2RMSNorm()
-        (post_attention_layernorm): DeepseekV2RMSNorm()
-      )
-    )
-    (norm): DeepseekV2RMSNorm()
-  )
-  (lm_head): Linear(in_features=2048, out_features=102400, bias=False)
-)
+Loading model with device_map='auto' (ideal baseline)...
+model.hf_device_map={'model.embed_tokens': 0, 'model.layers.0': 0, 'model.layers.1': 0, 'model.layers.2': 0, 'model.layers.3': 0, 'model.layers.4': 0, 'model.layers.5': 0, 'model.layers.6': 0, 'model.layers.7': 0, 'model.layers.8': 0, 'model.layers.9': 0, 'model.layers.10': 0, 'model.layers.11': 0, 'model.layers.12': 0, 'model.layers.13': 1, 'model.layers.14': 1, 'model.layers.15': 1, 'model.layers.16': 1, 'model.layers.17': 1, 'model.layers.18': 1, 'model.layers.19': 1, 'model.layers.20': 1, 'model.layers.21': 1, 'model.layers.22': 1, 'model.layers.23': 1, 'model.layers.24': 1, 'model.layers.25': 1, 'model.layers.26': 1, 'model.norm': 1, 'lm_head': 1}
+✅ Prompt length: 37
+📝 Running with device_map='auto' (no offload)...
+
+⏱️  Prefill breakdown:
+     Setup:      0.0082s
+     Forward:    0.5594s
+     Total:      0.5676s
+
+A Dyson Sphere is a hypothetical megastructure that completely encompasses a star and uses all of its
+
+📊 Timing Report (device_map='auto'):
+Prefill:
+  - Setup:      0.0001s
+  - Forward:    0.5594s
+Decode (20 steps):
+  - Avg Setup/step:   0.0001s
+  - Avg Forward/step: 0.0639s
+Total Forward Time:   1.8382s
+Total Inference Time: 1.8475s
+Tokens generated:     20
+
+✅ Done.
+Loading model with device_map='cpu' (pure CPU baseline)...
+model.hf_device_map={'': device(type='cpu')}
+✅ Prompt length: 37
+📝 Running with device_map='cpu' (pure CPU inference)...
+
+⏱️  Prefill breakdown:
+     Setup:      0.0068s
+     Forward:    1.0517s
+     Total:      1.0585s
+
+A Dyson Sphere is a hypothetical megastructure that completely encompasses a star and uses all of its
+
+📊 Timing Report (device_map='cpu'):
+Prefill:
+  - Setup:      0.0000s
+  - Forward:    1.0517s
+Decode (20 steps):
+  - Avg Setup/step:   0.0001s
+  - Avg Forward/step: 0.1008s
+Total Forward Time:   3.0685s
+Total Inference Time: 3.0763s
+Tokens generated:     20
+
+✅ Done.
+Generated device_map with 160 entries
+[14:27:37.267] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
+🎯 Using user-specified device buffer size: 1024
+✅ Prompt length: 37
+📝 Starting generation with OFFLINE PREFETCH...
+
+⏱️  Prefill breakdown:
+     Setup:      0.1371s
+     Prefetch:   0.0173s
+     Forward:    1.9715s
+     Total:      2.1259s
+
+A Dyson Sphere is a hypothetical megastructure that completely encompasses a star and uses all of its
+🔍 Expert Cache Hit Rate: 2542/4326 = 58.76%
+
+
+📊 Timing Report (with prefetch):
+Prefill:
+  - Setup:      0.0001s
+  - Prefetch:   0.0173s
+  - Forward:    1.9715s
+Decode (20 steps):
+  - Avg Prefetch/step: 0.0002s
+  - Avg Setup/step:    0.0001s
+  - Avg Forward/step:  0.0932s
+Total Forward Time:    3.8354s
+Total Inference Time:  3.9948s
+Tokens generated:      20
+
+✅ Done.
+⚠️  Note: --report-hit-rate works in both prefetch and non-prefetch offload modes.
+Generated device_map with 160 entries
+[14:29:48.348] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
+🎯 Using user-specified device buffer size: 1024
+✅ Prompt length: 37
+📝 Starting generation WITHOUT prefetch...
+
+⏱️  Prefill breakdown:
+     Setup:      0.0565s
+     Prefetch:   0.0000s
+     Forward:    2.5288s
+     Total:      2.5853s
+
+A Dyson Sphere is a hypothetical megastructure that completely encompasses a star and uses all of its
+🔍 Expert Cache Hit Rate: 2477/4326 = 57.26%
+
+
+📊 Timing Report (without prefetch):
+Prefill:
+  - Setup:      0.0001s
+  - Prefetch:   0.0000s
+  - Forward:    2.5288s
+Decode (20 steps):
+  - Avg Prefetch/step: 0.0000s
+  - Avg Setup/step:    0.0001s
+  - Avg Forward/step:  0.0806s
+Total Forward Time:    4.1410s
+Total Inference Time:  4.1990s
+Tokens generated:      20
+
+✅ Done.
