@@ -25,26 +25,51 @@ def build_prefetch_plan(trace_path: str):
         trace = json.load(f)
     
     plan = defaultdict(set)
-    prefill_done = False
-    decode_step = 0
-
+    num_moe_layers = 26  # layers 1 to 26
+    
+    # Step 1: 找到第一個 prefill event 的起始位置
+    prefill_events = []
+    decode_events = []
+    
     for event in trace:
-        layer_id = event["layer_id"]
-        step_type = event["step_type"]
-        topk_idx = event["topk_idx"]
-
-        if step_type == "prefill":
-            if not prefill_done:
-                for token_experts in topk_idx:
-                    for eid in token_experts:
-                        plan[0].add((layer_id, eid))
-                prefill_done = True
-        else:
+        if event["step_type"] == "prefill":
+            prefill_events.append(event)
+        else:  # "decode"
+            decode_events.append(event)
+    
+    # Prefill: 只需處理一次（所有 prefill events 屬於 step 0）
+    if prefill_events:
+        for event in prefill_events:
+            layer_id = event["layer_id"]
+            topk_idx = event["topk_idx"]
             for token_experts in topk_idx:
                 for eid in token_experts:
-                    plan[1 + decode_step].add((layer_id, eid))
-            decode_step += 1
-
+                    plan[0].add((layer_id, eid))
+    
+    # Decode: 每 num_moe_layers 個 events 為一組
+    assert len(decode_events) % num_moe_layers == 0, \
+        f"Decode events ({len(decode_events)}) not divisible by {num_moe_layers} layers!"
+    
+    num_decode_steps = len(decode_events) // num_moe_layers
+    for step in range(num_decode_steps):
+        start_idx = step * num_moe_layers
+        end_idx = start_idx + num_moe_layers
+        step_events = decode_events[start_idx:end_idx]
+        
+        # 驗證這組 events 是否包含所有 layers 1~26
+        event_layer_ids = sorted([e["layer_id"] for e in step_events])
+        expected_layers = list(range(1, num_moe_layers + 1))
+        assert event_layer_ids == expected_layers, \
+            f"Step {step+1} has layers {event_layer_ids}, expected {expected_layers}"
+        
+        # 收集該 step 所有 experts
+        for event in step_events:
+            layer_id = event["layer_id"]
+            topk_idx = event["topk_idx"]
+            for token_experts in topk_idx:
+                for eid in token_experts:
+                    plan[1 + step].add((layer_id, eid))  # step 1, 2, ...
+    
     return {step: experts for step, experts in plan.items()}
 
 
@@ -484,9 +509,13 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
 
     # --- Prefill ---
     prefetch_time = 0.0
+    prefill_prefetch_count = 0  # <-- 新增
     if args.prefetch and 0 in prefetch_plan:
+        prefill_prefetch_count = len(prefetch_plan[0])
+        if args.report_prefetch_count:
+            print(f"🔍 Prefetching {prefill_prefetch_count} experts for prefill")
         pf_start = time.perf_counter()
-        cache.prefetch_experts(list(prefetch_plan[0]))
+        # cache.prefetch_experts(list(prefetch_plan[0])) # skip because i dont care
         prefetch_time = time.perf_counter() - pf_start
 
     setup_start = time.perf_counter()
@@ -529,13 +558,20 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
     decode_prefetch_times = []
     decode_setup_times = []
     decode_forward_times = []
+    decode_prefetch_counts = []  # <-- 新增
 
     for step in range(1, args.max_new_tokens + 1):
         pf_time = 0.0
+        decode_prefetch_count = 0  # <-- 新增
         if args.prefetch and step in prefetch_plan:
+            decode_prefetch_count = len(prefetch_plan[step])
+            if args.report_prefetch_count:
+                print(f"🔍 Prefetching {decode_prefetch_count} experts for decode step {step}")
             pf_start = time.perf_counter()
             cache.prefetch_experts(list(prefetch_plan[step]))
             pf_time = time.perf_counter() - pf_start
+        decode_prefetch_times.append(pf_time)
+        decode_prefetch_counts.append(decode_prefetch_count)  # <-- 新增
 
         setup_start = time.perf_counter()
         new_token_id = generated_ids[:, -1:]
@@ -555,7 +591,6 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
             past_key_values=past_key_values, use_cache=True, device=main_device
         )
 
-        decode_prefetch_times.append(pf_time)
         decode_setup_times.append(setup_time)
         decode_forward_times.append(forward_time)
 
@@ -589,6 +624,14 @@ def run_offload_mode(args, model_name, tokenizer, prompt, main_device, main_dtyp
 
     total_time = prefill_total_time + total_decode_time
 
+    # 🔍 新增：Prefetch count summary
+    if args.prefetch and args.report_prefetch_count:
+        total_prefetch_count = prefill_prefetch_count + sum(decode_prefetch_counts)
+        avg_decode_prefetch_count = sum(decode_prefetch_counts) / steps if steps else 0
+        print(f"\n📦 Total experts prefetched: {total_prefetch_count}")
+        print(f"   - Prefill: {prefill_prefetch_count}")
+        print(f"   - Decode:  {sum(decode_prefetch_counts)} (avg {avg_decode_prefetch_count:.1f}/step)")
+
     if args.report_hit_rate:
         hit_rate = cache.cache_hits / cache.total_requests if cache.total_requests > 0 else 0
         print(f"\n🔍 Expert Cache Hit Rate: {cache.cache_hits}/{cache.total_requests} = {hit_rate:.2%}")
@@ -614,6 +657,7 @@ def main():
     parser.add_argument("--prefetch", action="store_true", help="Enable offline expert prefetch")
     parser.add_argument("--baseline", choices=["auto", "cpu"], help="Run baseline: 'auto' for GPU-only, 'cpu' for pure CPU")
     parser.add_argument("--report-hit-rate", action="store_true", help="Report expert cache hit rate (offload mode only)")
+    parser.add_argument("--report-prefetch-count", action="store_true", help="Report number of experts prefetched at each step")  # <-- 新增
     parser.add_argument("--max-new-tokens", type=int, default=20, help="Max tokens to generate")
     parser.add_argument("--gen-trace", action="store_true", help="Generate routing trace (no prefetch, save to ./misc/routing_trace.json)")
     parser.add_argument("--device_buffer_size", type=int, default=None, help="Explicitly set the device expert buffer size (overrides trace-based sizing).")

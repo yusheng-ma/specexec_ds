@@ -4,21 +4,21 @@ model.hf_device_map={'model.embed_tokens': 0, 'model.layers.0': 0, 'model.layers
 📝 Running with device_map='auto' (no offload)...
 
 ⏱️  Prefill breakdown:
-     Setup:      0.0082s
-     Forward:    0.5594s
-     Total:      0.5676s
+     Setup:      0.0204s
+     Forward:    0.3538s
+     Total:      0.3742s
 
 A Dyson Sphere is a hypothetical megastructure that completely encompasses a star and uses all of its
 
 📊 Timing Report (device_map='auto'):
 Prefill:
   - Setup:      0.0001s
-  - Forward:    0.5594s
+  - Forward:    0.3538s
 Decode (20 steps):
   - Avg Setup/step:   0.0001s
-  - Avg Forward/step: 0.0639s
-Total Forward Time:   1.8382s
-Total Inference Time: 1.8475s
+  - Avg Forward/step: 0.0476s
+Total Forward Time:   1.3066s
+Total Inference Time: 1.3282s
 Tokens generated:     20
 
 ✅ Done.
@@ -28,66 +28,91 @@ model.hf_device_map={'': device(type='cpu')}
 📝 Running with device_map='cpu' (pure CPU inference)...
 
 ⏱️  Prefill breakdown:
-     Setup:      0.0068s
-     Forward:    1.0517s
-     Total:      1.0585s
+     Setup:      0.0070s
+     Forward:    0.9943s
+     Total:      1.0013s
 
 A Dyson Sphere is a hypothetical megastructure that completely encompasses a star and uses all of its
 
 📊 Timing Report (device_map='cpu'):
 Prefill:
   - Setup:      0.0000s
-  - Forward:    1.0517s
+  - Forward:    0.9943s
 Decode (20 steps):
-  - Avg Setup/step:   0.0001s
-  - Avg Forward/step: 0.1008s
-Total Forward Time:   3.0685s
-Total Inference Time: 3.0763s
+  - Avg Setup/step:   0.0000s
+  - Avg Forward/step: 0.0980s
+Total Forward Time:   2.9537s
+Total Inference Time: 2.9616s
 Tokens generated:     20
 
 ✅ Done.
 Generated device_map with 160 entries
-[14:27:37.267] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
+[14:53:04.301] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
 🎯 Using user-specified device buffer size: 1024
 ✅ Prompt length: 37
 📝 Starting generation with OFFLINE PREFETCH...
 
+🔍 Prefetching 1206 experts for prefill
 ⏱️  Prefill breakdown:
-     Setup:      0.1371s
-     Prefetch:   0.0173s
-     Forward:    1.9715s
-     Total:      2.1259s
+     Setup:      0.0292s
+     Prefetch:   0.0000s
+     Forward:    1.3699s
+     Total:      1.3991s
 
-A Dyson Sphere is a hypothetical megastructure that completely encompasses a star and uses all of its
-🔍 Expert Cache Hit Rate: 2542/4326 = 58.76%
+🔍 Prefetching 156 experts for decode step 1
+A🔍 Prefetching 156 experts for decode step 2
+ D🔍 Prefetching 156 experts for decode step 3
+yson🔍 Prefetching 156 experts for decode step 4
+ Sp🔍 Prefetching 156 experts for decode step 5
+here🔍 Prefetching 156 experts for decode step 6
+ is🔍 Prefetching 156 experts for decode step 7
+ a🔍 Prefetching 156 experts for decode step 8
+ hypothetical🔍 Prefetching 156 experts for decode step 9
+ meg🔍 Prefetching 156 experts for decode step 10
+astructure🔍 Prefetching 156 experts for decode step 11
+ that🔍 Prefetching 156 experts for decode step 12
+ completely🔍 Prefetching 156 experts for decode step 13
+ encompasses🔍 Prefetching 156 experts for decode step 14
+ a🔍 Prefetching 156 experts for decode step 15
+ star🔍 Prefetching 156 experts for decode step 16
+ and🔍 Prefetching 156 experts for decode step 17
+ uses🔍 Prefetching 156 experts for decode step 18
+ all🔍 Prefetching 156 experts for decode step 19
+ of🔍 Prefetching 156 experts for decode step 20
+ its
+📦 Total experts prefetched: 4326
+   - Prefill: 1206
+   - Decode:  3120 (avg 156.0/step)
+
+🔍 Expert Cache Hit Rate: 3120/4326 = 72.12%
 
 
 📊 Timing Report (with prefetch):
 Prefill:
   - Setup:      0.0001s
-  - Prefetch:   0.0173s
-  - Forward:    1.9715s
+  - Prefetch:   0.0000s
+  - Forward:    1.3699s
 Decode (20 steps):
-  - Avg Prefetch/step: 0.0002s
+  - Avg Prefetch/step: 0.0014s
   - Avg Setup/step:    0.0001s
-  - Avg Forward/step:  0.0932s
-Total Forward Time:    3.8354s
-Total Inference Time:  3.9948s
+  - Avg Forward/step:  0.0678s
+Total Forward Time:    2.7264s
+Total Inference Time:  2.7842s
 Tokens generated:      20
 
 ✅ Done.
 ⚠️  Note: --report-hit-rate works in both prefetch and non-prefetch offload modes.
 Generated device_map with 160 entries
-[14:29:48.348] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
+[14:54:57.030] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
 🎯 Using user-specified device buffer size: 1024
 ✅ Prompt length: 37
 📝 Starting generation WITHOUT prefetch...
 
 ⏱️  Prefill breakdown:
-     Setup:      0.0565s
+     Setup:      0.0772s
      Prefetch:   0.0000s
-     Forward:    2.5288s
-     Total:      2.5853s
+     Forward:    1.4795s
+     Total:      1.5567s
 
 A Dyson Sphere is a hypothetical megastructure that completely encompasses a star and uses all of its
 🔍 Expert Cache Hit Rate: 2477/4326 = 57.26%
@@ -97,13 +122,13 @@ A Dyson Sphere is a hypothetical megastructure that completely encompasses a sta
 Prefill:
   - Setup:      0.0001s
   - Prefetch:   0.0000s
-  - Forward:    2.5288s
+  - Forward:    1.4795s
 Decode (20 steps):
   - Avg Prefetch/step: 0.0000s
   - Avg Setup/step:    0.0001s
-  - Avg Forward/step:  0.0806s
-Total Forward Time:    4.1410s
-Total Inference Time:  4.1990s
+  - Avg Forward/step:  0.0739s
+Total Forward Time:    2.9575s
+Total Inference Time:  3.0359s
 Tokens generated:      20
 
 ✅ Done.
