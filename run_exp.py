@@ -13,7 +13,7 @@ import torch
 import transformers
 from tqdm.auto import tqdm
 
-from offloading.offload_model import load_gptq_offloaded_model, load_offloaded_model, load_ds_offloaded_model, load_ds_offloaded_model_v2, load_ds_offloaded_model_v3
+from offloading.offload_model import load_gptq_offloaded_model, load_offloaded_model, load_ds_offloaded_model, load_ds_offloaded_model_v2, load_ds_offloaded_model_v3, load_ds_offloaded_model_v4
 from specdec import SpecExecBeams, SpecExecBase, SpecInfer, utils
 import engine
 from specdec.utils import colored
@@ -31,7 +31,7 @@ def create_spec_generator(
     draft_engine_class,
     gen_type="SX",
     offload=False,
-    ds_off_type="v3",
+    ds_off_type="v4",
     device_size=_DEFAULT_DEVICE_SIZE,
     check_tokenizer=False,
 ):
@@ -112,6 +112,8 @@ def create_spec_generator(
                 model_1 = load_ds_offloaded_model_v2(model_name_1, device_size=device_size, main_device=device)
             elif ds_off_type == "v3":
                 model_1 = load_ds_offloaded_model_v3(model_name_1, device_buffer_size=device_size, main_device=device) # note: now means #experts, not #layers!
+            elif ds_off_type == "v4":
+                model_1 = load_ds_offloaded_model_v4(model_name_1, device_buffer_size=device_size, main_device=device) # note: now means #experts, not #layers!
             else:
                 raise ValueError(f"unknown {ds_off_type=} for deepseek offloading")
         else:
@@ -542,7 +544,7 @@ if __name__ == "__main__":
     parser.add_argument("--wandb_project", help="Wandb project name", default="spec_trees")
     parser.add_argument("--zero", help="zero speculation", action="store_true")
     parser.add_argument("--draft_engine_class", "--draft_engine", help="EngineStatic or other class", default="EngineRegular")
-    parser.add_argument("--ds_off_type", help="Offload type of deepseek when --offload is enabled (now has v1, v2, v3)", default=None)
+    parser.add_argument("--ds_off_type", help="Offload type of deepseek when --offload is enabled (now has v1 to v4)", default=None)
 
     args = parser.parse_args()
 

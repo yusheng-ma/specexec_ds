@@ -13,6 +13,7 @@ from optimum.gptq import GPTQQuantizer
 from optimum.gptq.quantizer import ExllamaVersion
 from optimum.gptq.utils import get_device
 from tqdm.auto import trange
+from typing import Optional
 
 # from transformers.modeling_utils import _add_variant, cached_file, SAFE_WEIGHTS_NAME, SAFE_WEIGHTS_INDEX_NAME, get_checkpoint_shard_files  # noqa: F401
 from transformers.modeling_utils import _load_state_dict_into_meta_model
@@ -577,4 +578,105 @@ def load_ds_offloaded_model_v3(
 
     model.eval()
     del full_model  # Free CPU memory
+    return model
+
+
+def load_ds_offloaded_model_v4(
+    model_name: str,
+    device_buffer_size: Optional[int] = None,
+    main_device: torch.device = torch.device("cuda:0"),
+    main_dtype: torch.dtype = torch.float16,
+) -> torch.nn.Module:
+    import transformers
+    from copy import deepcopy
+    from tqdm import trange
+    from offloading.storage_wrapper import ModuleWithStorage
+    from offloading.offload_engine import ExpertOffloadingCache, MoELayerWithOffload
+
+    print(f"🔧 Loading DeepSeek-V2-Lite with MoE offloading...")
+
+    config = transformers.AutoConfig.from_pretrained(model_name, trust_remote_code=True)
+    assert config.num_hidden_layers == 27
+    moe_layer_ids = list(range(1, 27))
+
+    # ✅ STEP 1: Load FULL model on CPU to get REAL experts (no meta!)
+    print("📥 Loading full CPU model to extract experts...")
+    full_cpu_model = transformers.AutoModelForCausalLM.from_pretrained(
+        model_name,
+        device_map={"": "cpu"},
+        low_cpu_mem_usage=True,
+        torch_dtype=main_dtype,
+        trust_remote_code=True,
+    )
+    num_experts = len(full_cpu_model.model.layers[1].mlp.experts)
+    num_experts_per_tok = getattr(full_cpu_model.model.layers[1].mlp, 'num_experts_per_tok', 2)
+    sample_expert = deepcopy(full_cpu_model.model.layers[1].mlp.experts[0])
+
+    # ✅ STEP 2: Load main model with fine-grained device_map (experts not needed here)
+    device_map = {
+        "model.embed_tokens": str(main_device),
+        "model.norm": str(main_device),
+        "lm_head": str(main_device),
+        "model.layers.0": str(main_device),
+    }
+    for i in moe_layer_ids:
+        prefix = f"model.layers.{i}"
+        device_map[f"{prefix}.self_attn"] = str(main_device)
+        device_map[f"{prefix}.input_layernorm"] = str(main_device)
+        device_map[f"{prefix}.post_attention_layernorm"] = str(main_device)
+        device_map[f"{prefix}.mlp.gate"] = str(main_device)
+        device_map[f"{prefix}.mlp.shared_experts"] = str(main_device)
+        device_map[f"{prefix}.mlp.experts"] = "cpu"
+
+    model = transformers.AutoModelForCausalLM.from_pretrained(
+        model_name,
+        device_map=device_map,
+        low_cpu_mem_usage=True,
+        torch_dtype=main_dtype,
+        trust_remote_code=True,
+    )
+
+    # ✅ STEP 3: Determine buffer size
+    if device_buffer_size is not None:
+        final_buffer_size = device_buffer_size
+        print(f"🎯 Using user-specified buffer size: {final_buffer_size}")
+    else:
+        estimated_unique = len(moe_layer_ids) * num_experts_per_tok * 2
+        final_buffer_size = min(num_experts * len(moe_layer_ids), max(64, estimated_unique))
+        print(f"🔍 Using estimated buffer size: {final_buffer_size}")
+
+    # ✅ STEP 4: Create cache using safe template
+    def make_device_module():
+        return ModuleWithStorage(deepcopy(sample_expert).to(device=main_device, dtype=main_dtype))
+
+    expert_cache = ExpertOffloadingCache(
+        make_device_module=make_device_module,
+        device_buffer_size=final_buffer_size,
+        device=main_device,
+    )
+
+    # ✅ STEP 5: Register ALL experts from full_cpu_model (safe, no meta!)
+    print("📥 Registering experts into cache...")
+    for layer_id in trange(moe_layer_ids[0], moe_layer_ids[-1] + 1, desc="Experts"):
+        moe_layer = full_cpu_model.model.layers[layer_id].mlp
+        for eid in range(num_experts):
+            expert = deepcopy(moe_layer.experts[eid]).to(dtype=main_dtype)
+            expert_cache.add_module(uid=(layer_id, eid), module=ModuleWithStorage(expert))
+
+    del full_cpu_model  # Free memory
+
+    # ✅ STEP 6: Wrap MoE layers
+    for layer_id in moe_layer_ids:
+        original_mlp = model.model.layers[layer_id].mlp
+        wrapped_mlp = MoELayerWithOffload(
+            real_moe_layer=original_mlp,
+            layer_id=layer_id,
+            expert_cache=expert_cache,
+            device=main_device,
+            dtype=main_dtype,
+        ).to(main_device)
+        model.model.layers[layer_id].mlp = wrapped_mlp
+
+    model.eval()
+    print("✅ Model ready.")
     return model
