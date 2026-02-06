@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Speculative Decoding with DeepSeek-V2-Lite.
-FINAL WORKING VERSION - Gate hooking with tuple handling
+CORRECT GATE HOOKING VERSION - Uses actual gate output format
 """
 
 import os
@@ -30,7 +30,7 @@ What is a Dyson Sphere? [\INST]
 
 
 def patch_awq_model_gate_hooks(model):
-    """Hook the gate modules to capture routing."""
+    """Hook the gate modules to capture routing - CORRECT FORMAT."""
     logger.info("🔧 Hooking AWQ model gate modules for routing capture...")
     hooked_count = 0
     
@@ -44,22 +44,24 @@ def patch_awq_model_gate_hooks(model):
                 if not hasattr(module.gate, '_original_forward'):
                     module.gate._original_forward = module.gate.forward
                 
-                # Create hooked gate forward
+                # Create hooked gate forward - CORRECT FORMAT
                 def make_hooked_gate_forward(original_forward, layer_id, parent_module):
                     def hooked_gate_forward(hidden_states, *args, **kwargs):
                         result = original_forward(hidden_states, *args, **kwargs)
                         
-                        # Extract router logits from result (handle tuple return)
-                        if isinstance(result, tuple):
-                            router_logits = result[0]  # First element is usually logits
+                        # DeepSeek-V2 gate returns (topk_indices, topk_weights, router_logits)
+                        if isinstance(result, tuple) and len(result) >= 3:
+                            topk_indices = result[0]  # Already expert indices!
+                        elif isinstance(result, tuple) and len(result) >= 2:
+                            # Some versions might return (indices, weights)
+                            topk_indices = result[0]
                         else:
-                            router_logits = result
+                            # Fallback: assume result is logits
+                            num_experts_per_tok = getattr(parent_module, 'num_experts_per_tok', 6)
+                            _, topk_indices = torch.topk(result, k=num_experts_per_tok, dim=-1)
                         
-                        # Capture routing if enabled
                         if hasattr(parent_module, '_capture_routing') and parent_module._capture_routing:
                             try:
-                                num_experts_per_tok = getattr(parent_module, 'num_experts_per_tok', 2)
-                                topk_weights, topk_indices = torch.topk(router_logits, k=num_experts_per_tok, dim=-1)
                                 parent_module._last_routing = topk_indices.cpu().tolist()
                                 logger.debug(f"[Layer {layer_id}] Captured routing from gate hook")
                             except Exception as e:
