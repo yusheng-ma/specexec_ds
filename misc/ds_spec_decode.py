@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """
 Speculative Decoding with DeepSeek-V2-Lite.
-Features:
-  - Offline prefetch from golden trace (ONLY layers 1-8)
-  - OVERLAP: Draft computation (grow_tree) + Prefetch I/O
-  - Buffer size = 512 (exactly 8 layers × 64 experts)
+FINAL WORKING VERSION - Gate hooking with tuple handling
 """
 
 import os
@@ -12,7 +9,6 @@ import sys
 import argparse
 import torch
 import json
-import threading
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -33,20 +29,184 @@ What is a Dyson Sphere? [\INST]
 """
 
 
-class OverlapSpecExec(SpecExecBase):
-    def __init__(self, *args, golden_trace=None, **kwargs):
-        self.golden_trace = golden_trace
-        super().__init__(*args, **kwargs)
-        self.prefetch_thread = None
-        self.current_step = 0
+def patch_awq_model_gate_hooks(model):
+    """Hook the gate modules to capture routing."""
+    logger.info("🔧 Hooking AWQ model gate modules for routing capture...")
+    hooked_count = 0
+    
+    for name, module in model.named_modules():
+        if "model.layers" in name and hasattr(module, 'gate') and hasattr(module, 'experts'):
+            try:
+                lid = int(name.split(".")[2])
+                module.layer_id = lid
+                
+                # Save original gate forward
+                if not hasattr(module.gate, '_original_forward'):
+                    module.gate._original_forward = module.gate.forward
+                
+                # Create hooked gate forward
+                def make_hooked_gate_forward(original_forward, layer_id, parent_module):
+                    def hooked_gate_forward(hidden_states, *args, **kwargs):
+                        result = original_forward(hidden_states, *args, **kwargs)
+                        
+                        # Extract router logits from result (handle tuple return)
+                        if isinstance(result, tuple):
+                            router_logits = result[0]  # First element is usually logits
+                        else:
+                            router_logits = result
+                        
+                        # Capture routing if enabled
+                        if hasattr(parent_module, '_capture_routing') and parent_module._capture_routing:
+                            try:
+                                num_experts_per_tok = getattr(parent_module, 'num_experts_per_tok', 2)
+                                topk_weights, topk_indices = torch.topk(router_logits, k=num_experts_per_tok, dim=-1)
+                                parent_module._last_routing = topk_indices.cpu().tolist()
+                                logger.debug(f"[Layer {layer_id}] Captured routing from gate hook")
+                            except Exception as e:
+                                logger.warning(f"[Layer {layer_id}] Failed to capture routing: {e}")
+                                parent_module._last_routing = None
+                        
+                        return result
+                    return hooked_gate_forward
+                
+                module.gate.forward = make_hooked_gate_forward(
+                    module.gate._original_forward, lid, module
+                )
+                module._capture_routing = False
+                module._last_routing = None
+                hooked_count += 1
+                
+            except (IndexError, ValueError, AttributeError) as e:
+                logger.warning(f"Failed to hook gate in layer {name}: {e}")
+                continue
+    
+    logger.info(f"✅ Hooked gate modules in {hooked_count} MoE layers")
+    return hooked_count > 0
+
+
+def enable_routing_capture(model, enable=True):
+    captured_count = 0
+    for module in model.modules():
+        if hasattr(module, '_capture_routing'):
+            module._capture_routing = enable
+            captured_count += 1
+    logger.debug(f"{'Enabled' if enable else 'Disabled'} routing capture on {captured_count} modules")
+    return captured_count
+
+
+def collect_routing_trace(model, is_prefill: bool):
+    trace = []
+    module_count = 0
+    routing_module_count = 0
+    
+    for module in model.modules():
+        if hasattr(module, '_last_routing') and module._last_routing is not None:
+            module_count += 1
+            if not hasattr(module, 'layer_id'):
+                continue
+            trace.append({
+                "layer_id": module.layer_id,
+                "step_type": "prefill" if is_prefill else "decode",
+                "topk_idx": module._last_routing
+            })
+            routing_module_count += 1
+    
+    logger.info(f"Routing trace collection: {module_count} modules checked, {routing_module_count} have routing, {len(trace)} valid events")
+    return trace
+
+
+def enable_hit_tracking(cache):
+    """Enable hit rate tracking on expert cache."""
+    if hasattr(cache, '_original_get_experts'):
+        return
+    
+    cache._original_get_experts = cache.get_experts
+    cache.hit_stats = {
+        'total_requests': 0,
+        'cache_hits': 0,
+        'layer_hits': {},
+    }
+    
+    def tracked_get_experts(uids):
+        current_buffer_set = set(uid for uid in cache.buffer_uids if uid is not None)
+        hits = 0
+        layer_hits = {}
         
-        if self.golden_trace:
-            self.step_experts = self._group_trace_by_step(self.golden_trace)
+        for uid in uids:
+            layer_id, eid = uid
+            is_hit = uid in current_buffer_set
+            hits += int(is_hit)
+            
+            if layer_id not in layer_hits:
+                layer_hits[layer_id] = {'hits': 0, 'requests': 0}
+            layer_hits[layer_id]['requests'] += 1
+            layer_hits[layer_id]['hits'] += int(is_hit)
+        
+        cache.hit_stats['total_requests'] += len(uids)
+        cache.hit_stats['cache_hits'] += hits
+        
+        for lid, stats in layer_hits.items():
+            if lid not in cache.hit_stats['layer_hits']:
+                cache.hit_stats['layer_hits'][lid] = {'hits': 0, 'requests': 0}
+            cache.hit_stats['layer_hits'][lid]['hits'] += stats['hits']
+            cache.hit_stats['layer_hits'][lid]['requests'] += stats['requests']
+        
+        return cache._original_get_experts(uids)
+    
+    cache.get_experts = tracked_get_experts
+
+
+class FullFeatureSpecExec(SpecExecBase):
+    def __init__(self, *args, 
+                 prefetch_mode="none", 
+                 golden_trace=None, 
+                 report=False, 
+                 gen_trace=False, 
+                 **kwargs):
+        self.prefetch_mode = prefetch_mode
+        self.golden_trace = golden_trace
+        self.report = report
+        self.gen_trace = gen_trace
+        super().__init__(*args, **kwargs)
+        self.current_step = 0
+        self.target_trace_buffer = []
+        self.awq_trace_buffer = []
+        self.validation_count = 0
+        
+        # Assign layer_id to target model MoE layers
+        self._assign_layer_ids(self.target_engine.model, "target")
+        
+        # Patch AWQ model gate hooks
+        if self.gen_trace or self.prefetch_mode == "awq":
+            patch_success = patch_awq_model_gate_hooks(self.draft_engine.model)
+            if not patch_success:
+                logger.error("❌ Failed to hook any AWQ gate modules!")
+        
+        # Enable hit tracking if reporting
+        if self.report:
+            cache = self._get_target_cache()
+            if cache:
+                enable_hit_tracking(cache)
+        
+        # Prepare golden trace
+        if self.prefetch_mode == "golden" and self.golden_trace:
+            self.step_experts = self._group_golden_trace_by_step(self.golden_trace)
         else:
             self.step_experts = {}
 
-    def _group_trace_by_step(self, trace):
-        """Convert flat trace into {step_id: set of (layer,expert)} for layers 1-8 ONLY."""
+    def _assign_layer_ids(self, model, model_type="target"):
+        assigned_count = 0
+        for name, module in model.named_modules():
+            if "model.layers" in name and hasattr(module, 'gate') and hasattr(module, 'experts'):
+                try:
+                    lid = int(name.split(".")[2])
+                    module.layer_id = lid
+                    assigned_count += 1
+                except (IndexError, ValueError):
+                    continue
+        logger.info(f"Assigned layer_id to {assigned_count} MoE layers in {model_type} model")
+
+    def _group_golden_trace_by_step(self, trace):
         from collections import defaultdict
         steps = defaultdict(set)
         prefill_events = []
@@ -61,20 +221,16 @@ class OverlapSpecExec(SpecExecBase):
         def add_events_to_step(events, step_id):
             for event in events:
                 layer_id = event["layer_id"]
-                # ONLY PREFETCH LAYERS 1-8 TO FIT 512 BUFFER
                 if 1 <= layer_id <= 8:
                     for token_experts in event["topk_idx"]:
                         for eid in token_experts:
                             steps[step_id].add((layer_id, eid))
         
-        # Step 0: prefill
         add_events_to_step(prefill_events, 0)
         
-        # Decode steps
         if decode_events:
             num_moe_layers = len(set(e["layer_id"] for e in decode_events))
-            assert len(decode_events) % num_moe_layers == 0, \
-                f"Decode events not divisible by {num_moe_layers} layers!"
+            assert len(decode_events) % num_moe_layers == 0
             num_steps = len(decode_events) // num_moe_layers
             for step in range(num_steps):
                 start = step * num_moe_layers
@@ -83,57 +239,112 @@ class OverlapSpecExec(SpecExecBase):
         
         return dict(steps)
 
-    def _get_cache(self):
+    def _get_target_cache(self):
         for module in self.target_engine.model.modules():
             if hasattr(module, 'expert_cache'):
                 return module.expert_cache
         return None
 
-    def _prefetch_step_async(self, step_id):
-        """Async prefetch function (layers 1-8 only)."""
-        if step_id not in self.step_experts:
-            return
-        
-        uids = list(self.step_experts[step_id])
-        # Safety check: should never exceed 512
-        if len(uids) > 512:
-            logger.warning(f"Step {step_id} has {len(uids)} experts (>512), skipping")
+    def _prefetch_experts_sync(self, uids):
+        """Synchronous prefetch using get_experts."""
+        if not uids:
             return
             
-        cache = self._get_cache()
+        cache = self._get_target_cache()
         if cache is None:
             return
             
         try:
-            cache.prefetch_experts(uids)
-            logger.debug(f"✅ Async prefetch completed for step {step_id} ({len(uids)} experts)")
+            _ = cache.get_experts(list(uids))
+            if self.report:
+                logger.info(f"✅ Prefetched {len(uids)} experts for step {self.current_step}")
         except Exception as e:
-            logger.warning(f"Prefetch failed for step {step_id}: {e}")
+            logger.warning(f"Prefetch failed for step {self.current_step}: {e}")
 
     def grow_tree(self, **kwargs):
-        # Launch async prefetch for NEXT step BEFORE growing tree
-        next_step = self.current_step + 1
-        if self.golden_trace and next_step in self.step_experts:
-            logger.info(f"🚀 Launching async prefetch for step {next_step} (layers 1-8 only)")
-            self.prefetch_thread = threading.Thread(
-                target=self._prefetch_step_async,
-                args=(next_step,)
-            )
-            self.prefetch_thread.start()
+        logger.info("🌱 Starting grow_tree...")
         
-        # Run draft computation (overlaps with prefetch I/O!)
+        if self.gen_trace or self.prefetch_mode == "awq":
+            captured_modules = enable_routing_capture(self.draft_engine.model, enable=True)
+            logger.info(f"Enabled routing capture on {captured_modules} AWQ modules")
+        
         stats = super().grow_tree(**kwargs)
+        logger.info("🌱 Completed grow_tree")
         
-        # Wait for prefetch to complete before validation
-        if self.prefetch_thread is not None:
-            self.prefetch_thread.join()
-            self.prefetch_thread = None
-            logger.info(f"📥 Prefetch for step {next_step} completed")
+        if self.gen_trace:
+            logger.info("🔍 Collecting AWQ routing trace...")
+            awq_routing = collect_routing_trace(self.draft_engine.model, is_prefill=False)
+            if awq_routing:
+                self.awq_trace_buffer.extend(awq_routing)
+                logger.info(f"✅ Collected {len(awq_routing)} AWQ routing events")
+            else:
+                logger.warning("❌ No AWQ routing captured")
+            enable_routing_capture(self.draft_engine.model, enable=False)
+        
+        if self.prefetch_mode == "awq":
+            logger.info("🔄 Collecting AWQ routing for prefetch...")
+            draft_routing = collect_routing_trace(self.draft_engine.model, is_prefill=False)
+            uids = set()
+            for event in draft_routing:
+                layer_id = event["layer_id"]
+                if 1 <= layer_id <= 8:
+                    for token_experts in event["topk_idx"]:
+                        for eid in token_experts:
+                            uids.add((layer_id, eid))
+            if uids:
+                logger.info(f"📤 Prefetching {len(uids)} experts based on AWQ routing")
+                self._prefetch_experts_sync(uids)
+            else:
+                logger.warning("📤 No AWQ routing for prefetch")
+            enable_routing_capture(self.draft_engine.model, enable=False)
         
         return stats
 
     def validate_tree(self, **kwargs):
+        logger.info(f"🎯 Starting validate_tree (step {self.current_step})...")
+        
+        if self.gen_trace:
+            self.validation_count += 1
+            is_prefill = (self.validation_count == 1)
+            captured_modules = enable_routing_capture(self.target_engine.model, enable=True)
+            logger.info(f"Enabled routing capture on {captured_modules} target modules")
+        
         result = super().validate_tree(**kwargs)
+        logger.info("🎯 Completed validate_tree")
+        
+        if self.gen_trace:
+            logger.info("🔍 Collecting target routing trace...")
+            target_routing = collect_routing_trace(self.target_engine.model, is_prefill=is_prefill)
+            if target_routing:
+                self.target_trace_buffer.extend(target_routing)
+                logger.info(f"✅ Collected {len(target_routing)} target routing events")
+            enable_routing_capture(self.target_engine.model, enable=False)
+        
+        if self.report:
+            cache = self._get_target_cache()
+            if cache and hasattr(cache, 'hit_stats'):
+                stats = cache.hit_stats
+                total_requests = stats['total_requests']
+                total_hits = stats['cache_hits']
+                overall_hit_rate = total_hits / total_requests if total_requests > 0 else 0
+                
+                logger.info(f"\n📊 HIT RATE REPORT (after validation):")
+                logger.info(f"   Overall: {total_hits}/{total_requests} = {overall_hit_rate:.2%}")
+                
+                layer_hit_rates = []
+                for lid in range(1, 9):
+                    if lid in stats['layer_hits']:
+                        layer_stats = stats['layer_hits'][lid]
+                        layer_hit_rate = layer_stats['hits'] / layer_stats['requests']
+                        layer_hit_rates.append(layer_hit_rate)
+                        logger.info(f"   Layer {lid}: {layer_stats['hits']}/{layer_stats['requests']} = {layer_hit_rate:.2%}")
+                    else:
+                        logger.info(f"   Layer {lid}: No requests")
+                
+                if layer_hit_rates:
+                    avg_layer_hit = sum(layer_hit_rates) / len(layer_hit_rates)
+                    logger.info(f"   Avg layers 1-8: {avg_layer_hit:.2%}")
+        
         self.current_step += 1
         return result
 
@@ -144,8 +355,18 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--tree_max_len", type=int, default=4096)
-    parser.add_argument("--golden-trace", help="Path to golden routing trace for offline prefetch (layers 1-8 only)")
+    parser.add_argument("--prefetch", choices=["awq", "golden"], 
+                        help="Prefetch strategy: 'awq' for online, 'golden' for offline")
+    parser.add_argument("--golden-trace", 
+                        help="Path to golden routing trace (required for --prefetch golden)")
+    parser.add_argument("--report", action="store_true", 
+                        help="Report prefetch and hit rate statistics")
+    parser.add_argument("--gen-trace", action="store_true", 
+                        help="Generate both AWQ and full model routing traces")
     args = parser.parse_args()
+
+    if args.prefetch == "golden" and not args.golden_trace:
+        parser.error("--golden-trace is required when --prefetch golden")
 
     DRAFT_MODEL = "TechxGenus/DeepSeek-V2-Lite-AWQ"
     TARGET_MODEL = "deepseek-ai/DeepSeek-V2-Lite"
@@ -162,32 +383,38 @@ def main():
         device_map={"": "cuda:0"},
         trust_remote_code=True,
     )
+    
     draft_engine = engine.EngineRegular(draft_model, max_len=args.tree_max_len)
 
-    logger.info(f"Loading target model: {TARGET_MODEL}")
+    buffer_size = 512 if args.prefetch else 64
+    
+    logger.info(f"Loading target model: {TARGET_MODEL} (buffer_size={buffer_size})")
     target_model = load_ds_offloaded_model_v4(
         model_name="deepseek-ai/DeepSeek-V2-Lite",
-        device_buffer_size=512,  # Exactly 8 layers × 64 experts
+        device_buffer_size=buffer_size,
         main_device=torch.device("cuda:0"),
     )
     target_engine = engine.EngineRegular(target_model, max_len=4096)
 
-    # Load golden trace if provided
     golden_trace = None
-    if args.golden_trace:
+    if args.prefetch == "golden":
         logger.info(f"🎯 Loading golden trace from: {args.golden_trace}")
         with open(args.golden_trace, 'r') as f:
             golden_trace = json.load(f)
 
-    # Create decoder with overlap capability
-    spec_decoder = OverlapSpecExec(
+    spec_decoder = FullFeatureSpecExec(
         draft_engine=draft_engine,
         target_engine=target_engine,
         tokenizer=tokenizer,
+        prefetch_mode=args.prefetch or "none",
         golden_trace=golden_trace,
+        report=args.report,
+        gen_trace=args.gen_trace,
     )
 
-    logger.info("Starting speculative decoding with I/O overlap (layers 1-8 prefetch)...")
+    mode_str = f"with {args.prefetch.upper()} prefetch" if args.prefetch else "without prefetch"
+    logger.info(f"Starting speculative decoding {mode_str}...")
+    
     _ = spec_decoder.generate(
         prompt=PROMPT,
         max_new_tokens=args.max_new_tokens,
@@ -218,6 +445,51 @@ def main():
     print(f"  Speed:            {s['speed']} tokens/sec")
     print(f"  Avg tree size:    {s['tree_size']}")
     print(f"  VRAM used:        {s['mem_use']} GB")
+
+    if args.gen_trace:
+        os.makedirs("./misc", exist_ok=True)
+        
+        if spec_decoder.target_trace_buffer:
+            target_trace_path = "./misc/specdec_routing_trace.json"
+            with open(target_trace_path, 'w') as f:
+                json.dump(spec_decoder.target_trace_buffer, f, indent=2)
+            print(f"\n✅ Target model routing trace saved to {target_trace_path}")
+        else:
+            print("\n⚠️  Target routing trace is empty!")
+        
+        if spec_decoder.awq_trace_buffer:
+            awq_trace_path = "./misc/specdec_awq_routing_trace.json"
+            with open(awq_trace_path, 'w') as f:
+                json.dump(spec_decoder.awq_trace_buffer, f, indent=2)
+            print(f"✅ AWQ draft model routing trace saved to {awq_trace_path}")
+        else:
+            print("⚠️  AWQ routing trace is empty!")
+
+    if args.report:
+        cache = spec_decoder._get_target_cache()
+        if cache and hasattr(cache, 'hit_stats'):
+            final_stats = cache.hit_stats
+            total_requests = final_stats['total_requests']
+            total_hits = final_stats['cache_hits']
+            final_hit_rate = total_hits / total_requests if total_requests > 0 else 0
+            
+            print("\n" + "="*60)
+            print("FINAL HIT RATE SUMMARY:")
+            print(f"Total expert requests: {total_requests}")
+            print(f"Total cache hits: {total_hits}")
+            print(f"Overall hit rate: {final_hit_rate:.2%}")
+            
+            layer_hits_1_8 = 0
+            layer_requests_1_8 = 0
+            for lid in range(1, 9):
+                if lid in final_stats['layer_hits']:
+                    layer_hits_1_8 += final_stats['layer_hits'][lid]['hits']
+                    layer_requests_1_8 += final_stats['layer_hits'][lid]['requests']
+            
+            if layer_requests_1_8 > 0:
+                hit_rate_1_8 = layer_hits_1_8 / layer_requests_1_8
+                print(f"Layers 1-8 hit rate: {hit_rate_1_8:.2%} ({layer_hits_1_8}/{layer_requests_1_8})")
+            print("="*60)
 
 
 if __name__ == "__main__":
