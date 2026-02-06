@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
 Speculative Decoding with DeepSeek-V2-Lite.
-CORRECT GATE HOOKING VERSION - Uses actual gate output format
+FINAL CORRECT VERSION:
+  - AWQ mode: capture routing from draft model gate hooks
+  - Golden mode: use offline trace with correct step indexing  
+  - Hit rate reporting with proper timing
 """
 
 import os
@@ -9,6 +12,7 @@ import sys
 import argparse
 import torch
 import json
+import threading
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -40,23 +44,19 @@ def patch_awq_model_gate_hooks(model):
                 lid = int(name.split(".")[2])
                 module.layer_id = lid
                 
-                # Save original gate forward
                 if not hasattr(module.gate, '_original_forward'):
                     module.gate._original_forward = module.gate.forward
                 
-                # Create hooked gate forward - CORRECT FORMAT
                 def make_hooked_gate_forward(original_forward, layer_id, parent_module):
                     def hooked_gate_forward(hidden_states, *args, **kwargs):
                         result = original_forward(hidden_states, *args, **kwargs)
                         
                         # DeepSeek-V2 gate returns (topk_indices, topk_weights, router_logits)
                         if isinstance(result, tuple) and len(result) >= 3:
-                            topk_indices = result[0]  # Already expert indices!
+                            topk_indices = result[0]
                         elif isinstance(result, tuple) and len(result) >= 2:
-                            # Some versions might return (indices, weights)
                             topk_indices = result[0]
                         else:
-                            # Fallback: assume result is logits
                             num_experts_per_tok = getattr(parent_module, 'num_experts_per_tok', 6)
                             _, topk_indices = torch.topk(result, k=num_experts_per_tok, dim=-1)
                         
@@ -92,18 +92,13 @@ def enable_routing_capture(model, enable=True):
         if hasattr(module, '_capture_routing'):
             module._capture_routing = enable
             captured_count += 1
-    logger.debug(f"{'Enabled' if enable else 'Disabled'} routing capture on {captured_count} modules")
     return captured_count
 
 
 def collect_routing_trace(model, is_prefill: bool):
     trace = []
-    module_count = 0
-    routing_module_count = 0
-    
     for module in model.modules():
         if hasattr(module, '_last_routing') and module._last_routing is not None:
-            module_count += 1
             if not hasattr(module, 'layer_id'):
                 continue
             trace.append({
@@ -111,9 +106,6 @@ def collect_routing_trace(model, is_prefill: bool):
                 "step_type": "prefill" if is_prefill else "decode",
                 "topk_idx": module._last_routing
             })
-            routing_module_count += 1
-    
-    logger.info(f"Routing trace collection: {module_count} modules checked, {routing_module_count} have routing, {len(trace)} valid events")
     return trace
 
 
@@ -170,6 +162,7 @@ class FullFeatureSpecExec(SpecExecBase):
         self.report = report
         self.gen_trace = gen_trace
         super().__init__(*args, **kwargs)
+        self.prefetch_thread = None
         self.current_step = 0
         self.target_trace_buffer = []
         self.awq_trace_buffer = []
@@ -178,8 +171,8 @@ class FullFeatureSpecExec(SpecExecBase):
         # Assign layer_id to target model MoE layers
         self._assign_layer_ids(self.target_engine.model, "target")
         
-        # Patch AWQ model gate hooks
-        if self.gen_trace or self.prefetch_mode == "awq":
+        # Patch AWQ model for routing capture
+        if self.prefetch_mode == "awq" or self.gen_trace:
             patch_success = patch_awq_model_gate_hooks(self.draft_engine.model)
             if not patch_success:
                 logger.error("❌ Failed to hook any AWQ gate modules!")
@@ -209,6 +202,7 @@ class FullFeatureSpecExec(SpecExecBase):
         logger.info(f"Assigned layer_id to {assigned_count} MoE layers in {model_type} model")
 
     def _group_golden_trace_by_step(self, trace):
+        """Convert flat trace into {step_id: set of (layer,expert)} for layers 1-8 ONLY."""
         from collections import defaultdict
         steps = defaultdict(set)
         prefill_events = []
@@ -228,8 +222,10 @@ class FullFeatureSpecExec(SpecExecBase):
                         for eid in token_experts:
                             steps[step_id].add((layer_id, eid))
         
+        # Step 0: prefill
         add_events_to_step(prefill_events, 0)
         
+        # Decode steps
         if decode_events:
             num_moe_layers = len(set(e["layer_id"] for e in decode_events))
             assert len(decode_events) % num_moe_layers == 0
@@ -247,6 +243,26 @@ class FullFeatureSpecExec(SpecExecBase):
                 return module.expert_cache
         return None
 
+    def _prefetch_experts_async(self, uids):
+        """Async prefetch function."""
+        if not uids:
+            return
+            
+        cache = self._get_target_cache()
+        if cache is None:
+            return
+            
+        def _prefetch_task():
+            try:
+                cache.prefetch_experts(list(uids))
+                if self.report:
+                    logger.info(f"✅ Async prefetch completed for {len(uids)} experts")
+            except Exception as e:
+                logger.warning(f"Prefetch failed: {e}")
+                
+        self.prefetch_thread = threading.Thread(target=_prefetch_task)
+        self.prefetch_thread.start()
+
     def _prefetch_experts_sync(self, uids):
         """Synchronous prefetch using get_experts."""
         if not uids:
@@ -259,69 +275,89 @@ class FullFeatureSpecExec(SpecExecBase):
         try:
             _ = cache.get_experts(list(uids))
             if self.report:
-                logger.info(f"✅ Prefetched {len(uids)} experts for step {self.current_step}")
+                logger.info(f"✅ Prefetched {len(uids)} experts")
         except Exception as e:
-            logger.warning(f"Prefetch failed for step {self.current_step}: {e}")
+            logger.warning(f"Prefetch failed: {e}")
 
     def grow_tree(self, **kwargs):
         logger.info("🌱 Starting grow_tree...")
         
-        if self.gen_trace or self.prefetch_mode == "awq":
-            captured_modules = enable_routing_capture(self.draft_engine.model, enable=True)
-            logger.info(f"Enabled routing capture on {captured_modules} AWQ modules")
+        # Handle AWQ routing capture
+        if self.prefetch_mode == "awq" or self.gen_trace:
+            enable_routing_capture(self.draft_engine.model, enable=True)
+            for m in self.draft_engine.model.modules():
+                if hasattr(m, '_last_routing'):
+                    m._last_routing = None
         
+        # Handle prefetching based on mode
+        if self.prefetch_mode == "golden":
+            # GOLDEN: prefetch NEXT step (current_step + 1)
+            next_step = self.current_step + 1
+            if next_step in self.step_experts:
+                uids = self.step_experts[next_step]
+                logger.info(f"🚀 Launching async prefetch for golden trace step {next_step}")
+                self._prefetch_experts_async(uids)
+        
+        # Run original grow_tree
         stats = super().grow_tree(**kwargs)
         logger.info("🌱 Completed grow_tree")
         
-        if self.gen_trace:
-            logger.info("🔍 Collecting AWQ routing trace...")
+        # Handle AWQ routing collection and prefetching
+        if self.prefetch_mode == "awq" or self.gen_trace:
             awq_routing = collect_routing_trace(self.draft_engine.model, is_prefill=False)
-            if awq_routing:
+            
+            # Collect tracing
+            if self.gen_trace:
                 self.awq_trace_buffer.extend(awq_routing)
                 logger.info(f"✅ Collected {len(awq_routing)} AWQ routing events")
-            else:
-                logger.warning("❌ No AWQ routing captured")
+            
+            # Handle AWQ prefetching
+            if self.prefetch_mode == "awq":
+                uids = set()
+                for event in awq_routing:
+                    layer_id = event["layer_id"]
+                    if 1 <= layer_id <= 8:
+                        for token_experts in event["topk_idx"]:
+                            for eid in token_experts:
+                                uids.add((layer_id, eid))
+                if uids:
+                    logger.info(f"📤 Prefetching {len(uids)} experts based on AWQ routing")
+                    self._prefetch_experts_sync(uids)
+                else:
+                    logger.warning("📤 No AWQ routing for prefetch")
+            
             enable_routing_capture(self.draft_engine.model, enable=False)
         
-        if self.prefetch_mode == "awq":
-            logger.info("🔄 Collecting AWQ routing for prefetch...")
-            draft_routing = collect_routing_trace(self.draft_engine.model, is_prefill=False)
-            uids = set()
-            for event in draft_routing:
-                layer_id = event["layer_id"]
-                if 1 <= layer_id <= 8:
-                    for token_experts in event["topk_idx"]:
-                        for eid in token_experts:
-                            uids.add((layer_id, eid))
-            if uids:
-                logger.info(f"📤 Prefetching {len(uids)} experts based on AWQ routing")
-                self._prefetch_experts_sync(uids)
-            else:
-                logger.warning("📤 No AWQ routing for prefetch")
-            enable_routing_capture(self.draft_engine.model, enable=False)
+        # Wait for async prefetch to complete (for golden mode)
+        if self.prefetch_thread is not None:
+            self.prefetch_thread.join()
+            self.prefetch_thread = None
+            logger.info("📥 Prefetch completed")
         
         return stats
 
     def validate_tree(self, **kwargs):
         logger.info(f"🎯 Starting validate_tree (step {self.current_step})...")
         
+        # Handle target model tracing
         if self.gen_trace:
             self.validation_count += 1
             is_prefill = (self.validation_count == 1)
-            captured_modules = enable_routing_capture(self.target_engine.model, enable=True)
-            logger.info(f"Enabled routing capture on {captured_modules} target modules")
+            enable_routing_capture(self.target_engine.model, enable=True)
+            for m in self.target_engine.model.modules():
+                if hasattr(m, '_last_routing'):
+                    m._last_routing = None
         
         result = super().validate_tree(**kwargs)
         logger.info("🎯 Completed validate_tree")
         
+        # Collect target routing trace
         if self.gen_trace:
-            logger.info("🔍 Collecting target routing trace...")
             target_routing = collect_routing_trace(self.target_engine.model, is_prefill=is_prefill)
-            if target_routing:
-                self.target_trace_buffer.extend(target_routing)
-                logger.info(f"✅ Collected {len(target_routing)} target routing events")
+            self.target_trace_buffer.extend(target_routing)
             enable_routing_capture(self.target_engine.model, enable=False)
         
+        # Report hit rates
         if self.report:
             cache = self._get_target_cache()
             if cache and hasattr(cache, 'hit_stats'):
@@ -385,7 +421,6 @@ def main():
         device_map={"": "cuda:0"},
         trust_remote_code=True,
     )
-    
     draft_engine = engine.EngineRegular(draft_model, max_len=args.tree_max_len)
 
     buffer_size = 512 if args.prefetch else 64
@@ -448,25 +483,21 @@ def main():
     print(f"  Avg tree size:    {s['tree_size']}")
     print(f"  VRAM used:        {s['mem_use']} GB")
 
+    # Save traces if requested
     if args.gen_trace:
         os.makedirs("./misc", exist_ok=True)
         
-        if spec_decoder.target_trace_buffer:
-            target_trace_path = "./misc/specdec_routing_trace.json"
-            with open(target_trace_path, 'w') as f:
-                json.dump(spec_decoder.target_trace_buffer, f, indent=2)
-            print(f"\n✅ Target model routing trace saved to {target_trace_path}")
-        else:
-            print("\n⚠️  Target routing trace is empty!")
+        target_trace_path = "./misc/specdec_routing_trace.json"
+        with open(target_trace_path, 'w') as f:
+            json.dump(spec_decoder.target_trace_buffer, f, indent=2)
+        print(f"\n✅ Target model routing trace saved to {target_trace_path}")
         
-        if spec_decoder.awq_trace_buffer:
-            awq_trace_path = "./misc/specdec_awq_routing_trace.json"
-            with open(awq_trace_path, 'w') as f:
-                json.dump(spec_decoder.awq_trace_buffer, f, indent=2)
-            print(f"✅ AWQ draft model routing trace saved to {awq_trace_path}")
-        else:
-            print("⚠️  AWQ routing trace is empty!")
+        awq_trace_path = "./misc/specdec_awq_routing_trace.json"
+        with open(awq_trace_path, 'w') as f:
+            json.dump(spec_decoder.awq_trace_buffer, f, indent=2)
+        print(f"✅ AWQ draft model routing trace saved to {awq_trace_path}")
 
+    # Final hit rate summary
     if args.report:
         cache = spec_decoder._get_target_cache()
         if cache and hasattr(cache, 'hit_stats'):
