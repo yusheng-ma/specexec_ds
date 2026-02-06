@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Speculative Decoding with DeepSeek-V2-Lite using SpecExecBase.
-
-Draft: TechxGenus/DeepSeek-V2-Lite-AWQ
-Target: deepseek-ai/DeepSeek-V2-Lite
-Supports --gen-trace without modifying SpecExecBase.
+Speculative Decoding with DeepSeek-V2-Lite.
+Features:
+  - Offline prefetch from golden trace (ONLY layers 1-8)
+  - OVERLAP: Draft computation (grow_tree) + Prefetch I/O
+  - Buffer size = 512 (exactly 8 layers × 64 experts)
 """
 
 import os
@@ -12,20 +12,19 @@ import sys
 import argparse
 import torch
 import json
+import threading
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
-# Add project root to path
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from specdec import SpecExecBase, utils
 from offloading.offload_model import load_ds_offloaded_model_v4
-import engine  # Your engine.EngineRegular
+import engine
 
 device = torch.device("cuda:0")
 logger = utils.get_logger()
 logger.setLevel("INFO")
 
-# 🔤 Hard-coded prompt (DeepSeek-V2 chat format)
 PROMPT = """[INST] <<SYS>>
 You are a helpful, respectful and honest assistant.
 <</SYS>>
@@ -34,53 +33,109 @@ What is a Dyson Sphere? [\INST]
 """
 
 
-def enable_routing_capture(model, enable=True):
-    """Enable/disable routing capture on all MoELayerWithOffload."""
-    for module in model.modules():
-        if hasattr(module, '_capture_routing'):
-            module._capture_routing = enable
-
-
-def collect_routing_trace(model, is_prefill: bool):
-    """Collect routing trace from all MoELayerWithOffload."""
-    trace = []
-    for module in model.modules():
-        if hasattr(module, '_last_routing') and module._last_routing is not None:
-            trace.append({
-                "layer_id": module.layer_id,
-                "step_type": "prefill" if is_prefill else "decode",
-                "topk_idx": module._last_routing
-            })
-    return trace
-
-
-class TracingSpecExec(SpecExecBase):
-    def __init__(self, *args, gen_trace=False, **kwargs):
+class OverlapSpecExec(SpecExecBase):
+    def __init__(self, *args, golden_trace=None, **kwargs):
+        self.golden_trace = golden_trace
         super().__init__(*args, **kwargs)
-        self.gen_trace = gen_trace
-        self.trace_buffer = []
-        self.validation_count = 0
+        self.prefetch_thread = None
+        self.current_step = 0
+        
+        if self.golden_trace:
+            self.step_experts = self._group_trace_by_step(self.golden_trace)
+        else:
+            self.step_experts = {}
+
+    def _group_trace_by_step(self, trace):
+        """Convert flat trace into {step_id: set of (layer,expert)} for layers 1-8 ONLY."""
+        from collections import defaultdict
+        steps = defaultdict(set)
+        prefill_events = []
+        decode_events = []
+        
+        for event in trace:
+            if event["step_type"] == "prefill":
+                prefill_events.append(event)
+            else:
+                decode_events.append(event)
+        
+        def add_events_to_step(events, step_id):
+            for event in events:
+                layer_id = event["layer_id"]
+                # ONLY PREFETCH LAYERS 1-8 TO FIT 512 BUFFER
+                if 1 <= layer_id <= 8:
+                    for token_experts in event["topk_idx"]:
+                        for eid in token_experts:
+                            steps[step_id].add((layer_id, eid))
+        
+        # Step 0: prefill
+        add_events_to_step(prefill_events, 0)
+        
+        # Decode steps
+        if decode_events:
+            num_moe_layers = len(set(e["layer_id"] for e in decode_events))
+            assert len(decode_events) % num_moe_layers == 0, \
+                f"Decode events not divisible by {num_moe_layers} layers!"
+            num_steps = len(decode_events) // num_moe_layers
+            for step in range(num_steps):
+                start = step * num_moe_layers
+                step_events = decode_events[start:start + num_moe_layers]
+                add_events_to_step(step_events, step + 1)
+        
+        return dict(steps)
+
+    def _get_cache(self):
+        for module in self.target_engine.model.modules():
+            if hasattr(module, 'expert_cache'):
+                return module.expert_cache
+        return None
+
+    def _prefetch_step_async(self, step_id):
+        """Async prefetch function (layers 1-8 only)."""
+        if step_id not in self.step_experts:
+            return
+        
+        uids = list(self.step_experts[step_id])
+        # Safety check: should never exceed 512
+        if len(uids) > 512:
+            logger.warning(f"Step {step_id} has {len(uids)} experts (>512), skipping")
+            return
+            
+        cache = self._get_cache()
+        if cache is None:
+            return
+            
+        try:
+            cache.prefetch_experts(uids)
+            logger.debug(f"✅ Async prefetch completed for step {step_id} ({len(uids)} experts)")
+        except Exception as e:
+            logger.warning(f"Prefetch failed for step {step_id}: {e}")
+
+    def grow_tree(self, **kwargs):
+        # Launch async prefetch for NEXT step BEFORE growing tree
+        next_step = self.current_step + 1
+        if self.golden_trace and next_step in self.step_experts:
+            logger.info(f"🚀 Launching async prefetch for step {next_step} (layers 1-8 only)")
+            self.prefetch_thread = threading.Thread(
+                target=self._prefetch_step_async,
+                args=(next_step,)
+            )
+            self.prefetch_thread.start()
+        
+        # Run draft computation (overlaps with prefetch I/O!)
+        stats = super().grow_tree(**kwargs)
+        
+        # Wait for prefetch to complete before validation
+        if self.prefetch_thread is not None:
+            self.prefetch_thread.join()
+            self.prefetch_thread = None
+            logger.info(f"📥 Prefetch for step {next_step} completed")
+        
+        return stats
 
     def validate_tree(self, **kwargs):
-        if self.gen_trace:
-            self.validation_count += 1
-            is_prefill = (self.validation_count == 1)
-
-            # Enable capture and clear previous routing
-            enable_routing_capture(self.target_engine.model, enable=True)
-            for m in self.target_engine.model.modules():
-                if hasattr(m, '_last_routing'):
-                    m._last_routing = None
-
-        # Run original validation
-        stats, tokens = super().validate_tree(**kwargs)
-
-        if self.gen_trace:
-            trace_part = collect_routing_trace(self.target_engine.model, is_prefill=is_prefill)
-            self.trace_buffer.extend(trace_part)
-            enable_routing_capture(self.target_engine.model, enable=False)
-
-        return stats, tokens
+        result = super().validate_tree(**kwargs)
+        self.current_step += 1
+        return result
 
 
 def main():
@@ -89,20 +144,17 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--tree_max_len", type=int, default=4096)
-    parser.add_argument("--gen-trace", action="store_true", help="Generate routing trace for expert analysis")
+    parser.add_argument("--golden-trace", help="Path to golden routing trace for offline prefetch (layers 1-8 only)")
     args = parser.parse_args()
 
-    # 📦 Model names
     DRAFT_MODEL = "TechxGenus/DeepSeek-V2-Lite-AWQ"
     TARGET_MODEL = "deepseek-ai/DeepSeek-V2-Lite"
 
-    # 🪵 Setup
     logger.info("Loading tokenizer...")
     tokenizer = AutoTokenizer.from_pretrained(TARGET_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    # 🧠 Draft model (AWQ)
     logger.info(f"Loading draft model: {DRAFT_MODEL}")
     draft_model = AutoModelForCausalLM.from_pretrained(
         DRAFT_MODEL,
@@ -112,32 +164,30 @@ def main():
     )
     draft_engine = engine.EngineRegular(draft_model, max_len=args.tree_max_len)
 
-    # 🎯 Target model (FP16/BF16)
     logger.info(f"Loading target model: {TARGET_MODEL}")
     target_model = load_ds_offloaded_model_v4(
         model_name="deepseek-ai/DeepSeek-V2-Lite",
-        device_buffer_size=64,
+        device_buffer_size=512,  # Exactly 8 layers × 64 experts
         main_device=torch.device("cuda:0"),
     )
     target_engine = engine.EngineRegular(target_model, max_len=4096)
 
-    # 🌳 Speculative decoder
-    if args.gen_trace:
-        spec_decoder = TracingSpecExec(
-            draft_engine=draft_engine,
-            target_engine=target_engine,
-            tokenizer=tokenizer,
-            gen_trace=True,
-        )
-    else:
-        spec_decoder = SpecExecBase(
-            draft_engine=draft_engine,
-            target_engine=target_engine,
-            tokenizer=tokenizer,
-        )
+    # Load golden trace if provided
+    golden_trace = None
+    if args.golden_trace:
+        logger.info(f"🎯 Loading golden trace from: {args.golden_trace}")
+        with open(args.golden_trace, 'r') as f:
+            golden_trace = json.load(f)
 
-    # ⚡ Generate
-    logger.info("Starting speculative decoding...")
+    # Create decoder with overlap capability
+    spec_decoder = OverlapSpecExec(
+        draft_engine=draft_engine,
+        target_engine=target_engine,
+        tokenizer=tokenizer,
+        golden_trace=golden_trace,
+    )
+
+    logger.info("Starting speculative decoding with I/O overlap (layers 1-8 prefetch)...")
     _ = spec_decoder.generate(
         prompt=PROMPT,
         max_new_tokens=args.max_new_tokens,
@@ -153,7 +203,6 @@ def main():
         top_p=1.0,
     )
 
-    # 📝 Output
     generated_ids = spec_decoder.prefix_tokens[spec_decoder.original_num_tokens:]
     generated_text = tokenizer.decode(generated_ids, skip_special_tokens=True)
     print("\n" + "=" * 80)
@@ -161,7 +210,6 @@ def main():
     print(generated_text)
     print("=" * 80)
 
-    # 📊 Summary
     s = spec_decoder.summary
     print("\n📊 Performance Summary:")
     print(f"  Tokens generated: {s['new_tokens']}")
@@ -170,14 +218,6 @@ def main():
     print(f"  Speed:            {s['speed']} tokens/sec")
     print(f"  Avg tree size:    {s['tree_size']}")
     print(f"  VRAM used:        {s['mem_use']} GB")
-
-    # 💾 Save trace if requested
-    if args.gen_trace:
-        os.makedirs("./misc", exist_ok=True)
-        trace_path = "./misc/specdec_routing_trace.json"
-        with open(trace_path, 'w') as f:
-            json.dump(spec_decoder.trace_buffer, f, indent=2)
-        print(f"\n✅ Speculative decoding routing trace saved to {trace_path}")
 
 
 if __name__ == "__main__":
