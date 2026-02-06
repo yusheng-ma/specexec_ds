@@ -291,8 +291,8 @@ class FullFeatureSpecExec(SpecExecBase):
         
         # Handle prefetching based on mode
         if self.prefetch_mode == "golden":
-            # GOLDEN: prefetch NEXT step (current_step + 1)
-            next_step = self.current_step + 1
+            # GOLDEN: prefetch the correct step (current_step)
+            next_step = self.current_step
             if next_step in self.step_experts:
                 uids = self.step_experts[next_step]
                 logger.info(f"🚀 Launching async prefetch for golden trace step {next_step}")
