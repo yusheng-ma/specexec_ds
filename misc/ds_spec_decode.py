@@ -4,19 +4,21 @@ Speculative Decoding with DeepSeek-V2-Lite using SpecExecBase.
 
 Draft: TechxGenus/DeepSeek-V2-Lite-AWQ
 Target: deepseek-ai/DeepSeek-V2-Lite
+Supports --gen-trace without modifying SpecExecBase.
 """
 
 import os
 import sys
 import argparse
 import torch
+import json
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
-# Add project root to path (adjust if your specdec/ is in parent dir)
+# Add project root to path
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from specdec import SpecExecBase, utils
-from offloading.offload_model import load_ds_offloaded_model_v4, load_ds_offloaded_model_v3
+from offloading.offload_model import load_ds_offloaded_model_v4
 import engine  # Your engine.EngineRegular
 
 device = torch.device("cuda:0")
@@ -32,12 +34,62 @@ What is a Dyson Sphere? [\INST]
 """
 
 
+def enable_routing_capture(model, enable=True):
+    """Enable/disable routing capture on all MoELayerWithOffload."""
+    for module in model.modules():
+        if hasattr(module, '_capture_routing'):
+            module._capture_routing = enable
+
+
+def collect_routing_trace(model, is_prefill: bool):
+    """Collect routing trace from all MoELayerWithOffload."""
+    trace = []
+    for module in model.modules():
+        if hasattr(module, '_last_routing') and module._last_routing is not None:
+            trace.append({
+                "layer_id": module.layer_id,
+                "step_type": "prefill" if is_prefill else "decode",
+                "topk_idx": module._last_routing
+            })
+    return trace
+
+
+class TracingSpecExec(SpecExecBase):
+    def __init__(self, *args, gen_trace=False, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.gen_trace = gen_trace
+        self.trace_buffer = []
+        self.validation_count = 0
+
+    def validate_tree(self, **kwargs):
+        if self.gen_trace:
+            self.validation_count += 1
+            is_prefill = (self.validation_count == 1)
+
+            # Enable capture and clear previous routing
+            enable_routing_capture(self.target_engine.model, enable=True)
+            for m in self.target_engine.model.modules():
+                if hasattr(m, '_last_routing'):
+                    m._last_routing = None
+
+        # Run original validation
+        stats, tokens = super().validate_tree(**kwargs)
+
+        if self.gen_trace:
+            trace_part = collect_routing_trace(self.target_engine.model, is_prefill=is_prefill)
+            self.trace_buffer.extend(trace_part)
+            enable_routing_capture(self.target_engine.model, enable=False)
+
+        return stats, tokens
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--max_new_tokens", type=int, default=64)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--tree_max_len", type=int, default=4096)
+    parser.add_argument("--gen-trace", action="store_true", help="Generate routing trace for expert analysis")
     args = parser.parse_args()
 
     # 📦 Model names
@@ -55,7 +107,7 @@ def main():
     draft_model = AutoModelForCausalLM.from_pretrained(
         DRAFT_MODEL,
         torch_dtype=torch.float16,
-        device_map={"": "cuda:0"},  # ←←← 關鍵：全部放 cuda:0
+        device_map={"": "cuda:0"},
         trust_remote_code=True,
     )
     draft_engine = engine.EngineRegular(draft_model, max_len=args.tree_max_len)
@@ -64,17 +116,25 @@ def main():
     logger.info(f"Loading target model: {TARGET_MODEL}")
     target_model = load_ds_offloaded_model_v4(
         model_name="deepseek-ai/DeepSeek-V2-Lite",
-        device_buffer_size=64,          # 根據你的 trace 調整
+        device_buffer_size=64,
         main_device=torch.device("cuda:0"),
     )
     target_engine = engine.EngineRegular(target_model, max_len=4096)
 
     # 🌳 Speculative decoder
-    spec_decoder = SpecExecBase(
-        draft_engine=draft_engine,
-        target_engine=target_engine,
-        tokenizer=tokenizer,
-    )
+    if args.gen_trace:
+        spec_decoder = TracingSpecExec(
+            draft_engine=draft_engine,
+            target_engine=target_engine,
+            tokenizer=tokenizer,
+            gen_trace=True,
+        )
+    else:
+        spec_decoder = SpecExecBase(
+            draft_engine=draft_engine,
+            target_engine=target_engine,
+            tokenizer=tokenizer,
+        )
 
     # ⚡ Generate
     logger.info("Starting speculative decoding...")
@@ -83,7 +143,6 @@ def main():
         max_new_tokens=args.max_new_tokens,
         seed=args.seed,
         verbose_output=args.verbose,
-        # SpecExecBase parameters
         max_budget=64,
         max_beam_len=8,
         max_n_beams=32,
@@ -111,6 +170,14 @@ def main():
     print(f"  Speed:            {s['speed']} tokens/sec")
     print(f"  Avg tree size:    {s['tree_size']}")
     print(f"  VRAM used:        {s['mem_use']} GB")
+
+    # 💾 Save trace if requested
+    if args.gen_trace:
+        os.makedirs("./misc", exist_ok=True)
+        trace_path = "./misc/specdec_routing_trace.json"
+        with open(trace_path, 'w') as f:
+            json.dump(spec_decoder.trace_buffer, f, indent=2)
+        print(f"\n✅ Speculative decoding routing trace saved to {trace_path}")
 
 
 if __name__ == "__main__":
