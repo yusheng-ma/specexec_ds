@@ -423,7 +423,7 @@ def main():
     )
     draft_engine = engine.EngineRegular(draft_model, max_len=args.tree_max_len)
 
-    buffer_size = 512 if args.prefetch else 64
+    buffer_size = 512 if args.prefetch or args.gen_trace else 64
     
     logger.info(f"Loading target model: {TARGET_MODEL} (buffer_size={buffer_size})")
     target_model = load_ds_offloaded_model_v4(
@@ -457,7 +457,7 @@ def main():
         max_new_tokens=args.max_new_tokens,
         seed=args.seed,
         verbose_output=args.verbose,
-        max_budget=64,
+        max_budget=4,
         max_beam_len=8,
         max_n_beams=32,
         max_branch_width=16,

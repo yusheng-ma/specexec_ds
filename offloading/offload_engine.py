@@ -463,9 +463,9 @@ class MoELayerWithOffload(nn.Module):
             self.shared_experts = None
 
         # Debug copy (optional)
-        if logger.isEnabledFor(10) and layer_id in [1, 2]:
-            logger.debug(f"Initializing debug copy for layer {layer_id}")
-            self._debug_full_moe = deepcopy(real_moe_layer).to(device=device, dtype=dtype)
+        # if logger.isEnabledFor(10) and layer_id in [1, 2]:
+        #     logger.debug(f"Initializing debug copy for layer {layer_id}")
+        #     self._debug_full_moe = deepcopy(real_moe_layer).to(device=device, dtype=dtype)
 
     @torch.no_grad()
     def forward(self, hidden_states, *args, **kwargs):
