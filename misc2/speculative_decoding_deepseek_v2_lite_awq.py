@@ -530,7 +530,7 @@ if __name__ == "__main__":
     torch.manual_seed(42)
     spec = SpeculativeDecoderDeepSeek(
         target_model=target_model, draft_model=draft_model,
-        tokenizer=tokenizer, gamma=5, temperature=0.7,
+        tokenizer=tokenizer, gamma=5, temperature=0.0,
         target_device=t_dev, draft_device=d_dev,
     )
     output_spec, stats_spec = spec.generate(
@@ -558,7 +558,7 @@ if __name__ == "__main__":
     t0 = time.time()
     std_out = target_model.generate(
         **tokenizer(prompt, return_tensors="pt").to(t_dev),
-        max_new_tokens=max_tok, do_sample=True, temperature=0.7,
+        max_new_tokens=max_tok, do_sample=False, temperature=0.0,
         pad_token_id=tokenizer.eos_token_id)
     torch.cuda.synchronize()
     std_time = time.time() - t0
@@ -568,7 +568,7 @@ if __name__ == "__main__":
     torch.manual_seed(123)
     spec2 = SpeculativeDecoderDeepSeek(
         target_model=target_model, draft_model=draft_model,
-        tokenizer=tokenizer, gamma=5, temperature=0.7,
+        tokenizer=tokenizer, gamma=5, temperature=0.0,
         target_device=t_dev, draft_device=d_dev)
     _, st2 = spec2.generate(prompt, max_new_tokens=max_tok,
                             eos_token_id=None, verbose=False)
