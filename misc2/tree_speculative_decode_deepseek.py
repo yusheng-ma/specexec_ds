@@ -27,7 +27,9 @@ Usage:
       --temperature 0.0 \
       --draft-temperature 0.2 \
       --mode generate \
-      --verbose
+      --verbose \
+      --debug-inputs \
+      --debug-routing --debug-routing-layers 1
 """
 import argparse
 import time
@@ -37,6 +39,157 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 from typing import Tuple, Dict, List, Optional
 from dataclasses import dataclass, field
 import numpy as np
+
+
+# ============================================================================
+# Debug Logger: captures forward inputs and MoE routing decisions
+# ============================================================================
+
+class DebugLogger:
+    """
+    Captures and prints debug info for draft/target model forward passes:
+      - Input token IDs and their text
+      - MoE routing results (which experts are selected per token) for specified layers
+
+    Usage:
+        logger = DebugLogger(tokenizer, log_inputs=True, log_routing=True, routing_layers=[1])
+        logger.attach(model, "draft")  # registers hooks
+        ...
+        logger.set_step_info("draft_tree_expand", step=2)
+        model(...)  # hooks fire, print debug info
+        ...
+        logger.detach()  # remove hooks
+    """
+
+    def __init__(
+        self,
+        tokenizer,
+        log_inputs: bool = False,
+        log_routing: bool = False,
+        routing_layers: Optional[List[int]] = None,
+    ):
+        self.tokenizer = tokenizer
+        self.log_inputs = log_inputs
+        self.log_routing = log_routing
+        self.routing_layers = routing_layers or [1]
+        self._hooks: List[torch.utils.hooks.RemovableHook] = []
+        self._input_hook = None
+        self._step_label = ""
+        self._step_num = 0
+        self._model_label = ""
+        self._enabled = True
+
+    def set_step_info(self, label: str, step: int = 0):
+        """Set context info for the next forward pass."""
+        self._step_label = label
+        self._step_num = step
+
+    def enable(self):
+        self._enabled = True
+
+    def disable(self):
+        self._enabled = False
+
+    def attach(self, model, model_label: str):
+        """Register hooks on the model."""
+        self._model_label = model_label
+        self.detach()
+
+        # Hook on the embedding layer to capture input_ids
+        if self.log_inputs:
+            embed = None
+            if hasattr(model, 'model') and hasattr(model.model, 'embed_tokens'):
+                embed = model.model.embed_tokens
+            if embed is not None:
+                h = embed.register_forward_hook(self._input_hook_fn)
+                self._hooks.append(h)
+
+        # Hook on MoE gate layers to capture routing
+        if self.log_routing:
+            for layer_idx in self.routing_layers:
+                gate = self._find_moe_gate(model, layer_idx)
+                if gate is not None:
+                    h = gate.register_forward_hook(
+                        lambda module, inp, out, li=layer_idx: self._routing_hook_fn(
+                            module, inp, out, li
+                        )
+                    )
+                    self._hooks.append(h)
+                else:
+                    print(f"[DebugLogger] WARNING: Could not find MoE gate "
+                          f"for layer {layer_idx} in {model_label}")
+
+    def detach(self):
+        """Remove all hooks."""
+        for h in self._hooks:
+            h.remove()
+        self._hooks.clear()
+
+    def _find_moe_gate(self, model, layer_idx: int):
+        """
+        Find the MoE gate (router) Linear layer for a given decoder layer.
+        DeepSeek-V2-Lite structure: model.layers[i].mlp.gate
+        Layer 0 is dense (no gate), layer 1+ are MoE.
+        """
+        try:
+            layer = model.model.layers[layer_idx]
+            if hasattr(layer, 'mlp') and hasattr(layer.mlp, 'gate'):
+                return layer.mlp.gate
+        except (AttributeError, IndexError):
+            pass
+        return None
+
+    def _input_hook_fn(self, module, inp, out):
+        if not self._enabled:
+            return
+        # inp[0] is the input_ids tensor to embed_tokens: [batch, seq_len]
+        input_ids = inp[0]
+        batch, seq_len = input_ids.shape
+        ids = input_ids[0].tolist()
+        tokens_str = [repr(self.tokenizer.decode([t])) for t in ids]
+
+        print(f"\n{'─'*60}")
+        print(f"[{self._model_label.upper()}] {self._step_label} "
+              f"(step={self._step_num})")
+        print(f"  Input IDs ({seq_len} tokens): {ids}")
+        print(f"  Tokens: {tokens_str}")
+        print(f"{'─'*60}")
+
+    def _routing_hook_fn(self, module, inp, out, layer_idx: int):
+        if not self._enabled:
+            return
+        # Gate input: hidden_states [batch*seq, hidden_dim] or [batch, seq, hidden_dim]
+        # Gate output: router_logits [batch*seq, n_experts]
+        # We need to compute topk ourselves since the gate only returns logits
+        # For trust_remote_code DeepSeek-V2, the gate returns (topk_idx, topk_weight, aux_loss)
+        # or just logits depending on implementation.
+
+        # Handle different return formats
+        if isinstance(out, tuple):
+            # MoEGate returns (topk_idx, topk_weight, aux_loss)
+            topk_idx = out[0]  # [num_tokens, num_experts_per_tok]
+            topk_weight = out[1]  # [num_tokens, num_experts_per_tok]
+        else:
+            # Raw logits: [num_tokens, n_experts]
+            logits = out
+            scores = torch.softmax(logits.float(), dim=-1)
+            topk_weight, topk_idx = torch.topk(scores, k=6, dim=-1)
+
+        topk_idx_cpu = topk_idx.detach().cpu()
+        topk_weight_cpu = topk_weight.detach().cpu().float()
+        num_tokens = topk_idx_cpu.shape[0]
+
+        print(f"\n  [Routing] Layer {layer_idx} — "
+              f"{num_tokens} token(s), "
+              f"top-{topk_idx_cpu.shape[1]} experts per token")
+        # Print per-token routing (limit to first 16 tokens to avoid spam)
+        show_n = min(num_tokens, 16)
+        for t in range(show_n):
+            experts = topk_idx_cpu[t].tolist()
+            weights = [f"{w:.3f}" for w in topk_weight_cpu[t].tolist()]
+            print(f"    token[{t}]: experts={experts}, weights=[{', '.join(weights)}]")
+        if num_tokens > show_n:
+            print(f"    ... ({num_tokens - show_n} more tokens omitted)")
 
 
 # ============================================================================
@@ -51,7 +204,7 @@ class TreeNode:
     cumulative_log_prob: float
     parent: Optional['TreeNode']
     depth: int
-    node_id: int  # unique creation-order ID
+    node_id: int
     children: List['TreeNode'] = field(default_factory=list)
 
 
@@ -59,19 +212,8 @@ class DraftTree:
     """
     Manages growing a tree of draft tokens using a draft model.
 
-    The tree grows level by level:
-      - Level 0: top-k tokens from the last logits
-      - Level d: for each active leaf, get top-k children, then prune
-                 to keep only the global top-k by cumulative log-prob
-
-    This keeps exactly `top_k` active leaves at each depth level,
-    enabling efficient batched inference on the draft model.
-
     draft_temperature: temperature applied to logits BEFORE computing
-        cumulative log-probs for tree pruning. Lower values sharpen the
-        distribution, preventing less-probable initial tokens from
-        accumulating erroneously high cumulative scores at deeper levels.
-        Paper recommends 0.2 for greedy (target temp=0) decoding.
+        cumulative log-probs for tree pruning.
     """
 
     def __init__(self, top_k: int, device: torch.device, dtype: torch.dtype,
@@ -81,7 +223,6 @@ class DraftTree:
         self.dtype = dtype
         self.draft_temperature = draft_temperature
 
-        # Virtual root (not a real token)
         self.root = TreeNode(
             token_id=-1, log_prob=0.0, cumulative_log_prob=0.0,
             parent=None, depth=0, node_id=-1
@@ -89,24 +230,12 @@ class DraftTree:
         self.active_leaves: List[TreeNode] = []
         self._node_counter = 0
 
-        # Incremental mask for draft model inference
-        # Shape: [1, 1, top_k, growing_kv_dim]
-        # Convention: 1.0 = attend, 0.0 = masked
         self._inference_mask = torch.eye(
             self.top_k, device=self.device, dtype=self.dtype
-        )[None, None]  # [1, 1, k, k]
+        )[None, None]
 
     def _sharpened_log_probs(self, logits: torch.Tensor) -> torch.Tensor:
-        """
-        Compute log-probabilities with draft temperature sharpening.
-
-        When draft_temperature < 1.0, the distribution becomes more peaked,
-        so top-1 tokens get even higher log-prob and lower-ranked tokens
-        get much lower log-prob. This prevents cumulative probability
-        divergence at deeper tree levels.
-        """
         if self.draft_temperature < 1e-8:
-            # Pure greedy: one-hot log-probs
             indices = logits.argmax(dim=-1, keepdim=True)
             log_probs = torch.full_like(logits, float('-inf'))
             log_probs.scatter_(-1, indices, 0.0)
@@ -115,10 +244,6 @@ class DraftTree:
             return F.log_softmax(logits / self.draft_temperature, dim=-1)
 
     def add_initial_level(self, logits: torch.Tensor):
-        """
-        Create the first level of the tree from the last logits.
-        logits: [vocab_size] or [1, vocab_size]
-        """
         if logits.dim() == 2:
             logits = logits[0]
         log_probs = self._sharpened_log_probs(logits)
@@ -129,8 +254,7 @@ class DraftTree:
                 token_id=topk.indices[i].item(),
                 log_prob=topk.values[i].item(),
                 cumulative_log_prob=topk.values[i].item(),
-                parent=self.root,
-                depth=1,
+                parent=self.root, depth=1,
                 node_id=self._node_counter,
             )
             self.root.children.append(node)
@@ -138,10 +262,6 @@ class DraftTree:
             self.active_leaves.append(node)
 
     def grow(self, logits: torch.Tensor):
-        """
-        Expand the tree by one level.
-        logits: [top_k, vocab_size] — one row per active leaf
-        """
         log_probs = self._sharpened_log_probs(logits)
         topk = torch.topk(log_probs, self.top_k, dim=-1)
 
@@ -160,15 +280,12 @@ class DraftTree:
                 self._node_counter += 1
                 candidates.append(child)
 
-        # Prune: keep only global top-k by cumulative log prob
         candidates.sort(key=lambda n: n.cumulative_log_prob, reverse=True)
         new_leaves = candidates[:self.top_k]
 
-        # Update incremental attention mask
         parent_map = {id(leaf): i for i, leaf in enumerate(self.active_leaves)}
         parent_indices = torch.tensor(
-            [parent_map[id(n.parent)] for n in new_leaves],
-            device=self.device
+            [parent_map[id(n.parent)] for n in new_leaves], device=self.device
         )
 
         inherited = self._inference_mask[:, :, parent_indices, :]
@@ -178,32 +295,18 @@ class DraftTree:
         self.active_leaves = new_leaves
 
     def get_draft_inference_inputs(self, past_kv_len: int):
-        """
-        Get inputs for the draft model's next tree-expansion step.
-
-        Returns:
-            input_ids: [1, top_k]
-            attention_mask: [1, 1, top_k, past_kv_len + tree_kv_len]  (1.0/0.0 convention)
-            position_ids: [1, top_k]
-        """
         input_ids = torch.tensor(
-            [[n.token_id for n in self.active_leaves]],
-            device=self.device
+            [[n.token_id for n in self.active_leaves]], device=self.device
         )
-
         depth = self.active_leaves[0].depth
         position_ids = torch.full_like(input_ids, past_kv_len + depth - 1)
-
         past_attend = torch.ones(
-            1, 1, self.top_k, past_kv_len,
-            dtype=self.dtype, device=self.device
+            1, 1, self.top_k, past_kv_len, dtype=self.dtype, device=self.device
         )
         attention_mask = torch.cat([past_attend, self._inference_mask], dim=3)
-
         return input_ids, attention_mask, position_ids
 
     def get_all_nodes_bfs(self) -> List[TreeNode]:
-        """Get all real (non-root) nodes in BFS order."""
         result = []
         queue = list(self.root.children)
         while queue:
@@ -213,38 +316,21 @@ class DraftTree:
         return result
 
     def finalize(self, max_draft_tokens: int):
-        """
-        Select the best `max_draft_tokens` nodes and produce verification inputs.
-
-        Returns:
-            draft_token_ids: [1, N]  — the draft tokens
-            tree_mask: [1, 1, N, N]  — tree attention mask (1.0/0.0)
-            tree_position_ids: [N]   — position offset for each node
-            retrieve_indices: [num_paths, max_depth] — for extracting candidate paths
-            draft_nodes: List[TreeNode] — the selected nodes
-        """
         all_nodes = self.get_all_nodes_bfs()
-
         all_nodes.sort(key=lambda n: n.cumulative_log_prob, reverse=True)
         draft_nodes = all_nodes[:max_draft_tokens]
-
         draft_nodes.sort(key=lambda n: n.node_id)
 
         N = len(draft_nodes)
-
         draft_token_ids = torch.tensor(
-            [[n.token_id for n in draft_nodes]],
-            device=self.device
+            [[n.token_id for n in draft_nodes]], device=self.device
         )
-
         tree_position_ids = torch.tensor(
-            [n.depth - 1 for n in draft_nodes],
-            device=self.device
+            [n.depth - 1 for n in draft_nodes], device=self.device
         )
 
         node_id_to_idx = {n.node_id: i for i, n in enumerate(draft_nodes)}
         tree_mask = torch.eye(N, device=self.device, dtype=torch.bool)
-
         for i, node in enumerate(draft_nodes):
             curr = node.parent
             while curr is not None and curr.node_id in node_id_to_idx:
@@ -259,7 +345,6 @@ class DraftTree:
             n for n in draft_nodes
             if not any(id(c) in draft_nodes_set for c in n.children)
         ]
-
         max_depth = max(n.depth for n in draft_nodes) if draft_nodes else 0
 
         paths = []
@@ -272,8 +357,7 @@ class DraftTree:
             paths.append(list(reversed(path)))
 
         retrieve_indices = torch.full(
-            (len(paths), max_depth), -1,
-            dtype=torch.long, device=self.device
+            (len(paths), max_depth), -1, dtype=torch.long, device=self.device
         )
         for i, path in enumerate(paths):
             retrieve_indices[i, :len(path)] = torch.tensor(
@@ -285,43 +369,21 @@ class DraftTree:
 
 # ============================================================================
 # 4D Boolean Mask Builders for DeepSeek-V2
-# Convention: 1.0 = attend, 0.0 = masked
 # ============================================================================
 
 def build_prefill_mask(seq_len: int, device, dtype):
-    """Lower-triangular causal mask for prefill."""
     mask = torch.tril(torch.ones(seq_len, seq_len, dtype=dtype, device=device))
     return mask.unsqueeze(0).unsqueeze(0)
 
 
 def build_decode_mask(kv_len: int, device, dtype):
-    """All-ones mask for single-token decode (attend to everything)."""
     return torch.ones(1, 1, 1, kv_len, dtype=dtype, device=device)
 
 
-def build_tree_verify_mask(
-    tree_mask_float: torch.Tensor,
-    past_kv_len: int,
-    device, dtype
-) -> torch.Tensor:
-    """
-    Build 4D attention mask for tree verification on the target model.
-
-    Layout:
-        - Left block [N, past_kv_len]: all 1.0 (attend to entire prefix)
-        - Right block [N, N]: the tree mask (ancestor relationship)
-
-    Result shape: [1, 1, N, past_kv_len + N]
-    """
+def build_tree_verify_mask(tree_mask_float, past_kv_len, device, dtype):
     N = tree_mask_float.shape[2]
-
-    prefix_attend = torch.ones(
-        1, 1, N, past_kv_len,
-        dtype=dtype, device=device
-    )
-
+    prefix_attend = torch.ones(1, 1, N, past_kv_len, dtype=dtype, device=device)
     tree_part = tree_mask_float.to(dtype=dtype, device=device)
-
     return torch.cat([prefix_attend, tree_part], dim=3)
 
 
@@ -330,36 +392,26 @@ def build_tree_verify_mask(
 # ============================================================================
 
 def clone_kv(pkv):
-    """Deep-clone a tuple-of-tuples KV cache."""
     if pkv is None:
         return None
     return tuple(tuple(t.clone() for t in layer) for layer in pkv)
 
 
 def kv_seq_len(pkv) -> int:
-    """Get the sequence length stored in a KV cache."""
     if pkv is None or len(pkv) == 0:
         return 0
     return pkv[0][0].shape[2]
 
 
 def trim_kv(pkv, new_len: int):
-    """Trim KV cache to `new_len` along the sequence dimension."""
     if pkv is None:
         return None
-    return tuple(
-        tuple(t[:, :, :new_len, :] for t in layer)
-        for layer in pkv
-    )
+    return tuple(tuple(t[:, :, :new_len, :] for t in layer) for layer in pkv)
 
 
 def select_and_compact_kv(pkv, prefix_len: int, selected_indices: torch.Tensor):
-    """
-    Keep prefix [:prefix_len] and reorder selected tree entries.
-    """
     if pkv is None:
         return None
-
     result = []
     for layer in pkv:
         new_layer = []
@@ -374,7 +426,6 @@ def select_and_compact_kv(pkv, prefix_len: int, selected_indices: torch.Tensor):
 
 
 def get_model_dtype(model):
-    """Get the compute dtype of the model."""
     return next(model.parameters()).dtype
 
 
@@ -383,15 +434,6 @@ def get_model_dtype(model):
 # ============================================================================
 
 class TreeSpeculativeDecoderDeepSeek:
-    """
-    Tree Speculative Decoding with DeepSeek-V2-Lite.
-
-    Algorithm:
-    1. DRAFT: Build a tree of candidate tokens using the draft model
-    2. VERIFY: Feed ALL tree nodes to target model in ONE forward pass
-    3. ACCEPT: Find the longest accepted path using greedy matching
-    4. REBUILD: Update both models' KV caches with accepted tokens
-    """
 
     def __init__(
         self,
@@ -405,6 +447,7 @@ class TreeSpeculativeDecoderDeepSeek:
         draft_temperature: Optional[float] = None,
         target_device=None,
         draft_device=None,
+        debug_logger: Optional[DebugLogger] = None,
     ):
         self.target = target_model.eval()
         self.draft = draft_model.eval()
@@ -413,10 +456,8 @@ class TreeSpeculativeDecoderDeepSeek:
         self.tree_depth = tree_depth
         self.max_draft_tokens = max_draft_tokens
         self.temp = temperature
+        self.debug = debug_logger
 
-        # Draft sharpening temperature:
-        #   - Explicit override if provided
-        #   - Auto: 0.2 for greedy target, 1.0 otherwise
         if draft_temperature is not None:
             self.draft_temp = draft_temperature
         elif temperature < 1e-8:
@@ -433,70 +474,46 @@ class TreeSpeculativeDecoderDeepSeek:
 
     @torch.no_grad()
     def _prefill(self, model, input_ids, device, dtype):
-        """Prefill with causal mask."""
         seq_len = input_ids.shape[1]
         mask = build_prefill_mask(seq_len, device, dtype)
         pos = torch.arange(seq_len, device=device).unsqueeze(0)
         out = model(
-            input_ids=input_ids.to(device),
-            attention_mask=mask,
-            position_ids=pos,
-            use_cache=True,
-            return_dict=True,
+            input_ids=input_ids.to(device), attention_mask=mask,
+            position_ids=pos, use_cache=True, return_dict=True,
         )
         return out.logits, out.past_key_values
 
     @torch.no_grad()
     def _decode_one(self, model, token_id, past, abs_pos, device, dtype):
-        """Single-token decode step."""
         inp = torch.tensor([[token_id]], device=device)
         pk = kv_seq_len(past)
         mask = build_decode_mask(pk + 1, device, dtype)
         pid = torch.tensor([[abs_pos]], device=device)
         out = model(
-            input_ids=inp,
-            attention_mask=mask,
-            position_ids=pid,
-            past_key_values=past,
-            use_cache=True,
-            return_dict=True,
+            input_ids=inp, attention_mask=mask, position_ids=pid,
+            past_key_values=past, use_cache=True, return_dict=True,
         )
         return out.logits, out.past_key_values
 
     @torch.no_grad()
     def _draft_tree_expand(self, model, input_ids, attention_mask, position_ids, past, device):
-        """
-        Forward pass for tree expansion on draft model.
-        """
         out = model(
-            input_ids=input_ids.to(device),
-            attention_mask=attention_mask,
-            position_ids=position_ids,
-            past_key_values=past,
-            use_cache=True,
-            return_dict=True,
+            input_ids=input_ids.to(device), attention_mask=attention_mask,
+            position_ids=position_ids, past_key_values=past,
+            use_cache=True, return_dict=True,
         )
         return out.logits, out.past_key_values
 
     @torch.no_grad()
     def _target_verify_tree(self, model, draft_token_ids, tree_mask, tree_pos_ids,
                             past, prefix_abs_pos, device, dtype):
-        """
-        Verify all tree nodes in one target model forward pass.
-        """
         pk = kv_seq_len(past)
-        N = draft_token_ids.shape[1]
-
         full_mask = build_tree_verify_mask(tree_mask, pk, device, dtype)
         pos_ids = (tree_pos_ids + prefix_abs_pos).unsqueeze(0).to(device)
-
         out = model(
-            input_ids=draft_token_ids.to(device),
-            attention_mask=full_mask,
-            position_ids=pos_ids,
-            past_key_values=past,
-            use_cache=True,
-            return_dict=True,
+            input_ids=draft_token_ids.to(device), attention_mask=full_mask,
+            position_ids=pos_ids, past_key_values=past,
+            use_cache=True, return_dict=True,
         )
         return out.logits, out.past_key_values
 
@@ -504,16 +521,11 @@ class TreeSpeculativeDecoderDeepSeek:
 
     @torch.no_grad()
     def _build_draft_tree(self, draft_past, last_logits, prefix_len):
-        """
-        Build the draft tree using the draft model.
-        """
         draft_past_snapshot = clone_kv(draft_past)
 
         tree = DraftTree(
-            top_k=self.tree_width,
-            device=self.d_dev,
-            dtype=self.d_dtype,
-            draft_temperature=self.draft_temp,
+            top_k=self.tree_width, device=self.d_dev,
+            dtype=self.d_dtype, draft_temperature=self.draft_temp,
         )
 
         if last_logits.dim() == 3:
@@ -529,11 +541,13 @@ class TreeSpeculativeDecoderDeepSeek:
         for depth_step in range(self.tree_depth - 1):
             input_ids, attn_mask, pos_ids = tree.get_draft_inference_inputs(past_kv_base)
 
+            if self.debug:
+                self.debug.set_step_info("draft_tree_expand", step=depth_step + 1)
+
             logits, current_past = self._draft_tree_expand(
                 self.draft, input_ids, attn_mask, pos_ids,
                 current_past, self.d_dev
             )
-
             tree.grow(logits[0])
 
         return tree, draft_past_snapshot
@@ -541,24 +555,7 @@ class TreeSpeculativeDecoderDeepSeek:
     # ---------- Verification & Acceptance ----------
 
     @torch.no_grad()
-    def _verify_and_accept(
-        self,
-        tree: DraftTree,
-        target_past,
-        target_last_logits,
-        prefix_abs_pos: int,
-    ):
-        """
-        Verify the draft tree with the target model and find the best accepted path.
-
-        Returns:
-            accepted_tokens: list of accepted token IDs
-            accepted_positions: list of absolute positions for accepted tokens
-            n_accepted: number of tokens accepted from the draft (excluding bonus)
-            n_proposed: total number of draft tree nodes
-            best_path_len: length of the best candidate path (for path accept rate)
-            new_target_past: updated target KV cache
-        """
+    def _verify_and_accept(self, tree, target_past, target_last_logits, prefix_abs_pos):
         (draft_token_ids, tree_mask_float, tree_pos_ids,
          retrieve_indices, draft_nodes) = tree.finalize(self.max_draft_tokens)
 
@@ -574,15 +571,12 @@ class TreeSpeculativeDecoderDeepSeek:
 
         target_past_snapshot = clone_kv(target_past)
 
+        if self.debug:
+            self.debug.set_step_info("target_verify_tree", step=0)
+
         verify_logits, verify_past = self._target_verify_tree(
-            self.target,
-            draft_token_ids,
-            tree_mask_float,
-            tree_pos_ids,
-            target_past,
-            prefix_abs_pos,
-            self.t_dev,
-            self.t_dtype,
+            self.target, draft_token_ids, tree_mask_float, tree_pos_ids,
+            target_past, prefix_abs_pos, self.t_dev, self.t_dtype,
         )
 
         if target_last_logits.dim() == 3:
@@ -602,15 +596,12 @@ class TreeSpeculativeDecoderDeepSeek:
         for p in range(num_paths):
             path = retrieve_indices[p]
             valid_path = path[path >= 0].tolist()
-
             if len(valid_path) == 0:
                 continue
 
             accept_count = 0
-
             for step, node_idx in enumerate(valid_path):
                 draft_tok = draft_nodes[node_idx].token_id
-
                 if step == 0:
                     target_tok = target_prefix_token
                 else:
@@ -635,7 +626,6 @@ class TreeSpeculativeDecoderDeepSeek:
                 else:
                     best_bonus_token = target_prefix_token
 
-        # If no path had any accepts, record the longest path for denominator
         if best_accept_len == 0 and num_paths > 0:
             for p in range(num_paths):
                 path = retrieve_indices[p]
@@ -648,12 +638,10 @@ class TreeSpeculativeDecoderDeepSeek:
 
         accepted_tokens = []
         accepted_node_indices = []
-
         for step in range(best_accept_len):
             node_idx = valid_best_path[step]
             accepted_tokens.append(draft_nodes[node_idx].token_id)
             accepted_node_indices.append(node_idx)
-
         accepted_tokens.append(best_bonus_token)
 
         accepted_positions = []
@@ -669,44 +657,53 @@ class TreeSpeculativeDecoderDeepSeek:
         if best_accept_len > 0:
             selected = torch.tensor(accepted_node_indices, device=self.t_dev)
             new_target_past = select_and_compact_kv(
-                verify_past,
-                kv_seq_len(target_past_snapshot),
-                selected
+                verify_past, kv_seq_len(target_past_snapshot), selected
             )
         else:
             new_target_past = target_past_snapshot
 
         return (
-            accepted_tokens,
-            accepted_positions,
-            best_accept_len,
-            N,
-            best_path_total_len,
-            new_target_past,
+            accepted_tokens, accepted_positions,
+            best_accept_len, N, best_path_total_len, new_target_past,
         )
 
     # ---------- Main Generate Loop ----------
 
     @torch.no_grad()
-    def generate(
-        self,
-        prompt: str,
-        max_new_tokens: int = 100,
-        eos_token_id: Optional[int] = None,
-        verbose: bool = False,
-    ):
-        """
-        Generate text using tree speculative decoding.
-        """
+    def generate(self, prompt, max_new_tokens=100, eos_token_id=None, verbose=False):
         inp = self.tok(prompt, return_tensors="pt")
         input_ids = inp["input_ids"]
         plen = input_ids.shape[1]
 
-        # Prefill both models
-        d_logits, d_past = self._prefill(
-            self.draft, input_ids, self.d_dev, self.d_dtype)
-        t_logits, t_past = self._prefill(
-            self.target, input_ids, self.t_dev, self.t_dtype)
+        # Attach debug loggers
+        if self.debug:
+            self.debug.attach(self.draft, "draft")
+        # Create a separate logger for target if same model is used for both
+        self._target_debug = None
+        if self.debug and self.debug.log_routing:
+            # For target, we create a separate set of hooks
+            self._target_debug = DebugLogger(
+                self.tok,
+                log_inputs=self.debug.log_inputs,
+                log_routing=self.debug.log_routing,
+                routing_layers=self.debug.routing_layers,
+            )
+            self._target_debug.attach(self.target, "target")
+            self._target_debug.disable()  # only enable during verify
+
+        # Prefill — disable debug for prefill (too noisy)
+        if self.debug:
+            self.debug.disable()
+        if self._target_debug:
+            self._target_debug.disable()
+
+        d_logits, d_past = self._prefill(self.draft, input_ids, self.d_dev, self.d_dtype)
+        t_logits, t_past = self._prefill(self.target, input_ids, self.t_dev, self.t_dtype)
+
+        if self.debug:
+            self.debug.enable()
+        if self._target_debug:
+            self._target_debug.enable()
 
         d_last_logits = d_logits[:, -1:, :]
         t_last_logits = t_logits[:, -1:, :]
@@ -724,20 +721,24 @@ class TreeSpeculativeDecoderDeepSeek:
                 d_past, d_last_logits, current_abs_pos
             )
 
-            # 2. Verify with target and accept
+            # 2. Verify with target
+            if self._target_debug:
+                self._target_debug.enable()
+
             (accepted, accepted_pos, n_acc, n_prop, best_path_len,
              new_t_past) = self._verify_and_accept(
                 tree, t_past, t_last_logits, current_abs_pos
             )
 
-            t_past = new_t_past
+            if self._target_debug:
+                self._target_debug.disable()
 
+            t_past = new_t_past
             tot_acc += n_acc
             tot_prop += n_prop
             tot_path_acc += n_acc
             tot_path_len += best_path_len
 
-            # Check for EOS
             eos_found = False
             final_accepted = []
             for tk in accepted:
@@ -753,7 +754,12 @@ class TreeSpeculativeDecoderDeepSeek:
             if eos_found:
                 break
 
-            # 3. Rebuild both models' KV caches with accepted tokens
+            # 3. Rebuild KV caches — disable debug for rebuild
+            if self.debug:
+                self.debug.disable()
+            if self._target_debug:
+                self._target_debug.disable()
+
             rebuild_ids = torch.tensor([final_accepted], device=self.t_dev)
             rebuild_n = len(final_accepted)
 
@@ -775,20 +781,15 @@ class TreeSpeculativeDecoderDeepSeek:
                 ).unsqueeze(0)
 
             t_out = self.target(
-                input_ids=rebuild_ids,
-                attention_mask=t_mask,
-                position_ids=t_pid,
-                past_key_values=new_t_past,
-                use_cache=True,
-                return_dict=True,
+                input_ids=rebuild_ids, attention_mask=t_mask,
+                position_ids=t_pid, past_key_values=new_t_past,
+                use_cache=True, return_dict=True,
             )
             t_past = t_out.past_key_values
             t_last_logits = t_out.logits[:, -1:, :]
 
-            # Rebuild draft KV
             d_rebuild_ids = torch.tensor([final_accepted], device=self.d_dev)
             d_pk = kv_seq_len(d_past_snapshot)
-
             if rebuild_n == 1:
                 d_mask = build_decode_mask(d_pk + 1, self.d_dev, self.d_dtype)
                 d_pid = torch.tensor([[current_abs_pos]], device=self.d_dev)
@@ -806,15 +807,16 @@ class TreeSpeculativeDecoderDeepSeek:
                 ).unsqueeze(0)
 
             d_out = self.draft(
-                input_ids=d_rebuild_ids,
-                attention_mask=d_mask,
-                position_ids=d_pid,
-                past_key_values=d_past_snapshot,
-                use_cache=True,
-                return_dict=True,
+                input_ids=d_rebuild_ids, attention_mask=d_mask,
+                position_ids=d_pid, past_key_values=d_past_snapshot,
+                use_cache=True, return_dict=True,
             )
             d_past = d_out.past_key_values
             d_last_logits = d_out.logits[:, -1:, :]
+
+            # Re-enable debug for next iteration
+            if self.debug:
+                self.debug.enable()
 
             if verbose and steps % 2 == 0:
                 tree_util = tot_acc / max(tot_prop, 1)
@@ -829,6 +831,12 @@ class TreeSpeculativeDecoderDeepSeek:
                     f"avg_tok/step={avg_per_step:.1f}, "
                     f"speed={speed:.1f} tok/s"
                 )
+
+        # Cleanup hooks
+        if self.debug:
+            self.debug.detach()
+        if self._target_debug:
+            self._target_debug.detach()
 
         if tot_gen > max_new_tokens:
             tot_gen = max_new_tokens
@@ -867,51 +875,41 @@ def parse_args():
 
     # Model arguments
     parser.add_argument("--target-model", type=str,
-                        default="deepseek-ai/DeepSeek-V2-Lite",
-                        help="HuggingFace model ID for the target model")
+                        default="deepseek-ai/DeepSeek-V2-Lite")
     parser.add_argument("--draft-model", type=str,
-                        default="TechxGenus/DeepSeek-V2-Lite-AWQ",
-                        help="HuggingFace model ID for the draft model")
+                        default="TechxGenus/DeepSeek-V2-Lite-AWQ")
     parser.add_argument("--target-dtype", type=str, default="bfloat16",
-                        choices=["float16", "bfloat16", "float32"],
-                        help="Dtype for the target model")
+                        choices=["float16", "bfloat16", "float32"])
     parser.add_argument("--draft-dtype", type=str, default="float16",
-                        choices=["float16", "bfloat16", "float32"],
-                        help="Dtype for the draft model")
+                        choices=["float16", "bfloat16", "float32"])
 
     # Generation arguments
     parser.add_argument("--prompt", type=str,
-                        default="The future of artificial intelligence is",
-                        help="Input prompt for generation")
-    parser.add_argument("--max-new-tokens", type=int, default=100,
-                        help="Maximum number of new tokens to generate")
-    parser.add_argument("--temperature", type=float, default=0.0,
-                        help="Target sampling temperature (0.0 = greedy)")
+                        default="The future of artificial intelligence is")
+    parser.add_argument("--max-new-tokens", type=int, default=100)
+    parser.add_argument("--temperature", type=float, default=0.0)
 
     # Tree speculative decoding arguments
-    parser.add_argument("--tree-width", type=int, default=3,
-                        help="Top-k branches at each tree node")
-    parser.add_argument("--tree-depth", type=int, default=4,
-                        help="Maximum depth of the draft tree")
-    parser.add_argument("--max-draft-tokens", type=int, default=20,
-                        help="Maximum total nodes in the draft tree")
-    parser.add_argument("--draft-temperature", type=float, default=None,
-                        help="Draft probability sharpening temperature. "
-                             "If not set, auto-selects: 0.2 for greedy "
-                             "(target temp=0), 1.0 otherwise. "
-                             "Lower values sharpen the draft distribution, "
-                             "preventing cumulative probability divergence "
-                             "at deeper tree levels.")
+    parser.add_argument("--tree-width", type=int, default=3)
+    parser.add_argument("--tree-depth", type=int, default=4)
+    parser.add_argument("--max-draft-tokens", type=int, default=20)
+    parser.add_argument("--draft-temperature", type=float, default=None)
+
+    # Debug arguments
+    parser.add_argument("--debug-inputs", action="store_true",
+                        help="Print input token IDs for every draft/target forward pass")
+    parser.add_argument("--debug-routing", action="store_true",
+                        help="Print MoE routing results (expert selection) per token")
+    parser.add_argument("--debug-routing-layers", type=int, nargs="+", default=[1],
+                        help="Which layer indices to capture MoE routing from. "
+                             "Layer 0 is dense in DeepSeek-V2-Lite, layer 1+ are MoE. "
+                             "Example: --debug-routing-layers 1 3 5")
 
     # Run mode
     parser.add_argument("--mode", type=str, default="generate",
-                        choices=["generate", "test", "benchmark"],
-                        help="Run mode: generate, test (correctness), "
-                             "benchmark (speed comparison)")
-    parser.add_argument("--verbose", action="store_true",
-                        help="Print per-step decoding statistics")
-    parser.add_argument("--seed", type=int, default=42,
-                        help="Random seed")
+                        choices=["generate", "test", "benchmark"])
+    parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--seed", type=int, default=42)
 
     return parser.parse_args()
 
@@ -922,7 +920,6 @@ def resolve_dtype(name: str) -> torch.dtype:
 
 
 def load_models(args):
-    """Load target model, draft model, and tokenizer."""
     t_dtype = resolve_dtype(args.target_dtype)
     d_dtype = resolve_dtype(args.draft_dtype)
 
@@ -943,16 +940,26 @@ def load_models(args):
     d_dev = next(draft_model.parameters()).device
     print(f"  Draft on: {d_dev}, dtype: {d_dtype}")
 
-    tokenizer = AutoTokenizer.from_pretrained(
-        args.target_model, trust_remote_code=True)
+    tokenizer = AutoTokenizer.from_pretrained(args.target_model, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
     return target_model, draft_model, tokenizer, t_dev, d_dev
 
 
-def make_decoder(args, target_model, draft_model, tokenizer, t_dev, d_dev):
-    """Create a TreeSpeculativeDecoderDeepSeek from CLI args."""
+def make_debug_logger(args, tokenizer) -> Optional[DebugLogger]:
+    if not args.debug_inputs and not args.debug_routing:
+        return None
+    return DebugLogger(
+        tokenizer=tokenizer,
+        log_inputs=args.debug_inputs,
+        log_routing=args.debug_routing,
+        routing_layers=args.debug_routing_layers,
+    )
+
+
+def make_decoder(args, target_model, draft_model, tokenizer, t_dev, d_dev,
+                 debug_logger=None):
     return TreeSpeculativeDecoderDeepSeek(
         target_model=target_model,
         draft_model=draft_model,
@@ -964,22 +971,22 @@ def make_decoder(args, target_model, draft_model, tokenizer, t_dev, d_dev):
         draft_temperature=args.draft_temperature,
         target_device=t_dev,
         draft_device=d_dev,
+        debug_logger=debug_logger,
     )
 
 
-def print_stats(stats, prompt, decoder):
-    """Print generation statistics."""
+def print_stats(stats, prompt):
     print(f"\n{'='*70}")
     print("GENERATION COMPLETE")
     print(f"{'='*70}")
     print(f"Prompt:             {prompt}")
 
-    text = decoder.tok.decode(stats['token_ids'].tolist(), skip_special_tokens=True)
+    text = stats.get('_text', '')
     print(f"Output:             {text[:300]}...")
 
     print(f"Temperature:        {stats['temperature']}")
     draft_temp_str = f"{stats['draft_temperature']}"
-    if stats['temperature'] < 1e-8 and stats['draft_temperature'] == 0.2:
+    if stats['temperature'] < 1e-8 and abs(stats['draft_temperature'] - 0.2) < 1e-8:
         draft_temp_str += "  (auto: greedy sharpening)"
     print(f"Draft temperature:  {draft_temp_str}")
     print(f"Tree config:        width={stats['tree_width']}, "
@@ -987,35 +994,30 @@ def print_stats(stats, prompt, decoder):
           f"max_draft={stats['max_draft_tokens']}")
     print(f"Tokens generated:   {stats['total_generated_tokens']}")
     print(f"Decode steps:       {stats['steps']}")
-    print(f"Tree utilization:   {stats['tree_utilization']:.1%}  "
-          f"(accepted_nodes / total_tree_nodes)")
-    print(f"Path accept rate:   {stats['path_accept_rate']:.1%}  "
-          f"(accepted_on_path / path_length)")
+    print(f"Tree utilization:   {stats['tree_utilization']:.1%}")
+    print(f"Path accept rate:   {stats['path_accept_rate']:.1%}")
     print(f"Avg accepted/step:  {stats['avg_accepted_per_step']:.1f}")
-    print(f"Avg tokens/step:    {stats['avg_tokens_per_step']:.1f}  "
-          f"(including bonus)")
+    print(f"Avg tokens/step:    {stats['avg_tokens_per_step']:.1f}")
     print(f"Tokens/sec:         {stats['tokens_per_second']:.2f}")
     print(f"Wall time:          {stats['time_seconds']:.2f}s")
     print(f"{'='*70}")
 
 
 def run_generate(args, target_model, draft_model, tokenizer, t_dev, d_dev):
-    """Single generation run."""
-    decoder = make_decoder(args, target_model, draft_model, tokenizer, t_dev, d_dev)
+    debug_logger = make_debug_logger(args, tokenizer)
+    decoder = make_decoder(args, target_model, draft_model, tokenizer,
+                           t_dev, d_dev, debug_logger)
 
     text, stats = decoder.generate(
-        args.prompt,
-        max_new_tokens=args.max_new_tokens,
-        eos_token_id=tokenizer.eos_token_id,
-        verbose=args.verbose,
+        args.prompt, max_new_tokens=args.max_new_tokens,
+        eos_token_id=tokenizer.eos_token_id, verbose=args.verbose,
     )
-
-    print_stats(stats, args.prompt, decoder)
+    stats['_text'] = text
+    print_stats(stats, args.prompt)
     return text, stats
 
 
 def run_test(args, target_model, draft_model, tokenizer, t_dev, d_dev):
-    """Correctness test: self-speculative (draft=target) must match greedy."""
     d_dtype = get_model_dtype(draft_model)
 
     print(f"\n{'='*70}")
@@ -1024,7 +1026,6 @@ def run_test(args, target_model, draft_model, tokenizer, t_dev, d_dev):
 
     plen = tokenizer(args.prompt, return_tensors="pt")["input_ids"].shape[1]
 
-    # Greedy reference
     torch.manual_seed(args.seed)
     inp_ids = tokenizer(args.prompt, return_tensors="pt")["input_ids"].to(d_dev)
     with torch.no_grad():
@@ -1057,19 +1058,15 @@ def run_test(args, target_model, draft_model, tokenizer, t_dev, d_dev):
     print(f"Greedy reference (first 10): {std_ids[:10].tolist()}")
     print(f"Text: {tokenizer.decode(std_ids, skip_special_tokens=True)}")
 
-    # Tree speculative (self-draft, temp=0 forced, draft_temp=0.2)
     torch.manual_seed(args.seed)
+    debug_logger = make_debug_logger(args, tokenizer)
     tree_spec_self = TreeSpeculativeDecoderDeepSeek(
-        target_model=draft_model,
-        draft_model=draft_model,
-        tokenizer=tokenizer,
-        tree_width=args.tree_width,
-        tree_depth=args.tree_depth,
-        max_draft_tokens=args.max_draft_tokens,
-        temperature=0.0,
-        draft_temperature=0.2,
-        target_device=d_dev,
-        draft_device=d_dev,
+        target_model=draft_model, draft_model=draft_model,
+        tokenizer=tokenizer, tree_width=args.tree_width,
+        tree_depth=args.tree_depth, max_draft_tokens=args.max_draft_tokens,
+        temperature=0.0, draft_temperature=0.2,
+        target_device=d_dev, draft_device=d_dev,
+        debug_logger=debug_logger,
     )
     _, stats_self = tree_spec_self.generate(
         args.prompt, max_new_tokens=n_ref, eos_token_id=None, verbose=args.verbose
@@ -1084,9 +1081,9 @@ def run_test(args, target_model, draft_model, tokenizer, t_dev, d_dev):
     print(f"Draft temperature: {stats_self['draft_temperature']}")
 
     if torch.equal(spec_ids, std_ids):
-        print(f"\n✅✅✅ TEST PASSED: Tree spec matches greedy ✅✅✅")
+        print(f"\n✅✅✅ TEST PASSED ✅✅✅")
     else:
-        print(f"\n❌ TEST FAILED: Mismatch")
+        print(f"\n❌ TEST FAILED")
         for i in range(min(len(spec_ids), len(std_ids))):
             if spec_ids[i] != std_ids[i]:
                 print(f"  First diff at pos {i}: "
@@ -1095,57 +1092,50 @@ def run_test(args, target_model, draft_model, tokenizer, t_dev, d_dev):
 
 
 def run_benchmark(args, target_model, draft_model, tokenizer, t_dev, d_dev):
-    """Speed comparison: standard autoregressive vs tree speculative."""
     plen = tokenizer(args.prompt, return_tensors="pt")["input_ids"].shape[1]
 
     print(f"\n{'='*70}")
-    print(f"BENCHMARK: {args.max_new_tokens} tokens, "
-          f"temperature={args.temperature}, "
-          f"draft_temperature={args.draft_temperature}")
+    print(f"BENCHMARK: {args.max_new_tokens} tokens, temperature={args.temperature}")
     print(f"{'='*70}")
 
-    # Standard autoregressive
     print(f"\n[1] Standard autoregressive...")
     torch.manual_seed(args.seed)
     if torch.cuda.is_available():
         torch.cuda.synchronize()
     t0 = time.time()
-    gen_kwargs = {
-        "max_new_tokens": args.max_new_tokens,
-        "pad_token_id": tokenizer.eos_token_id,
-    }
+    gen_kwargs = {"max_new_tokens": args.max_new_tokens,
+                  "pad_token_id": tokenizer.eos_token_id}
     if args.temperature > 0:
         gen_kwargs["do_sample"] = True
         gen_kwargs["temperature"] = args.temperature
     else:
         gen_kwargs["do_sample"] = False
     std_out = target_model.generate(
-        **tokenizer(args.prompt, return_tensors="pt").to(t_dev),
-        **gen_kwargs,
+        **tokenizer(args.prompt, return_tensors="pt").to(t_dev), **gen_kwargs,
     )
     if torch.cuda.is_available():
         torch.cuda.synchronize()
     std_time = time.time() - t0
     std_gen = std_out.shape[1] - plen
 
-    # Tree speculative
-    print(f"[2] Tree Speculative (w={args.tree_width}, d={args.tree_depth}, "
-          f"draft_t={args.draft_temperature})...")
+    print(f"[2] Tree Speculative...")
     torch.manual_seed(args.seed)
-    decoder = make_decoder(args, target_model, draft_model, tokenizer, t_dev, d_dev)
+    # No debug for benchmark
+    decoder = make_decoder(args, target_model, draft_model, tokenizer,
+                           t_dev, d_dev, debug_logger=None)
     _, st = decoder.generate(
         args.prompt, max_new_tokens=args.max_new_tokens,
         eos_token_id=tokenizer.eos_token_id, verbose=args.verbose
     )
 
-    hdr = (f"{'Method':<50} {'Time':>7} {'Tok/s':>7} "
+    hdr = (f"{'Method':<45} {'Time':>7} {'Tok/s':>7} "
            f"{'TreeUtil':>8} {'PathRate':>8} {'Tok/Step':>8} {'Steps':>6}")
     print(f"\n{hdr}")
     print("-" * len(hdr))
-    print(f"{'Standard autoregressive':<50} "
+    print(f"{'Standard autoregressive':<45} "
           f"{std_time:>6.2f}s {std_gen / std_time:>6.1f} "
           f"{'—':>8} {'—':>8} {'1.0':>8} {std_gen:>6}")
-    print(f"{'Tree Spec (draft + target)':<50} "
+    print(f"{'Tree Spec (draft + target)':<45} "
           f"{st['time_seconds']:>6.2f}s "
           f"{st['tokens_per_second']:>6.1f} "
           f"{st['tree_utilization']:>7.1%} "
@@ -1155,7 +1145,6 @@ def run_benchmark(args, target_model, draft_model, tokenizer, t_dev, d_dev):
 
     sp = std_time / st['time_seconds']
     print(f"\n  → {'✅ Speedup' if sp > 1 else '⚠️  Slowdown'}: {sp:.2f}x")
-    print(f"  Draft temperature used: {st['draft_temperature']}")
     print(f"{'='*70}")
 
 
