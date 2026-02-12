@@ -1,4 +1,5 @@
 # debug_spec_forward_manual.py
+import time
 import torch
 import torch.nn.functional as F
 from transformers import AutoTokenizer, AutoModelForCausalLM
@@ -41,6 +42,8 @@ top_p = 1.0
 
 print(f"✅ Prompt length: {prompt_len}")
 print("📝 Starting manual generation...\n")
+
+start_time = time.time()
 
 # === Step 1: First forward (full prompt) ===
 position_ids = torch.arange(prompt_len, device=input_ids.device).unsqueeze(0)
@@ -113,9 +116,20 @@ for step in range(1, max_new_tokens):
     if next_token.item() == tokenizer.eos_token_id:
         break
 
+end_time = time.time()
+
+generated_tokens = outputs[0][prompt_len:]
+
+generation_time = end_time - start_time
+num_generated_tokens = generated_tokens.shape[0]
+tokens_per_second = num_generated_tokens / generation_time if generation_time > 0 else 0
+
 print("\n\n✅ Done.")
 full_text = tokenizer.decode(generated_ids[0], skip_special_tokens=True)
 print("\n" + "="*80)
 print("📝 Full output:")
 print("="*80)
 print(full_text)
+print("\n" + "="*50)
+print(f"Generated {num_generated_tokens} tokens in {generation_time:.2f} seconds")
+print(f"Speed: {tokens_per_second:.2f} tokens/second")
