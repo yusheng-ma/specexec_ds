@@ -2,12 +2,14 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 import torch
 import time
 
-# model_name = "deepseek-ai/DeepSeek-V2-Lite"
-model_name = "TechxGenus/DeepSeek-V2-Lite-AWQ"
+model_name = "deepseek-ai/DeepSeek-V2-Lite"
+# model_name = "TechxGenus/DeepSeek-V2-Lite-AWQ"
 # 設定記憶體限制
 max_memory = {
     0: "22GB",
-    "cpu": "22GB"
+    1: "22GB",
+    2: "22GB",
+    3: "22GB"
 }
 
 # 載入 tokenizer 和 model

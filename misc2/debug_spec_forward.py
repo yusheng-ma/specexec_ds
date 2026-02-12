@@ -3,14 +3,25 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
-model_name = "TechxGenus/DeepSeek-V2-Lite-AWQ"
+model_name = "deepseek-ai/DeepSeek-V2-Lite"
+# model_name = "TechxGenus/DeepSeek-V2-Lite-AWQ"
+# 設定記憶體限制
+max_memory = {
+    0: "22GB",
+    1: "22GB",
+    2: "22GB",
+    3: "22GB"
+}
 
-tokenizer = AutoTokenizer.from_pretrained(model_name)
+# 載入 tokenizer 和 model
+tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
+
 model = AutoModelForCausalLM.from_pretrained(
     model_name,
+    device_map="auto",
+    max_memory=max_memory,
     torch_dtype=torch.float16,
-    device_map={"": 0},
-    trust_remote_code=True
+    trust_remote_code=True,
 )
 model.eval()
 
