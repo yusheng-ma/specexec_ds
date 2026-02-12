@@ -1,0 +1,1 @@
+python ./misc/spec_decode_deepseek_v2.py --max_new_tokens 128 --verbose

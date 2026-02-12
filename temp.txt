@@ -1,11 +1,722 @@
-[20:19:49.732] INFO: Note: NumExpr detected 64 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
-[20:19:49.732] INFO: NumExpr defaulting to 16 threads.
-[20:19:50.044] WARNING: CUDA extension not installed.
-[20:19:50.045] WARNING: CUDA extension not installed.
-[20:19:50.058] INFO: Loading tokenizer...
-[20:19:50.746] INFO: Loading draft model: TechxGenus/DeepSeek-V2-Lite-AWQ
-[20:20:26.792] INFO: Loading target model: deepseek-ai/DeepSeek-V2-Lite (buffer_size=512)
+[20:25:41.583] INFO: Note: NumExpr detected 48 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+[20:25:41.583] INFO: NumExpr defaulting to 16 threads.
+[20:25:41.874] WARNING: CUDA extension not installed.
+[20:25:41.875] WARNING: CUDA extension not installed.
+[20:25:41.889] INFO: Loading tokenizer...
+[20:25:42.323] INFO: Loading draft model: TechxGenus/DeepSeek-V2-Lite-AWQ
+[20:25:58.988] INFO: Loading target model: deepseek-ai/DeepSeek-V2-Lite (buffer_size=512)
 🔧 Loading DeepSeek-V2-Lite with MoE offloading...
 📥 Loading full CPU model to extract experts...
-[20:24:14.139] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
+[20:26:27.428] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
 🎯 Using user-specified buffer size: 512
+📥 Registering experts into cache...
+✅ Model ready.
+[20:27:01.661] INFO: 🎯 Loading golden trace from: ./misc/specdec_routing_trace.json
+[20:27:01.701] INFO: Assigned layer_id to 0 MoE layers in target model
+[20:27:01.709] INFO: Starting speculative decoding with GOLDEN prefetch...
+[20:27:01.733] INFO: FullFeatureSpecExec starting generation.
+[20:27:01.742] INFO: Max_len reset: draft_max_len=381, target_max_len=125
+[20:27:01.839] INFO: 🌱 Starting grow_tree...
+[20:27:01.840] INFO: 🚀 Launching async prefetch for golden trace step 0
+[20:27:01.858] INFO: ✅ Async prefetch completed for 420 experts
+[20:27:03.583] INFO: ✅ DeepSeek-V2 warmup completed, kv_len_used=37
+[20:27:04.381] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.7633}
+[20:27:04.381] INFO: 🌱 Completed grow_tree
+[20:27:04.381] INFO: 📥 Prefetch completed
+[20:27:04.381] INFO: 🎯 Starting validate_tree (step 0)...
+[20:27:04.382] INFO: VAL | input_ids.shape=torch.Size([1, 41]), kv_len_used=0, prefix_len=37, tree_end=41, cache_position=[0, 1, 2, 3, 4]...[36, 37, 38, 39, 40]
+[20:27:05.078] INFO: Accepted tokens: 1 | 'It'
+[20:27:05.078] INFO: 🎯 Completed validate_tree
+[20:27:05.078] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:27:05.078] INFO:    Overall: 383/1218 = 31.44%
+[20:27:05.078] INFO:    Layer 1: 53/53 = 100.00%
+[20:27:05.078] INFO:    Layer 2: 51/51 = 100.00%
+[20:27:05.078] INFO:    Layer 3: 50/50 = 100.00%
+[20:27:05.079] INFO:    Layer 4: 49/49 = 100.00%
+[20:27:05.079] INFO:    Layer 5: 47/47 = 100.00%
+[20:27:05.079] INFO:    Layer 6: 44/44 = 100.00%
+[20:27:05.079] INFO:    Layer 7: 47/47 = 100.00%
+[20:27:05.079] INFO:    Layer 8: 42/42 = 100.00%
+[20:27:05.079] INFO:    Avg layers 1-8: 100.00%
+[20:27:05.123] INFO: 🌱 Starting grow_tree...
+[20:27:05.123] INFO: 🚀 Launching async prefetch for golden trace step 1
+[20:27:05.141] INFO: ✅ Async prefetch completed for 343 experts
+[20:27:05.815] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -1.1054}
+[20:27:05.815] INFO: 🌱 Completed grow_tree
+[20:27:05.815] INFO: 📥 Prefetch completed
+[20:27:05.815] INFO: 🎯 Starting validate_tree (step 1)...
+[20:27:05.815] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=37, prefix_len=38, tree_end=42, cache_position=[37, 38, 39, 40, 41]...[]
+[20:27:06.118] INFO: Accepted tokens: 2 | ' is hypothes'
+[20:27:06.118] INFO: 🎯 Completed validate_tree
+[20:27:06.118] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:27:06.118] INFO:    Overall: 498/1674 = 29.75%
+[20:27:06.118] INFO:    Layer 1: 69/70 = 98.57%
+[20:27:06.118] INFO:    Layer 2: 69/72 = 95.83%
+[20:27:06.118] INFO:    Layer 3: 68/71 = 95.77%
+[20:27:06.118] INFO:    Layer 4: 63/65 = 96.92%
+[20:27:06.118] INFO:    Layer 5: 59/61 = 96.72%
+[20:27:06.118] INFO:    Layer 6: 55/59 = 93.22%
+[20:27:06.118] INFO:    Layer 7: 61/61 = 100.00%
+[20:27:06.118] INFO:    Layer 8: 54/55 = 98.18%
+[20:27:06.118] INFO:    Avg layers 1-8: 96.90%
+[20:27:06.122] INFO:   1.  Draft: 0.692s, 2w/2h/4size;  Target: 0.304s, +2 tokens: ['Ġis', 'Ġhypothes'];  inp1:5
+[20:27:06.122] INFO: 🌱 Starting grow_tree...
+[20:27:06.122] INFO: 🚀 Launching async prefetch for golden trace step 2
+[20:27:06.137] INFO: ✅ Async prefetch completed for 414 experts
+[20:27:07.038] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -2.3052}
+[20:27:07.038] INFO: 🌱 Completed grow_tree
+[20:27:07.038] INFO: 📥 Prefetch completed
+[20:27:07.038] INFO: 🎯 Starting validate_tree (step 2)...
+[20:27:07.038] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=39, prefix_len=40, tree_end=44, cache_position=[39, 40, 41, 42, 43]...[]
+[20:27:07.374] INFO: Accepted tokens: 3 | 'ized that an'
+[20:27:07.374] INFO: 🎯 Completed validate_tree
+[20:27:07.374] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:27:07.374] INFO:    Overall: 642/2217 = 28.96%
+[20:27:07.374] INFO:    Layer 1: 90/93 = 96.77%
+[20:27:07.374] INFO:    Layer 2: 88/92 = 95.65%
+[20:27:07.374] INFO:    Layer 3: 88/91 = 96.70%
+[20:27:07.374] INFO:    Layer 4: 81/83 = 97.59%
+[20:27:07.374] INFO:    Layer 5: 76/79 = 96.20%
+[20:27:07.374] INFO:    Layer 6: 68/74 = 91.89%
+[20:27:07.374] INFO:    Layer 7: 80/81 = 98.77%
+[20:27:07.374] INFO:    Layer 8: 71/73 = 97.26%
+[20:27:07.374] INFO:    Avg layers 1-8: 96.36%
+[20:27:07.378] INFO:   2.  Draft: 0.916s, 2w/3h/4size;  Target: 0.336s, +3 tokens: ['ized', 'Ġthat', 'Ġan'];  inp1:5
+[20:27:07.378] INFO: 🌱 Starting grow_tree...
+[20:27:07.378] INFO: 🚀 Launching async prefetch for golden trace step 3
+[20:27:07.394] INFO: ✅ Async prefetch completed for 368 experts
+[20:27:08.212] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -2.1485}
+[20:27:08.212] INFO: 🌱 Completed grow_tree
+[20:27:08.212] INFO: 📥 Prefetch completed
+[20:27:08.212] INFO: 🎯 Starting validate_tree (step 3)...
+[20:27:08.212] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=42, prefix_len=43, tree_end=47, cache_position=[42, 43, 44, 45, 46]...[]
+[20:27:08.483] INFO: Accepted tokens: 1 | ' alien'
+[20:27:08.484] INFO: 🎯 Completed validate_tree
+[20:27:08.484] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:27:08.484] INFO:    Overall: 759/2646 = 28.68%
+[20:27:08.484] INFO:    Layer 1: 107/111 = 96.40%
+[20:27:08.484] INFO:    Layer 2: 106/112 = 94.64%
+[20:27:08.484] INFO:    Layer 3: 104/112 = 92.86%
+[20:27:08.484] INFO:    Layer 4: 95/98 = 96.94%
+[20:27:08.484] INFO:    Layer 5: 90/97 = 92.78%
+[20:27:08.484] INFO:    Layer 6: 82/93 = 88.17%
+[20:27:08.484] INFO:    Layer 7: 91/95 = 95.79%
+[20:27:08.484] INFO:    Layer 8: 84/89 = 94.38%
+[20:27:08.484] INFO:    Avg layers 1-8: 94.00%
+[20:27:08.488] INFO:   3.  Draft: 0.833s, 2w/3h/4size;  Target: 0.272s, +1 tokens: ['Ġalien'];  inp1:5
+[20:27:08.488] INFO: 🌱 Starting grow_tree...
+[20:27:08.488] INFO: 🚀 Launching async prefetch for golden trace step 4
+[20:27:08.500] INFO: ✅ Async prefetch completed for 366 experts
+[20:27:09.015] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.7967}
+[20:27:09.016] INFO: 🌱 Completed grow_tree
+[20:27:09.016] INFO: 📥 Prefetch completed
+[20:27:09.016] INFO: 🎯 Starting validate_tree (step 4)...
+[20:27:09.016] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=43, prefix_len=44, tree_end=48, cache_position=[43, 44, 45, 46, 47]...[]
+[20:27:09.239] INFO: Accepted tokens: 2 | ' civilization or'
+[20:27:09.239] INFO: 🎯 Completed validate_tree
+[20:27:09.239] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:27:09.239] INFO:    Overall: 898/3026 = 29.68%
+[20:27:09.239] INFO:    Layer 1: 125/129 = 96.90%
+[20:27:09.239] INFO:    Layer 2: 121/130 = 93.08%
+[20:27:09.239] INFO:    Layer 3: 119/130 = 91.54%
+[20:27:09.239] INFO:    Layer 4: 111/115 = 96.52%
+[20:27:09.239] INFO:    Layer 5: 102/114 = 89.47%
+[20:27:09.239] INFO:    Layer 6: 94/109 = 86.24%
+[20:27:09.239] INFO:    Layer 7: 104/110 = 94.55%
+[20:27:09.239] INFO:    Layer 8: 101/107 = 94.39%
+[20:27:09.239] INFO:    Avg layers 1-8: 92.84%
+[20:27:09.243] INFO:   4.  Draft: 0.527s, 3w/2h/4size;  Target: 0.224s, +2 tokens: ['Ġcivilization', 'Ġor'];  inp1:5
+[20:27:09.244] INFO: 🌱 Starting grow_tree...
+[20:27:09.244] INFO: 🚀 Launching async prefetch for golden trace step 5
+[20:27:09.255] INFO: ✅ Async prefetch completed for 348 experts
+[20:27:09.717] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.777}
+[20:27:09.717] INFO: 🌱 Completed grow_tree
+[20:27:09.717] INFO: 📥 Prefetch completed
+[20:27:09.717] INFO: 🎯 Starting validate_tree (step 5)...
+[20:27:09.718] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=45, prefix_len=46, tree_end=50, cache_position=[45, 46, 47, 48, 49]...[]
+[20:27:09.998] INFO: Accepted tokens: 1 | ' advanced'
+[20:27:09.998] INFO: 🎯 Completed validate_tree
+[20:27:09.998] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:27:09.998] INFO:    Overall: 1051/3500 = 30.03%
+[20:27:09.998] INFO:    Layer 1: 145/150 = 96.67%
+[20:27:09.998] INFO:    Layer 2: 138/149 = 92.62%
+[20:27:09.998] INFO:    Layer 3: 138/152 = 90.79%
+[20:27:09.998] INFO:    Layer 4: 128/133 = 96.24%
+[20:27:09.998] INFO:    Layer 5: 117/131 = 89.31%
+[20:27:09.998] INFO:    Layer 6: 110/129 = 85.27%
+[20:27:09.998] INFO:    Layer 7: 120/126 = 95.24%
+[20:27:09.998] INFO:    Layer 8: 114/122 = 93.44%
+[20:27:09.998] INFO:    Avg layers 1-8: 92.45%
+[20:27:10.002] INFO:   5.  Draft: 0.474s, 4w/1h/4size;  Target: 0.281s, +1 tokens: ['Ġadvanced'];  inp1:5
+[20:27:10.003] INFO: 🌱 Starting grow_tree...
+[20:27:10.003] INFO: 🚀 Launching async prefetch for golden trace step 6
+[20:27:10.016] INFO: ✅ Async prefetch completed for 383 experts
+[20:27:10.472] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.7903}
+[20:27:10.472] INFO: 🌱 Completed grow_tree
+[20:27:10.472] INFO: 📥 Prefetch completed
+[20:27:10.472] INFO: 🎯 Starting validate_tree (step 6)...
+[20:27:10.472] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=46, prefix_len=47, tree_end=51, cache_position=[46, 47, 48, 49, 50]...[]
+[20:27:10.755] INFO: Accepted tokens: 1 | ' alien'
+[20:27:10.755] INFO: 🎯 Completed validate_tree
+[20:27:10.755] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:27:10.755] INFO:    Overall: 1160/3936 = 29.47%
+[20:27:10.755] INFO:    Layer 1: 162/167 = 97.01%
+[20:27:10.755] INFO:    Layer 2: 154/166 = 92.77%
+[20:27:10.755] INFO:    Layer 3: 157/171 = 91.81%
+[20:27:10.755] INFO:    Layer 4: 140/145 = 96.55%
+[20:27:10.755] INFO:    Layer 5: 130/145 = 89.66%
+[20:27:10.755] INFO:    Layer 6: 123/143 = 86.01%
+[20:27:10.755] INFO:    Layer 7: 130/136 = 95.59%
+[20:27:10.755] INFO:    Layer 8: 123/132 = 93.18%
+[20:27:10.755] INFO:    Avg layers 1-8: 92.82%
+[20:27:10.759] INFO:   6.  Draft: 0.469s, 4w/1h/4size;  Target: 0.283s, +1 tokens: ['Ġalien'];  inp1:5
+[20:27:10.759] INFO: 🌱 Starting grow_tree...
+[20:27:10.759] INFO: 🚀 Launching async prefetch for golden trace step 7
+[20:27:10.773] INFO: ✅ Async prefetch completed for 367 experts
+[20:27:11.144] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.7152}
+[20:27:11.145] INFO: 🌱 Completed grow_tree
+[20:27:11.145] INFO: 📥 Prefetch completed
+[20:27:11.145] INFO: 🎯 Starting validate_tree (step 7)...
+[20:27:11.145] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=47, prefix_len=48, tree_end=52, cache_position=[47, 48, 49, 50, 51]...[]
+[20:27:11.332] INFO: Accepted tokens: 1 | ' technology'
+[20:27:11.332] INFO: 🎯 Completed validate_tree
+[20:27:11.332] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:27:11.332] INFO:    Overall: 1270/4238 = 29.97%
+[20:27:11.332] INFO:    Layer 1: 172/178 = 96.63%
+[20:27:11.332] INFO:    Layer 2: 163/178 = 91.57%
+[20:27:11.332] INFO:    Layer 3: 167/182 = 91.76%
+[20:27:11.332] INFO:    Layer 4: 149/156 = 95.51%
+[20:27:11.332] INFO:    Layer 5: 137/154 = 88.96%
+[20:27:11.332] INFO:    Layer 6: 130/152 = 85.53%
+[20:27:11.332] INFO:    Layer 7: 137/145 = 94.48%
+[20:27:11.332] INFO:    Layer 8: 133/143 = 93.01%
+[20:27:11.332] INFO:    Avg layers 1-8: 92.18%
+[20:27:11.335] INFO:   7.  Draft: 0.386s, 4w/1h/4size;  Target: 0.187s, +1 tokens: ['Ġtechnology'];  inp1:5
+[20:27:11.335] INFO: 🌱 Starting grow_tree...
+[20:27:11.335] INFO: 🚀 Launching async prefetch for golden trace step 8
+[20:27:11.347] INFO: ✅ Async prefetch completed for 352 experts
+[20:27:11.909] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.8383}
+[20:27:11.909] INFO: 🌱 Completed grow_tree
+[20:27:11.909] INFO: 📥 Prefetch completed
+[20:27:11.909] INFO: 🎯 Starting validate_tree (step 8)...
+[20:27:11.909] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=48, prefix_len=49, tree_end=53, cache_position=[48, 49, 50, 51, 52]...[]
+[20:27:12.077] INFO: Accepted tokens: 2 | ' may be'
+[20:27:12.077] INFO: 🎯 Completed validate_tree
+[20:27:12.077] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:27:12.077] INFO:    Overall: 1457/4585 = 31.78%
+[20:27:12.077] INFO:    Layer 1: 187/196 = 95.41%
+[20:27:12.077] INFO:    Layer 2: 175/193 = 90.67%
+[20:27:12.077] INFO:    Layer 3: 178/198 = 89.90%
+[20:27:12.077] INFO:    Layer 4: 161/171 = 94.15%
+[20:27:12.077] INFO:    Layer 5: 149/168 = 88.69%
+[20:27:12.077] INFO:    Layer 6: 141/168 = 83.93%
+[20:27:12.077] INFO:    Layer 7: 151/160 = 94.38%
+[20:27:12.077] INFO:    Layer 8: 146/158 = 92.41%
+[20:27:12.077] INFO:    Avg layers 1-8: 91.19%
+[20:27:12.082] INFO:   8.  Draft: 0.573s, 3w/2h/4size;  Target: 0.169s, +2 tokens: ['Ġmay', 'Ġbe'];  inp1:5
+[20:27:12.082] INFO: 🌱 Starting grow_tree...
+[20:27:12.082] INFO: 🚀 Launching async prefetch for golden trace step 9
+[20:27:12.093] INFO: ✅ Async prefetch completed for 355 experts
+[20:27:12.835] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.5984}
+[20:27:12.835] INFO: 🌱 Completed grow_tree
+[20:27:12.835] INFO: 📥 Prefetch completed
+[20:27:12.835] INFO: 🎯 Starting validate_tree (step 9)...
+[20:27:12.836] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=50, prefix_len=51, tree_end=55, cache_position=[50, 51, 52, 53, 54]...[]
+[20:27:13.168] INFO: Accepted tokens: 2 | ' using a'
+[20:27:13.168] INFO: 🎯 Completed validate_tree
+[20:27:13.169] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:27:13.169] INFO:    Overall: 1600/5124 = 31.23%
+[20:27:13.169] INFO:    Layer 1: 209/220 = 95.00%
+[20:27:13.169] INFO:    Layer 2: 194/214 = 90.65%
+[20:27:13.169] INFO:    Layer 3: 197/218 = 90.37%
+[20:27:13.169] INFO:    Layer 4: 177/192 = 92.19%
+[20:27:13.169] INFO:    Layer 5: 164/188 = 87.23%
+[20:27:13.169] INFO:    Layer 6: 156/188 = 82.98%
+[20:27:13.169] INFO:    Layer 7: 169/182 = 92.86%
+[20:27:13.169] INFO:    Layer 8: 162/176 = 92.05%
+[20:27:13.169] INFO:    Avg layers 1-8: 90.42%
+[20:27:13.173] INFO:   9.  Draft: 0.753s, 2w/2h/4size;  Target: 0.333s, +2 tokens: ['Ġusing', 'Ġa'];  inp1:5
+[20:27:13.173] INFO: 🌱 Starting grow_tree...
+[20:27:13.173] INFO: 🚀 Launching async prefetch for golden trace step 10
+[20:27:13.189] INFO: ✅ Async prefetch completed for 352 experts
+[20:27:14.181] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.9065}
+[20:27:14.181] INFO: 🌱 Completed grow_tree
+[20:27:14.182] INFO: 📥 Prefetch completed
+[20:27:14.182] INFO: 🎯 Starting validate_tree (step 10)...
+[20:27:14.182] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=52, prefix_len=53, tree_end=57, cache_position=[52, 53, 54, 55, 56]...[]
+[20:27:14.534] INFO: Accepted tokens: 5 | ' Dyson Sphere to'
+[20:27:14.534] INFO: 🎯 Completed validate_tree
+[20:27:14.534] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:27:14.534] INFO:    Overall: 1695/5645 = 30.03%
+[20:27:14.534] INFO:    Layer 1: 227/243 = 93.42%
+[20:27:14.534] INFO:    Layer 2: 206/237 = 86.92%
+[20:27:14.534] INFO:    Layer 3: 210/240 = 87.50%
+[20:27:14.534] INFO:    Layer 4: 186/210 = 88.57%
+[20:27:14.534] INFO:    Layer 5: 176/207 = 85.02%
+[20:27:14.534] INFO:    Layer 6: 167/207 = 80.68%
+[20:27:14.534] INFO:    Layer 7: 178/198 = 89.90%
+[20:27:14.534] INFO:    Layer 8: 173/190 = 91.05%
+[20:27:14.534] INFO:    Avg layers 1-8: 87.88%
+[20:27:14.539] INFO:  10.  Draft: 1.008s, 1w/4h/4size;  Target: 0.353s, +5 tokens: ['ĠD', 'yson', 'ĠSp', 'here', 'Ġto'];  inp1:5
+Prompt: ................................................................................
+[92m[INST] <<SYS>>
+You are a helpful, respectful and honest assistant.
+<</SYS>>
+
+What is a Dyson Sphere? [\INST]
+[0m
+Generated ................................................................................
+[96m'It is hypothesized that an alien civilization or advanced alien technology may be using a Dyson Sphere to'[0m
+================================================================================
+
+================================================================================
+✅ Generated Answer:
+It is hypothesized that an alien civilization or advanced alien technology may be using a Dyson Sphere to
+================================================================================
+
+📊 Performance Summary:
+  Tokens generated: 20
+  Iterations:       10
+  Gen rate:         2.0 tokens/iter
+  Speed:            2.13 tokens/sec
+  Avg tree size:    4
+  VRAM used:        21.75 GB
+
+============================================================
+FINAL HIT RATE SUMMARY:
+Total expert requests: 5645
+Total cache hits: 1695
+Overall hit rate: 30.03%
+Layers 1-8 hit rate: 87.93% (1523/1732)
+============================================================
+[20:27:36.474] INFO: Note: NumExpr detected 48 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+[20:27:36.474] INFO: NumExpr defaulting to 16 threads.
+[20:27:36.831] WARNING: CUDA extension not installed.
+[20:27:36.832] WARNING: CUDA extension not installed.
+[20:27:36.845] INFO: Loading tokenizer...
+[20:27:37.310] INFO: Loading draft model: TechxGenus/DeepSeek-V2-Lite-AWQ
+[20:28:02.545] INFO: Loading target model: deepseek-ai/DeepSeek-V2-Lite (buffer_size=512)
+🔧 Loading DeepSeek-V2-Lite with MoE offloading...
+📥 Loading full CPU model to extract experts...
+[20:28:34.367] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
+🎯 Using user-specified buffer size: 512
+📥 Registering experts into cache...
+✅ Model ready.
+[20:29:20.215] INFO: Assigned layer_id to 0 MoE layers in target model
+[20:29:20.222] INFO: 🔧 Hooking AWQ model gate modules for routing capture...
+[20:29:20.238] INFO: ✅ Hooked gate modules in 26 MoE layers
+[20:29:20.239] INFO: Starting speculative decoding with AWQ prefetch...
+[20:29:20.246] INFO: FullFeatureSpecExec starting generation.
+[20:29:20.250] INFO: Max_len reset: draft_max_len=381, target_max_len=125
+[20:29:20.280] INFO: 🌱 Starting grow_tree...
+[20:29:21.340] INFO: ✅ DeepSeek-V2 warmup completed, kv_len_used=37
+[20:29:22.097] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.7633}
+[20:29:22.097] INFO: 🌱 Completed grow_tree
+[20:29:22.112] INFO: 📤 Prefetching 79 experts based on AWQ routing
+[20:29:22.114] INFO: ✅ Prefetched 79 experts
+[20:29:22.163] INFO: 🎯 Starting validate_tree (step 0)...
+[20:29:22.164] INFO: VAL | input_ids.shape=torch.Size([1, 41]), kv_len_used=0, prefix_len=37, tree_end=41, cache_position=[0, 1, 2, 3, 4]...[36, 37, 38, 39, 40]
+[20:29:23.057] INFO: Accepted tokens: 1 | 'It'
+[20:29:23.057] INFO: 🎯 Completed validate_tree
+[20:29:23.057] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:29:23.057] INFO:    Overall: 77/1297 = 5.94%
+[20:29:23.057] INFO:    Layer 1: 12/65 = 18.46%
+[20:29:23.057] INFO:    Layer 2: 8/59 = 13.56%
+[20:29:23.057] INFO:    Layer 3: 10/60 = 16.67%
+[20:29:23.057] INFO:    Layer 4: 12/61 = 19.67%
+[20:29:23.057] INFO:    Layer 5: 8/55 = 14.55%
+[20:29:23.057] INFO:    Layer 6: 7/52 = 13.46%
+[20:29:23.057] INFO:    Layer 7: 10/58 = 17.24%
+[20:29:23.057] INFO:    Layer 8: 10/52 = 19.23%
+[20:29:23.057] INFO:    Avg layers 1-8: 16.60%
+[20:29:23.101] INFO: 🌱 Starting grow_tree...
+[20:29:23.786] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -1.1054}
+[20:29:23.786] INFO: 🌱 Completed grow_tree
+[20:29:23.799] INFO: 📤 Prefetching 74 experts based on AWQ routing
+[20:29:23.802] INFO: ✅ Prefetched 74 experts
+[20:29:23.848] INFO: 🎯 Starting validate_tree (step 1)...
+[20:29:23.848] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=37, prefix_len=38, tree_end=42, cache_position=[37, 38, 39, 40, 41]...[]
+[20:29:24.152] INFO: Accepted tokens: 2 | ' is hypothes'
+[20:29:24.152] INFO: 🎯 Completed validate_tree
+[20:29:24.152] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:29:24.152] INFO:    Overall: 186/1827 = 10.18%
+[20:29:24.152] INFO:    Layer 1: 20/90 = 22.22%
+[20:29:24.152] INFO:    Layer 2: 17/91 = 18.68%
+[20:29:24.152] INFO:    Layer 3: 20/91 = 21.98%
+[20:29:24.152] INFO:    Layer 4: 21/86 = 24.42%
+[20:29:24.152] INFO:    Layer 5: 15/77 = 19.48%
+[20:29:24.152] INFO:    Layer 6: 16/77 = 20.78%
+[20:29:24.152] INFO:    Layer 7: 18/80 = 22.50%
+[20:29:24.152] INFO:    Layer 8: 17/75 = 22.67%
+[20:29:24.152] INFO:    Avg layers 1-8: 21.59%
+[20:29:24.156] INFO:   1.  Draft: 0.747s, 2w/2h/4size;  Target: 0.304s, +2 tokens: ['Ġis', 'Ġhypothes'];  inp1:5
+[20:29:24.156] INFO: 🌱 Starting grow_tree...
+[20:29:24.934] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -2.3052}
+[20:29:24.934] INFO: 🌱 Completed grow_tree
+[20:29:24.947] INFO: 📤 Prefetching 48 experts based on AWQ routing
+[20:29:24.949] INFO: ✅ Prefetched 48 experts
+[20:29:24.976] INFO: 🎯 Starting validate_tree (step 2)...
+[20:29:24.976] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=39, prefix_len=40, tree_end=44, cache_position=[39, 40, 41, 42, 43]...[]
+[20:29:25.306] INFO: Accepted tokens: 3 | 'ized that an'
+[20:29:25.306] INFO: 🎯 Completed validate_tree
+[20:29:25.306] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:29:25.306] INFO:    Overall: 342/2418 = 14.14%
+[20:29:25.306] INFO:    Layer 1: 31/119 = 26.05%
+[20:29:25.306] INFO:    Layer 2: 32/117 = 27.35%
+[20:29:25.307] INFO:    Layer 3: 29/117 = 24.79%
+[20:29:25.307] INFO:    Layer 4: 32/110 = 29.09%
+[20:29:25.307] INFO:    Layer 5: 23/101 = 22.77%
+[20:29:25.307] INFO:    Layer 6: 26/98 = 26.53%
+[20:29:25.307] INFO:    Layer 7: 28/106 = 26.42%
+[20:29:25.307] INFO:    Layer 8: 27/99 = 27.27%
+[20:29:25.307] INFO:    Avg layers 1-8: 26.28%
+[20:29:25.311] INFO:   2.  Draft: 0.820s, 2w/3h/4size;  Target: 0.331s, +3 tokens: ['ized', 'Ġthat', 'Ġan'];  inp1:5
+[20:29:25.311] INFO: 🌱 Starting grow_tree...
+[20:29:26.142] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -2.1485}
+[20:29:26.142] INFO: 🌱 Completed grow_tree
+[20:29:26.156] INFO: 📤 Prefetching 48 experts based on AWQ routing
+[20:29:26.157] INFO: ✅ Prefetched 48 experts
+[20:29:26.176] INFO: 🎯 Starting validate_tree (step 3)...
+[20:29:26.176] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=42, prefix_len=43, tree_end=47, cache_position=[42, 43, 44, 45, 46]...[]
+[20:29:26.399] INFO: Accepted tokens: 1 | ' alien'
+[20:29:26.399] INFO: 🎯 Completed validate_tree
+[20:29:26.399] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:29:26.399] INFO:    Overall: 552/2895 = 19.07%
+[20:29:26.399] INFO:    Layer 1: 37/143 = 25.87%
+[20:29:26.399] INFO:    Layer 2: 38/143 = 26.57%
+[20:29:26.399] INFO:    Layer 3: 37/144 = 25.69%
+[20:29:26.399] INFO:    Layer 4: 41/131 = 31.30%
+[20:29:26.399] INFO:    Layer 5: 32/125 = 25.60%
+[20:29:26.399] INFO:    Layer 6: 34/123 = 27.64%
+[20:29:26.399] INFO:    Layer 7: 38/126 = 30.16%
+[20:29:26.399] INFO:    Layer 8: 34/121 = 28.10%
+[20:29:26.399] INFO:    Avg layers 1-8: 27.62%
+[20:29:26.403] INFO:   3.  Draft: 0.865s, 2w/3h/4size;  Target: 0.223s, +1 tokens: ['Ġalien'];  inp1:5
+[20:29:26.403] INFO: 🌱 Starting grow_tree...
+[20:29:26.938] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.7967}
+[20:29:26.938] INFO: 🌱 Completed grow_tree
+[20:29:26.951] INFO: 📤 Prefetching 48 experts based on AWQ routing
+[20:29:26.952] INFO: ✅ Prefetched 48 experts
+[20:29:26.974] INFO: 🎯 Starting validate_tree (step 4)...
+[20:29:26.974] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=43, prefix_len=44, tree_end=48, cache_position=[43, 44, 45, 46, 47]...[]
+[20:29:27.086] INFO: Accepted tokens: 2 | ' civilization or'
+[20:29:27.086] INFO: 🎯 Completed validate_tree
+[20:29:27.086] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:29:27.086] INFO:    Overall: 873/3323 = 26.27%
+[20:29:27.086] INFO:    Layer 1: 54/167 = 32.34%
+[20:29:27.086] INFO:    Layer 2: 53/167 = 31.74%
+[20:29:27.086] INFO:    Layer 3: 53/168 = 31.55%
+[20:29:27.086] INFO:    Layer 4: 56/154 = 36.36%
+[20:29:27.086] INFO:    Layer 5: 48/148 = 32.43%
+[20:29:27.086] INFO:    Layer 6: 52/145 = 35.86%
+[20:29:27.086] INFO:    Layer 7: 56/147 = 38.10%
+[20:29:27.086] INFO:    Layer 8: 51/145 = 35.17%
+[20:29:27.086] INFO:    Avg layers 1-8: 34.19%
+[20:29:27.090] INFO:   4.  Draft: 0.571s, 3w/2h/4size;  Target: 0.112s, +2 tokens: ['Ġcivilization', 'Ġor'];  inp1:5
+[20:29:27.090] INFO: 🌱 Starting grow_tree...
+[20:29:27.568] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.777}
+[20:29:27.568] INFO: 🌱 Completed grow_tree
+[20:29:27.581] INFO: 📤 Prefetching 110 experts based on AWQ routing
+[20:29:27.583] INFO: ✅ Prefetched 110 experts
+[20:29:27.606] INFO: 🎯 Starting validate_tree (step 5)...
+[20:29:27.607] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=45, prefix_len=46, tree_end=50, cache_position=[45, 46, 47, 48, 49]...[]
+[20:29:27.820] INFO: Accepted tokens: 1 | ' advanced'
+[20:29:27.821] INFO: 🎯 Completed validate_tree
+[20:29:27.821] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:29:27.821] INFO:    Overall: 1200/3907 = 30.71%
+[20:29:27.821] INFO:    Layer 1: 78/203 = 38.42%
+[20:29:27.821] INFO:    Layer 2: 74/199 = 37.19%
+[20:29:27.821] INFO:    Layer 3: 79/207 = 38.16%
+[20:29:27.821] INFO:    Layer 4: 79/185 = 42.70%
+[20:29:27.821] INFO:    Layer 5: 72/178 = 40.45%
+[20:29:27.821] INFO:    Layer 6: 79/181 = 43.65%
+[20:29:27.821] INFO:    Layer 7: 76/174 = 43.68%
+[20:29:27.821] INFO:    Layer 8: 72/172 = 41.86%
+[20:29:27.821] INFO:    Avg layers 1-8: 40.76%
+[20:29:27.823] INFO:   5.  Draft: 0.516s, 4w/1h/4size;  Target: 0.214s, +1 tokens: ['Ġadvanced'];  inp1:5
+[20:29:27.823] INFO: 🌱 Starting grow_tree...
+[20:29:28.298] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.7903}
+[20:29:28.298] INFO: 🌱 Completed grow_tree
+[20:29:28.311] INFO: 📤 Prefetching 88 experts based on AWQ routing
+[20:29:28.312] INFO: ✅ Prefetched 88 experts
+[20:29:28.326] INFO: 🎯 Starting validate_tree (step 6)...
+[20:29:28.326] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=46, prefix_len=47, tree_end=51, cache_position=[46, 47, 48, 49, 50]...[]
+[20:29:28.439] INFO: Accepted tokens: 1 | ' alien'
+[20:29:28.439] INFO: 🎯 Completed validate_tree
+[20:29:28.439] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:29:28.439] INFO:    Overall: 1633/4431 = 36.85%
+[20:29:28.439] INFO:    Layer 1: 106/234 = 45.30%
+[20:29:28.439] INFO:    Layer 2: 97/227 = 42.73%
+[20:29:28.439] INFO:    Layer 3: 106/240 = 44.17%
+[20:29:28.439] INFO:    Layer 4: 99/209 = 47.37%
+[20:29:28.439] INFO:    Layer 5: 95/203 = 46.80%
+[20:29:28.439] INFO:    Layer 6: 100/203 = 49.26%
+[20:29:28.439] INFO:    Layer 7: 93/193 = 48.19%
+[20:29:28.439] INFO:    Layer 8: 89/191 = 46.60%
+[20:29:28.439] INFO:    Avg layers 1-8: 46.30%
+[20:29:28.440] INFO:   6.  Draft: 0.502s, 4w/1h/4size;  Target: 0.114s, +1 tokens: ['Ġalien'];  inp1:5
+[20:29:28.440] INFO: 🌱 Starting grow_tree...
+[20:29:28.831] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.7152}
+[20:29:28.831] INFO: 🌱 Completed grow_tree
+[20:29:28.844] INFO: 📤 Prefetching 74 experts based on AWQ routing
+[20:29:28.845] INFO: ✅ Prefetched 74 experts
+[20:29:28.857] INFO: 🎯 Starting validate_tree (step 7)...
+[20:29:28.857] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=47, prefix_len=48, tree_end=52, cache_position=[47, 48, 49, 50, 51]...[]
+[20:29:28.935] INFO: Accepted tokens: 1 | ' technology'
+[20:29:28.935] INFO: 🎯 Completed validate_tree
+[20:29:28.935] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:29:28.935] INFO:    Overall: 1970/4807 = 40.98%
+[20:29:28.935] INFO:    Layer 1: 128/257 = 49.81%
+[20:29:28.935] INFO:    Layer 2: 117/248 = 47.18%
+[20:29:28.935] INFO:    Layer 3: 124/260 = 47.69%
+[20:29:28.935] INFO:    Layer 4: 117/229 = 51.09%
+[20:29:28.935] INFO:    Layer 5: 111/221 = 50.23%
+[20:29:28.935] INFO:    Layer 6: 117/220 = 53.18%
+[20:29:28.935] INFO:    Layer 7: 108/210 = 51.43%
+[20:29:28.935] INFO:    Layer 8: 106/212 = 50.00%
+[20:29:28.935] INFO:    Avg layers 1-8: 50.08%
+[20:29:28.936] INFO:   7.  Draft: 0.417s, 4w/1h/4size;  Target: 0.078s, +1 tokens: ['Ġtechnology'];  inp1:5
+[20:29:28.936] INFO: 🌱 Starting grow_tree...
+[20:29:29.513] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.8383}
+[20:29:29.513] INFO: 🌱 Completed grow_tree
+[20:29:29.526] INFO: 📤 Prefetching 48 experts based on AWQ routing
+[20:29:29.528] INFO: ✅ Prefetched 48 experts
+[20:29:29.556] INFO: 🎯 Starting validate_tree (step 8)...
+[20:29:29.557] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=48, prefix_len=49, tree_end=53, cache_position=[48, 49, 50, 51, 52]...[]
+[20:29:29.711] INFO: Accepted tokens: 2 | ' may be'
+[20:29:29.711] INFO: 🎯 Completed validate_tree
+[20:29:29.711] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:29:29.711] INFO:    Overall: 2180/5202 = 41.91%
+[20:29:29.711] INFO:    Layer 1: 139/281 = 49.47%
+[20:29:29.711] INFO:    Layer 2: 129/269 = 47.96%
+[20:29:29.711] INFO:    Layer 3: 135/282 = 47.87%
+[20:29:29.711] INFO:    Layer 4: 128/250 = 51.20%
+[20:29:29.711] INFO:    Layer 5: 123/241 = 51.04%
+[20:29:29.711] INFO:    Layer 6: 128/242 = 52.89%
+[20:29:29.711] INFO:    Layer 7: 119/231 = 51.52%
+[20:29:29.711] INFO:    Layer 8: 118/233 = 50.64%
+[20:29:29.711] INFO:    Avg layers 1-8: 50.32%
+[20:29:29.716] INFO:   8.  Draft: 0.620s, 3w/2h/4size;  Target: 0.155s, +2 tokens: ['Ġmay', 'Ġbe'];  inp1:5
+[20:29:29.716] INFO: 🌱 Starting grow_tree...
+[20:29:30.470] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.5984}
+[20:29:30.470] INFO: 🌱 Completed grow_tree
+[20:29:30.483] INFO: 📤 Prefetching 81 experts based on AWQ routing
+[20:29:30.486] INFO: ✅ Prefetched 81 experts
+[20:29:30.513] INFO: 🎯 Starting validate_tree (step 9)...
+[20:29:30.514] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=50, prefix_len=51, tree_end=55, cache_position=[50, 51, 52, 53, 54]...[]
+[20:29:30.790] INFO: Accepted tokens: 2 | ' using a'
+[20:29:30.791] INFO: 🎯 Completed validate_tree
+[20:29:30.791] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:29:30.791] INFO:    Overall: 2443/5822 = 41.96%
+[20:29:30.791] INFO:    Layer 1: 158/316 = 50.00%
+[20:29:30.791] INFO:    Layer 2: 148/301 = 49.17%
+[20:29:30.791] INFO:    Layer 3: 154/313 = 49.20%
+[20:29:30.791] INFO:    Layer 4: 145/281 = 51.60%
+[20:29:30.791] INFO:    Layer 5: 139/271 = 51.29%
+[20:29:30.791] INFO:    Layer 6: 144/271 = 53.14%
+[20:29:30.791] INFO:    Layer 7: 136/262 = 51.91%
+[20:29:30.791] INFO:    Layer 8: 137/261 = 52.49%
+[20:29:30.791] INFO:    Avg layers 1-8: 51.10%
+[20:29:30.795] INFO:   9.  Draft: 0.798s, 2w/2h/4size;  Target: 0.278s, +2 tokens: ['Ġusing', 'Ġa'];  inp1:5
+[20:29:30.795] INFO: 🌱 Starting grow_tree...
+[20:29:31.801] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.9065}
+[20:29:31.801] INFO: 🌱 Completed grow_tree
+[20:29:31.815] INFO: 📤 Prefetching 48 experts based on AWQ routing
+[20:29:31.817] INFO: ✅ Prefetched 48 experts
+[20:29:31.834] INFO: 🎯 Starting validate_tree (step 10)...
+[20:29:31.834] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=52, prefix_len=53, tree_end=57, cache_position=[52, 53, 54, 55, 56]...[]
+[20:29:32.238] INFO: Accepted tokens: 5 | ' Dyson Sphere to'
+[20:29:32.238] INFO: 🎯 Completed validate_tree
+[20:29:32.238] INFO: 
+📊 HIT RATE REPORT (after validation):
+[20:29:32.238] INFO:    Overall: 2480/6391 = 38.80%
+[20:29:32.238] INFO:    Layer 1: 161/345 = 46.67%
+[20:29:32.238] INFO:    Layer 2: 154/330 = 46.67%
+[20:29:32.238] INFO:    Layer 3: 159/341 = 46.63%
+[20:29:32.238] INFO:    Layer 4: 149/305 = 48.85%
+[20:29:32.238] INFO:    Layer 5: 144/296 = 48.65%
+[20:29:32.238] INFO:    Layer 6: 148/296 = 50.00%
+[20:29:32.238] INFO:    Layer 7: 141/284 = 49.65%
+[20:29:32.238] INFO:    Layer 8: 142/281 = 50.53%
+[20:29:32.238] INFO:    Avg layers 1-8: 48.46%
+[20:29:32.243] INFO:  10.  Draft: 1.038s, 1w/4h/4size;  Target: 0.405s, +5 tokens: ['ĠD', 'yson', 'ĠSp', 'here', 'Ġto'];  inp1:5
+Prompt: ................................................................................
+[92m[INST] <<SYS>>
+You are a helpful, respectful and honest assistant.
+<</SYS>>
+
+What is a Dyson Sphere? [\INST]
+[0m
+Generated ................................................................................
+[96m'It is hypothesized that an alien civilization or advanced alien technology may be using a Dyson Sphere to'[0m
+================================================================================
+
+================================================================================
+✅ Generated Answer:
+It is hypothesized that an alien civilization or advanced alien technology may be using a Dyson Sphere to
+================================================================================
+
+📊 Performance Summary:
+  Tokens generated: 20
+  Iterations:       10
+  Gen rate:         2.0 tokens/iter
+  Speed:            2.2 tokens/sec
+  Avg tree size:    4
+  VRAM used:        21.75 GB
+
+============================================================
+FINAL HIT RATE SUMMARY:
+Total expert requests: 6391
+Total cache hits: 2480
+Overall hit rate: 38.80%
+Layers 1-8 hit rate: 48.35% (1198/2478)
+============================================================
+[20:29:49.750] INFO: Note: NumExpr detected 48 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+[20:29:49.750] INFO: NumExpr defaulting to 16 threads.
+[20:29:50.105] WARNING: CUDA extension not installed.
+[20:29:50.105] WARNING: CUDA extension not installed.
+[20:29:50.117] INFO: Loading tokenizer...
+[20:29:50.534] INFO: Loading draft model: TechxGenus/DeepSeek-V2-Lite-AWQ
+[20:30:16.479] INFO: Loading target model: deepseek-ai/DeepSeek-V2-Lite (buffer_size=64)
+🔧 Loading DeepSeek-V2-Lite with MoE offloading...
+📥 Loading full CPU model to extract experts...
+[20:30:50.384] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
+🎯 Using user-specified buffer size: 64
+📥 Registering experts into cache...
+✅ Model ready.
+[20:31:26.023] INFO: Assigned layer_id to 0 MoE layers in target model
+[20:31:26.036] INFO: Starting speculative decoding without prefetch...
+[20:31:26.039] INFO: FullFeatureSpecExec starting generation.
+[20:31:26.041] INFO: Max_len reset: draft_max_len=381, target_max_len=125
+[20:31:26.068] INFO: 🌱 Starting grow_tree...
+[20:31:27.465] INFO: ✅ DeepSeek-V2 warmup completed, kv_len_used=37
+[20:31:28.952] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.7633}
+[20:31:28.953] INFO: 🌱 Completed grow_tree
+[20:31:28.953] INFO: 🎯 Starting validate_tree (step 0)...
+[20:31:28.954] INFO: VAL | input_ids.shape=torch.Size([1, 41]), kv_len_used=0, prefix_len=37, tree_end=41, cache_position=[0, 1, 2, 3, 4]...[36, 37, 38, 39, 40]
+[20:31:30.003] INFO: Accepted tokens: 1 | 'It'
+[20:31:30.004] INFO: 🎯 Completed validate_tree
+[20:31:30.049] INFO: 🌱 Starting grow_tree...
+[20:31:31.393] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -1.1054}
+[20:31:31.393] INFO: 🌱 Completed grow_tree
+[20:31:31.393] INFO: 🎯 Starting validate_tree (step 1)...
+[20:31:31.393] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=37, prefix_len=38, tree_end=42, cache_position=[37, 38, 39, 40, 41]...[]
+[20:31:31.834] INFO: Accepted tokens: 2 | ' is hypothes'
+[20:31:31.835] INFO: 🎯 Completed validate_tree
+[20:31:31.839] INFO:   1.  Draft: 1.344s, 2w/2h/4size;  Target: 0.442s, +2 tokens: ['Ġis', 'Ġhypothes'];  inp1:5
+[20:31:31.839] INFO: 🌱 Starting grow_tree...
+[20:31:33.352] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -2.3052}
+[20:31:33.352] INFO: 🌱 Completed grow_tree
+[20:31:33.352] INFO: 🎯 Starting validate_tree (step 2)...
+[20:31:33.352] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=39, prefix_len=40, tree_end=44, cache_position=[39, 40, 41, 42, 43]...[]
+[20:31:33.845] INFO: Accepted tokens: 3 | 'ized that an'
+[20:31:33.846] INFO: 🎯 Completed validate_tree
+[20:31:33.850] INFO:   2.  Draft: 1.513s, 2w/3h/4size;  Target: 0.494s, +3 tokens: ['ized', 'Ġthat', 'Ġan'];  inp1:5
+[20:31:33.850] INFO: 🌱 Starting grow_tree...
+[20:31:35.483] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -2.1485}
+[20:31:35.483] INFO: 🌱 Completed grow_tree
+[20:31:35.484] INFO: 🎯 Starting validate_tree (step 3)...
+[20:31:35.484] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=42, prefix_len=43, tree_end=47, cache_position=[42, 43, 44, 45, 46]...[]
+[20:31:35.891] INFO: Accepted tokens: 1 | ' alien'
+[20:31:35.891] INFO: 🎯 Completed validate_tree
+[20:31:35.896] INFO:   3.  Draft: 1.633s, 2w/3h/4size;  Target: 0.408s, +1 tokens: ['Ġalien'];  inp1:5
+[20:31:35.896] INFO: 🌱 Starting grow_tree...
+[20:31:36.917] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.7967}
+[20:31:36.918] INFO: 🌱 Completed grow_tree
+[20:31:36.918] INFO: 🎯 Starting validate_tree (step 4)...
+[20:31:36.918] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=43, prefix_len=44, tree_end=48, cache_position=[43, 44, 45, 46, 47]...[]
+[20:31:37.290] INFO: Accepted tokens: 2 | ' civilization or'
+[20:31:37.290] INFO: 🎯 Completed validate_tree
+[20:31:37.294] INFO:   4.  Draft: 1.022s, 3w/2h/4size;  Target: 0.372s, +2 tokens: ['Ġcivilization', 'Ġor'];  inp1:5
+[20:31:37.295] INFO: 🌱 Starting grow_tree...
+[20:31:38.216] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.777}
+[20:31:38.216] INFO: 🌱 Completed grow_tree
+[20:31:38.216] INFO: 🎯 Starting validate_tree (step 5)...
+[20:31:38.216] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=45, prefix_len=46, tree_end=50, cache_position=[45, 46, 47, 48, 49]...[]
+[20:31:38.658] INFO: Accepted tokens: 1 | ' advanced'
+[20:31:38.658] INFO: 🎯 Completed validate_tree
+[20:31:38.660] INFO:   5.  Draft: 0.921s, 4w/1h/4size;  Target: 0.442s, +1 tokens: ['Ġadvanced'];  inp1:5
+[20:31:38.660] INFO: 🌱 Starting grow_tree...
+[20:31:39.573] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.7903}
+[20:31:39.573] INFO: 🌱 Completed grow_tree
+[20:31:39.574] INFO: 🎯 Starting validate_tree (step 6)...
+[20:31:39.574] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=46, prefix_len=47, tree_end=51, cache_position=[46, 47, 48, 49, 50]...[]
+[20:31:39.987] INFO: Accepted tokens: 1 | ' alien'
+[20:31:39.988] INFO: 🎯 Completed validate_tree
+[20:31:39.989] INFO:   6.  Draft: 0.913s, 4w/1h/4size;  Target: 0.414s, +1 tokens: ['Ġalien'];  inp1:5
+[20:31:39.989] INFO: 🌱 Starting grow_tree...
+[20:31:40.729] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.7152}
+[20:31:40.730] INFO: 🌱 Completed grow_tree
+[20:31:40.730] INFO: 🎯 Starting validate_tree (step 7)...
+[20:31:40.730] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=47, prefix_len=48, tree_end=52, cache_position=[47, 48, 49, 50, 51]...[]
+[20:31:41.042] INFO: Accepted tokens: 1 | ' technology'
+[20:31:41.043] INFO: 🎯 Completed validate_tree
+[20:31:41.044] INFO:   7.  Draft: 0.741s, 4w/1h/4size;  Target: 0.313s, +1 tokens: ['Ġtechnology'];  inp1:5
+[20:31:41.044] INFO: 🌱 Starting grow_tree...
+[20:31:42.157] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.8383}
+[20:31:42.158] INFO: 🌱 Completed grow_tree
+[20:31:42.158] INFO: 🎯 Starting validate_tree (step 8)...
+[20:31:42.158] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=48, prefix_len=49, tree_end=53, cache_position=[48, 49, 50, 51, 52]...[]
+[20:31:42.502] INFO: Accepted tokens: 2 | ' may be'
+[20:31:42.502] INFO: 🎯 Completed validate_tree
+[20:31:42.511] INFO:   8.  Draft: 1.114s, 3w/2h/4size;  Target: 0.345s, +2 tokens: ['Ġmay', 'Ġbe'];  inp1:5
+[20:31:42.511] INFO: 🌱 Starting grow_tree...
+[20:31:44.073] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.5984}
+[20:31:44.073] INFO: 🌱 Completed grow_tree
+[20:31:44.074] INFO: 🎯 Starting validate_tree (step 9)...
+[20:31:44.074] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=50, prefix_len=51, tree_end=55, cache_position=[50, 51, 52, 53, 54]...[]
+[20:31:44.564] INFO: Accepted tokens: 2 | ' using a'
+[20:31:44.564] INFO: 🎯 Completed validate_tree
+[20:31:44.569] INFO:   9.  Draft: 1.563s, 2w/2h/4size;  Target: 0.491s, +2 tokens: ['Ġusing', 'Ġa'];  inp1:5
+[20:31:44.569] INFO: 🌱 Starting grow_tree...
+[20:31:46.557] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.9065}
+[20:31:46.557] INFO: 🌱 Completed grow_tree
+[20:31:46.557] INFO: 🎯 Starting validate_tree (step 10)...
+[20:31:46.557] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=52, prefix_len=53, tree_end=57, cache_position=[52, 53, 54, 55, 56]...[]
+[20:31:47.035] INFO: Accepted tokens: 5 | ' Dyson Sphere to'
+[20:31:47.035] INFO: 🎯 Completed validate_tree
+[20:31:47.045] INFO:  10.  Draft: 1.988s, 1w/4h/4size;  Target: 0.484s, +5 tokens: ['ĠD', 'yson', 'ĠSp', 'here', 'Ġto'];  inp1:5
+Prompt: ................................................................................
+[92m[INST] <<SYS>>
+You are a helpful, respectful and honest assistant.
+<</SYS>>
+
+What is a Dyson Sphere? [\INST]
+[0m
+Generated ................................................................................
+[96m'It is hypothesized that an alien civilization or advanced alien technology may be using a Dyson Sphere to'[0m
+================================================================================
+
+================================================================================
+✅ Generated Answer:
+It is hypothesized that an alien civilization or advanced alien technology may be using a Dyson Sphere to
+================================================================================
+
+📊 Performance Summary:
+  Tokens generated: 20
+  Iterations:       10
+  Gen rate:         2.0 tokens/iter
+  Speed:            1.18 tokens/sec
+  Avg tree size:    4
+  VRAM used:        14.53 GB

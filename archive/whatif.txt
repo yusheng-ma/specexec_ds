@@ -1,0 +1,13 @@
+python run_exp.py \
+    --top_p 0.9 \
+    --temperature 0.6 \
+    --gen_type SpecExecBase \
+    --model_0 "TinyLlama/TinyLlama-1.1B-Chat-v1.0" \
+    --model_1 "deepseek-ai/DeepSeek-V2-Lite" \
+    --max_budget="1, 2, 4" \
+    --n_tests=10 \
+    --offload \
+    --ds_off_type="v4" \
+    --exp_name="DS_sample_offload" \
+    --device_size 64 \
+    --loglevel INFO > DS_temp3_whatif.txt

@@ -548,8 +548,8 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    if args.offload and args.ds_off_type is None:
-        parser.error("--offload requires --off_type to be specified.")
+    if args.offload and args.ds_off_type is None and "deepseek" in args.model_1.lower():
+        parser.error("--offload requires --off_type to be specified when using deepseek-v2-lite.")
 
     logger.setLevel(getattr(logging, args.loglevel.upper(), logging.INFO))
 

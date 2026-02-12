@@ -1,0 +1,19 @@
+[16:57:07.451] WARNING: Starting test with models TinyLlama/TinyLlama-1.1B-Chat-v1.0, deepseek-ai/DeepSeek-V2-Lite
+[16:57:07.763] INFO: Loading Model 0: `TinyLlama/TinyLlama-1.1B-Chat-v1.0`, draft_engine_class='EngineRegular'
+[16:57:09.652] INFO: Loading Model 1: `deepseek-ai/DeepSeek-V2-Lite`
+🔧 Loading DeepSeek-V2-Lite with MoE offloading...
+📥 Loading full CPU model to extract experts...
+[16:57:39.552] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
+🎯 Using user-specified buffer size: 64
+📥 Registering experts into cache...
+✅ Model ready.
+[16:58:16.395] INFO: Created spec_generator of type SpecExecBase; Models: TinyLlama/TinyLlama-1.1B-Chat-v1.0, deepseek-ai/DeepSeek-V2-Lite
+[16:58:16.402] WARNING: loading OASST-based prompts set
+[33mgen_type:SpecExecBase  model_0:TinyLlama/TinyLlama-1.1B-Chat-v1.0  model_1:deepseek-ai/DeepSeek-V2-Lite  temperature:0.6  max_n_beams:128  max_beam_len:32  top_p:0.9  max_new_tokens:32  max_budget:1, 2, 4  max_branch_width:32  replacement:False  n_tests:10  seed:0  dataset:oasst  timestamp:2026-02-11 16:58:16  date:260211  hostname:paslab51  commit:none  offload:True  device:GeForce RTX 4090  device_size:64[0m
+
+[32mgen_type:SpecExecBase  model_0:TinyLlama/TinyLlama-1.1B-Chat-v1.0  model_1:deepseek-ai/DeepSeek-V2-Lite  temperature:0.6  top_p:0.9  max_new_tokens:32  n_tests:10  seed:0  dataset:oasst  max_n_beams:128  max_beam_len:32  max_budget:1  max_branch_width:32[0m
+[16:58:16.410] INFO: SpecExecBase starting generation.
+[16:58:16.412] INFO: Max_len reset: draft_max_len=499, target_max_len=243
+[16:58:16.668] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -0.9805}
+[16:58:16.669] INFO: VAL | input_ids.shape=torch.Size([1, 147]), kv_len_used=0, prefix_len=146, tree_end=147, cache_position=[0, 1, 2, 3, 4]...[142, 143, 144, 145, 146]
+[16:58:17.803] INFO: Accepted tokens: 1 | ''

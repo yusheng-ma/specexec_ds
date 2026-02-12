@@ -1,0 +1,26 @@
+[16:17:53.435] WARNING: Starting test with models TechxGenus/DeepSeek-V2-Lite-AWQ, deepseek-ai/DeepSeek-V2-Lite
+[16:17:53.806] INFO: Loading Model 0: `TechxGenus/DeepSeek-V2-Lite-AWQ`, draft_engine_class='EngineRegular'
+[16:18:18.815] INFO: Loading Model 1: `deepseek-ai/DeepSeek-V2-Lite`
+Loading full model to CPU for weight extraction...
+[16:18:50.092] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
+[16:19:22.114] INFO: Created spec_generator of type SpecExecBase; Models: TechxGenus/DeepSeek-V2-Lite-AWQ, deepseek-ai/DeepSeek-V2-Lite
+[16:19:22.122] WARNING: loading OASST-based prompts set
+[33mgen_type:SpecExecBase  model_0:TechxGenus/DeepSeek-V2-Lite-AWQ  model_1:deepseek-ai/DeepSeek-V2-Lite  temperature:0.6  max_n_beams:128  max_beam_len:32  top_p:0.9  max_new_tokens:32  max_branch_width:32  replacement:False  n_tests:10  seed:0  dataset:oasst  timestamp:2026-02-11 16:19:22  date:260211  hostname:paslab51  commit:none  offload:True  device:GeForce RTX 4090  device_size:64[0m
+[94mmode:zero[0m
+[94mprompt:0  elapsed:12.584[0m
+[94mprompt:1  elapsed:12.299[0m
+[94mprompt:2  elapsed:12.04[0m
+[94mprompt:3  elapsed:11.823[0m
+[94mprompt:4  elapsed:11.708[0m
+[94mprompt:5  elapsed:11.569[0m
+[94mprompt:6  elapsed:11.577[0m
+[94mprompt:7  elapsed:11.715[0m
+[94mprompt:8  elapsed:11.18[0m
+[94mprompt:9  elapsed:11.219[0m
+[94mtotal_time:117.713  speed:2.718[0m
+------------------------------------------------------------------------------------------------------------------------
+   S U M M A R Y  (run without speculative decoding) 
+------------------------------------------------------------------------------------------------------------------------
+{'total_time': 117.713, 'speed': 2.718}
+------------------------------------------------------------------------------------------------------------------------
+[16:21:19.940] INFO: tests completed in 206.5 s.
