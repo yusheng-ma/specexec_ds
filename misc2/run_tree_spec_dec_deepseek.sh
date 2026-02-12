@@ -1,8 +1,8 @@
-# 只看 inputs
-python ./misc2/tree_speculative_decode_deepseek.py --debug-inputs --max-new-tokens 10
+# # 只看 inputs
+# python ./misc2/tree_speculative_decode_deepseek.py --debug-inputs --max-new-tokens 10
 
-# 只看 layer 1 的 routing
-python ./misc2/tree_speculative_decode_deepseek.py --debug-routing --debug-routing-layers 1
+# # 只看 layer 1 的 routing
+# python ./misc2/tree_speculative_decode_deepseek.py --debug-routing --debug-routing-layers 1
 
 # 看 inputs + layer 1 和 layer 3 的 routing
 python ./misc2/tree_speculative_decode_deepseek.py \
@@ -11,7 +11,7 @@ python ./misc2/tree_speculative_decode_deepseek.py \
     --max-new-tokens 10
 
 # 全部關閉（預設）
-python ./misc2/tree_speculative_decode_deepseek.py --mode benchmark
+# python ./misc2/tree_speculative_decode_deepseek.py --mode benchmark
 
 # python ./misc2/tree_speculative_decode_deepseek.py \
 #       --target-model deepseek-ai/DeepSeek-V2-Lite \
