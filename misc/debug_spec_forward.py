@@ -9,7 +9,7 @@ tokenizer = AutoTokenizer.from_pretrained(model_name)
 model = AutoModelForCausalLM.from_pretrained(
     model_name,
     torch_dtype=torch.float16,
-    device_map="auto",
+    device_map={"": 0},
     trust_remote_code=True
 )
 model.eval()
@@ -25,7 +25,7 @@ What is a Dyson Sphere? [/INST]
 input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(model.device)
 prompt_len = input_ids.shape[1]
 max_new_tokens = 50
-temperature = 1.0
+temperature = 0
 top_p = 1.0
 
 print(f"✅ Prompt length: {prompt_len}")

@@ -2,8 +2,8 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 import torch
 import time
 
-model_name = "deepseek-ai/DeepSeek-V2-Lite"
-# model_name = "TechxGenus/DeepSeek-V2-Lite-AWQ"
+# model_name = "deepseek-ai/DeepSeek-V2-Lite"
+model_name = "TechxGenus/DeepSeek-V2-Lite-AWQ"
 # 設定記憶體限制
 max_memory = {
     0: "22GB",
@@ -23,7 +23,8 @@ model = AutoModelForCausalLM.from_pretrained(
 
 # 使用你提供的 prompt（注意：非官方推薦格式，但可運行）
 PROMPT = """[INST] <<SYS>>
-You are a helpful, respectful and honest assistant.
+You are a helpful, respectful and honest assistant. Always answer as helpfully as possible, while being safe. Your answers should not include any harmful, unethical, racist, sexist, toxic, dangerous, or illegal content. Please ensure that your responses are socially unbiased and positive in nature.
+If a question does not make any sense, or is not factually coherent, explain why instead of answering something not correct. If you don't know the answer to a question, please don't share false information.
 <</SYS>>
 
 What is a Dyson Sphere? [/INST]
@@ -38,9 +39,9 @@ start_time = time.time()
 with torch.no_grad():
     outputs = model.generate(
         **inputs,
-        max_new_tokens=20,
+        max_new_tokens=50,
         do_sample=False,
-        temperature=1,
+        temperature=0,
         top_p=1,
         pad_token_id=tokenizer.eos_token_id
     )
