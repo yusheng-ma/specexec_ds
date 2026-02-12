@@ -406,10 +406,11 @@ def main():
     if args.prefetch == "golden" and not args.golden_trace:
         parser.error("--golden-trace is required when --prefetch golden")
 
-    DRAFT_MODEL = "TechxGenus/DeepSeek-V2-Lite-AWQ"
-    TARGET_MODEL = "deepseek-ai/DeepSeek-V2-Lite"
-    # DRAFT_MODEL = "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
-    # TARGET_MODEL = "meta-llama/Llama-2-7b-chat-hf"
+    # DRAFT_MODEL = "TechxGenus/DeepSeek-V2-Lite-AWQ"
+    # TARGET_MODEL = "deepseek-ai/DeepSeek-V2-Lite"
+    # TARGET_MODEL = "TechxGenus/DeepSeek-V2-Lite-AWQ"
+    DRAFT_MODEL = "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+    TARGET_MODEL = "meta-llama/Llama-2-7b-chat-hf"
 
     logger.info("Loading tokenizer...")
     tokenizer = AutoTokenizer.from_pretrained(TARGET_MODEL, trust_remote_code=True)
@@ -467,7 +468,7 @@ def main():
         max_new_tokens=args.max_new_tokens,
         seed=args.seed,
         verbose_output=args.verbose,
-        max_budget=1,
+        max_budget=4,
         max_beam_len=8,
         max_n_beams=32,
         max_branch_width=16,

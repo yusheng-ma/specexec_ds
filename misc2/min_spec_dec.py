@@ -253,6 +253,11 @@ class SpeculativeDecoder:
                       f"cumulative accept rate={current_accept_rate:.2%}")
         
         # 準備輸出
+        # 截斷超量 tokens（關鍵修正）
+        if total_generated_tokens > max_new_tokens:
+            extra = total_generated_tokens - max_new_tokens
+            input_ids = input_ids[:, :-extra]
+            total_generated_tokens = max_new_tokens
         prompt_len = inputs["input_ids"].shape[1]
         generated_ids = input_ids[0, prompt_len:prompt_len + total_generated_tokens]
         
