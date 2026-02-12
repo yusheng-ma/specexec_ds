@@ -98,7 +98,7 @@ def spec_decode_get_tokens(
         tree, draft_kv = draft_speculate(
             draft_model, draft_kv, last_token,
             topk=topk, max_depth=max_depth,
-            temperature=1.0, device=device,
+            temperature=0.0, device=device,
             model_dtype=model_dtype,
         )
 

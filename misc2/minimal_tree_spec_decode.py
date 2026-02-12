@@ -227,7 +227,12 @@ def draft_speculate(
     cur_kv_len += 1
 
     logits = out.logits[:, -1:, :].float()
-    probs = torch.softmax(logits / temperature, dim=-1)
+    # ---- FIX: handle temperature=0 (greedy) ----
+    if temperature < 1e-8:
+        probs = torch.zeros_like(logits)
+        probs.scatter_(-1, logits.argmax(dim=-1, keepdim=True), 1.0)
+    else:
+        probs = torch.softmax(logits / temperature, dim=-1)
     parent_probs = torch.ones(1, 1, device=device, dtype=torch.float32)
 
     token_ids, child_probs, parent_indices = topk_sampling(probs, parent_probs, topk)
@@ -256,7 +261,12 @@ def draft_speculate(
         cur_kv_len += num_leaves
 
         logits = out.logits.float()
-        probs = torch.softmax(logits / temperature, dim=-1)
+        # ---- FIX: handle temperature=0 (greedy) ----
+        if temperature < 1e-8:
+            probs = torch.zeros_like(logits)
+            probs.scatter_(-1, logits.argmax(dim=-1, keepdim=True), 1.0)
+        else:
+            probs = torch.softmax(logits / temperature, dim=-1)
 
         token_ids, child_probs, parent_indices = topk_sampling(probs, parent_probs, topk)
         parent_probs = child_probs
