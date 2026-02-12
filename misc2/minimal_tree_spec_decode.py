@@ -4,8 +4,6 @@ Minimal Tree Speculative Decoding Script
 A self-contained, single-file implementation of tree-based speculative decoding,
 extracted and simplified from the NYCU-EDgeAi/subspec repository.
 
-Compatible with older transformers (4.4x) that use DynamicCache.
-
 Usage:
   python minimal_tree_spec_decode.py \
       --target-model Qwen/Qwen2.5-7B-Instruct \
@@ -156,7 +154,6 @@ def topk_sampling(
 # ============================================================================
 
 def crop_kv_cache(cache: DynamicCache, max_len: int):
-    """Crop a DynamicCache in-place so every layer has seq_len <= max_len."""
     for i in range(len(cache.key_cache)):
         if cache.key_cache[i].shape[2] > max_len:
             cache.key_cache[i] = cache.key_cache[i][:, :, :max_len, :]
@@ -175,7 +172,6 @@ def reorder_target_kv(
     accepted_indices: List[int],
     offset: int,
 ):
-    """Keep only accepted entries from the tree portion of the KV cache."""
     prefix_idx = torch.arange(offset, dtype=torch.long)
     accepted_idx = torch.tensor(accepted_indices, dtype=torch.long) + offset
     full_idx = torch.cat([prefix_idx, accepted_idx])
@@ -194,19 +190,10 @@ def reorder_target_kv(
 def _build_draft_leaf_mask(
     num_leaves: int, cur_kv_len: int, device, dtype
 ) -> torch.Tensor:
-    """
-    Build tree attention mask for draft model leaf-parallel forward.
-    Shape: [1, 1, num_leaves, cur_kv_len + num_leaves]
-
-    Each leaf attends to the entire prefix (0..cur_kv_len-1)
-    and only to itself (not to other leaves at the same depth).
-    """
     total = cur_kv_len + num_leaves
     neg_inf = torch.finfo(dtype).min
     mask = torch.full((1, 1, num_leaves, total), neg_inf, device=device, dtype=dtype)
-    # Attend to all prefix KV entries
     mask[:, :, :, :cur_kv_len] = 0.0
-    # Each leaf attends to itself only
     for i in range(num_leaves):
         mask[:, :, i, cur_kv_len + i] = 0.0
     return mask
@@ -223,15 +210,11 @@ def draft_speculate(
     device: torch.device,
     model_dtype: torch.dtype,
 ) -> Tuple[Tree, DynamicCache]:
-    """
-    Use the draft model to build a speculation tree.
-    Mirrors ClassicSDDraftModel.speculate() in the subspec repo.
-    """
     root_id = last_token_id[0, 0].item()
     tree = Tree(root_id)
     cur_kv_len = kv_seq_len(draft_kv)
 
-    # --- Depth 0: root → first children ---
+    # Depth 0: root → first children
     cache_pos = torch.arange(cur_kv_len, cur_kv_len + 1, device=device)
     out = draft_model(
         last_token_id.to(device),
@@ -243,7 +226,6 @@ def draft_speculate(
     draft_kv = out.past_key_values
     cur_kv_len += 1
 
-    # Use float32 for sampling precision, regardless of model dtype
     logits = out.logits[:, -1:, :].float()
     probs = torch.softmax(logits / temperature, dim=-1)
     parent_probs = torch.ones(1, 1, device=device, dtype=torch.float32)
@@ -252,7 +234,7 @@ def draft_speculate(
     tree.add_depth_layer(token_ids, child_probs, parent_indices)
     parent_probs = child_probs
 
-    # --- Depths 1..max_depth-1 ---
+    # Depths 1..max_depth-1
     for _ in range(max_depth - 1):
         num_leaves = len(tree.available_leaves)
         leaf_input = token_ids.unsqueeze(0).to(device)
@@ -260,8 +242,6 @@ def draft_speculate(
             (1, num_leaves), cur_kv_len, device=device, dtype=torch.long
         )
         cache_pos = torch.arange(cur_kv_len, cur_kv_len + num_leaves, device=device)
-
-        # Tree mask must match model dtype for SDPA
         mask = _build_draft_leaf_mask(num_leaves, cur_kv_len, device, model_dtype)
 
         out = draft_model(
@@ -298,16 +278,10 @@ def target_tree_decode(
     device: torch.device,
     model_dtype: torch.dtype,
 ) -> Tuple[torch.Tensor, DynamicCache]:
-    """
-    Forward ALL tree nodes through the target model in a single pass.
-    Mirrors ClassicSDGeneratorBase._tree_decoding() in the subspec repo.
-    """
     n = tree.size()
     node_ids = tree.get_token_ids().unsqueeze(0).to(device)
     depths = tree.get_depths()
     position_ids = (depths + prefix_len).unsqueeze(0).to(device)
-
-    # Tree attention mask — must match model dtype
     tree_mask = tree.create_attention_mask(prefix_len, device=device, dtype=model_dtype)
 
     cur_kv_len = kv_seq_len(target_kv)
@@ -334,10 +308,6 @@ def verify_tree(
     logits: torch.Tensor,
     eos_token_id: Optional[int] = None,
 ) -> Tuple[List[int], List[int]]:
-    """
-    Walk the tree greedily from root, comparing target argmax vs draft children.
-    Mirrors the "exact" path in specdecodes/models/utils/tree_verify.py.
-    """
     probs = torch.softmax(logits.squeeze(0).float(), dim=-1)
     accepted_tokens: List[int] = []
     accepted_indices: List[int] = []
@@ -389,20 +359,11 @@ def generate_with_tree_spec_decode(
     device: torch.device = torch.device("cuda"),
     model_dtype: torch.dtype = torch.float16,
 ):
-    """
-    End-to-end tree speculative decoding generation.
-
-    Pipeline per iteration:
-      1. Draft builds a speculation tree (topk children × max_depth levels).
-      2. Target scores ALL tree nodes in one forward (tree attention mask).
-      3. Verify: walk tree, accept longest matching path + bonus token.
-      4. Reorder KV caches, append accepted tokens, repeat.
-    """
     input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(device)
     org_len = input_ids.shape[1]
     eos_token_id = tokenizer.eos_token_id
 
-    # ---- Prefill target model ----
+    # Prefill target
     print("[Prefill] Running target model on prompt...")
     target_kv = DynamicCache()
     cache_pos = torch.arange(0, org_len, device=device, dtype=torch.long)
@@ -414,13 +375,11 @@ def generate_with_tree_spec_decode(
         use_cache=True,
     )
     target_kv = outputs.past_key_values
-
-    first_logits = outputs.logits[:, -1:, :]
-    first_token = first_logits.argmax(dim=-1)
+    first_token = outputs.logits[:, -1:, :].argmax(dim=-1)
     generated_tokens = [first_token[0, 0].item()]
     input_ids = torch.cat([input_ids, first_token], dim=-1)
 
-    # ---- Prefill draft model ----
+    # Prefill draft
     draft_kv = DynamicCache()
     cache_pos = torch.arange(0, input_ids.shape[1], device=device, dtype=torch.long)
     draft_out = draft_model(
@@ -454,7 +413,7 @@ def generate_with_tree_spec_decode(
             model_dtype=model_dtype,
         )
 
-        # Step 2: Target scores all tree nodes at once
+        # Step 2: Target scores all tree nodes
         prefix_len = input_ids.shape[1] - 1
         logits, target_kv = target_tree_decode(
             target_model, target_kv, tree,
@@ -467,8 +426,14 @@ def generate_with_tree_spec_decode(
             tree, logits, eos_token_id=eos_token_id,
         )
 
+        # ---- Trim accepted tokens to respect max_new_tokens exactly ----
+        remaining = max_new_tokens - total_generated
+        if len(accepted_tokens) > remaining:
+            accepted_tokens = accepted_tokens[:remaining]
+            accepted_indices = accepted_indices[:remaining]
+
         num_accepted = len(accepted_tokens)
-        total_accepted += num_accepted - 1
+        total_accepted += num_accepted - 1  # exclude bonus
         total_generated += num_accepted
 
         # Step 4: Reorder target KV cache
@@ -488,14 +453,12 @@ def generate_with_tree_spec_decode(
         )
         draft_kv = draft_out.past_key_values
 
-        # Append to sequence
+        # Append
         new_tokens = torch.tensor([accepted_tokens], device=device, dtype=torch.long)
         input_ids = torch.cat([input_ids, new_tokens], dim=-1)
         generated_tokens.extend(accepted_tokens)
 
         if eos_token_id is not None and accepted_tokens[-1] == eos_token_id:
-            break
-        if total_generated >= max_new_tokens:
             break
 
     elapsed = time.perf_counter() - t0
@@ -528,10 +491,8 @@ def main():
     parser.add_argument("--prompt", type=str,
                         default="Explain how speculative decoding accelerates LLM inference in 3 sentences.")
     parser.add_argument("--max-new-tokens", type=int, default=128)
-    parser.add_argument("--topk", type=int, default=4,
-                        help="Number of top-K children at each tree depth")
-    parser.add_argument("--max-depth", type=int, default=4,
-                        help="Maximum depth of the speculation tree")
+    parser.add_argument("--topk", type=int, default=4)
+    parser.add_argument("--max-depth", type=int, default=4)
     parser.add_argument("--temperature", type=float, default=1.0)
     parser.add_argument("--device", type=str, default="cuda")
     args = parser.parse_args()
@@ -542,14 +503,12 @@ def main():
     print(f"Loading target model: {args.target_model}")
     target_model = AutoModelForCausalLM.from_pretrained(
         args.target_model, torch_dtype=dtype, device_map=args.device
-    )
-    target_model.eval()
+    ).eval()
 
     print(f"Loading draft model:  {args.draft_model}")
     draft_model = AutoModelForCausalLM.from_pretrained(
         args.draft_model, torch_dtype=dtype, device_map=args.device
-    )
-    draft_model.eval()
+    ).eval()
 
     tokenizer = AutoTokenizer.from_pretrained(args.target_model)
 
