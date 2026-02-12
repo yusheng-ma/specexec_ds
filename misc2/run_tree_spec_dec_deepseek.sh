@@ -1,0 +1,12 @@
+python ./misc2/tree_speculative_decode_deepseek.py \
+      --target-model deepseek-ai/DeepSeek-V2-Lite \
+      --draft-model TechxGenus/DeepSeek-V2-Lite-AWQ \
+      --prompt "The future of artificial intelligence is" \
+      --max-new-tokens 100 \
+      --tree-width 3 \
+      --tree-depth 4 \
+      --max-draft-tokens 20 \
+      --temperature 0.6 \
+      --draft-temperature 0.2 \
+      --mode generate \
+      --verbose
