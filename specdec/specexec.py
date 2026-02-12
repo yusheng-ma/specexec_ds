@@ -179,7 +179,7 @@ class SpecExecBase(SpecBase):
                 attention_mask[0, 0, i, :pos + 1] = 1.0
 
             logger.debug(f"[Target DeepSeek-V2] input_ids.shape={input_ids.shape}, total_len={total_len}")
-
+            logger.debug(f"input_ids=__{self.tokenizer.decode(input_ids.squeeze().tolist(), skip_special_tokens=False)}__")
             target_logits = self.target_engine.forward(
                 input_ids=input_ids,
                 attention_mask=attention_mask,
@@ -190,6 +190,8 @@ class SpecExecBase(SpecBase):
         else:
             # ===== ORIGINAL LOGIC FOR OTHER MODELS =====
             amask_target = self.tree.amask[:, :, cache_position, : self.target_engine.max_len]
+            logger.debug(f"[Target other model] input_ids.shape={input_ids.shape}, total_len={total_len}")
+            logger.debug(f"input_ids=__{self.tokenizer.decode(input_ids.squeeze().tolist(), skip_special_tokens=False)}__")
             target_logits = self.target_engine.forward(
                 input_ids=input_ids,
                 attention_mask=self.tree.invert_mask(amask_target, dtype=self.target_engine.model.dtype),

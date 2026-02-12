@@ -1,0 +1,585 @@
+[15:59:03.913] INFO: Note: NumExpr detected 48 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+[15:59:03.913] INFO: NumExpr defaulting to 16 threads.
+[15:59:04.271] WARNING: CUDA extension not installed.
+[15:59:04.272] WARNING: CUDA extension not installed.
+[15:59:04.291] INFO: Loading tokenizer...
+[15:59:04.293] DEBUG: Starting new HTTPS connection (1): huggingface.co:443
+[15:59:05.573] DEBUG: https://huggingface.co:443 "HEAD /meta-llama/Llama-2-7b-chat-hf/resolve/main/tokenizer_config.json HTTP/1.1" 200 0
+[15:59:05.582] DEBUG: Attempting to acquire lock 140644509373520 on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/a0024735c8dd7afe47fe72792b2c4edaff63bd3b.lock
+[15:59:05.583] DEBUG: Lock 140644509373520 acquired on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/a0024735c8dd7afe47fe72792b2c4edaff63bd3b.lock
+[15:59:05.842] DEBUG: https://huggingface.co:443 "GET /meta-llama/Llama-2-7b-chat-hf/resolve/main/tokenizer_config.json HTTP/1.1" 200 1618
+[15:59:05.852] DEBUG: Attempting to release lock 140644509373520 on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/a0024735c8dd7afe47fe72792b2c4edaff63bd3b.lock
+[15:59:05.852] DEBUG: Lock 140644509373520 released on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/a0024735c8dd7afe47fe72792b2c4edaff63bd3b.lock
+[15:59:06.072] DEBUG: https://huggingface.co:443 "HEAD /meta-llama/Llama-2-7b-chat-hf/resolve/main/tokenizer.model HTTP/1.1" 302 0
+[15:59:06.074] DEBUG: Attempting to acquire lock 140644509379904 on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347.lock
+[15:59:06.075] DEBUG: Lock 140644509379904 acquired on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347.lock
+[15:59:06.304] DEBUG: https://huggingface.co:443 "GET /api/models/meta-llama/Llama-2-7b-chat-hf/xet-read-token/f5db02db724555f92da89c216ac04704f23d4590 HTTP/1.1" 200 417
+[15:59:07.693] DEBUG: Attempting to release lock 140644509379904 on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347.lock
+[15:59:07.693] DEBUG: Lock 140644509379904 released on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347.lock
+[15:59:07.906] DEBUG: https://huggingface.co:443 "HEAD /meta-llama/Llama-2-7b-chat-hf/resolve/main/tokenizer.json HTTP/1.1" 200 0
+[15:59:07.908] DEBUG: Attempting to acquire lock 140644509381920 on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/a6e931b92caff4c79c5c56282f1e89569a0ae558.lock
+[15:59:07.908] DEBUG: Lock 140644509381920 acquired on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/a6e931b92caff4c79c5c56282f1e89569a0ae558.lock
+[15:59:08.152] DEBUG: https://huggingface.co:443 "GET /meta-llama/Llama-2-7b-chat-hf/resolve/main/tokenizer.json HTTP/1.1" 200 1842767
+[15:59:08.965] DEBUG: Attempting to release lock 140644509381920 on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/a6e931b92caff4c79c5c56282f1e89569a0ae558.lock
+[15:59:08.965] DEBUG: Lock 140644509381920 released on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/a6e931b92caff4c79c5c56282f1e89569a0ae558.lock
+[15:59:09.171] DEBUG: https://huggingface.co:443 "HEAD /meta-llama/Llama-2-7b-chat-hf/resolve/main/added_tokens.json HTTP/1.1" 404 0
+[15:59:09.385] DEBUG: https://huggingface.co:443 "HEAD /meta-llama/Llama-2-7b-chat-hf/resolve/main/special_tokens_map.json HTTP/1.1" 200 0
+[15:59:09.386] DEBUG: Attempting to acquire lock 140644509383072 on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/451134b2ddc2e78555d1e857518c54b4bdc2e87d.lock
+[15:59:09.386] DEBUG: Lock 140644509383072 acquired on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/451134b2ddc2e78555d1e857518c54b4bdc2e87d.lock
+[15:59:09.591] DEBUG: https://huggingface.co:443 "GET /meta-llama/Llama-2-7b-chat-hf/resolve/main/special_tokens_map.json HTTP/1.1" 200 414
+[15:59:09.593] DEBUG: Attempting to release lock 140644509383072 on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/451134b2ddc2e78555d1e857518c54b4bdc2e87d.lock
+[15:59:09.593] DEBUG: Lock 140644509383072 released on /home/yusheng/.cache/huggingface/hub/.locks/models--meta-llama--Llama-2-7b-chat-hf/451134b2ddc2e78555d1e857518c54b4bdc2e87d.lock
+[15:59:09.668] INFO: Loading draft model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+[15:59:09.864] DEBUG: https://huggingface.co:443 "HEAD /TinyLlama/TinyLlama-1.1B-Chat-v1.0/resolve/main/config.json HTTP/1.1" 307 0
+[15:59:09.872] DEBUG: https://huggingface.co:443 "HEAD /api/resolve-cache/models/TinyLlama/TinyLlama-1.1B-Chat-v1.0/fe8a4ea1ffedaf415f4da2f062534de366a451e6/config.json HTTP/1.1" 200 0
+[15:59:11.297] DEBUG: https://huggingface.co:443 "HEAD /TinyLlama/TinyLlama-1.1B-Chat-v1.0/resolve/main/generation_config.json HTTP/1.1" 307 0
+[15:59:11.304] DEBUG: https://huggingface.co:443 "HEAD /api/resolve-cache/models/TinyLlama/TinyLlama-1.1B-Chat-v1.0/fe8a4ea1ffedaf415f4da2f062534de366a451e6/generation_config.json HTTP/1.1" 200 0
+[15:59:11.308] INFO: Loading target model: meta-llama/Llama-2-7b-chat-hf (buffer_size=64)
+[15:59:11.516] DEBUG: https://huggingface.co:443 "HEAD /meta-llama/Llama-2-7b-chat-hf/resolve/main/config.json HTTP/1.1" 200 0
+[15:59:22.209] DEBUG: https://huggingface.co:443 "HEAD /meta-llama/Llama-2-7b-chat-hf/resolve/main/generation_config.json HTTP/1.1" 200 0
+[15:59:22.220] INFO: Assigned layer_id to 0 MoE layers in target model
+[15:59:22.220] INFO: Starting speculative decoding without prefetch...
+[15:59:22.220] DEBUG: Found unused kwargs={'max_budget': 1, 'max_beam_len': 8, 'max_n_beams': 32, 'max_branch_width': 16, 'min_log_prob': -15.0, 'decay_factor': 0.95, 'temperature': 1.0, 'top_p': 1.0}
+[15:59:22.220] INFO: FullFeatureSpecExec starting generation.
+[15:59:22.220] DEBUG: Prompt: '[INST] <<SYS>>
+You are a helpful, respectful and honest assistant.
+<</SYS>>
+
+What is a Dyson Sphere? [\INST]
+'
+[15:59:22.220] INFO: Max_len reset: draft_max_len=382, target_max_len=126
+[15:59:22.230] DEBUG: =====  W A R M U P  ========
+[15:59:22.230] INFO: 🌱 Starting grow_tree...
+[15:59:22.230] DEBUG: =================  G R O W  FullFeatureSpecExec  ================================================== 
+[15:59:22.230] DEBUG: self.draft_engine.config.model_type='llama', pick_best=True
+[15:59:22.230] DEBUG: next_position=41 ----------------------- self.tree.end=41
+[15:59:22.230] DEBUG: [Tree.process_candidates] START | tree.end=41, prefix_len=41
+[15:59:22.261] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 41])
+[15:59:22.367] DEBUG: draft_logits stats: min=-13.742, max=16.203, has_nan=False, has_inf=False
+[15:59:22.370] DEBUG: parent_scores=tensor([0.], device='cuda:0'), parent_indices=tensor([40], device='cuda:0'), parent_positions=tensor([40], device='cuda:0')
+[15:59:22.370] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=41
+[15:59:22.382] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.383] DEBUG: beam_scores: tensor([0.], device='cuda:0')
+[15:59:22.383] DEBUG: leaves_p min/max: -4.832 ~ -0.792
+[15:59:22.387] DEBUG: flat_incoming_probs top5: tensor([-0.8433, -2.2583, -2.9536, -3.2818, -3.7114], device='cuda:0')
+[15:59:22.387] DEBUG: joint_probs length: 16, num_beams: 1
+[15:59:22.387] DEBUG: min_joint_prob: -0.843
+[15:59:22.387] DEBUG: next_position=42 ----------------------- self.tree.end=42
+[15:59:22.387] DEBUG: [Tree.process_candidates] START | tree.end=42, prefix_len=41
+[15:59:22.387] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.414] DEBUG: draft_logits stats: min=-15.961, max=15.594, has_nan=False, has_inf=False
+[15:59:22.414] DEBUG: parent_scores=tensor([-0.8433], device='cuda:0'), parent_indices=tensor([41], device='cuda:0'), parent_positions=tensor([41], device='cuda:0')
+[15:59:22.414] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=42
+[15:59:22.415] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.415] DEBUG: beam_scores: tensor([-0.8433], device='cuda:0')
+[15:59:22.415] DEBUG: leaves_p min/max: -8.336 ~ -0.098
+[15:59:22.415] DEBUG: flat_incoming_probs top5: tensor([-0.9926, -3.6954, -5.7579, -7.2579, -7.7266], device='cuda:0')
+[15:59:22.415] DEBUG: joint_probs length: 17, num_beams: 1
+[15:59:22.415] DEBUG: min_joint_prob: -0.843
+[15:59:22.415] DEBUG: no children offered
+[15:59:22.416] DEBUG: input_tokens_count: 1, [1, 0]
+[15:59:22.419] DEBUG: tree layer sizes: [1]
+[15:59:22.419] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -0.8433}
+[15:59:22.419] INFO: 🌱 Completed grow_tree
+[15:59:22.419] INFO: 🎯 Starting validate_tree (step 0)...
+[15:59:22.419] DEBUG: =================  V A L I D A T E   FullFeatureSpecExec   ============================
+[15:59:22.420] INFO: VAL | input_ids.shape=torch.Size([1, 42]), kv_len_used=0, prefix_len=41, tree_end=42, cache_position=[0, 1, 2, 3, 4]...[37, 38, 39, 40, 41]
+[15:59:22.454] INFO: Accepted tokens: 1 | '
+'
+[15:59:22.454] INFO: 🎯 Completed validate_tree
+[15:59:22.454] DEBUG: warmup time=0.224; generated 1 tokens.
+[15:59:22.455] DEBUG: =====  I T E R  1  ========
+[15:59:22.455] INFO: 🌱 Starting grow_tree...
+[15:59:22.455] DEBUG: =================  G R O W  FullFeatureSpecExec  ================================================== 
+[15:59:22.455] DEBUG: self.draft_engine.config.model_type='llama', pick_best=True
+[15:59:22.455] DEBUG: next_position=42 ----------------------- self.tree.end=42
+[15:59:22.455] DEBUG: [Tree.process_candidates] START | tree.end=42, prefix_len=42
+[15:59:22.455] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.465] DEBUG: draft_logits stats: min=-13.289, max=14.867, has_nan=False, has_inf=False
+[15:59:22.466] DEBUG: parent_scores=tensor([0.], device='cuda:0'), parent_indices=tensor([41], device='cuda:0'), parent_positions=tensor([41], device='cuda:0')
+[15:59:22.466] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=42
+[15:59:22.466] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.466] DEBUG: beam_scores: tensor([0.], device='cuda:0')
+[15:59:22.466] DEBUG: leaves_p min/max: -4.711 ~ -1.469
+[15:59:22.467] DEBUG: flat_incoming_probs top5: tensor([-1.5200, -2.0200, -2.8716, -3.1607, -3.3794], device='cuda:0')
+[15:59:22.467] DEBUG: joint_probs length: 16, num_beams: 1
+[15:59:22.467] DEBUG: min_joint_prob: -1.520
+[15:59:22.467] DEBUG: next_position=43 ----------------------- self.tree.end=43
+[15:59:22.467] DEBUG: [Tree.process_candidates] START | tree.end=43, prefix_len=42
+[15:59:22.467] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.477] DEBUG: draft_logits stats: min=-15.336, max=15.008, has_nan=False, has_inf=False
+[15:59:22.477] DEBUG: parent_scores=tensor([-1.5200], device='cuda:0'), parent_indices=tensor([42], device='cuda:0'), parent_positions=tensor([42], device='cuda:0')
+[15:59:22.477] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=43
+[15:59:22.478] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.478] DEBUG: beam_scores: tensor([-1.5200], device='cuda:0')
+[15:59:22.478] DEBUG: leaves_p min/max: -7.887 ~ -0.150
+[15:59:22.478] DEBUG: flat_incoming_probs top5: tensor([-1.7210, -4.0420, -5.9932, -6.5713, -7.6260], device='cuda:0')
+[15:59:22.478] DEBUG: joint_probs length: 17, num_beams: 1
+[15:59:22.478] DEBUG: min_joint_prob: -1.520
+[15:59:22.478] DEBUG: no children offered
+[15:59:22.479] DEBUG: input_tokens_count: 1, [1, 0]
+[15:59:22.479] DEBUG: tree layer sizes: [1]
+[15:59:22.479] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -1.52}
+[15:59:22.479] INFO: 🌱 Completed grow_tree
+[15:59:22.479] INFO: 🎯 Starting validate_tree (step 1)...
+[15:59:22.479] DEBUG: =================  V A L I D A T E   FullFeatureSpecExec   ============================
+[15:59:22.479] INFO: VAL | input_ids.shape=torch.Size([1, 2]), kv_len_used=41, prefix_len=42, tree_end=43, cache_position=[41, 42]...[]
+[15:59:22.505] INFO: Accepted tokens: 2 | 'A D'
+[15:59:22.505] INFO: 🎯 Completed validate_tree
+[15:59:22.506] INFO:   1.  Draft: 0.024s, 1w/1h/1size;  Target: 0.027s, +2 tokens: ['A', '▁D'];  inp1:2
+[15:59:22.506] DEBUG: =====  I T E R  2  ========
+[15:59:22.506] INFO: 🌱 Starting grow_tree...
+[15:59:22.506] DEBUG: =================  G R O W  FullFeatureSpecExec  ================================================== 
+[15:59:22.506] DEBUG: self.draft_engine.config.model_type='llama', pick_best=True
+[15:59:22.506] DEBUG: next_position=44 ----------------------- self.tree.end=44
+[15:59:22.506] DEBUG: [Tree.process_candidates] START | tree.end=44, prefix_len=44
+[15:59:22.506] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.516] DEBUG: draft_logits stats: min=-11.742, max=25.297, has_nan=False, has_inf=False
+[15:59:22.517] DEBUG: parent_scores=tensor([0.], device='cuda:0'), parent_indices=tensor([43], device='cuda:0'), parent_positions=tensor([43], device='cuda:0')
+[15:59:22.517] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=44
+[15:59:22.517] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.517] DEBUG: beam_scores: tensor([0.], device='cuda:0')
+[15:59:22.517] DEBUG: leaves_p min/max: -14.383 ~ -0.000
+[15:59:22.518] DEBUG: flat_incoming_probs top5: tensor([ -0.0513, -11.5200, -11.5200, -12.0982, -12.5513], device='cuda:0')
+[15:59:22.518] DEBUG: joint_probs length: 16, num_beams: 1
+[15:59:22.518] DEBUG: min_joint_prob: -0.051
+[15:59:22.518] DEBUG: next_position=45 ----------------------- self.tree.end=45
+[15:59:22.518] DEBUG: [Tree.process_candidates] START | tree.end=45, prefix_len=44
+[15:59:22.518] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.528] DEBUG: draft_logits stats: min=-12.141, max=26.719, has_nan=False, has_inf=False
+[15:59:22.528] DEBUG: parent_scores=tensor([-0.0513], device='cuda:0'), parent_indices=tensor([44], device='cuda:0'), parent_positions=tensor([44], device='cuda:0')
+[15:59:22.528] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=45
+[15:59:22.529] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.529] DEBUG: beam_scores: tensor([-0.0513], device='cuda:0')
+[15:59:22.529] DEBUG: leaves_p min/max: -15.398 ~ -0.000
+[15:59:22.529] DEBUG: flat_incoming_probs top5: tensor([ -0.1027,  -9.5870, -11.5167, -12.1026, -13.1105], device='cuda:0')
+[15:59:22.529] DEBUG: joint_probs length: 17, num_beams: 1
+[15:59:22.529] DEBUG: min_joint_prob: -0.051
+[15:59:22.529] DEBUG: no children offered
+[15:59:22.530] DEBUG: input_tokens_count: 1, [1, 0]
+[15:59:22.530] DEBUG: tree layer sizes: [1]
+[15:59:22.530] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -1.52}
+[15:59:22.530] INFO: 🌱 Completed grow_tree
+[15:59:22.530] INFO: 🎯 Starting validate_tree (step 2)...
+[15:59:22.530] DEBUG: =================  V A L I D A T E   FullFeatureSpecExec   ============================
+[15:59:22.530] INFO: VAL | input_ids.shape=torch.Size([1, 2]), kv_len_used=43, prefix_len=44, tree_end=45, cache_position=[43, 44]...[]
+[15:59:22.556] INFO: Accepted tokens: 2 | 'yson'
+[15:59:22.556] INFO: 🎯 Completed validate_tree
+[15:59:22.557] INFO:   2.  Draft: 0.023s, 1w/1h/1size;  Target: 0.026s, +2 tokens: ['ys', 'on'];  inp1:2
+[15:59:22.557] DEBUG: =====  I T E R  3  ========
+[15:59:22.557] INFO: 🌱 Starting grow_tree...
+[15:59:22.557] DEBUG: =================  G R O W  FullFeatureSpecExec  ================================================== 
+[15:59:22.557] DEBUG: self.draft_engine.config.model_type='llama', pick_best=True
+[15:59:22.557] DEBUG: next_position=46 ----------------------- self.tree.end=46
+[15:59:22.557] DEBUG: [Tree.process_candidates] START | tree.end=46, prefix_len=46
+[15:59:22.557] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.567] DEBUG: draft_logits stats: min=-15.586, max=18.859, has_nan=False, has_inf=False
+[15:59:22.567] DEBUG: parent_scores=tensor([0.], device='cuda:0'), parent_indices=tensor([45], device='cuda:0'), parent_positions=tensor([45], device='cuda:0')
+[15:59:22.567] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=46
+[15:59:22.567] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.568] DEBUG: beam_scores: tensor([0.], device='cuda:0')
+[15:59:22.568] DEBUG: leaves_p min/max: -10.758 ~ -0.093
+[15:59:22.568] DEBUG: flat_incoming_probs top5: tensor([-0.1447, -2.4888, -8.4966, -8.7388, -8.7388], device='cuda:0')
+[15:59:22.568] DEBUG: joint_probs length: 16, num_beams: 1
+[15:59:22.568] DEBUG: min_joint_prob: -0.145
+[15:59:22.568] DEBUG: next_position=47 ----------------------- self.tree.end=47
+[15:59:22.568] DEBUG: [Tree.process_candidates] START | tree.end=47, prefix_len=46
+[15:59:22.568] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.578] DEBUG: draft_logits stats: min=-11.453, max=28.672, has_nan=False, has_inf=False
+[15:59:22.579] DEBUG: parent_scores=tensor([-0.1447], device='cuda:0'), parent_indices=tensor([46], device='cuda:0'), parent_positions=tensor([46], device='cuda:0')
+[15:59:22.579] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=47
+[15:59:22.579] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.579] DEBUG: beam_scores: tensor([-0.1447], device='cuda:0')
+[15:59:22.579] DEBUG: leaves_p min/max: -17.859 ~ -0.000
+[15:59:22.580] DEBUG: flat_incoming_probs top5: tensor([ -0.1961, -10.2742, -15.0867, -15.2585, -15.2898], device='cuda:0')
+[15:59:22.580] DEBUG: joint_probs length: 17, num_beams: 1
+[15:59:22.580] DEBUG: min_joint_prob: -0.145
+[15:59:22.580] DEBUG: no children offered
+[15:59:22.580] DEBUG: input_tokens_count: 1, [1, 0]
+[15:59:22.580] DEBUG: tree layer sizes: [1]
+[15:59:22.580] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -1.52}
+[15:59:22.580] INFO: 🌱 Completed grow_tree
+[15:59:22.580] INFO: 🎯 Starting validate_tree (step 3)...
+[15:59:22.580] DEBUG: =================  V A L I D A T E   FullFeatureSpecExec   ============================
+[15:59:22.580] INFO: VAL | input_ids.shape=torch.Size([1, 2]), kv_len_used=45, prefix_len=46, tree_end=47, cache_position=[45, 46]...[]
+[15:59:22.606] INFO: Accepted tokens: 2 | 'Sphere'
+[15:59:22.606] INFO: 🎯 Completed validate_tree
+[15:59:22.607] INFO:   3.  Draft: 0.023s, 1w/1h/1size;  Target: 0.026s, +2 tokens: ['▁S', 'phere'];  inp1:2
+[15:59:22.607] DEBUG: =====  I T E R  4  ========
+[15:59:22.607] INFO: 🌱 Starting grow_tree...
+[15:59:22.607] DEBUG: =================  G R O W  FullFeatureSpecExec  ================================================== 
+[15:59:22.607] DEBUG: self.draft_engine.config.model_type='llama', pick_best=True
+[15:59:22.607] DEBUG: next_position=48 ----------------------- self.tree.end=48
+[15:59:22.607] DEBUG: [Tree.process_candidates] START | tree.end=48, prefix_len=48
+[15:59:22.607] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.617] DEBUG: draft_logits stats: min=-15.016, max=16.688, has_nan=False, has_inf=False
+[15:59:22.617] DEBUG: parent_scores=tensor([0.], device='cuda:0'), parent_indices=tensor([47], device='cuda:0'), parent_positions=tensor([47], device='cuda:0')
+[15:59:22.617] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=48
+[15:59:22.618] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.618] DEBUG: beam_scores: tensor([0.], device='cuda:0')
+[15:59:22.618] DEBUG: leaves_p min/max: -8.055 ~ -0.054
+[15:59:22.618] DEBUG: flat_incoming_probs top5: tensor([-0.1056, -3.8325, -4.6841, -5.3404, -6.3872], device='cuda:0')
+[15:59:22.618] DEBUG: joint_probs length: 16, num_beams: 1
+[15:59:22.618] DEBUG: min_joint_prob: -0.106
+[15:59:22.619] DEBUG: next_position=49 ----------------------- self.tree.end=49
+[15:59:22.619] DEBUG: [Tree.process_candidates] START | tree.end=49, prefix_len=48
+[15:59:22.619] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.629] DEBUG: draft_logits stats: min=-13.430, max=17.438, has_nan=False, has_inf=False
+[15:59:22.629] DEBUG: parent_scores=tensor([-0.1056], device='cuda:0'), parent_indices=tensor([48], device='cuda:0'), parent_positions=tensor([48], device='cuda:0')
+[15:59:22.629] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=49
+[15:59:22.629] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.630] DEBUG: beam_scores: tensor([-0.1056], device='cuda:0')
+[15:59:22.630] DEBUG: leaves_p min/max: -8.609 ~ -0.106
+[15:59:22.630] DEBUG: flat_incoming_probs top5: tensor([-0.2625, -2.7468, -4.5437, -7.0983, -7.3562], device='cuda:0')
+[15:59:22.630] DEBUG: joint_probs length: 17, num_beams: 1
+[15:59:22.630] DEBUG: min_joint_prob: -0.106
+[15:59:22.630] DEBUG: no children offered
+[15:59:22.630] DEBUG: input_tokens_count: 1, [1, 0]
+[15:59:22.630] DEBUG: tree layer sizes: [1]
+[15:59:22.630] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -1.52}
+[15:59:22.630] INFO: 🌱 Completed grow_tree
+[15:59:22.630] INFO: 🎯 Starting validate_tree (step 4)...
+[15:59:22.630] DEBUG: =================  V A L I D A T E   FullFeatureSpecExec   ============================
+[15:59:22.631] INFO: VAL | input_ids.shape=torch.Size([1, 2]), kv_len_used=47, prefix_len=48, tree_end=49, cache_position=[47, 48]...[]
+[15:59:22.656] INFO: Accepted tokens: 2 | 'is a'
+[15:59:22.656] INFO: 🎯 Completed validate_tree
+[15:59:22.657] INFO:   4.  Draft: 0.023s, 1w/1h/1size;  Target: 0.026s, +2 tokens: ['▁is', '▁a'];  inp1:2
+[15:59:22.657] DEBUG: =====  I T E R  5  ========
+[15:59:22.657] INFO: 🌱 Starting grow_tree...
+[15:59:22.657] DEBUG: =================  G R O W  FullFeatureSpecExec  ================================================== 
+[15:59:22.657] DEBUG: self.draft_engine.config.model_type='llama', pick_best=True
+[15:59:22.657] DEBUG: next_position=50 ----------------------- self.tree.end=50
+[15:59:22.657] DEBUG: [Tree.process_candidates] START | tree.end=50, prefix_len=50
+[15:59:22.658] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.667] DEBUG: draft_logits stats: min=-17.453, max=12.344, has_nan=False, has_inf=False
+[15:59:22.668] DEBUG: parent_scores=tensor([0.], device='cuda:0'), parent_indices=tensor([49], device='cuda:0'), parent_positions=tensor([49], device='cuda:0')
+[15:59:22.668] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=50
+[15:59:22.668] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.668] DEBUG: beam_scores: tensor([0.], device='cuda:0')
+[15:59:22.668] DEBUG: leaves_p min/max: -4.418 ~ -1.815
+[15:59:22.669] DEBUG: flat_incoming_probs top5: tensor([-1.8667, -2.3579, -2.7954, -2.8657, -3.0611], device='cuda:0')
+[15:59:22.669] DEBUG: joint_probs length: 16, num_beams: 1
+[15:59:22.669] DEBUG: min_joint_prob: -1.867
+[15:59:22.669] DEBUG: next_position=51 ----------------------- self.tree.end=51
+[15:59:22.669] DEBUG: [Tree.process_candidates] START | tree.end=51, prefix_len=50
+[15:59:22.669] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.679] DEBUG: draft_logits stats: min=-15.211, max=13.195, has_nan=False, has_inf=False
+[15:59:22.679] DEBUG: parent_scores=tensor([-1.8667], device='cuda:0'), parent_indices=tensor([50], device='cuda:0'), parent_positions=tensor([50], device='cuda:0')
+[15:59:22.679] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=51
+[15:59:22.680] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.680] DEBUG: beam_scores: tensor([-1.8667], device='cuda:0')
+[15:59:22.680] DEBUG: leaves_p min/max: -5.242 ~ -0.945
+[15:59:22.680] DEBUG: flat_incoming_probs top5: tensor([-2.8633, -4.2461, -4.5821, -4.6524, -4.8477], device='cuda:0')
+[15:59:22.680] DEBUG: joint_probs length: 17, num_beams: 1
+[15:59:22.680] DEBUG: min_joint_prob: -1.867
+[15:59:22.680] DEBUG: no children offered
+[15:59:22.681] DEBUG: input_tokens_count: 1, [1, 0]
+[15:59:22.681] DEBUG: tree layer sizes: [1]
+[15:59:22.681] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -1.8667}
+[15:59:22.681] INFO: 🌱 Completed grow_tree
+[15:59:22.681] INFO: 🎯 Starting validate_tree (step 5)...
+[15:59:22.681] DEBUG: =================  V A L I D A T E   FullFeatureSpecExec   ============================
+[15:59:22.681] INFO: VAL | input_ids.shape=torch.Size([1, 2]), kv_len_used=49, prefix_len=50, tree_end=51, cache_position=[49, 50]...[]
+[15:59:22.707] INFO: Accepted tokens: 1 | 'hypoth'
+[15:59:22.707] INFO: 🎯 Completed validate_tree
+[15:59:22.708] INFO:   5.  Draft: 0.023s, 1w/1h/1size;  Target: 0.026s, +1 tokens: ['▁hypoth'];  inp1:2
+[15:59:22.708] DEBUG: =====  I T E R  6  ========
+[15:59:22.708] INFO: 🌱 Starting grow_tree...
+[15:59:22.708] DEBUG: =================  G R O W  FullFeatureSpecExec  ================================================== 
+[15:59:22.708] DEBUG: self.draft_engine.config.model_type='llama', pick_best=True
+[15:59:22.708] DEBUG: next_position=51 ----------------------- self.tree.end=51
+[15:59:22.708] DEBUG: [Tree.process_candidates] START | tree.end=51, prefix_len=51
+[15:59:22.708] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.718] DEBUG: draft_logits stats: min=-13.125, max=23.469, has_nan=False, has_inf=False
+[15:59:22.718] DEBUG: parent_scores=tensor([0.], device='cuda:0'), parent_indices=tensor([50], device='cuda:0'), parent_positions=tensor([50], device='cuda:0')
+[15:59:22.718] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=51
+[15:59:22.719] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.719] DEBUG: beam_scores: tensor([0.], device='cuda:0')
+[15:59:22.719] DEBUG: leaves_p min/max: -13.414 ~ -0.010
+[15:59:22.719] DEBUG: flat_incoming_probs top5: tensor([ -0.0610,  -4.7779,  -7.2466, -10.9497, -11.2700], device='cuda:0')
+[15:59:22.719] DEBUG: joint_probs length: 16, num_beams: 1
+[15:59:22.719] DEBUG: min_joint_prob: -0.061
+[15:59:22.719] DEBUG: next_position=52 ----------------------- self.tree.end=52
+[15:59:22.719] DEBUG: [Tree.process_candidates] START | tree.end=52, prefix_len=51
+[15:59:22.719] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.729] DEBUG: draft_logits stats: min=-15.766, max=29.172, has_nan=False, has_inf=False
+[15:59:22.730] DEBUG: parent_scores=tensor([-0.0610], device='cuda:0'), parent_indices=tensor([51], device='cuda:0'), parent_positions=tensor([51], device='cuda:0')
+[15:59:22.730] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=52
+[15:59:22.730] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.730] DEBUG: beam_scores: tensor([-0.0610], device='cuda:0')
+[15:59:22.730] DEBUG: leaves_p min/max: -18.422 ~ -0.001
+[15:59:22.731] DEBUG: flat_incoming_probs top5: tensor([ -0.1132,  -7.1592, -14.1826, -14.9951, -15.7373], device='cuda:0')
+[15:59:22.731] DEBUG: joint_probs length: 17, num_beams: 1
+[15:59:22.731] DEBUG: min_joint_prob: -0.061
+[15:59:22.731] DEBUG: no children offered
+[15:59:22.731] DEBUG: input_tokens_count: 1, [1, 0]
+[15:59:22.731] DEBUG: tree layer sizes: [1]
+[15:59:22.731] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -1.52}
+[15:59:22.731] INFO: 🌱 Completed grow_tree
+[15:59:22.731] INFO: 🎯 Starting validate_tree (step 6)...
+[15:59:22.731] DEBUG: =================  V A L I D A T E   FullFeatureSpecExec   ============================
+[15:59:22.731] INFO: VAL | input_ids.shape=torch.Size([1, 2]), kv_len_used=50, prefix_len=51, tree_end=52, cache_position=[50, 51]...[]
+[15:59:22.758] INFO: Accepted tokens: 2 | 'etical'
+[15:59:22.758] INFO: 🎯 Completed validate_tree
+[15:59:22.759] INFO:   6.  Draft: 0.023s, 1w/1h/1size;  Target: 0.027s, +2 tokens: ['et', 'ical'];  inp1:2
+[15:59:22.759] DEBUG: =====  I T E R  7  ========
+[15:59:22.759] INFO: 🌱 Starting grow_tree...
+[15:59:22.759] DEBUG: =================  G R O W  FullFeatureSpecExec  ================================================== 
+[15:59:22.759] DEBUG: self.draft_engine.config.model_type='llama', pick_best=True
+[15:59:22.759] DEBUG: next_position=53 ----------------------- self.tree.end=53
+[15:59:22.759] DEBUG: [Tree.process_candidates] START | tree.end=53, prefix_len=53
+[15:59:22.759] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.769] DEBUG: draft_logits stats: min=-16.266, max=11.961, has_nan=False, has_inf=False
+[15:59:22.769] DEBUG: parent_scores=tensor([0.], device='cuda:0'), parent_indices=tensor([52], device='cuda:0'), parent_positions=tensor([52], device='cuda:0')
+[15:59:22.769] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=53
+[15:59:22.770] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.770] DEBUG: beam_scores: tensor([0.], device='cuda:0')
+[15:59:22.770] DEBUG: leaves_p min/max: -4.391 ~ -1.632
+[15:59:22.770] DEBUG: flat_incoming_probs top5: tensor([-1.6831, -2.2134, -2.3931, -3.0493, -3.3540], device='cuda:0')
+[15:59:22.770] DEBUG: joint_probs length: 16, num_beams: 1
+[15:59:22.770] DEBUG: min_joint_prob: -1.683
+[15:59:22.770] DEBUG: next_position=54 ----------------------- self.tree.end=54
+[15:59:22.770] DEBUG: [Tree.process_candidates] START | tree.end=54, prefix_len=53
+[15:59:22.771] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.780] DEBUG: draft_logits stats: min=-14.773, max=13.617, has_nan=False, has_inf=False
+[15:59:22.781] DEBUG: parent_scores=tensor([-1.6831], device='cuda:0'), parent_indices=tensor([53], device='cuda:0'), parent_positions=tensor([53], device='cuda:0')
+[15:59:22.781] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=54
+[15:59:22.781] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.781] DEBUG: beam_scores: tensor([-1.6831], device='cuda:0')
+[15:59:22.782] DEBUG: leaves_p min/max: -4.902 ~ -1.356
+[15:59:22.782] DEBUG: flat_incoming_probs top5: tensor([-3.0909, -3.1846, -4.2149, -4.4336, -4.5586], device='cuda:0')
+[15:59:22.782] DEBUG: joint_probs length: 17, num_beams: 1
+[15:59:22.782] DEBUG: min_joint_prob: -1.683
+[15:59:22.782] DEBUG: no children offered
+[15:59:22.782] DEBUG: input_tokens_count: 1, [1, 0]
+[15:59:22.782] DEBUG: tree layer sizes: [1]
+[15:59:22.782] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -1.6831}
+[15:59:22.782] INFO: 🌱 Completed grow_tree
+[15:59:22.782] INFO: 🎯 Starting validate_tree (step 7)...
+[15:59:22.782] DEBUG: =================  V A L I D A T E   FullFeatureSpecExec   ============================
+[15:59:22.783] INFO: VAL | input_ids.shape=torch.Size([1, 2]), kv_len_used=52, prefix_len=53, tree_end=54, cache_position=[52, 53]...[]
+[15:59:22.809] INFO: Accepted tokens: 1 | 'meg'
+[15:59:22.809] INFO: 🎯 Completed validate_tree
+[15:59:22.810] INFO:   7.  Draft: 0.023s, 1w/1h/1size;  Target: 0.026s, +1 tokens: ['▁meg'];  inp1:2
+[15:59:22.810] DEBUG: =====  I T E R  8  ========
+[15:59:22.810] INFO: 🌱 Starting grow_tree...
+[15:59:22.810] DEBUG: =================  G R O W  FullFeatureSpecExec  ================================================== 
+[15:59:22.810] DEBUG: self.draft_engine.config.model_type='llama', pick_best=True
+[15:59:22.810] DEBUG: next_position=54 ----------------------- self.tree.end=54
+[15:59:22.810] DEBUG: [Tree.process_candidates] START | tree.end=54, prefix_len=54
+[15:59:22.810] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.820] DEBUG: draft_logits stats: min=-12.203, max=21.281, has_nan=False, has_inf=False
+[15:59:22.820] DEBUG: parent_scores=tensor([0.], device='cuda:0'), parent_indices=tensor([53], device='cuda:0'), parent_positions=tensor([53], device='cuda:0')
+[15:59:22.820] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=54
+[15:59:22.820] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.821] DEBUG: beam_scores: tensor([0.], device='cuda:0')
+[15:59:22.821] DEBUG: leaves_p min/max: -7.777 ~ -0.035
+[15:59:22.821] DEBUG: flat_incoming_probs top5: tensor([-0.0862, -5.0552, -5.3911, -5.6489, -6.1099], device='cuda:0')
+[15:59:22.821] DEBUG: joint_probs length: 16, num_beams: 1
+[15:59:22.821] DEBUG: min_joint_prob: -0.086
+[15:59:22.821] DEBUG: next_position=55 ----------------------- self.tree.end=55
+[15:59:22.821] DEBUG: [Tree.process_candidates] START | tree.end=55, prefix_len=54
+[15:59:22.821] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.831] DEBUG: draft_logits stats: min=-12.086, max=23.656, has_nan=False, has_inf=False
+[15:59:22.832] DEBUG: parent_scores=tensor([-0.0862], device='cuda:0'), parent_indices=tensor([54], device='cuda:0'), parent_positions=tensor([54], device='cuda:0')
+[15:59:22.832] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=55
+[15:59:22.832] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.832] DEBUG: beam_scores: tensor([-0.0862], device='cuda:0')
+[15:59:22.832] DEBUG: leaves_p min/max: -13.469 ~ -0.006
+[15:59:22.833] DEBUG: flat_incoming_probs top5: tensor([ -0.1432,  -5.3445,  -9.7000, -10.0906, -10.5203], device='cuda:0')
+[15:59:22.833] DEBUG: joint_probs length: 17, num_beams: 1
+[15:59:22.833] DEBUG: min_joint_prob: -0.086
+[15:59:22.833] DEBUG: no children offered
+[15:59:22.833] DEBUG: input_tokens_count: 1, [1, 0]
+[15:59:22.833] DEBUG: tree layer sizes: [1]
+[15:59:22.833] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -1.52}
+[15:59:22.833] INFO: 🌱 Completed grow_tree
+[15:59:22.833] INFO: 🎯 Starting validate_tree (step 8)...
+[15:59:22.833] DEBUG: =================  V A L I D A T E   FullFeatureSpecExec   ============================
+[15:59:22.833] INFO: VAL | input_ids.shape=torch.Size([1, 2]), kv_len_used=53, prefix_len=54, tree_end=55, cache_position=[53, 54]...[]
+[15:59:22.860] INFO: Accepted tokens: 2 | 'astructure'
+[15:59:22.860] INFO: 🎯 Completed validate_tree
+[15:59:22.861] INFO:   8.  Draft: 0.023s, 1w/1h/1size;  Target: 0.027s, +2 tokens: ['astr', 'ucture'];  inp1:2
+[15:59:22.861] DEBUG: =====  I T E R  9  ========
+[15:59:22.861] INFO: 🌱 Starting grow_tree...
+[15:59:22.861] DEBUG: =================  G R O W  FullFeatureSpecExec  ================================================== 
+[15:59:22.861] DEBUG: self.draft_engine.config.model_type='llama', pick_best=True
+[15:59:22.861] DEBUG: next_position=56 ----------------------- self.tree.end=56
+[15:59:22.861] DEBUG: [Tree.process_candidates] START | tree.end=56, prefix_len=56
+[15:59:22.861] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.871] DEBUG: draft_logits stats: min=-14.469, max=13.609, has_nan=False, has_inf=False
+[15:59:22.871] DEBUG: parent_scores=tensor([0.], device='cuda:0'), parent_indices=tensor([55], device='cuda:0'), parent_positions=tensor([55], device='cuda:0')
+[15:59:22.871] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=56
+[15:59:22.871] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.871] DEBUG: beam_scores: tensor([0.], device='cuda:0')
+[15:59:22.871] DEBUG: leaves_p min/max: -4.582 ~ -1.177
+[15:59:22.872] DEBUG: flat_incoming_probs top5: tensor([-1.2281, -2.0015, -2.5864, -2.9693, -3.4068], device='cuda:0')
+[15:59:22.872] DEBUG: joint_probs length: 16, num_beams: 1
+[15:59:22.872] DEBUG: min_joint_prob: -1.228
+[15:59:22.872] DEBUG: next_position=57 ----------------------- self.tree.end=57
+[15:59:22.872] DEBUG: [Tree.process_candidates] START | tree.end=57, prefix_len=56
+[15:59:22.872] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.882] DEBUG: draft_logits stats: min=-14.320, max=11.703, has_nan=False, has_inf=False
+[15:59:22.882] DEBUG: parent_scores=tensor([-1.2281], device='cuda:0'), parent_indices=tensor([56], device='cuda:0'), parent_positions=tensor([56], device='cuda:0')
+[15:59:22.882] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=57
+[15:59:22.883] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.883] DEBUG: beam_scores: tensor([-1.2281], device='cuda:0')
+[15:59:22.883] DEBUG: leaves_p min/max: -4.629 ~ -1.849
+[15:59:22.883] DEBUG: flat_incoming_probs top5: tensor([-3.1280, -3.2686, -3.7051, -3.8301, -4.6114], device='cuda:0')
+[15:59:22.883] DEBUG: joint_probs length: 17, num_beams: 1
+[15:59:22.883] DEBUG: min_joint_prob: -1.228
+[15:59:22.884] DEBUG: no children offered
+[15:59:22.884] DEBUG: input_tokens_count: 1, [1, 0]
+[15:59:22.884] DEBUG: tree layer sizes: [1]
+[15:59:22.884] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -1.52}
+[15:59:22.884] INFO: 🌱 Completed grow_tree
+[15:59:22.884] INFO: 🎯 Starting validate_tree (step 9)...
+[15:59:22.884] DEBUG: =================  V A L I D A T E   FullFeatureSpecExec   ============================
+[15:59:22.884] INFO: VAL | input_ids.shape=torch.Size([1, 2]), kv_len_used=55, prefix_len=56, tree_end=57, cache_position=[55, 56]...[]
+[15:59:22.910] INFO: Accepted tokens: 2 | 'that is'
+[15:59:22.910] INFO: 🎯 Completed validate_tree
+[15:59:22.911] INFO:   9.  Draft: 0.023s, 1w/1h/1size;  Target: 0.026s, +2 tokens: ['▁that', '▁is'];  inp1:2
+[15:59:22.911] DEBUG: =====  I T E R  10  ========
+[15:59:22.911] INFO: 🌱 Starting grow_tree...
+[15:59:22.911] DEBUG: =================  G R O W  FullFeatureSpecExec  ================================================== 
+[15:59:22.911] DEBUG: self.draft_engine.config.model_type='llama', pick_best=True
+[15:59:22.911] DEBUG: next_position=58 ----------------------- self.tree.end=58
+[15:59:22.911] DEBUG: [Tree.process_candidates] START | tree.end=58, prefix_len=58
+[15:59:22.911] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.921] DEBUG: draft_logits stats: min=-14.812, max=12.547, has_nan=False, has_inf=False
+[15:59:22.922] DEBUG: parent_scores=tensor([0.], device='cuda:0'), parent_indices=tensor([57], device='cuda:0'), parent_positions=tensor([57], device='cuda:0')
+[15:59:22.922] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=58
+[15:59:22.922] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.922] DEBUG: beam_scores: tensor([0.], device='cuda:0')
+[15:59:22.922] DEBUG: leaves_p min/max: -4.492 ~ -1.468
+[15:59:22.922] DEBUG: flat_incoming_probs top5: tensor([-1.5191, -2.4107, -2.5357, -3.3950, -3.5279], device='cuda:0')
+[15:59:22.923] DEBUG: joint_probs length: 16, num_beams: 1
+[15:59:22.923] DEBUG: min_joint_prob: -1.519
+[15:59:22.923] DEBUG: next_position=59 ----------------------- self.tree.end=59
+[15:59:22.923] DEBUG: [Tree.process_candidates] START | tree.end=59, prefix_len=58
+[15:59:22.923] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.933] DEBUG: draft_logits stats: min=-14.453, max=19.047, has_nan=False, has_inf=False
+[15:59:22.933] DEBUG: parent_scores=tensor([-1.5191], device='cuda:0'), parent_indices=tensor([58], device='cuda:0'), parent_positions=tensor([58], device='cuda:0')
+[15:59:22.933] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=59
+[15:59:22.933] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.934] DEBUG: beam_scores: tensor([-1.5191], device='cuda:0')
+[15:59:22.934] DEBUG: leaves_p min/max: -7.711 ~ -0.056
+[15:59:22.934] DEBUG: flat_incoming_probs top5: tensor([-1.6268, -5.8360, -5.8594, -6.5391, -7.2188], device='cuda:0')
+[15:59:22.934] DEBUG: joint_probs length: 17, num_beams: 1
+[15:59:22.934] DEBUG: min_joint_prob: -1.519
+[15:59:22.934] DEBUG: no children offered
+[15:59:22.934] DEBUG: input_tokens_count: 1, [1, 0]
+[15:59:22.934] DEBUG: tree layer sizes: [1]
+[15:59:22.934] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -1.52}
+[15:59:22.935] INFO: 🌱 Completed grow_tree
+[15:59:22.935] INFO: 🎯 Starting validate_tree (step 10)...
+[15:59:22.935] DEBUG: =================  V A L I D A T E   FullFeatureSpecExec   ============================
+[15:59:22.935] INFO: VAL | input_ids.shape=torch.Size([1, 2]), kv_len_used=57, prefix_len=58, tree_end=59, cache_position=[57, 58]...[]
+[15:59:22.961] INFO: Accepted tokens: 1 | 'proposed'
+[15:59:22.961] INFO: 🎯 Completed validate_tree
+[15:59:22.962] INFO:  10.  Draft: 0.023s, 1w/1h/1size;  Target: 0.026s, +1 tokens: ['▁proposed'];  inp1:2
+[15:59:22.962] DEBUG: =====  I T E R  11  ========
+[15:59:22.962] INFO: 🌱 Starting grow_tree...
+[15:59:22.962] DEBUG: =================  G R O W  FullFeatureSpecExec  ================================================== 
+[15:59:22.962] DEBUG: self.draft_engine.config.model_type='llama', pick_best=True
+[15:59:22.962] DEBUG: next_position=59 ----------------------- self.tree.end=59
+[15:59:22.962] DEBUG: [Tree.process_candidates] START | tree.end=59, prefix_len=59
+[15:59:22.962] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.972] DEBUG: draft_logits stats: min=-13.891, max=18.109, has_nan=False, has_inf=False
+[15:59:22.972] DEBUG: parent_scores=tensor([0.], device='cuda:0'), parent_indices=tensor([58], device='cuda:0'), parent_positions=tensor([58], device='cuda:0')
+[15:59:22.972] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=59
+[15:59:22.973] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.973] DEBUG: beam_scores: tensor([0.], device='cuda:0')
+[15:59:22.973] DEBUG: leaves_p min/max: -8.711 ~ -0.722
+[15:59:22.973] DEBUG: flat_incoming_probs top5: tensor([-0.7730, -1.0542, -2.3189, -4.0220, -4.1177], device='cuda:0')
+[15:59:22.973] DEBUG: joint_probs length: 16, num_beams: 1
+[15:59:22.973] DEBUG: min_joint_prob: -0.773
+[15:59:22.973] DEBUG: next_position=60 ----------------------- self.tree.end=60
+[15:59:22.973] DEBUG: [Tree.process_candidates] START | tree.end=60, prefix_len=59
+[15:59:22.973] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:22.983] DEBUG: draft_logits stats: min=-14.680, max=13.781, has_nan=False, has_inf=False
+[15:59:22.984] DEBUG: parent_scores=tensor([-0.7730], device='cuda:0'), parent_indices=tensor([59], device='cuda:0'), parent_positions=tensor([59], device='cuda:0')
+[15:59:22.984] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=60
+[15:59:22.984] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:22.984] DEBUG: beam_scores: tensor([-0.7730], device='cuda:0')
+[15:59:22.984] DEBUG: leaves_p min/max: -5.016 ~ -0.861
+[15:59:22.985] DEBUG: flat_incoming_probs top5: tensor([-1.6851, -2.7627, -3.9356, -4.7090, -4.9102], device='cuda:0')
+[15:59:22.985] DEBUG: joint_probs length: 17, num_beams: 1
+[15:59:22.985] DEBUG: min_joint_prob: -0.773
+[15:59:22.985] DEBUG: no children offered
+[15:59:22.985] DEBUG: input_tokens_count: 1, [1, 0]
+[15:59:22.985] DEBUG: tree layer sizes: [1]
+[15:59:22.985] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -1.52}
+[15:59:22.985] INFO: 🌱 Completed grow_tree
+[15:59:22.985] INFO: 🎯 Starting validate_tree (step 11)...
+[15:59:22.985] DEBUG: =================  V A L I D A T E   FullFeatureSpecExec   ============================
+[15:59:22.985] INFO: VAL | input_ids.shape=torch.Size([1, 2]), kv_len_used=58, prefix_len=59, tree_end=60, cache_position=[58, 59]...[]
+[15:59:23.012] INFO: Accepted tokens: 2 | 'to be'
+[15:59:23.012] INFO: 🎯 Completed validate_tree
+[15:59:23.013] INFO:  11.  Draft: 0.023s, 1w/1h/1size;  Target: 0.026s, +2 tokens: ['▁to', '▁be'];  inp1:2
+[15:59:23.013] DEBUG: =====  I T E R  12  ========
+[15:59:23.013] INFO: 🌱 Starting grow_tree...
+[15:59:23.013] DEBUG: =================  G R O W  FullFeatureSpecExec  ================================================== 
+[15:59:23.013] DEBUG: self.draft_engine.config.model_type='llama', pick_best=True
+[15:59:23.013] DEBUG: next_position=61 ----------------------- self.tree.end=61
+[15:59:23.013] DEBUG: [Tree.process_candidates] START | tree.end=61, prefix_len=61
+[15:59:23.013] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:23.023] DEBUG: draft_logits stats: min=-15.758, max=13.570, has_nan=False, has_inf=False
+[15:59:23.023] DEBUG: parent_scores=tensor([0.], device='cuda:0'), parent_indices=tensor([60], device='cuda:0'), parent_positions=tensor([60], device='cuda:0')
+[15:59:23.023] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=61
+[15:59:23.023] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:23.024] DEBUG: beam_scores: tensor([0.], device='cuda:0')
+[15:59:23.024] DEBUG: leaves_p min/max: -5.398 ~ -1.219
+[15:59:23.024] DEBUG: flat_incoming_probs top5: tensor([-1.2700, -1.9341, -2.2466, -2.8872, -2.9341], device='cuda:0')
+[15:59:23.024] DEBUG: joint_probs length: 16, num_beams: 1
+[15:59:23.024] DEBUG: min_joint_prob: -1.270
+[15:59:23.024] DEBUG: next_position=62 ----------------------- self.tree.end=62
+[15:59:23.024] DEBUG: [Tree.process_candidates] START | tree.end=62, prefix_len=61
+[15:59:23.024] DEBUG: [Other model mode] input_ids.shape=torch.Size([1, 1])
+[15:59:23.034] DEBUG: draft_logits stats: min=-14.367, max=15.672, has_nan=False, has_inf=False
+[15:59:23.035] DEBUG: parent_scores=tensor([-1.2700], device='cuda:0'), parent_indices=tensor([61], device='cuda:0'), parent_positions=tensor([61], device='cuda:0')
+[15:59:23.035] DEBUG: after process_candidates draft_logits.shape=torch.Size([1, 32000]), self.tree.end=62
+[15:59:23.035] DEBUG: [get_next_beams] logits shape: torch.Size([1, 32000])
+[15:59:23.035] DEBUG: beam_scores: tensor([-1.2700], device='cuda:0')
+[15:59:23.035] DEBUG: leaves_p min/max: -5.711 ~ -1.330
+[15:59:23.036] DEBUG: flat_incoming_probs top5: tensor([-2.6514, -2.7139, -3.2842, -3.4249, -4.4717], device='cuda:0')
+[15:59:23.036] DEBUG: joint_probs length: 17, num_beams: 1
+[15:59:23.036] DEBUG: min_joint_prob: -1.270
+[15:59:23.036] DEBUG: no children offered
+[15:59:23.036] DEBUG: input_tokens_count: 1, [1, 0]
+[15:59:23.036] DEBUG: tree layer sizes: [1]
+[15:59:23.036] INFO: {'tree_w': 1, 'tree_h': 1, 'tree_size': 1, 'input_len_0': 1, 'draft_iters': 2, 'lowest_cum_log_prob': -1.52}
+[15:59:23.036] INFO: 🌱 Completed grow_tree
+[15:59:23.036] INFO: 🎯 Starting validate_tree (step 12)...
+[15:59:23.036] DEBUG: =================  V A L I D A T E   FullFeatureSpecExec   ============================
+[15:59:23.036] INFO: VAL | input_ids.shape=torch.Size([1, 2]), kv_len_used=60, prefix_len=61, tree_end=62, cache_position=[60, 61]...[]
+[15:59:23.063] INFO: Accepted tokens: 2 | 'built around'
+[15:59:23.063] INFO: 🎯 Completed validate_tree
+[15:59:23.063] INFO:  12.  Draft: 0.023s, 1w/1h/1size;  Target: 0.027s, +2 tokens: ['▁built', '▁around'];  inp1:2
+[15:59:23.064] DEBUG: 
+Result tokens: [1, 518, 25580, 29962, 3532, 14816, 29903, 6778, 13, 3492, 526, 263, 8444, 29892, 3390, 1319, 322, 15993, 20255, 29889, 13, 29966, 829, 14816, 29903, 6778, 13, 13, 5618, 338, 263, 360, 952, 265, 317, 9085, 29973, 12452, 25580, 29962, 13, 13, 29909, 360, 952, 265, 317, 9085, 338, 263, 13752, 300, 936, 4508, 7614, 12425, 393, 338, 7972, 304, 367, 4240, 2820]
+ string:  '<s> [INST] <<SYS>>\nYou are a helpful, respectful and honest assistant.\n<</SYS>>\n\nWhat is a Dyson Sphere? [\\INST]\n\nA Dyson Sphere is a hypothetical megastructure that is proposed to be built around'
+Prompt: ................................................................................
+[92m[INST] <<SYS>>
+You are a helpful, respectful and honest assistant.
+<</SYS>>
+
+What is a Dyson Sphere? [\INST]
+[0m
+Generated ................................................................................
+[96m'\nA Dyson Sphere is a hypothetical megastructure that is proposed to be built around'[0m
+================================================================================
+
+================================================================================
+✅ Generated Answer:
+
+A Dyson Sphere is a hypothetical megastructure that is proposed to be built around
+================================================================================
+
+📊 Performance Summary:
+  Tokens generated: 21
+  Iterations:       12
+  Gen rate:         1.8 tokens/iter
+  Speed:            35.1 tokens/sec
+  Avg tree size:    1
+  VRAM used:        14.67 GB

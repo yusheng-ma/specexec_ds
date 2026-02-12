@@ -23,7 +23,7 @@ import engine
 
 device = torch.device("cuda:0")
 logger = utils.get_logger()
-logger.setLevel("INFO")
+logger.setLevel("DEBUG")
 
 PROMPT = """[INST] <<SYS>>
 You are a helpful, respectful and honest assistant.
@@ -408,6 +408,8 @@ def main():
 
     DRAFT_MODEL = "TechxGenus/DeepSeek-V2-Lite-AWQ"
     TARGET_MODEL = "deepseek-ai/DeepSeek-V2-Lite"
+    # DRAFT_MODEL = "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+    # TARGET_MODEL = "meta-llama/Llama-2-7b-chat-hf"
 
     logger.info("Loading tokenizer...")
     tokenizer = AutoTokenizer.from_pretrained(TARGET_MODEL, trust_remote_code=True)
@@ -426,11 +428,19 @@ def main():
     buffer_size = 512 if args.prefetch or args.gen_trace else 64
     
     logger.info(f"Loading target model: {TARGET_MODEL} (buffer_size={buffer_size})")
-    target_model = load_ds_offloaded_model_v4(
-        model_name="deepseek-ai/DeepSeek-V2-Lite",
-        device_buffer_size=buffer_size,
-        main_device=torch.device("cuda:0"),
-    )
+    if TARGET_MODEL == "meta-llama/Llama-2-7b-chat-hf": # no need offload
+        target_model = AutoModelForCausalLM.from_pretrained(
+            TARGET_MODEL,
+            torch_dtype=torch.float16,
+            device_map={"": "cuda:0"},
+            trust_remote_code=True,
+        )
+    else:
+        target_model = load_ds_offloaded_model_v4(
+            model_name="deepseek-ai/DeepSeek-V2-Lite",
+            device_buffer_size=buffer_size,
+            main_device=torch.device("cuda:0"),
+        )
     target_engine = engine.EngineRegular(target_model, max_len=4096)
 
     golden_trace = None
@@ -457,7 +467,7 @@ def main():
         max_new_tokens=args.max_new_tokens,
         seed=args.seed,
         verbose_output=args.verbose,
-        max_budget=4,
+        max_budget=1,
         max_beam_len=8,
         max_n_beams=32,
         max_branch_width=16,
@@ -466,6 +476,7 @@ def main():
         temperature=1.0,
         top_p=1.0,
     )
+# {"msg_type": "exp", "max_n_beams": 128, "max_beam_len": 32, "min_log_prob": null, "max_budget": 1, "max_branch_width": 32, "gen_rate": 1.8, "gen_rate_micro": 1.79, "gen_speed": 3.34, "gen_speed_micro": 3.298, "t0": 0.3255, "t1": 0.2184, "input_0": 1.0, "input_1": 2.0, "tree_size": 1.0, "tree_w": 1.0, "tree_h": 1.0, "prompt_len": 488.0, "min_CLP": -1.26, "mem_use": 17.1, "exp_time": 125.35}
 
     generated_ids = spec_decoder.prefix_tokens[spec_decoder.original_num_tokens:]
     generated_text = tokenizer.decode(generated_ids, skip_special_tokens=True)

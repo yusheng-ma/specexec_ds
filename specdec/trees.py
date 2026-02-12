@@ -104,7 +104,7 @@ class Tree:
 
             logger.debug(f"[DeepSeek-V2 mode] input_ids.shape={input_ids.shape}, "
                         f"current_kv_len={current_kv_len}, total_len={total_len}")
-
+            logger.debug(f"input_ids=__{self.tokenizer.decode(input_ids.squeeze().tolist(), skip_special_tokens=False)}__")
             # Forward without cache_position
             logits = self.engine.forward(
                 input_ids=input_ids,
@@ -128,7 +128,7 @@ class Tree:
             attention_mask = self.amask[..., input_idxs, :]
 
             logger.debug(f"[Other model mode] input_ids.shape={input_ids.shape}")
-
+            logger.debug(f"input_ids=__{self.tokenizer.decode(input_ids.squeeze().tolist(), skip_special_tokens=False)}__")
             forward_kwargs = {
                 "input_ids": input_ids,
                 "attention_mask": self.invert_mask(attention_mask, dtype=self.engine.model.dtype),
