@@ -118,10 +118,10 @@ for step in range(1, max_new_tokens):
 
 end_time = time.time()
 
-generated_tokens = outputs[0][prompt_len:]
+# ✅ 修正：用 total_len - prompt_len 計算實際生成的 token 數量
+num_generated_tokens = total_len - prompt_len
 
 generation_time = end_time - start_time
-num_generated_tokens = generated_tokens.shape[0]
 tokens_per_second = num_generated_tokens / generation_time if generation_time > 0 else 0
 
 print("\n\n✅ Done.")
