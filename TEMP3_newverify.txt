@@ -1,0 +1,482 @@
+Loading target model: deepseek-ai/DeepSeek-V2-Lite (bfloat16)
+  Target on: cuda:0, dtype: torch.bfloat16
+Loading draft model:  TechxGenus/DeepSeek-V2-Lite-AWQ (float16)
+  Draft on: cuda:0, dtype: torch.float16
+
+======================================================================
+MODE: PROFILING WITH EXPERT CACHE SIMULATION
+======================================================================
+
+🔧 Expert Cache Simulator Initialized:
+  Max resident experts: 192
+  Expert size:          45.0 MB
+  PCIe bandwidth:       16.0 GB/s
+  Loading time/expert:  2.75 ms
+  Overhead enabled:     True
+
+📡 Expert hooks installed on 26 MoE layers
+   Experts per layer: 64
+   Total expert address space: 1664
+   Cache capacity: 192 / 1664 (11.5%)
+
+======================================================================
+PROFILING RESULTS
+======================================================================
+Total time:         24.20s
+Total tokens:       50
+Decode steps:       11
+Avg time/step:      2200.4ms
+Throughput:         2.07 tok/s
+
+======================================================================
+EXPERT CACHE STATISTICS
+======================================================================
+Total accesses:        5893
+Cache hits:            477 (8.1%)
+Cache misses:          5416 (91.9%)
+Total loading time:    14875.5 ms
+Avg loading per miss:  2.75 ms
+======================================================================
+
+💡 Analysis:
+  Cache miss rate:        91.9%
+  Avg loading per miss:   2.75ms
+  Total loading overhead: 14875.5ms
+  Loading overhead ratio: 61.5% of total time
+
+  ✅ Significant I/O overhead -> Expert-aware optimization RECOMMENDED
+
+  Next step: Run correlation analysis
+     python /mnt/disk3/yusheng/specexec/./misc2/tree_speculative_decode_deepseek_expert_aware_simulated.py --mode correlation \
+         --simulate-expert-cache \
+         --max-resident-experts 192 \
+         --max-new-tokens 100
+======================================================================
+
+Loading target model: deepseek-ai/DeepSeek-V2-Lite (bfloat16)
+  Target on: cuda:0, dtype: torch.bfloat16
+Loading draft model:  TechxGenus/DeepSeek-V2-Lite-AWQ (float16)
+  Draft on: cuda:0, dtype: torch.float16
+
+======================================================================
+MODE: CORRELATION ANALYSIS WITH SIMULATION
+======================================================================
+
+──────────────────────────────────────────────────────────────────────
+Testing TOPK strategy...
+──────────────────────────────────────────────────────────────────────
+
+🔧 Expert Cache Simulator Initialized:
+  Max resident experts: 192
+  Expert size:          45.0 MB
+  PCIe bandwidth:       16.0 GB/s
+  Loading time/expert:  2.75 ms
+  Overhead enabled:     True
+
+📡 Expert hooks installed on 26 MoE layers
+   Experts per layer: 64
+   Total expert address space: 1664
+   Cache capacity: 192 / 1664 (11.5%)
+
+======================================================================
+CORRELATION ANALYSIS (I/O Optimization with Simulation)
+======================================================================
+Total paths analyzed: 236
+
+🎯 PRIMARY METRICS (Simulated I/O):
+  Resident Ratio vs Simulated Loading:  -0.517
+    ✅ STRONG negative correlation - Higher resident -> less loading!
+  Resident Ratio vs Total Latency:      -0.518
+    ✅ NEGATIVE correlation - Resident experts REDUCE latency!
+  Resident Ratio vs Net Throughput:     -0.115
+    ⚠️  No clear throughput benefit
+
+📊 SECONDARY METRICS (Acceptance):
+  Resident Ratio vs Acceptance Rate:    -0.143
+    ≈  No significant impact on acceptance
+  Expert Diversity vs Acceptance:       -0.462
+
+📈 Distribution:
+  Latency (ms):       mean=913.4, p25=762.6, p75=1085.1
+  Simulated Loading:  mean=897.0 ms, p25=745.7, p75=1068.4
+  Resident Ratio:     mean=19.4%, p25=13.3%, p75=23.1%, std=10.3%
+  Acceptance Rate:    mean=37.9%, p25=0.0%, p75=66.7%
+
+💡 Recommendation:
+  ✅ Expert-aware pruning is RECOMMENDED (simulated benefit)
+  -> Suggested: alpha=0.3-0.4, beta=0.6-0.7
+======================================================================
+
+
+Cache Statistics for TOPK:
+  Total accesses: 10264
+  Hit rate:       6.4%
+  Miss rate:      93.6%
+  Total loading:  26389.2ms
+
+──────────────────────────────────────────────────────────────────────
+Testing SLIDING strategy...
+──────────────────────────────────────────────────────────────────────
+
+🔧 Expert Cache Simulator Initialized:
+  Max resident experts: 192
+  Expert size:          45.0 MB
+  PCIe bandwidth:       16.0 GB/s
+  Loading time/expert:  2.75 ms
+  Overhead enabled:     True
+
+📡 Expert hooks installed on 26 MoE layers
+   Experts per layer: 64
+   Total expert address space: 1664
+   Cache capacity: 192 / 1664 (11.5%)
+
+======================================================================
+CORRELATION ANALYSIS (I/O Optimization with Simulation)
+======================================================================
+Total paths analyzed: 236
+
+🎯 PRIMARY METRICS (Simulated I/O):
+  Resident Ratio vs Simulated Loading:  -0.517
+    ✅ STRONG negative correlation - Higher resident -> less loading!
+  Resident Ratio vs Total Latency:      -0.518
+    ✅ NEGATIVE correlation - Resident experts REDUCE latency!
+  Resident Ratio vs Net Throughput:     -0.115
+    ⚠️  No clear throughput benefit
+
+📊 SECONDARY METRICS (Acceptance):
+  Resident Ratio vs Acceptance Rate:    -0.143
+    ≈  No significant impact on acceptance
+  Expert Diversity vs Acceptance:       -0.462
+
+📈 Distribution:
+  Latency (ms):       mean=912.6, p25=761.9, p75=1084.4
+  Simulated Loading:  mean=897.0 ms, p25=745.7, p75=1068.4
+  Resident Ratio:     mean=19.4%, p25=13.3%, p75=23.1%, std=10.3%
+  Acceptance Rate:    mean=37.9%, p25=0.0%, p75=66.7%
+
+💡 Recommendation:
+  ✅ Expert-aware pruning is RECOMMENDED (simulated benefit)
+  -> Suggested: alpha=0.3-0.4, beta=0.6-0.7
+======================================================================
+
+
+Cache Statistics for SLIDING:
+  Total accesses: 10264
+  Hit rate:       6.4%
+  Miss rate:      93.6%
+  Total loading:  26389.2ms
+
+──────────────────────────────────────────────────────────────────────
+Testing HYBRID strategy...
+──────────────────────────────────────────────────────────────────────
+
+🔧 Expert Cache Simulator Initialized:
+  Max resident experts: 192
+  Expert size:          45.0 MB
+  PCIe bandwidth:       16.0 GB/s
+  Loading time/expert:  2.75 ms
+  Overhead enabled:     True
+
+📡 Expert hooks installed on 26 MoE layers
+   Experts per layer: 64
+   Total expert address space: 1664
+   Cache capacity: 192 / 1664 (11.5%)
+
+======================================================================
+CORRELATION ANALYSIS (I/O Optimization with Simulation)
+======================================================================
+Total paths analyzed: 236
+
+🎯 PRIMARY METRICS (Simulated I/O):
+  Resident Ratio vs Simulated Loading:  -0.514
+    ✅ STRONG negative correlation - Higher resident -> less loading!
+  Resident Ratio vs Total Latency:      -0.515
+    ✅ NEGATIVE correlation - Resident experts REDUCE latency!
+  Resident Ratio vs Net Throughput:     -0.114
+    ⚠️  No clear throughput benefit
+
+📊 SECONDARY METRICS (Acceptance):
+  Resident Ratio vs Acceptance Rate:    -0.142
+    ≈  No significant impact on acceptance
+  Expert Diversity vs Acceptance:       -0.469
+
+📈 Distribution:
+  Latency (ms):       mean=913.2, p25=761.8, p75=1084.4
+  Simulated Loading:  mean=897.6 ms, p25=745.7, p75=1068.4
+  Resident Ratio:     mean=19.4%, p25=13.3%, p75=23.1%, std=10.4%
+  Acceptance Rate:    mean=37.9%, p25=0.0%, p75=66.7%
+
+💡 Recommendation:
+  ✅ Expert-aware pruning is RECOMMENDED (simulated benefit)
+  -> Suggested: alpha=0.3-0.4, beta=0.6-0.7
+======================================================================
+
+
+Cache Statistics for HYBRID:
+  Total accesses: 10264
+  Hit rate:       6.4%
+  Miss rate:      93.6%
+  Total loading:  26389.2ms
+
+======================================================================
+CORRELATION SUMMARY
+======================================================================
+Strategy     Samples    Corr(R,Load)     Res.Ratio Std   Hit Rate     Throughput  
+-----------------------------------------------------------------------------
+topk         236        -0.517           0.103             6.4%      2.17 tok/s
+sliding      236        -0.517           0.103             6.4%      2.18 tok/s
+hybrid       236        -0.514           0.104             6.4%      2.18 tok/s
+======================================================================
+
+💡 Overall Recommendation:
+  ✅ STRONG correlation detected (simulated)
+  -> Resident experts reduce loading overhead
+  -> Expert-aware optimization RECOMMENDED
+
+  Best strategy: TOPK (corr=-0.517)
+  Suggested config:
+    --expert-strategy topk
+    --expert-alpha 0.4 --expert-beta 0.6
+======================================================================
+
+Loading target model: deepseek-ai/DeepSeek-V2-Lite (bfloat16)
+  Target on: cuda:0, dtype: torch.bfloat16
+Loading draft model:  TechxGenus/DeepSeek-V2-Lite-AWQ (float16)
+  Draft on: cuda:0, dtype: torch.float16
+
+======================================================================
+MODE: PROFILING WITH EXPERT CACHE SIMULATION
+======================================================================
+
+🔧 Expert Cache Simulator Initialized:
+  Max resident experts: 256
+  Expert size:          45.0 MB
+  PCIe bandwidth:       16.0 GB/s
+  Loading time/expert:  2.75 ms
+  Overhead enabled:     True
+
+📡 Expert hooks installed on 26 MoE layers
+   Experts per layer: 64
+   Total expert address space: 1664
+   Cache capacity: 256 / 1664 (15.4%)
+
+======================================================================
+PROFILING RESULTS
+======================================================================
+Total time:         24.22s
+Total tokens:       50
+Decode steps:       11
+Avg time/step:      2201.6ms
+Throughput:         2.06 tok/s
+
+======================================================================
+EXPERT CACHE STATISTICS
+======================================================================
+Total accesses:        5893
+Cache hits:            749 (12.7%)
+Cache misses:          5144 (87.3%)
+Total loading time:    14128.4 ms
+Avg loading per miss:  2.75 ms
+======================================================================
+
+💡 Analysis:
+  Cache miss rate:        87.3%
+  Avg loading per miss:   2.75ms
+  Total loading overhead: 14128.4ms
+  Loading overhead ratio: 58.3% of total time
+
+  ✅ Significant I/O overhead -> Expert-aware optimization RECOMMENDED
+
+  Next step: Run correlation analysis
+     python /mnt/disk3/yusheng/specexec/./misc2/tree_speculative_decode_deepseek_expert_aware_simulated.py --mode correlation \
+         --simulate-expert-cache \
+         --max-resident-experts 256 \
+         --max-new-tokens 100
+======================================================================
+
+Loading target model: deepseek-ai/DeepSeek-V2-Lite (bfloat16)
+  Target on: cuda:0, dtype: torch.bfloat16
+Loading draft model:  TechxGenus/DeepSeek-V2-Lite-AWQ (float16)
+  Draft on: cuda:0, dtype: torch.float16
+
+======================================================================
+MODE: CORRELATION ANALYSIS WITH SIMULATION
+======================================================================
+
+──────────────────────────────────────────────────────────────────────
+Testing TOPK strategy...
+──────────────────────────────────────────────────────────────────────
+
+🔧 Expert Cache Simulator Initialized:
+  Max resident experts: 256
+  Expert size:          45.0 MB
+  PCIe bandwidth:       16.0 GB/s
+  Loading time/expert:  2.75 ms
+  Overhead enabled:     True
+
+📡 Expert hooks installed on 26 MoE layers
+   Experts per layer: 64
+   Total expert address space: 1664
+   Cache capacity: 256 / 1664 (15.4%)
+
+======================================================================
+CORRELATION ANALYSIS (I/O Optimization with Simulation)
+======================================================================
+Total paths analyzed: 236
+
+🎯 PRIMARY METRICS (Simulated I/O):
+  Resident Ratio vs Simulated Loading:  -0.539
+    ✅ STRONG negative correlation - Higher resident -> less loading!
+  Resident Ratio vs Total Latency:      -0.540
+    ✅ NEGATIVE correlation - Resident experts REDUCE latency!
+  Resident Ratio vs Net Throughput:     -0.056
+    ⚠️  No clear throughput benefit
+
+📊 SECONDARY METRICS (Acceptance):
+  Resident Ratio vs Acceptance Rate:    -0.100
+    ≈  No significant impact on acceptance
+  Expert Diversity vs Acceptance:       -0.462
+
+📈 Distribution:
+  Latency (ms):       mean=857.6, p25=730.5, p75=1010.0
+  Simulated Loading:  mean=841.4 ms, p25=714.1, p75=994.3
+  Resident Ratio:     mean=24.5%, p25=17.8%, p75=29.3%, std=10.3%
+  Acceptance Rate:    mean=37.9%, p25=0.0%, p75=66.7%
+
+💡 Recommendation:
+  ✅ Expert-aware pruning is RECOMMENDED (simulated benefit)
+  -> Suggested: alpha=0.3-0.4, beta=0.6-0.7
+======================================================================
+
+
+Cache Statistics for TOPK:
+  Total accesses: 10264
+  Hit rate:       10.6%
+  Miss rate:      89.4%
+  Total loading:  25210.9ms
+
+──────────────────────────────────────────────────────────────────────
+Testing SLIDING strategy...
+──────────────────────────────────────────────────────────────────────
+
+🔧 Expert Cache Simulator Initialized:
+  Max resident experts: 256
+  Expert size:          45.0 MB
+  PCIe bandwidth:       16.0 GB/s
+  Loading time/expert:  2.75 ms
+  Overhead enabled:     True
+
+📡 Expert hooks installed on 26 MoE layers
+   Experts per layer: 64
+   Total expert address space: 1664
+   Cache capacity: 256 / 1664 (15.4%)
+
+======================================================================
+CORRELATION ANALYSIS (I/O Optimization with Simulation)
+======================================================================
+Total paths analyzed: 236
+
+🎯 PRIMARY METRICS (Simulated I/O):
+  Resident Ratio vs Simulated Loading:  -0.539
+    ✅ STRONG negative correlation - Higher resident -> less loading!
+  Resident Ratio vs Total Latency:      -0.540
+    ✅ NEGATIVE correlation - Resident experts REDUCE latency!
+  Resident Ratio vs Net Throughput:     -0.056
+    ⚠️  No clear throughput benefit
+
+📊 SECONDARY METRICS (Acceptance):
+  Resident Ratio vs Acceptance Rate:    -0.100
+    ≈  No significant impact on acceptance
+  Expert Diversity vs Acceptance:       -0.462
+
+📈 Distribution:
+  Latency (ms):       mean=856.9, p25=729.5, p75=1009.3
+  Simulated Loading:  mean=841.4 ms, p25=714.1, p75=994.3
+  Resident Ratio:     mean=24.5%, p25=17.8%, p75=29.3%, std=10.3%
+  Acceptance Rate:    mean=37.9%, p25=0.0%, p75=66.7%
+
+💡 Recommendation:
+  ✅ Expert-aware pruning is RECOMMENDED (simulated benefit)
+  -> Suggested: alpha=0.3-0.4, beta=0.6-0.7
+======================================================================
+
+
+Cache Statistics for SLIDING:
+  Total accesses: 10264
+  Hit rate:       10.6%
+  Miss rate:      89.4%
+  Total loading:  25210.9ms
+
+──────────────────────────────────────────────────────────────────────
+Testing HYBRID strategy...
+──────────────────────────────────────────────────────────────────────
+
+🔧 Expert Cache Simulator Initialized:
+  Max resident experts: 256
+  Expert size:          45.0 MB
+  PCIe bandwidth:       16.0 GB/s
+  Loading time/expert:  2.75 ms
+  Overhead enabled:     True
+
+📡 Expert hooks installed on 26 MoE layers
+   Experts per layer: 64
+   Total expert address space: 1664
+   Cache capacity: 256 / 1664 (15.4%)
+
+======================================================================
+CORRELATION ANALYSIS (I/O Optimization with Simulation)
+======================================================================
+Total paths analyzed: 236
+
+🎯 PRIMARY METRICS (Simulated I/O):
+  Resident Ratio vs Simulated Loading:  -0.536
+    ✅ STRONG negative correlation - Higher resident -> less loading!
+  Resident Ratio vs Total Latency:      -0.537
+    ✅ NEGATIVE correlation - Resident experts REDUCE latency!
+  Resident Ratio vs Net Throughput:     -0.055
+    ⚠️  No clear throughput benefit
+
+📊 SECONDARY METRICS (Acceptance):
+  Resident Ratio vs Acceptance Rate:    -0.099
+    ≈  No significant impact on acceptance
+  Expert Diversity vs Acceptance:       -0.469
+
+📈 Distribution:
+  Latency (ms):       mean=857.5, p25=729.6, p75=1009.4
+  Simulated Loading:  mean=842.0 ms, p25=714.1, p75=994.3
+  Resident Ratio:     mean=24.5%, p25=17.8%, p75=29.3%, std=10.3%
+  Acceptance Rate:    mean=37.9%, p25=0.0%, p75=66.7%
+
+💡 Recommendation:
+  ✅ Expert-aware pruning is RECOMMENDED (simulated benefit)
+  -> Suggested: alpha=0.3-0.4, beta=0.6-0.7
+======================================================================
+
+
+Cache Statistics for HYBRID:
+  Total accesses: 10264
+  Hit rate:       10.6%
+  Miss rate:      89.4%
+  Total loading:  25210.9ms
+
+======================================================================
+CORRELATION SUMMARY
+======================================================================
+Strategy     Samples    Corr(R,Load)     Res.Ratio Std   Hit Rate     Throughput  
+-----------------------------------------------------------------------------
+topk         236        -0.539           0.103            10.6%      2.17 tok/s
+sliding      236        -0.539           0.103            10.6%      2.19 tok/s
+hybrid       236        -0.536           0.103            10.6%      2.19 tok/s
+======================================================================
+
+💡 Overall Recommendation:
+  ✅ STRONG correlation detected (simulated)
+  -> Resident experts reduce loading overhead
+  -> Expert-aware optimization RECOMMENDED
+
+  Best strategy: TOPK (corr=-0.539)
+  Suggested config:
+    --expert-strategy topk
+    --expert-alpha 0.4 --expert-beta 0.6
+======================================================================
+

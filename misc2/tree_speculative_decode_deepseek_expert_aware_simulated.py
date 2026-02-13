@@ -740,6 +740,16 @@ class TreeSpeculativeDecoderDeepSeek:
         best_path_total_len, best_expert_score = 0, 0.0
         num_paths = retrieve_indices.shape[0]
 
+        # ───────────────────────────���────────────────────────────────
+        # Phase 1: 用 cache 快照（只讀）評估所有 path
+        #          不呼叫 access_experts()，不改變 cache 狀態
+        # ────────────────────────────────────────────────────────────
+        cache_snapshot = self.expert_cache_sim.get_resident_experts() if self.expert_cache_sim else set()
+        tracker_resident = self.expert_tracker.get_resident_set() if self.expert_tracker else set()
+
+        # 用於 correlation 記錄的每條 path 資料
+        path_records = []
+
         for p in range(num_paths):
             valid_path = retrieve_indices[p][retrieve_indices[p] >= 0].tolist()
             if not valid_path:
@@ -754,27 +764,34 @@ class TreeSpeculativeDecoderDeepSeek:
                     break
 
             path_experts = list(draft_nodes[valid_path[-1]].expert_ids)
-            expert_score = 0.0
-            if self.expert_tracker and path_experts:
-                expert_score = self.expert_tracker.compute_residency_score(path_experts)
 
+            # 用快照計算 resident ratio（只讀，不改 cache）
+            expert_score = 0.0
+            if path_experts and cache_snapshot:
+                expert_score = sum(1 for e in path_experts if e in cache_snapshot) / len(path_experts)
+            elif path_experts and tracker_resident:
+                expert_score = sum(1 for e in path_experts if e in tracker_resident) / len(path_experts)
+
+            # 用快照計算 simulated loading（只讀，不改 cache）
             sim_loading_ms = 0.0
             if self.expert_cache_sim and path_experts:
-                sim_loading_ms = self.expert_cache_sim.access_experts(path_experts)
+                unique_experts = list(dict.fromkeys(path_experts))
+                miss_count = sum(1 for e in unique_experts if e not in cache_snapshot)
+                sim_loading_ms = miss_count * self.expert_cache_sim.load_time_per_expert_ms
 
             path_latency_ms = base_latency_ms / max(num_paths, 1) + sim_loading_ms
 
-            if self.correlation_tracker and path_experts:
-                if self.expert_cache_sim:
-                    resident_set = self.expert_cache_sim.get_resident_experts()
-                elif self.expert_tracker:
-                    resident_set = self.expert_tracker.get_resident_set()
-                else:
-                    resident_set = set()
-                self.correlation_tracker.record_path(
-                    path_id=p, accept_len=accept_count, path_len=len(valid_path),
-                    expert_ids=path_experts, resident_experts=resident_set,
-                    verify_latency_ms=path_latency_ms, simulated_loading_ms=sim_loading_ms)
+            # 暫存記錄，Phase 2 再寫入 correlation tracker
+            path_records.append({
+                'p': p,
+                'accept_count': accept_count,
+                'valid_path': valid_path,
+                'path_experts': path_experts,
+                'expert_score': expert_score,
+                'sim_loading_ms': sim_loading_ms,
+                'path_latency_ms': path_latency_ms,
+                'cache_snapshot': cache_snapshot,  # 所有 path 共享同一個快照
+            })
 
             if accept_count > best_accept_len or (accept_count == best_accept_len and expert_score > best_expert_score):
                 best_accept_len = accept_count
@@ -788,11 +805,41 @@ class TreeSpeculativeDecoderDeepSeek:
                     best_bonus = target_prefix_token
 
         if best_accept_len == 0:
-            for p in range(num_paths):
-                vp = retrieve_indices[p][retrieve_indices[p] >= 0].tolist()
-                if len(vp) > best_path_total_len:
-                    best_path_total_len = len(vp)
+            for rec in path_records:
+                if len(rec['valid_path']) > best_path_total_len:
+                    best_path_total_len = len(rec['valid_path'])
 
+        # ────────────────────────────────────────────────────────────
+        # Phase 2: 只對 best path 呼叫 access_experts()（更新 cache）
+        # ────────────────────────────────────────────────────────────
+        best_record = None
+        for rec in path_records:
+            if rec['p'] == best_path_idx:
+                best_record = rec
+                break
+
+        if best_record and self.expert_cache_sim and best_record['path_experts']:
+            self.expert_cache_sim.access_experts(best_record['path_experts'])
+
+        # ────────────────────────────────────────────────────────────
+        # Phase 3: 寫入 correlation tracker（所有 path，用快照的數據）
+        # ────────────────────────────────────────────────────────────
+        if self.correlation_tracker:
+            for rec in path_records:
+                if rec['path_experts']:
+                    self.correlation_tracker.record_path(
+                        path_id=rec['p'],
+                        accept_len=rec['accept_count'],
+                        path_len=len(rec['valid_path']),
+                        expert_ids=rec['path_experts'],
+                        resident_experts=rec['cache_snapshot'],
+                        verify_latency_ms=rec['path_latency_ms'],
+                        simulated_loading_ms=rec['sim_loading_ms'],
+                    )
+
+        # ────────────────────────────────────────────────────────────
+        # Phase 4: 組裝結果（不變）
+        # ────────────────────────────────────────────────────────────
         valid_best = retrieve_indices[best_path_idx][retrieve_indices[best_path_idx] >= 0].tolist()
         accepted_tokens, accepted_node_indices = [], []
         for step in range(best_accept_len):
