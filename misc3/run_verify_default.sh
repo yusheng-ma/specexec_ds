@@ -1,0 +1,1 @@
+python misc3/verify_default_specexec_defaults.py
