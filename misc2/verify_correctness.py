@@ -8,8 +8,11 @@ Core invariant (greedy / temperature=0):
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
+import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from minimal_tree_spec_decode import (
+from .minimal_tree_spec_decode import (
     Tree, topk_sampling, crop_kv_cache, kv_seq_len,
     draft_speculate, target_tree_decode, verify_tree, reorder_target_kv,
 )
