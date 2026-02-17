@@ -1,0 +1,2044 @@
+[23:17:39.655] WARNING: Starting test with models TinyLlama/TinyLlama-1.1B-Chat-v1.0, meta-llama/Llama-2-7b-chat-hf
+[23:17:39.975] INFO: Loading Model 0: `TinyLlama/TinyLlama-1.1B-Chat-v1.0`, draft_engine_class='EngineRegular'
+[23:17:42.273] INFO: Loading Model 1: `meta-llama/Llama-2-7b-chat-hf`
+[23:17:52.235] INFO: Created spec_generator of type SpecExecBase; Models: TinyLlama/TinyLlama-1.1B-Chat-v1.0, meta-llama/Llama-2-7b-chat-hf
+[23:17:52.235] WARNING: loading OASST-based prompts set
+[33mgen_type:SpecExecBase  model_0:TinyLlama/TinyLlama-1.1B-Chat-v1.0  model_1:meta-llama/Llama-2-7b-chat-hf  temperature:0.6  max_n_beams:128  max_beam_len:32  top_p:0.9  max_new_tokens:32  max_budget:8  max_branch_width:32  replacement:False  n_tests:1  seed:0  dataset:oasst  timestamp:2026-02-17 23:17:52  date:260217  hostname:paslab46  commit:none  offload:True  device:GeForce RTX 4090  device_size:2[0m
+
+[32mgen_type:SpecExecBase  model_0:TinyLlama/TinyLlama-1.1B-Chat-v1.0  model_1:meta-llama/Llama-2-7b-chat-hf  temperature:0.6  top_p:0.9  max_new_tokens:32  n_tests:1  seed:0  dataset:oasst  max_n_beams:128  max_beam_len:32  max_budget:8  max_branch_width:32[0m
+[23:17:52.238] INFO: SpecExecBase starting generation.
+[23:17:52.238] INFO: Max_len reset: draft_max_len=506, target_max_len=250
+[23:17:53.030] INFO: {'tree_w': 1, 'tree_h': 8, 'tree_size': 8, 'input_len_0': 20, 'draft_iters': 9, 'lowest_cum_log_prob': -1.7399}
+[23:17:53.031] INFO: VAL | input_ids.shape=torch.Size([1, 154]), kv_len_used=0, prefix_len=146, tree_end=154, cache_position=[0, 1, 2, 3, 4]...[149, 150, 151, 152, 153]
+[23:17:53.595] INFO: best_sequence_index = 145
+[23:17:53.596] INFO: best_sequence_mask indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145]
+[23:17:53.596] INFO: best_sequence_mask chain:
+[23:17:53.596] INFO: mask idx=0 parent=0 token=1 (<s>)
+[23:17:53.596] INFO: mask idx=1 parent=0 token=518 ([)
+[23:17:53.596] INFO: mask idx=2 parent=1 token=25580 (INST)
+[23:17:53.596] INFO: mask idx=3 parent=2 token=29962 (])
+[23:17:53.596] INFO: mask idx=4 parent=3 token=3532 (<<)
+[23:17:53.596] INFO: mask idx=5 parent=4 token=14816 (SY)
+[23:17:53.596] INFO: mask idx=6 parent=5 token=29903 (S)
+[23:17:53.596] INFO: mask idx=7 parent=6 token=6778 (>>)
+[23:17:53.596] INFO: mask idx=8 parent=7 token=13 (
+)
+[23:17:53.596] INFO: mask idx=9 parent=8 token=3492 (You)
+[23:17:53.597] INFO: mask idx=10 parent=9 token=526 (are)
+[23:17:53.597] INFO: mask idx=11 parent=10 token=263 (a)
+[23:17:53.597] INFO: mask idx=12 parent=11 token=8444 (helpful)
+[23:17:53.597] INFO: mask idx=13 parent=12 token=29892 (,)
+[23:17:53.597] INFO: mask idx=14 parent=13 token=3390 (respect)
+[23:17:53.597] INFO: mask idx=15 parent=14 token=1319 (ful)
+[23:17:53.597] INFO: mask idx=16 parent=15 token=322 (and)
+[23:17:53.597] INFO: mask idx=17 parent=16 token=15993 (honest)
+[23:17:53.597] INFO: mask idx=18 parent=17 token=20255 (assistant)
+[23:17:53.597] INFO: mask idx=19 parent=18 token=29889 (.)
+[23:17:53.597] INFO: mask idx=20 parent=19 token=29849 (Always)
+[23:17:53.597] INFO: mask idx=21 parent=20 token=1234 (answer)
+[23:17:53.597] INFO: mask idx=22 parent=21 token=408 (as)
+[23:17:53.597] INFO: mask idx=23 parent=22 token=1371 (help)
+[23:17:53.597] INFO: mask idx=24 parent=23 token=3730 (fully)
+[23:17:53.597] INFO: mask idx=25 parent=24 token=408 (as)
+[23:17:53.598] INFO: mask idx=26 parent=25 token=1950 (possible)
+[23:17:53.598] INFO: mask idx=27 parent=26 token=29892 (,)
+[23:17:53.598] INFO: mask idx=28 parent=27 token=1550 (while)
+[23:17:53.598] INFO: mask idx=29 parent=28 token=1641 (being)
+[23:17:53.598] INFO: mask idx=30 parent=29 token=9109 (safe)
+[23:17:53.598] INFO: mask idx=31 parent=30 token=29889 (.)
+[23:17:53.598] INFO: mask idx=32 parent=31 token=3575 (Your)
+[23:17:53.598] INFO: mask idx=33 parent=32 token=6089 (answers)
+[23:17:53.598] INFO: mask idx=34 parent=33 token=881 (should)
+[23:17:53.598] INFO: mask idx=35 parent=34 token=451 (not)
+[23:17:53.598] INFO: mask idx=36 parent=35 token=3160 (include)
+[23:17:53.598] INFO: mask idx=37 parent=36 token=738 (any)
+[23:17:53.598] INFO: mask idx=38 parent=37 token=10311 (harm)
+[23:17:53.598] INFO: mask idx=39 parent=38 token=1319 (ful)
+[23:17:53.598] INFO: mask idx=40 parent=39 token=29892 (,)
+[23:17:53.598] INFO: mask idx=41 parent=40 token=443 (un)
+[23:17:53.599] INFO: mask idx=42 parent=41 token=621 (eth)
+[23:17:53.599] INFO: mask idx=43 parent=42 token=936 (ical)
+[23:17:53.599] INFO: mask idx=44 parent=43 token=29892 (,)
+[23:17:53.599] INFO: mask idx=45 parent=44 token=11021 (rac)
+[23:17:53.599] INFO: mask idx=46 parent=45 token=391 (ist)
+[23:17:53.599] INFO: mask idx=47 parent=46 token=29892 (,)
+[23:17:53.599] INFO: mask idx=48 parent=47 token=7916 (sex)
+[23:17:53.599] INFO: mask idx=49 parent=48 token=391 (ist)
+[23:17:53.599] INFO: mask idx=50 parent=49 token=29892 (,)
+[23:17:53.599] INFO: mask idx=51 parent=50 token=304 (to)
+[23:17:53.599] INFO: mask idx=52 parent=51 token=27375 (xic)
+[23:17:53.599] INFO: mask idx=53 parent=52 token=29892 (,)
+[23:17:53.599] INFO: mask idx=54 parent=53 token=18215 (dangerous)
+[23:17:53.599] INFO: mask idx=55 parent=54 token=29892 (,)
+[23:17:53.599] INFO: mask idx=56 parent=55 token=470 (or)
+[23:17:53.600] INFO: mask idx=57 parent=56 token=27302 (illegal)
+[23:17:53.600] INFO: mask idx=58 parent=57 token=2793 (content)
+[23:17:53.600] INFO: mask idx=59 parent=58 token=29889 (.)
+[23:17:53.600] INFO: mask idx=60 parent=59 token=3529 (Please)
+[23:17:53.600] INFO: mask idx=61 parent=60 token=9801 (ensure)
+[23:17:53.600] INFO: mask idx=62 parent=61 token=393 (that)
+[23:17:53.600] INFO: mask idx=63 parent=62 token=596 (your)
+[23:17:53.600] INFO: mask idx=64 parent=63 token=20890 (responses)
+[23:17:53.600] INFO: mask idx=65 parent=64 token=526 (are)
+[23:17:53.600] INFO: mask idx=66 parent=65 token=5374 (soci)
+[23:17:53.600] INFO: mask idx=67 parent=66 token=635 (ally)
+[23:17:53.600] INFO: mask idx=68 parent=67 token=443 (un)
+[23:17:53.600] INFO: mask idx=69 parent=68 token=5365 (bi)
+[23:17:53.600] INFO: mask idx=70 parent=69 token=1463 (ased)
+[23:17:53.600] INFO: mask idx=71 parent=70 token=322 (and)
+[23:17:53.600] INFO: mask idx=72 parent=71 token=6374 (positive)
+[23:17:53.601] INFO: mask idx=73 parent=72 token=297 (in)
+[23:17:53.601] INFO: mask idx=74 parent=73 token=5469 (nature)
+[23:17:53.601] INFO: mask idx=75 parent=74 token=29889 (.)
+[23:17:53.601] INFO: mask idx=76 parent=75 token=13 (
+)
+[23:17:53.601] INFO: mask idx=77 parent=76 token=3644 (If)
+[23:17:53.601] INFO: mask idx=78 parent=77 token=263 (a)
+[23:17:53.601] INFO: mask idx=79 parent=78 token=1139 (question)
+[23:17:53.601] INFO: mask idx=80 parent=79 token=947 (does)
+[23:17:53.601] INFO: mask idx=81 parent=80 token=451 (not)
+[23:17:53.601] INFO: mask idx=82 parent=81 token=1207 (make)
+[23:17:53.601] INFO: mask idx=83 parent=82 token=738 (any)
+[23:17:53.601] INFO: mask idx=84 parent=83 token=4060 (sense)
+[23:17:53.601] INFO: mask idx=85 parent=84 token=29892 (,)
+[23:17:53.601] INFO: mask idx=86 parent=85 token=470 (or)
+[23:17:53.601] INFO: mask idx=87 parent=86 token=338 (is)
+[23:17:53.601] INFO: mask idx=88 parent=87 token=451 (not)
+[23:17:53.602] INFO: mask idx=89 parent=88 token=2114 (fact)
+[23:17:53.602] INFO: mask idx=90 parent=89 token=1474 (ually)
+[23:17:53.602] INFO: mask idx=91 parent=90 token=16165 (coh)
+[23:17:53.602] INFO: mask idx=92 parent=91 token=261 (er)
+[23:17:53.602] INFO: mask idx=93 parent=92 token=296 (ent)
+[23:17:53.602] INFO: mask idx=94 parent=93 token=29892 (,)
+[23:17:53.602] INFO: mask idx=95 parent=94 token=5649 (explain)
+[23:17:53.602] INFO: mask idx=96 parent=95 token=2020 (why)
+[23:17:53.602] INFO: mask idx=97 parent=96 token=2012 (instead)
+[23:17:53.602] INFO: mask idx=98 parent=97 token=310 (of)
+[23:17:53.602] INFO: mask idx=99 parent=98 token=22862 (answering)
+[23:17:53.602] INFO: mask idx=100 parent=99 token=1554 (something)
+[23:17:53.602] INFO: mask idx=101 parent=100 token=451 (not)
+[23:17:53.602] INFO: mask idx=102 parent=101 token=1959 (correct)
+[23:17:53.602] INFO: mask idx=103 parent=102 token=29889 (.)
+[23:17:53.602] INFO: mask idx=104 parent=103 token=960 (If)
+[23:17:53.603] INFO: mask idx=105 parent=104 token=366 (you)
+[23:17:53.603] INFO: mask idx=106 parent=105 token=1016 (don)
+[23:17:53.603] INFO: mask idx=107 parent=106 token=29915 (')
+[23:17:53.603] INFO: mask idx=108 parent=107 token=29873 (t)
+[23:17:53.603] INFO: mask idx=109 parent=108 token=1073 (know)
+[23:17:53.603] INFO: mask idx=110 parent=109 token=278 (the)
+[23:17:53.603] INFO: mask idx=111 parent=110 token=1234 (answer)
+[23:17:53.603] INFO: mask idx=112 parent=111 token=304 (to)
+[23:17:53.603] INFO: mask idx=113 parent=112 token=263 (a)
+[23:17:53.603] INFO: mask idx=114 parent=113 token=1139 (question)
+[23:17:53.603] INFO: mask idx=115 parent=114 token=29892 (,)
+[23:17:53.603] INFO: mask idx=116 parent=115 token=3113 (please)
+[23:17:53.603] INFO: mask idx=117 parent=116 token=1016 (don)
+[23:17:53.603] INFO: mask idx=118 parent=117 token=29915 (')
+[23:17:53.603] INFO: mask idx=119 parent=118 token=29873 (t)
+[23:17:53.604] INFO: mask idx=120 parent=119 token=6232 (share)
+[23:17:53.604] INFO: mask idx=121 parent=120 token=2089 (false)
+[23:17:53.604] INFO: mask idx=122 parent=121 token=2472 (information)
+[23:17:53.604] INFO: mask idx=123 parent=122 token=29889 (.)
+[23:17:53.604] INFO: mask idx=124 parent=123 token=13 (
+)
+[23:17:53.604] INFO: mask idx=125 parent=124 token=29966 (<)
+[23:17:53.604] INFO: mask idx=126 parent=125 token=829 (</)
+[23:17:53.604] INFO: mask idx=127 parent=126 token=14816 (SY)
+[23:17:53.604] INFO: mask idx=128 parent=127 token=29903 (S)
+[23:17:53.604] INFO: mask idx=129 parent=128 token=29958 (>)
+[23:17:53.604] INFO: mask idx=130 parent=129 token=13 (
+)
+[23:17:53.604] INFO: mask idx=131 parent=130 token=13 (
+)
+[23:17:53.604] INFO: mask idx=132 parent=131 token=13 (
+)
+[23:17:53.604] INFO: mask idx=133 parent=132 token=5618 (What)
+[23:17:53.604] INFO: mask idx=134 parent=133 token=338 (is)
+[23:17:53.604] INFO: mask idx=135 parent=134 token=263 (a)
+[23:17:53.604] INFO: mask idx=136 parent=135 token=360 (D)
+[23:17:53.605] INFO: mask idx=137 parent=136 token=952 (ys)
+[23:17:53.605] INFO: mask idx=138 parent=137 token=265 (on)
+[23:17:53.605] INFO: mask idx=139 parent=138 token=317 (S)
+[23:17:53.605] INFO: mask idx=140 parent=139 token=9085 (phere)
+[23:17:53.605] INFO: mask idx=141 parent=140 token=29973 (?)
+[23:17:53.605] INFO: mask idx=142 parent=141 token=12452 ([\)
+[23:17:53.605] INFO: mask idx=143 parent=142 token=25580 (INST)
+[23:17:53.605] INFO: mask idx=144 parent=143 token=29962 (])
+[23:17:53.605] INFO: mask idx=145 parent=144 token=13 (
+)
+[23:17:53.605] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:17:53.605] INFO: cache_position sample (first 10): [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[23:17:53.605] INFO: all_target_token_choices (len=154): [19838, 13, 29901, 1128, 9314, 29940, 11690, 1724, 391, 526, 263, 29871, 319, 19780, 1319, 29892, 7134, 319, 29889, 1128]
+[23:17:53.605] INFO: cand[0] tree_idx=146 parent_idx=145 draft=29909(A) target_choice=13(
+) accept=False
+[23:17:53.605] INFO: cand[1] tree_idx=147 parent_idx=146 draft=360(D) target_choice=360(D) accept=True
+[23:17:53.606] INFO: cand[2] tree_idx=148 parent_idx=147 draft=952(ys) target_choice=952(ys) accept=True
+[23:17:53.606] INFO: cand[3] tree_idx=149 parent_idx=148 draft=265(on) target_choice=265(on) accept=True
+[23:17:53.606] INFO: cand[4] tree_idx=150 parent_idx=149 draft=317(S) target_choice=317(S) accept=True
+[23:17:53.606] INFO: cand[5] tree_idx=151 parent_idx=150 draft=9085(phere) target_choice=9085(phere) accept=True
+[23:17:53.606] INFO: cand[6] tree_idx=152 parent_idx=151 draft=338(is) target_choice=338(is) accept=True
+[23:17:53.606] INFO: cand[7] tree_idx=153 parent_idx=152 draft=263(a) target_choice=263(a) accept=True
+[23:17:53.606] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:17:53.606] INFO: row=145 tree_idx=146 top_id=13 top_prob=0.91846 draft_id=29909 draft_prob=0.08026
+[23:17:53.606] INFO: row=146 tree_idx=147 top_id=360 top_prob=0.99707 draft_id=360 draft_prob=0.99707
+[23:17:53.606] INFO: row=147 tree_idx=148 top_id=952 top_prob=1.00000 draft_id=952 draft_prob=1.00000
+[23:17:53.606] INFO: row=148 tree_idx=149 top_id=265 top_prob=1.00000 draft_id=265 draft_prob=1.00000
+[23:17:53.606] INFO: row=149 tree_idx=150 top_id=317 top_prob=0.99609 draft_id=317 draft_prob=0.99609
+[23:17:53.606] INFO: row=150 tree_idx=151 top_id=9085 top_prob=1.00000 draft_id=9085 draft_prob=1.00000
+[23:17:53.606] INFO: row=151 tree_idx=152 top_id=338 top_prob=1.00000 draft_id=338 draft_prob=1.00000
+[23:17:53.606] INFO: row=152 tree_idx=153 top_id=263 top_prob=1.00000 draft_id=263 draft_prob=1.00000
+[23:17:53.606] INFO: accept_idxs (tree indices) = [147, 148, 149, 150, 151, 152, 153]
+[23:17:53.606] INFO: accept_mask sum = 153
+[23:17:53.607] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:17:53.607] INFO: ==== Draft tree (indented) ====
+[23:17:53.607] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:17:53.607] INFO: current lowest cumulative log-prob among draft nodes = -1.7399
+[23:17:53.608] INFO: 
+A  (-0.981 | -0.981)    [PRCD]  idx=146
+  D  (-1.146 | -0.165)    [PRCD]  idx=147
+    ys  (-1.197 | -0.051)    [PRCD]  idx=148
+      on  (-1.248 | -0.051)    [PRCD]  idx=149
+        S  (-1.434 | -0.186)    [PRCD]  idx=150
+          phere  (-1.485 | -0.051)    [PRCD]  idx=151
+            is  (-1.599 | -0.114)    [PRCD]  idx=152
+              a  (-1.740 | -0.141)    [PRCD]  idx=153
+[23:17:53.608] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:17:53.608] INFO: accepted_mask_local indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145]
+[23:17:53.608] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:17:53.612] INFO: Accepted tokens: 1 | '
+'
+[23:17:53.742] INFO: {'tree_w': 2, 'tree_h': 7, 'tree_size': 8, 'input_len_0': 19, 'draft_iters': 8, 'lowest_cum_log_prob': -1.9105}
+[23:17:53.742] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=146, prefix_len=147, tree_end=155, cache_position=[146, 147, 148, 149, 150]...[150, 151, 152, 153, 154]
+[23:17:54.240] INFO: best_sequence_index = 7
+[23:17:54.241] INFO: best_sequence_mask indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153]
+[23:17:54.241] INFO: best_sequence_mask chain:
+[23:17:54.241] INFO: mask idx=0 parent=0 token=1 (<s>)
+[23:17:54.241] INFO: mask idx=1 parent=0 token=518 ([)
+[23:17:54.241] INFO: mask idx=2 parent=1 token=25580 (INST)
+[23:17:54.241] INFO: mask idx=3 parent=2 token=29962 (])
+[23:17:54.241] INFO: mask idx=4 parent=3 token=3532 (<<)
+[23:17:54.241] INFO: mask idx=5 parent=4 token=14816 (SY)
+[23:17:54.241] INFO: mask idx=6 parent=5 token=29903 (S)
+[23:17:54.241] INFO: mask idx=7 parent=6 token=6778 (>>)
+[23:17:54.242] INFO: mask idx=8 parent=7 token=13 (
+)
+[23:17:54.242] INFO: mask idx=9 parent=8 token=3492 (You)
+[23:17:54.242] INFO: mask idx=10 parent=9 token=526 (are)
+[23:17:54.242] INFO: mask idx=11 parent=10 token=263 (a)
+[23:17:54.242] INFO: mask idx=12 parent=11 token=8444 (helpful)
+[23:17:54.242] INFO: mask idx=13 parent=12 token=29892 (,)
+[23:17:54.242] INFO: mask idx=14 parent=13 token=3390 (respect)
+[23:17:54.242] INFO: mask idx=15 parent=14 token=1319 (ful)
+[23:17:54.242] INFO: mask idx=16 parent=15 token=322 (and)
+[23:17:54.242] INFO: mask idx=17 parent=16 token=15993 (honest)
+[23:17:54.242] INFO: mask idx=18 parent=17 token=20255 (assistant)
+[23:17:54.242] INFO: mask idx=19 parent=18 token=29889 (.)
+[23:17:54.242] INFO: mask idx=20 parent=19 token=29849 (Always)
+[23:17:54.242] INFO: mask idx=21 parent=20 token=1234 (answer)
+[23:17:54.242] INFO: mask idx=22 parent=21 token=408 (as)
+[23:17:54.243] INFO: mask idx=23 parent=22 token=1371 (help)
+[23:17:54.243] INFO: mask idx=24 parent=23 token=3730 (fully)
+[23:17:54.243] INFO: mask idx=25 parent=24 token=408 (as)
+[23:17:54.243] INFO: mask idx=26 parent=25 token=1950 (possible)
+[23:17:54.243] INFO: mask idx=27 parent=26 token=29892 (,)
+[23:17:54.243] INFO: mask idx=28 parent=27 token=1550 (while)
+[23:17:54.243] INFO: mask idx=29 parent=28 token=1641 (being)
+[23:17:54.243] INFO: mask idx=30 parent=29 token=9109 (safe)
+[23:17:54.243] INFO: mask idx=31 parent=30 token=29889 (.)
+[23:17:54.243] INFO: mask idx=32 parent=31 token=3575 (Your)
+[23:17:54.243] INFO: mask idx=33 parent=32 token=6089 (answers)
+[23:17:54.243] INFO: mask idx=34 parent=33 token=881 (should)
+[23:17:54.243] INFO: mask idx=35 parent=34 token=451 (not)
+[23:17:54.243] INFO: mask idx=36 parent=35 token=3160 (include)
+[23:17:54.243] INFO: mask idx=37 parent=36 token=738 (any)
+[23:17:54.243] INFO: mask idx=38 parent=37 token=10311 (harm)
+[23:17:54.244] INFO: mask idx=39 parent=38 token=1319 (ful)
+[23:17:54.244] INFO: mask idx=40 parent=39 token=29892 (,)
+[23:17:54.244] INFO: mask idx=41 parent=40 token=443 (un)
+[23:17:54.244] INFO: mask idx=42 parent=41 token=621 (eth)
+[23:17:54.244] INFO: mask idx=43 parent=42 token=936 (ical)
+[23:17:54.244] INFO: mask idx=44 parent=43 token=29892 (,)
+[23:17:54.244] INFO: mask idx=45 parent=44 token=11021 (rac)
+[23:17:54.244] INFO: mask idx=46 parent=45 token=391 (ist)
+[23:17:54.244] INFO: mask idx=47 parent=46 token=29892 (,)
+[23:17:54.244] INFO: mask idx=48 parent=47 token=7916 (sex)
+[23:17:54.244] INFO: mask idx=49 parent=48 token=391 (ist)
+[23:17:54.244] INFO: mask idx=50 parent=49 token=29892 (,)
+[23:17:54.244] INFO: mask idx=51 parent=50 token=304 (to)
+[23:17:54.244] INFO: mask idx=52 parent=51 token=27375 (xic)
+[23:17:54.244] INFO: mask idx=53 parent=52 token=29892 (,)
+[23:17:54.245] INFO: mask idx=54 parent=53 token=18215 (dangerous)
+[23:17:54.245] INFO: mask idx=55 parent=54 token=29892 (,)
+[23:17:54.245] INFO: mask idx=56 parent=55 token=470 (or)
+[23:17:54.245] INFO: mask idx=57 parent=56 token=27302 (illegal)
+[23:17:54.245] INFO: mask idx=58 parent=57 token=2793 (content)
+[23:17:54.245] INFO: mask idx=59 parent=58 token=29889 (.)
+[23:17:54.245] INFO: mask idx=60 parent=59 token=3529 (Please)
+[23:17:54.245] INFO: mask idx=61 parent=60 token=9801 (ensure)
+[23:17:54.245] INFO: mask idx=62 parent=61 token=393 (that)
+[23:17:54.245] INFO: mask idx=63 parent=62 token=596 (your)
+[23:17:54.245] INFO: mask idx=64 parent=63 token=20890 (responses)
+[23:17:54.245] INFO: mask idx=65 parent=64 token=526 (are)
+[23:17:54.245] INFO: mask idx=66 parent=65 token=5374 (soci)
+[23:17:54.245] INFO: mask idx=67 parent=66 token=635 (ally)
+[23:17:54.245] INFO: mask idx=68 parent=67 token=443 (un)
+[23:17:54.245] INFO: mask idx=69 parent=68 token=5365 (bi)
+[23:17:54.246] INFO: mask idx=70 parent=69 token=1463 (ased)
+[23:17:54.246] INFO: mask idx=71 parent=70 token=322 (and)
+[23:17:54.246] INFO: mask idx=72 parent=71 token=6374 (positive)
+[23:17:54.246] INFO: mask idx=73 parent=72 token=297 (in)
+[23:17:54.246] INFO: mask idx=74 parent=73 token=5469 (nature)
+[23:17:54.246] INFO: mask idx=75 parent=74 token=29889 (.)
+[23:17:54.246] INFO: mask idx=76 parent=75 token=13 (
+)
+[23:17:54.246] INFO: mask idx=77 parent=76 token=3644 (If)
+[23:17:54.246] INFO: mask idx=78 parent=77 token=263 (a)
+[23:17:54.246] INFO: mask idx=79 parent=78 token=1139 (question)
+[23:17:54.246] INFO: mask idx=80 parent=79 token=947 (does)
+[23:17:54.246] INFO: mask idx=81 parent=80 token=451 (not)
+[23:17:54.246] INFO: mask idx=82 parent=81 token=1207 (make)
+[23:17:54.246] INFO: mask idx=83 parent=82 token=738 (any)
+[23:17:54.246] INFO: mask idx=84 parent=83 token=4060 (sense)
+[23:17:54.247] INFO: mask idx=85 parent=84 token=29892 (,)
+[23:17:54.247] INFO: mask idx=86 parent=85 token=470 (or)
+[23:17:54.247] INFO: mask idx=87 parent=86 token=338 (is)
+[23:17:54.247] INFO: mask idx=88 parent=87 token=451 (not)
+[23:17:54.247] INFO: mask idx=89 parent=88 token=2114 (fact)
+[23:17:54.247] INFO: mask idx=90 parent=89 token=1474 (ually)
+[23:17:54.247] INFO: mask idx=91 parent=90 token=16165 (coh)
+[23:17:54.247] INFO: mask idx=92 parent=91 token=261 (er)
+[23:17:54.247] INFO: mask idx=93 parent=92 token=296 (ent)
+[23:17:54.247] INFO: mask idx=94 parent=93 token=29892 (,)
+[23:17:54.247] INFO: mask idx=95 parent=94 token=5649 (explain)
+[23:17:54.247] INFO: mask idx=96 parent=95 token=2020 (why)
+[23:17:54.247] INFO: mask idx=97 parent=96 token=2012 (instead)
+[23:17:54.247] INFO: mask idx=98 parent=97 token=310 (of)
+[23:17:54.247] INFO: mask idx=99 parent=98 token=22862 (answering)
+[23:17:54.248] INFO: mask idx=100 parent=99 token=1554 (something)
+[23:17:54.248] INFO: mask idx=101 parent=100 token=451 (not)
+[23:17:54.248] INFO: mask idx=102 parent=101 token=1959 (correct)
+[23:17:54.248] INFO: mask idx=103 parent=102 token=29889 (.)
+[23:17:54.248] INFO: mask idx=104 parent=103 token=960 (If)
+[23:17:54.248] INFO: mask idx=105 parent=104 token=366 (you)
+[23:17:54.248] INFO: mask idx=106 parent=105 token=1016 (don)
+[23:17:54.248] INFO: mask idx=107 parent=106 token=29915 (')
+[23:17:54.248] INFO: mask idx=108 parent=107 token=29873 (t)
+[23:17:54.248] INFO: mask idx=109 parent=108 token=1073 (know)
+[23:17:54.248] INFO: mask idx=110 parent=109 token=278 (the)
+[23:17:54.248] INFO: mask idx=111 parent=110 token=1234 (answer)
+[23:17:54.248] INFO: mask idx=112 parent=111 token=304 (to)
+[23:17:54.248] INFO: mask idx=113 parent=112 token=263 (a)
+[23:17:54.248] INFO: mask idx=114 parent=113 token=1139 (question)
+[23:17:54.249] INFO: mask idx=115 parent=114 token=29892 (,)
+[23:17:54.249] INFO: mask idx=116 parent=115 token=3113 (please)
+[23:17:54.249] INFO: mask idx=117 parent=116 token=1016 (don)
+[23:17:54.249] INFO: mask idx=118 parent=117 token=29915 (')
+[23:17:54.249] INFO: mask idx=119 parent=118 token=29873 (t)
+[23:17:54.249] INFO: mask idx=120 parent=119 token=6232 (share)
+[23:17:54.249] INFO: mask idx=121 parent=120 token=2089 (false)
+[23:17:54.249] INFO: mask idx=122 parent=121 token=2472 (information)
+[23:17:54.249] INFO: mask idx=123 parent=122 token=29889 (.)
+[23:17:54.249] INFO: mask idx=124 parent=123 token=13 (
+)
+[23:17:54.249] INFO: mask idx=125 parent=124 token=29966 (<)
+[23:17:54.249] INFO: mask idx=126 parent=125 token=829 (</)
+[23:17:54.249] INFO: mask idx=127 parent=126 token=14816 (SY)
+[23:17:54.249] INFO: mask idx=128 parent=127 token=29903 (S)
+[23:17:54.249] INFO: mask idx=129 parent=128 token=29958 (>)
+[23:17:54.249] INFO: mask idx=130 parent=129 token=13 (
+)
+[23:17:54.250] INFO: mask idx=131 parent=130 token=13 (
+)
+[23:17:54.250] INFO: mask idx=132 parent=131 token=13 (
+)
+[23:17:54.250] INFO: mask idx=133 parent=132 token=5618 (What)
+[23:17:54.250] INFO: mask idx=134 parent=133 token=338 (is)
+[23:17:54.250] INFO: mask idx=135 parent=134 token=263 (a)
+[23:17:54.250] INFO: mask idx=136 parent=135 token=360 (D)
+[23:17:54.250] INFO: mask idx=137 parent=136 token=952 (ys)
+[23:17:54.250] INFO: mask idx=138 parent=137 token=265 (on)
+[23:17:54.250] INFO: mask idx=139 parent=138 token=317 (S)
+[23:17:54.250] INFO: mask idx=140 parent=139 token=9085 (phere)
+[23:17:54.250] INFO: mask idx=141 parent=140 token=29973 (?)
+[23:17:54.250] INFO: mask idx=142 parent=141 token=12452 ([\)
+[23:17:54.250] INFO: mask idx=143 parent=142 token=25580 (INST)
+[23:17:54.250] INFO: mask idx=144 parent=143 token=29962 (])
+[23:17:54.250] INFO: mask idx=145 parent=144 token=13 (
+)
+[23:17:54.251] INFO: mask idx=146 parent=145 token=13 (
+)
+[23:17:54.251] INFO: mask idx=147 parent=146 token=29909 (A)
+[23:17:54.251] INFO: mask idx=148 parent=147 token=360 (D)
+[23:17:54.251] INFO: mask idx=149 parent=148 token=952 (ys)
+[23:17:54.251] INFO: mask idx=150 parent=149 token=265 (on)
+[23:17:54.251] INFO: mask idx=151 parent=150 token=317 (S)
+[23:17:54.251] INFO: mask idx=152 parent=151 token=9085 (phere)
+[23:17:54.251] INFO: mask idx=153 parent=152 token=338 (is)
+[23:17:54.252] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:17:54.252] INFO: cache_position sample (first 10): [146, 147, 148, 149, 150, 151, 152, 153, 154]
+[23:17:54.252] INFO: all_target_token_choices (len=9): [29909, 360, 952, 265, 317, 9085, 338, 263, 952]
+[23:17:54.252] INFO: cand[0] tree_idx=147 parent_idx=146 draft=29909(A) target_choice=29909(A) accept=True
+[23:17:54.252] INFO: cand[1] tree_idx=148 parent_idx=147 draft=360(D) target_choice=360(D) accept=True
+[23:17:54.252] INFO: cand[2] tree_idx=149 parent_idx=148 draft=952(ys) target_choice=952(ys) accept=True
+[23:17:54.252] INFO: cand[3] tree_idx=150 parent_idx=149 draft=265(on) target_choice=265(on) accept=True
+[23:17:54.252] INFO: cand[4] tree_idx=151 parent_idx=150 draft=317(S) target_choice=317(S) accept=True
+[23:17:54.252] INFO: cand[5] tree_idx=152 parent_idx=151 draft=9085(phere) target_choice=9085(phere) accept=True
+[23:17:54.252] INFO: cand[6] tree_idx=153 parent_idx=152 draft=338(is) target_choice=338(is) accept=True
+[23:17:54.252] INFO: cand[7] tree_idx=154 parent_idx=146 draft=29928(D) target_choice=29909(A) accept=False
+[23:17:54.252] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:17:54.252] INFO: row=0 tree_idx=147 top_id=29909 top_prob=0.99854 draft_id=29909 draft_prob=0.99854
+[23:17:54.252] INFO: row=1 tree_idx=148 top_id=360 top_prob=0.99902 draft_id=360 draft_prob=0.99902
+[23:17:54.252] INFO: row=2 tree_idx=149 top_id=952 top_prob=1.00000 draft_id=952 draft_prob=1.00000
+[23:17:54.252] INFO: row=3 tree_idx=150 top_id=265 top_prob=1.00000 draft_id=265 draft_prob=1.00000
+[23:17:54.253] INFO: row=4 tree_idx=151 top_id=317 top_prob=0.99902 draft_id=317 draft_prob=0.99902
+[23:17:54.253] INFO: row=5 tree_idx=152 top_id=9085 top_prob=1.00000 draft_id=9085 draft_prob=1.00000
+[23:17:54.253] INFO: row=6 tree_idx=153 top_id=338 top_prob=1.00000 draft_id=338 draft_prob=1.00000
+[23:17:54.253] INFO: row=0 tree_idx=154 top_id=29909 top_prob=0.99854 draft_id=29928 draft_prob=0.00008
+[23:17:54.253] INFO: accept_idxs (tree indices) = [147, 148, 149, 150, 151, 152, 153]
+[23:17:54.253] INFO: accept_mask sum = 154
+[23:17:54.253] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:17:54.253] INFO: ==== Draft tree (indented) ====
+[23:17:54.253] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:17:54.253] INFO: current lowest cumulative log-prob among draft nodes = -1.9105
+[23:17:54.254] INFO: 
+A  (-1.226 | -1.226)  [d=0.2935, t=0.9985]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=147
+  D  (-1.426 | -0.200)  [d=0.8185, t=0.9990]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=148
+    ys  (-1.477 | -0.051)  [d=0.9499, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=149
+      on  (-1.529 | -0.051)  [d=0.9498, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=150
+        S  (-1.694 | -0.165)  [d=0.8477, t=0.9990]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=151
+          phere  (-1.746 | -0.051)  [d=0.9499, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=152
+            is  (-1.869 | -0.123)  [d=0.8838, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=153
+D  (-1.910 | -1.910)    [PRCD]  idx=154
+[23:17:54.254] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:17:54.254] INFO: accepted idx=147, parent=146, token=29909(A), accepted_mask=True
+[23:17:54.254] INFO: accepted idx=148, parent=147, token=360(D), accepted_mask=True
+[23:17:54.254] INFO: accepted idx=149, parent=148, token=952(ys), accepted_mask=True
+[23:17:54.255] INFO: accepted idx=150, parent=149, token=265(on), accepted_mask=True
+[23:17:54.255] INFO: accepted idx=151, parent=150, token=317(S), accepted_mask=True
+[23:17:54.255] INFO: accepted idx=152, parent=151, token=9085(phere), accepted_mask=True
+[23:17:54.255] INFO: accepted idx=153, parent=152, token=338(is), accepted_mask=True
+[23:17:54.255] INFO: accepted_mask_local indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153]
+[23:17:54.255] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:17:54.258] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:54.262] INFO: COMMITTING src=147 -> dst=147 | token=29909(A) | parent=146
+[23:17:54.264] INFO: COMMITTING src=148 -> dst=148 | token=360(D) | parent=147
+[23:17:54.265] INFO: COMMITTING src=149 -> dst=149 | token=952(ys) | parent=148
+[23:17:54.266] INFO: COMMITTING src=150 -> dst=150 | token=265(on) | parent=149
+[23:17:54.267] INFO: COMMITTING src=151 -> dst=151 | token=317(S) | parent=150
+[23:17:54.269] INFO: COMMITTING src=152 -> dst=152 | token=9085(phere) | parent=151
+[23:17:54.270] INFO: COMMITTING src=153 -> dst=153 | token=338(is) | parent=152
+[23:17:54.270] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:54.271] INFO: Accepted tokens: 8 | 'A Dyson Sphere is a'
+[23:17:54.273] INFO:   1.  Draft: 0.127s, 2w/7h/8size;  Target: 0.529s, +8 tokens: ['A', '▁D', 'ys', 'on', '▁S', 'phere', '▁is', '▁a'];  inp1:9
+[23:17:54.338] INFO: {'tree_w': 5, 'tree_h': 3, 'tree_size': 8, 'input_len_0': 11, 'draft_iters': 4, 'lowest_cum_log_prob': -3.1562}
+[23:17:54.338] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=154, prefix_len=155, tree_end=163, cache_position=[154, 155, 156, 157, 158]...[158, 159, 160, 161, 162]
+[23:17:54.806] INFO: best_sequence_index = 7
+[23:17:54.806] INFO: best_sequence_mask indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 159, 161]
+[23:17:54.806] INFO: best_sequence_mask chain:
+[23:17:54.807] INFO: mask idx=0 parent=0 token=1 (<s>)
+[23:17:54.807] INFO: mask idx=1 parent=0 token=518 ([)
+[23:17:54.807] INFO: mask idx=2 parent=1 token=25580 (INST)
+[23:17:54.807] INFO: mask idx=3 parent=2 token=29962 (])
+[23:17:54.807] INFO: mask idx=4 parent=3 token=3532 (<<)
+[23:17:54.807] INFO: mask idx=5 parent=4 token=14816 (SY)
+[23:17:54.807] INFO: mask idx=6 parent=5 token=29903 (S)
+[23:17:54.807] INFO: mask idx=7 parent=6 token=6778 (>>)
+[23:17:54.807] INFO: mask idx=8 parent=7 token=13 (
+)
+[23:17:54.807] INFO: mask idx=9 parent=8 token=3492 (You)
+[23:17:54.808] INFO: mask idx=10 parent=9 token=526 (are)
+[23:17:54.808] INFO: mask idx=11 parent=10 token=263 (a)
+[23:17:54.808] INFO: mask idx=12 parent=11 token=8444 (helpful)
+[23:17:54.808] INFO: mask idx=13 parent=12 token=29892 (,)
+[23:17:54.808] INFO: mask idx=14 parent=13 token=3390 (respect)
+[23:17:54.808] INFO: mask idx=15 parent=14 token=1319 (ful)
+[23:17:54.808] INFO: mask idx=16 parent=15 token=322 (and)
+[23:17:54.808] INFO: mask idx=17 parent=16 token=15993 (honest)
+[23:17:54.808] INFO: mask idx=18 parent=17 token=20255 (assistant)
+[23:17:54.808] INFO: mask idx=19 parent=18 token=29889 (.)
+[23:17:54.808] INFO: mask idx=20 parent=19 token=29849 (Always)
+[23:17:54.808] INFO: mask idx=21 parent=20 token=1234 (answer)
+[23:17:54.808] INFO: mask idx=22 parent=21 token=408 (as)
+[23:17:54.808] INFO: mask idx=23 parent=22 token=1371 (help)
+[23:17:54.809] INFO: mask idx=24 parent=23 token=3730 (fully)
+[23:17:54.809] INFO: mask idx=25 parent=24 token=408 (as)
+[23:17:54.809] INFO: mask idx=26 parent=25 token=1950 (possible)
+[23:17:54.809] INFO: mask idx=27 parent=26 token=29892 (,)
+[23:17:54.809] INFO: mask idx=28 parent=27 token=1550 (while)
+[23:17:54.809] INFO: mask idx=29 parent=28 token=1641 (being)
+[23:17:54.809] INFO: mask idx=30 parent=29 token=9109 (safe)
+[23:17:54.809] INFO: mask idx=31 parent=30 token=29889 (.)
+[23:17:54.809] INFO: mask idx=32 parent=31 token=3575 (Your)
+[23:17:54.809] INFO: mask idx=33 parent=32 token=6089 (answers)
+[23:17:54.809] INFO: mask idx=34 parent=33 token=881 (should)
+[23:17:54.809] INFO: mask idx=35 parent=34 token=451 (not)
+[23:17:54.809] INFO: mask idx=36 parent=35 token=3160 (include)
+[23:17:54.809] INFO: mask idx=37 parent=36 token=738 (any)
+[23:17:54.810] INFO: mask idx=38 parent=37 token=10311 (harm)
+[23:17:54.810] INFO: mask idx=39 parent=38 token=1319 (ful)
+[23:17:54.810] INFO: mask idx=40 parent=39 token=29892 (,)
+[23:17:54.810] INFO: mask idx=41 parent=40 token=443 (un)
+[23:17:54.810] INFO: mask idx=42 parent=41 token=621 (eth)
+[23:17:54.810] INFO: mask idx=43 parent=42 token=936 (ical)
+[23:17:54.810] INFO: mask idx=44 parent=43 token=29892 (,)
+[23:17:54.810] INFO: mask idx=45 parent=44 token=11021 (rac)
+[23:17:54.810] INFO: mask idx=46 parent=45 token=391 (ist)
+[23:17:54.810] INFO: mask idx=47 parent=46 token=29892 (,)
+[23:17:54.810] INFO: mask idx=48 parent=47 token=7916 (sex)
+[23:17:54.810] INFO: mask idx=49 parent=48 token=391 (ist)
+[23:17:54.810] INFO: mask idx=50 parent=49 token=29892 (,)
+[23:17:54.810] INFO: mask idx=51 parent=50 token=304 (to)
+[23:17:54.811] INFO: mask idx=52 parent=51 token=27375 (xic)
+[23:17:54.811] INFO: mask idx=53 parent=52 token=29892 (,)
+[23:17:54.811] INFO: mask idx=54 parent=53 token=18215 (dangerous)
+[23:17:54.811] INFO: mask idx=55 parent=54 token=29892 (,)
+[23:17:54.811] INFO: mask idx=56 parent=55 token=470 (or)
+[23:17:54.811] INFO: mask idx=57 parent=56 token=27302 (illegal)
+[23:17:54.811] INFO: mask idx=58 parent=57 token=2793 (content)
+[23:17:54.811] INFO: mask idx=59 parent=58 token=29889 (.)
+[23:17:54.811] INFO: mask idx=60 parent=59 token=3529 (Please)
+[23:17:54.811] INFO: mask idx=61 parent=60 token=9801 (ensure)
+[23:17:54.811] INFO: mask idx=62 parent=61 token=393 (that)
+[23:17:54.811] INFO: mask idx=63 parent=62 token=596 (your)
+[23:17:54.811] INFO: mask idx=64 parent=63 token=20890 (responses)
+[23:17:54.811] INFO: mask idx=65 parent=64 token=526 (are)
+[23:17:54.812] INFO: mask idx=66 parent=65 token=5374 (soci)
+[23:17:54.812] INFO: mask idx=67 parent=66 token=635 (ally)
+[23:17:54.812] INFO: mask idx=68 parent=67 token=443 (un)
+[23:17:54.812] INFO: mask idx=69 parent=68 token=5365 (bi)
+[23:17:54.812] INFO: mask idx=70 parent=69 token=1463 (ased)
+[23:17:54.812] INFO: mask idx=71 parent=70 token=322 (and)
+[23:17:54.812] INFO: mask idx=72 parent=71 token=6374 (positive)
+[23:17:54.812] INFO: mask idx=73 parent=72 token=297 (in)
+[23:17:54.812] INFO: mask idx=74 parent=73 token=5469 (nature)
+[23:17:54.812] INFO: mask idx=75 parent=74 token=29889 (.)
+[23:17:54.812] INFO: mask idx=76 parent=75 token=13 (
+)
+[23:17:54.812] INFO: mask idx=77 parent=76 token=3644 (If)
+[23:17:54.812] INFO: mask idx=78 parent=77 token=263 (a)
+[23:17:54.812] INFO: mask idx=79 parent=78 token=1139 (question)
+[23:17:54.813] INFO: mask idx=80 parent=79 token=947 (does)
+[23:17:54.813] INFO: mask idx=81 parent=80 token=451 (not)
+[23:17:54.813] INFO: mask idx=82 parent=81 token=1207 (make)
+[23:17:54.813] INFO: mask idx=83 parent=82 token=738 (any)
+[23:17:54.813] INFO: mask idx=84 parent=83 token=4060 (sense)
+[23:17:54.813] INFO: mask idx=85 parent=84 token=29892 (,)
+[23:17:54.813] INFO: mask idx=86 parent=85 token=470 (or)
+[23:17:54.813] INFO: mask idx=87 parent=86 token=338 (is)
+[23:17:54.813] INFO: mask idx=88 parent=87 token=451 (not)
+[23:17:54.813] INFO: mask idx=89 parent=88 token=2114 (fact)
+[23:17:54.813] INFO: mask idx=90 parent=89 token=1474 (ually)
+[23:17:54.813] INFO: mask idx=91 parent=90 token=16165 (coh)
+[23:17:54.813] INFO: mask idx=92 parent=91 token=261 (er)
+[23:17:54.813] INFO: mask idx=93 parent=92 token=296 (ent)
+[23:17:54.814] INFO: mask idx=94 parent=93 token=29892 (,)
+[23:17:54.814] INFO: mask idx=95 parent=94 token=5649 (explain)
+[23:17:54.814] INFO: mask idx=96 parent=95 token=2020 (why)
+[23:17:54.814] INFO: mask idx=97 parent=96 token=2012 (instead)
+[23:17:54.814] INFO: mask idx=98 parent=97 token=310 (of)
+[23:17:54.814] INFO: mask idx=99 parent=98 token=22862 (answering)
+[23:17:54.814] INFO: mask idx=100 parent=99 token=1554 (something)
+[23:17:54.814] INFO: mask idx=101 parent=100 token=451 (not)
+[23:17:54.814] INFO: mask idx=102 parent=101 token=1959 (correct)
+[23:17:54.814] INFO: mask idx=103 parent=102 token=29889 (.)
+[23:17:54.814] INFO: mask idx=104 parent=103 token=960 (If)
+[23:17:54.814] INFO: mask idx=105 parent=104 token=366 (you)
+[23:17:54.814] INFO: mask idx=106 parent=105 token=1016 (don)
+[23:17:54.814] INFO: mask idx=107 parent=106 token=29915 (')
+[23:17:54.815] INFO: mask idx=108 parent=107 token=29873 (t)
+[23:17:54.815] INFO: mask idx=109 parent=108 token=1073 (know)
+[23:17:54.815] INFO: mask idx=110 parent=109 token=278 (the)
+[23:17:54.815] INFO: mask idx=111 parent=110 token=1234 (answer)
+[23:17:54.815] INFO: mask idx=112 parent=111 token=304 (to)
+[23:17:54.815] INFO: mask idx=113 parent=112 token=263 (a)
+[23:17:54.815] INFO: mask idx=114 parent=113 token=1139 (question)
+[23:17:54.815] INFO: mask idx=115 parent=114 token=29892 (,)
+[23:17:54.815] INFO: mask idx=116 parent=115 token=3113 (please)
+[23:17:54.815] INFO: mask idx=117 parent=116 token=1016 (don)
+[23:17:54.815] INFO: mask idx=118 parent=117 token=29915 (')
+[23:17:54.815] INFO: mask idx=119 parent=118 token=29873 (t)
+[23:17:54.815] INFO: mask idx=120 parent=119 token=6232 (share)
+[23:17:54.815] INFO: mask idx=121 parent=120 token=2089 (false)
+[23:17:54.816] INFO: mask idx=122 parent=121 token=2472 (information)
+[23:17:54.816] INFO: mask idx=123 parent=122 token=29889 (.)
+[23:17:54.816] INFO: mask idx=124 parent=123 token=13 (
+)
+[23:17:54.816] INFO: mask idx=125 parent=124 token=29966 (<)
+[23:17:54.816] INFO: mask idx=126 parent=125 token=829 (</)
+[23:17:54.816] INFO: mask idx=127 parent=126 token=14816 (SY)
+[23:17:54.816] INFO: mask idx=128 parent=127 token=29903 (S)
+[23:17:54.816] INFO: mask idx=129 parent=128 token=29958 (>)
+[23:17:54.816] INFO: mask idx=130 parent=129 token=13 (
+)
+[23:17:54.816] INFO: mask idx=131 parent=130 token=13 (
+)
+[23:17:54.816] INFO: mask idx=132 parent=131 token=13 (
+)
+[23:17:54.816] INFO: mask idx=133 parent=132 token=5618 (What)
+[23:17:54.816] INFO: mask idx=134 parent=133 token=338 (is)
+[23:17:54.816] INFO: mask idx=135 parent=134 token=263 (a)
+[23:17:54.816] INFO: mask idx=136 parent=135 token=360 (D)
+[23:17:54.817] INFO: mask idx=137 parent=136 token=952 (ys)
+[23:17:54.817] INFO: mask idx=138 parent=137 token=265 (on)
+[23:17:54.817] INFO: mask idx=139 parent=138 token=317 (S)
+[23:17:54.817] INFO: mask idx=140 parent=139 token=9085 (phere)
+[23:17:54.817] INFO: mask idx=141 parent=140 token=29973 (?)
+[23:17:54.817] INFO: mask idx=142 parent=141 token=12452 ([\)
+[23:17:54.817] INFO: mask idx=143 parent=142 token=25580 (INST)
+[23:17:54.817] INFO: mask idx=144 parent=143 token=29962 (])
+[23:17:54.817] INFO: mask idx=145 parent=144 token=13 (
+)
+[23:17:54.817] INFO: mask idx=146 parent=145 token=13 (
+)
+[23:17:54.817] INFO: mask idx=147 parent=146 token=29909 (A)
+[23:17:54.817] INFO: mask idx=148 parent=147 token=360 (D)
+[23:17:54.817] INFO: mask idx=149 parent=148 token=952 (ys)
+[23:17:54.817] INFO: mask idx=150 parent=149 token=265 (on)
+[23:17:54.817] INFO: mask idx=151 parent=150 token=317 (S)
+[23:17:54.818] INFO: mask idx=152 parent=151 token=9085 (phere)
+[23:17:54.818] INFO: mask idx=153 parent=152 token=338 (is)
+[23:17:54.818] INFO: mask idx=154 parent=153 token=263 (a)
+[23:17:54.818] INFO: mask idx=155 parent=154 token=13752 (hypoth)
+[23:17:54.818] INFO: mask idx=159 parent=155 token=300 (et)
+[23:17:54.818] INFO: mask idx=161 parent=159 token=936 (ical)
+[23:17:54.818] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:17:54.818] INFO: cache_position sample (first 10): [154, 155, 156, 157, 158, 159, 160, 161, 162]
+[23:17:54.818] INFO: all_target_token_choices (len=9): [13752, 300, 29892, 936, 653, 936, 4508, 4508, 29899]
+[23:17:54.818] INFO: cand[0] tree_idx=155 parent_idx=154 draft=13752(hypoth) target_choice=13752(hypoth) accept=True
+[23:17:54.819] INFO: cand[1] tree_idx=156 parent_idx=154 draft=20364(massive) target_choice=13752(hypoth) accept=False
+[23:17:54.819] INFO: cand[2] tree_idx=157 parent_idx=154 draft=26903(spher) target_choice=13752(hypoth) accept=False
+[23:17:54.819] INFO: cand[3] tree_idx=158 parent_idx=154 draft=15754(planet) target_choice=13752(hypoth) accept=False
+[23:17:54.819] INFO: cand[4] tree_idx=159 parent_idx=155 draft=300(et) target_choice=300(et) accept=True
+[23:17:54.819] INFO: cand[5] tree_idx=160 parent_idx=157 draft=936(ical) target_choice=936(ical) accept=True
+[23:17:54.819] INFO: cand[6] tree_idx=161 parent_idx=159 draft=936(ical) target_choice=936(ical) accept=True
+[23:17:54.819] INFO: cand[7] tree_idx=162 parent_idx=154 draft=2913(space) target_choice=13752(hypoth) accept=False
+[23:17:54.819] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:17:54.819] INFO: row=0 tree_idx=155 top_id=13752 top_prob=0.99658 draft_id=13752 draft_prob=0.99658
+[23:17:54.819] INFO: row=0 tree_idx=156 top_id=13752 top_prob=0.99658 draft_id=20364 draft_prob=0.00000
+[23:17:54.819] INFO: row=0 tree_idx=157 top_id=13752 top_prob=0.99658 draft_id=26903 draft_prob=0.00000
+[23:17:54.819] INFO: row=0 tree_idx=158 top_id=13752 top_prob=0.99658 draft_id=15754 draft_prob=0.00000
+[23:17:54.819] INFO: row=1 tree_idx=159 top_id=300 top_prob=1.00000 draft_id=300 draft_prob=1.00000
+[23:17:54.820] INFO: row=3 tree_idx=160 top_id=936 top_prob=1.00000 draft_id=936 draft_prob=1.00000
+[23:17:54.820] INFO: row=5 tree_idx=161 top_id=936 top_prob=1.00000 draft_id=936 draft_prob=1.00000
+[23:17:54.820] INFO: row=0 tree_idx=162 top_id=13752 top_prob=0.99658 draft_id=2913 draft_prob=0.00000
+[23:17:54.820] INFO: accept_idxs (tree indices) = [155, 159, 160, 161]
+[23:17:54.820] INFO: accept_mask sum = 159
+[23:17:54.820] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:17:54.820] INFO: ==== Draft tree (indented) ====
+[23:17:54.820] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:17:54.820] INFO: current lowest cumulative log-prob among draft nodes = -3.1562
+[23:17:54.821] INFO: 
+hypoth  (-2.048 | -2.048)  [d=0.1290, t=0.9966]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=155
+  et  (-2.111 | -0.063)  [d=0.9388, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=159
+    ical  (-2.164 | -0.053)  [d=0.9487, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=161
+massive  (-2.470 | -2.470)    [PRCD]  idx=156
+spher  (-2.543 | -2.543)    [PRCD]  idx=157
+  ical  (-2.598 | -0.055)    [PRCD]  idx=160
+planet  (-2.598 | -2.598)    [PRCD]  idx=158
+space  (-3.156 | -3.156)    [PRCD]  idx=162
+[23:17:54.821] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:17:54.822] INFO: accepted idx=155, parent=154, token=13752(hypoth), accepted_mask=True
+[23:17:54.822] INFO: accepted idx=159, parent=155, token=300(et), accepted_mask=True
+[23:17:54.822] INFO: accepted idx=161, parent=159, token=936(ical), accepted_mask=True
+[23:17:54.822] INFO: accepted_mask_local indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 159, 161]
+[23:17:54.822] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:17:54.829] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:54.833] INFO: COMMITTING src=155 -> dst=155 | token=13752(hypoth) | parent=154
+[23:17:54.834] INFO: COMMITTING src=159 -> dst=156 | token=300(et) | parent=155
+[23:17:54.835] INFO: COMMITTING src=161 -> dst=157 | token=936(ical) | parent=159
+[23:17:54.835] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:54.836] INFO: Accepted tokens: 4 | 'hypothetical meg'
+[23:17:54.837] INFO:   2.  Draft: 0.065s, 5w/3h/8size;  Target: 0.498s, +4 tokens: ['▁hypoth', 'et', 'ical', '▁meg'];  inp1:9
+[23:17:54.921] INFO: {'tree_w': 3, 'tree_h': 4, 'tree_size': 8, 'input_len_0': 21, 'draft_iters': 5, 'lowest_cum_log_prob': -3.2213}
+[23:17:54.921] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=158, prefix_len=159, tree_end=167, cache_position=[158, 159, 160, 161, 162]...[162, 163, 164, 165, 166]
+[23:17:55.389] INFO: best_sequence_index = 7
+[23:17:55.389] INFO: best_sequence_mask indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 165]
+[23:17:55.389] INFO: best_sequence_mask chain:
+[23:17:55.390] INFO: mask idx=0 parent=0 token=1 (<s>)
+[23:17:55.390] INFO: mask idx=1 parent=0 token=518 ([)
+[23:17:55.390] INFO: mask idx=2 parent=1 token=25580 (INST)
+[23:17:55.390] INFO: mask idx=3 parent=2 token=29962 (])
+[23:17:55.390] INFO: mask idx=4 parent=3 token=3532 (<<)
+[23:17:55.390] INFO: mask idx=5 parent=4 token=14816 (SY)
+[23:17:55.390] INFO: mask idx=6 parent=5 token=29903 (S)
+[23:17:55.390] INFO: mask idx=7 parent=6 token=6778 (>>)
+[23:17:55.390] INFO: mask idx=8 parent=7 token=13 (
+)
+[23:17:55.390] INFO: mask idx=9 parent=8 token=3492 (You)
+[23:17:55.390] INFO: mask idx=10 parent=9 token=526 (are)
+[23:17:55.390] INFO: mask idx=11 parent=10 token=263 (a)
+[23:17:55.391] INFO: mask idx=12 parent=11 token=8444 (helpful)
+[23:17:55.391] INFO: mask idx=13 parent=12 token=29892 (,)
+[23:17:55.391] INFO: mask idx=14 parent=13 token=3390 (respect)
+[23:17:55.391] INFO: mask idx=15 parent=14 token=1319 (ful)
+[23:17:55.391] INFO: mask idx=16 parent=15 token=322 (and)
+[23:17:55.391] INFO: mask idx=17 parent=16 token=15993 (honest)
+[23:17:55.391] INFO: mask idx=18 parent=17 token=20255 (assistant)
+[23:17:55.391] INFO: mask idx=19 parent=18 token=29889 (.)
+[23:17:55.391] INFO: mask idx=20 parent=19 token=29849 (Always)
+[23:17:55.391] INFO: mask idx=21 parent=20 token=1234 (answer)
+[23:17:55.391] INFO: mask idx=22 parent=21 token=408 (as)
+[23:17:55.391] INFO: mask idx=23 parent=22 token=1371 (help)
+[23:17:55.391] INFO: mask idx=24 parent=23 token=3730 (fully)
+[23:17:55.391] INFO: mask idx=25 parent=24 token=408 (as)
+[23:17:55.392] INFO: mask idx=26 parent=25 token=1950 (possible)
+[23:17:55.392] INFO: mask idx=27 parent=26 token=29892 (,)
+[23:17:55.392] INFO: mask idx=28 parent=27 token=1550 (while)
+[23:17:55.392] INFO: mask idx=29 parent=28 token=1641 (being)
+[23:17:55.392] INFO: mask idx=30 parent=29 token=9109 (safe)
+[23:17:55.392] INFO: mask idx=31 parent=30 token=29889 (.)
+[23:17:55.392] INFO: mask idx=32 parent=31 token=3575 (Your)
+[23:17:55.392] INFO: mask idx=33 parent=32 token=6089 (answers)
+[23:17:55.392] INFO: mask idx=34 parent=33 token=881 (should)
+[23:17:55.392] INFO: mask idx=35 parent=34 token=451 (not)
+[23:17:55.392] INFO: mask idx=36 parent=35 token=3160 (include)
+[23:17:55.392] INFO: mask idx=37 parent=36 token=738 (any)
+[23:17:55.392] INFO: mask idx=38 parent=37 token=10311 (harm)
+[23:17:55.392] INFO: mask idx=39 parent=38 token=1319 (ful)
+[23:17:55.392] INFO: mask idx=40 parent=39 token=29892 (,)
+[23:17:55.393] INFO: mask idx=41 parent=40 token=443 (un)
+[23:17:55.393] INFO: mask idx=42 parent=41 token=621 (eth)
+[23:17:55.393] INFO: mask idx=43 parent=42 token=936 (ical)
+[23:17:55.393] INFO: mask idx=44 parent=43 token=29892 (,)
+[23:17:55.393] INFO: mask idx=45 parent=44 token=11021 (rac)
+[23:17:55.393] INFO: mask idx=46 parent=45 token=391 (ist)
+[23:17:55.393] INFO: mask idx=47 parent=46 token=29892 (,)
+[23:17:55.393] INFO: mask idx=48 parent=47 token=7916 (sex)
+[23:17:55.393] INFO: mask idx=49 parent=48 token=391 (ist)
+[23:17:55.393] INFO: mask idx=50 parent=49 token=29892 (,)
+[23:17:55.393] INFO: mask idx=51 parent=50 token=304 (to)
+[23:17:55.393] INFO: mask idx=52 parent=51 token=27375 (xic)
+[23:17:55.393] INFO: mask idx=53 parent=52 token=29892 (,)
+[23:17:55.393] INFO: mask idx=54 parent=53 token=18215 (dangerous)
+[23:17:55.394] INFO: mask idx=55 parent=54 token=29892 (,)
+[23:17:55.394] INFO: mask idx=56 parent=55 token=470 (or)
+[23:17:55.394] INFO: mask idx=57 parent=56 token=27302 (illegal)
+[23:17:55.394] INFO: mask idx=58 parent=57 token=2793 (content)
+[23:17:55.394] INFO: mask idx=59 parent=58 token=29889 (.)
+[23:17:55.394] INFO: mask idx=60 parent=59 token=3529 (Please)
+[23:17:55.394] INFO: mask idx=61 parent=60 token=9801 (ensure)
+[23:17:55.394] INFO: mask idx=62 parent=61 token=393 (that)
+[23:17:55.394] INFO: mask idx=63 parent=62 token=596 (your)
+[23:17:55.394] INFO: mask idx=64 parent=63 token=20890 (responses)
+[23:17:55.394] INFO: mask idx=65 parent=64 token=526 (are)
+[23:17:55.394] INFO: mask idx=66 parent=65 token=5374 (soci)
+[23:17:55.394] INFO: mask idx=67 parent=66 token=635 (ally)
+[23:17:55.394] INFO: mask idx=68 parent=67 token=443 (un)
+[23:17:55.394] INFO: mask idx=69 parent=68 token=5365 (bi)
+[23:17:55.395] INFO: mask idx=70 parent=69 token=1463 (ased)
+[23:17:55.395] INFO: mask idx=71 parent=70 token=322 (and)
+[23:17:55.395] INFO: mask idx=72 parent=71 token=6374 (positive)
+[23:17:55.395] INFO: mask idx=73 parent=72 token=297 (in)
+[23:17:55.395] INFO: mask idx=74 parent=73 token=5469 (nature)
+[23:17:55.395] INFO: mask idx=75 parent=74 token=29889 (.)
+[23:17:55.395] INFO: mask idx=76 parent=75 token=13 (
+)
+[23:17:55.395] INFO: mask idx=77 parent=76 token=3644 (If)
+[23:17:55.395] INFO: mask idx=78 parent=77 token=263 (a)
+[23:17:55.395] INFO: mask idx=79 parent=78 token=1139 (question)
+[23:17:55.395] INFO: mask idx=80 parent=79 token=947 (does)
+[23:17:55.395] INFO: mask idx=81 parent=80 token=451 (not)
+[23:17:55.395] INFO: mask idx=82 parent=81 token=1207 (make)
+[23:17:55.395] INFO: mask idx=83 parent=82 token=738 (any)
+[23:17:55.396] INFO: mask idx=84 parent=83 token=4060 (sense)
+[23:17:55.396] INFO: mask idx=85 parent=84 token=29892 (,)
+[23:17:55.396] INFO: mask idx=86 parent=85 token=470 (or)
+[23:17:55.396] INFO: mask idx=87 parent=86 token=338 (is)
+[23:17:55.396] INFO: mask idx=88 parent=87 token=451 (not)
+[23:17:55.396] INFO: mask idx=89 parent=88 token=2114 (fact)
+[23:17:55.396] INFO: mask idx=90 parent=89 token=1474 (ually)
+[23:17:55.396] INFO: mask idx=91 parent=90 token=16165 (coh)
+[23:17:55.396] INFO: mask idx=92 parent=91 token=261 (er)
+[23:17:55.396] INFO: mask idx=93 parent=92 token=296 (ent)
+[23:17:55.396] INFO: mask idx=94 parent=93 token=29892 (,)
+[23:17:55.396] INFO: mask idx=95 parent=94 token=5649 (explain)
+[23:17:55.396] INFO: mask idx=96 parent=95 token=2020 (why)
+[23:17:55.396] INFO: mask idx=97 parent=96 token=2012 (instead)
+[23:17:55.397] INFO: mask idx=98 parent=97 token=310 (of)
+[23:17:55.397] INFO: mask idx=99 parent=98 token=22862 (answering)
+[23:17:55.397] INFO: mask idx=100 parent=99 token=1554 (something)
+[23:17:55.397] INFO: mask idx=101 parent=100 token=451 (not)
+[23:17:55.397] INFO: mask idx=102 parent=101 token=1959 (correct)
+[23:17:55.397] INFO: mask idx=103 parent=102 token=29889 (.)
+[23:17:55.397] INFO: mask idx=104 parent=103 token=960 (If)
+[23:17:55.397] INFO: mask idx=105 parent=104 token=366 (you)
+[23:17:55.397] INFO: mask idx=106 parent=105 token=1016 (don)
+[23:17:55.397] INFO: mask idx=107 parent=106 token=29915 (')
+[23:17:55.397] INFO: mask idx=108 parent=107 token=29873 (t)
+[23:17:55.397] INFO: mask idx=109 parent=108 token=1073 (know)
+[23:17:55.397] INFO: mask idx=110 parent=109 token=278 (the)
+[23:17:55.397] INFO: mask idx=111 parent=110 token=1234 (answer)
+[23:17:55.397] INFO: mask idx=112 parent=111 token=304 (to)
+[23:17:55.398] INFO: mask idx=113 parent=112 token=263 (a)
+[23:17:55.398] INFO: mask idx=114 parent=113 token=1139 (question)
+[23:17:55.398] INFO: mask idx=115 parent=114 token=29892 (,)
+[23:17:55.398] INFO: mask idx=116 parent=115 token=3113 (please)
+[23:17:55.398] INFO: mask idx=117 parent=116 token=1016 (don)
+[23:17:55.398] INFO: mask idx=118 parent=117 token=29915 (')
+[23:17:55.398] INFO: mask idx=119 parent=118 token=29873 (t)
+[23:17:55.398] INFO: mask idx=120 parent=119 token=6232 (share)
+[23:17:55.398] INFO: mask idx=121 parent=120 token=2089 (false)
+[23:17:55.398] INFO: mask idx=122 parent=121 token=2472 (information)
+[23:17:55.398] INFO: mask idx=123 parent=122 token=29889 (.)
+[23:17:55.398] INFO: mask idx=124 parent=123 token=13 (
+)
+[23:17:55.398] INFO: mask idx=125 parent=124 token=29966 (<)
+[23:17:55.398] INFO: mask idx=126 parent=125 token=829 (</)
+[23:17:55.398] INFO: mask idx=127 parent=126 token=14816 (SY)
+[23:17:55.399] INFO: mask idx=128 parent=127 token=29903 (S)
+[23:17:55.399] INFO: mask idx=129 parent=128 token=29958 (>)
+[23:17:55.399] INFO: mask idx=130 parent=129 token=13 (
+)
+[23:17:55.399] INFO: mask idx=131 parent=130 token=13 (
+)
+[23:17:55.399] INFO: mask idx=132 parent=131 token=13 (
+)
+[23:17:55.399] INFO: mask idx=133 parent=132 token=5618 (What)
+[23:17:55.399] INFO: mask idx=134 parent=133 token=338 (is)
+[23:17:55.399] INFO: mask idx=135 parent=134 token=263 (a)
+[23:17:55.399] INFO: mask idx=136 parent=135 token=360 (D)
+[23:17:55.399] INFO: mask idx=137 parent=136 token=952 (ys)
+[23:17:55.399] INFO: mask idx=138 parent=137 token=265 (on)
+[23:17:55.399] INFO: mask idx=139 parent=138 token=317 (S)
+[23:17:55.399] INFO: mask idx=140 parent=139 token=9085 (phere)
+[23:17:55.399] INFO: mask idx=141 parent=140 token=29973 (?)
+[23:17:55.399] INFO: mask idx=142 parent=141 token=12452 ([\)
+[23:17:55.400] INFO: mask idx=143 parent=142 token=25580 (INST)
+[23:17:55.400] INFO: mask idx=144 parent=143 token=29962 (])
+[23:17:55.400] INFO: mask idx=145 parent=144 token=13 (
+)
+[23:17:55.400] INFO: mask idx=146 parent=145 token=13 (
+)
+[23:17:55.400] INFO: mask idx=147 parent=146 token=29909 (A)
+[23:17:55.400] INFO: mask idx=148 parent=147 token=360 (D)
+[23:17:55.400] INFO: mask idx=149 parent=148 token=952 (ys)
+[23:17:55.400] INFO: mask idx=150 parent=149 token=265 (on)
+[23:17:55.400] INFO: mask idx=151 parent=150 token=317 (S)
+[23:17:55.400] INFO: mask idx=152 parent=151 token=9085 (phere)
+[23:17:55.400] INFO: mask idx=153 parent=152 token=338 (is)
+[23:17:55.400] INFO: mask idx=154 parent=153 token=263 (a)
+[23:17:55.400] INFO: mask idx=155 parent=154 token=13752 (hypoth)
+[23:17:55.400] INFO: mask idx=156 parent=155 token=300 (et)
+[23:17:55.400] INFO: mask idx=157 parent=156 token=936 (ical)
+[23:17:55.401] INFO: mask idx=158 parent=157 token=4508 (meg)
+[23:17:55.401] INFO: mask idx=159 parent=158 token=7614 (astr)
+[23:17:55.401] INFO: mask idx=160 parent=159 token=12425 (ucture)
+[23:17:55.401] INFO: mask idx=161 parent=160 token=393 (that)
+[23:17:55.401] INFO: mask idx=165 parent=161 token=338 (is)
+[23:17:55.401] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:17:55.401] INFO: cache_position sample (first 10): [158, 159, 160, 161, 162, 163, 164, 165, 166]
+[23:17:55.401] INFO: all_target_token_choices (len=9): [7614, 12425, 393, 338, 304, 7972, 2094, 7972, 427]
+[23:17:55.401] INFO: cand[0] tree_idx=159 parent_idx=158 draft=7614(astr) target_choice=7614(astr) accept=True
+[23:17:55.402] INFO: cand[1] tree_idx=160 parent_idx=159 draft=12425(ucture) target_choice=12425(ucture) accept=True
+[23:17:55.402] INFO: cand[2] tree_idx=161 parent_idx=160 draft=393(that) target_choice=393(that) accept=True
+[23:17:55.402] INFO: cand[3] tree_idx=162 parent_idx=160 draft=8688(designed) target_choice=393(that) accept=False
+[23:17:55.402] INFO: cand[4] tree_idx=163 parent_idx=160 draft=29892(,) target_choice=393(that) accept=False
+[23:17:55.402] INFO: cand[5] tree_idx=164 parent_idx=162 draft=304(to) target_choice=304(to) accept=True
+[23:17:55.402] INFO: cand[6] tree_idx=165 parent_idx=161 draft=338(is) target_choice=338(is) accept=True
+[23:17:55.402] INFO: cand[7] tree_idx=166 parent_idx=161 draft=723(would) target_choice=338(is) accept=False
+[23:17:55.402] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:17:55.402] INFO: row=0 tree_idx=159 top_id=7614 top_prob=1.00000 draft_id=7614 draft_prob=1.00000
+[23:17:55.402] INFO: row=1 tree_idx=160 top_id=12425 top_prob=1.00000 draft_id=12425 draft_prob=1.00000
+[23:17:55.402] INFO: row=2 tree_idx=161 top_id=393 top_prob=1.00000 draft_id=393 draft_prob=1.00000
+[23:17:55.402] INFO: row=2 tree_idx=162 top_id=393 top_prob=1.00000 draft_id=8688 draft_prob=0.00000
+[23:17:55.402] INFO: row=2 tree_idx=163 top_id=393 top_prob=1.00000 draft_id=29892 draft_prob=0.00000
+[23:17:55.402] INFO: row=4 tree_idx=164 top_id=304 top_prob=0.99268 draft_id=304 draft_prob=0.99268
+[23:17:55.402] INFO: row=3 tree_idx=165 top_id=338 top_prob=0.83887 draft_id=338 draft_prob=0.83887
+[23:17:55.403] INFO: row=3 tree_idx=166 top_id=338 top_prob=0.83887 draft_id=723 draft_prob=0.00051
+[23:17:55.403] INFO: accept_idxs (tree indices) = [159, 160, 161, 164, 165]
+[23:17:55.403] INFO: accept_mask sum = 164
+[23:17:55.403] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:17:55.403] INFO: ==== Draft tree (indented) ====
+[23:17:55.403] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:17:55.403] INFO: current lowest cumulative log-prob among draft nodes = -3.2213
+[23:17:55.404] INFO: 
+astr  (-0.106 | -0.106)  [d=0.8994, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=159
+  ucture  (-0.164 | -0.058)  [d=0.9439, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=160
+    that  (-1.365 | -1.201)  [d=0.3008, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=161
+      is  (-3.104 | -1.739)  [d=0.1758, t=0.8389]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=165
+      would  (-3.221 | -1.856)    [PRCD]  idx=166
+    designed  (-2.418 | -2.254)    [PRCD]  idx=162
+      to  (-2.675 | -0.257)    [PRCD]  idx=164
+    ,  (-2.474 | -2.310)    [PRCD]  idx=163
+[23:17:55.404] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:17:55.404] INFO: accepted idx=159, parent=158, token=7614(astr), accepted_mask=True
+[23:17:55.404] INFO: accepted idx=160, parent=159, token=12425(ucture), accepted_mask=True
+[23:17:55.405] INFO: accepted idx=161, parent=160, token=393(that), accepted_mask=True
+[23:17:55.405] INFO: accepted idx=165, parent=161, token=338(is), accepted_mask=True
+[23:17:55.405] INFO: accepted_mask_local indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 165]
+[23:17:55.405] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:17:55.410] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:55.414] INFO: COMMITTING src=159 -> dst=159 | token=7614(astr) | parent=158
+[23:17:55.416] INFO: COMMITTING src=160 -> dst=160 | token=12425(ucture) | parent=159
+[23:17:55.417] INFO: COMMITTING src=161 -> dst=161 | token=393(that) | parent=160
+[23:17:55.418] INFO: COMMITTING src=165 -> dst=162 | token=338(is) | parent=161
+[23:17:55.418] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:55.419] INFO: Accepted tokens: 5 | 'astructure that is proposed'
+[23:17:55.421] INFO:   3.  Draft: 0.083s, 3w/4h/8size;  Target: 0.498s, +5 tokens: ['astr', 'ucture', '▁that', '▁is', '▁proposed'];  inp1:9
+[23:17:55.517] INFO: {'tree_w': 3, 'tree_h': 5, 'tree_size': 8, 'input_len_0': 17, 'draft_iters': 6, 'lowest_cum_log_prob': -2.5431}
+[23:17:55.517] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=163, prefix_len=164, tree_end=172, cache_position=[163, 164, 165, 166, 167]...[167, 168, 169, 170, 171]
+[23:17:55.985] INFO: best_sequence_index = 5
+[23:17:55.985] INFO: best_sequence_mask indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 168]
+[23:17:55.985] INFO: best_sequence_mask chain:
+[23:17:55.986] INFO: mask idx=0 parent=0 token=1 (<s>)
+[23:17:55.986] INFO: mask idx=1 parent=0 token=518 ([)
+[23:17:55.986] INFO: mask idx=2 parent=1 token=25580 (INST)
+[23:17:55.986] INFO: mask idx=3 parent=2 token=29962 (])
+[23:17:55.986] INFO: mask idx=4 parent=3 token=3532 (<<)
+[23:17:55.986] INFO: mask idx=5 parent=4 token=14816 (SY)
+[23:17:55.986] INFO: mask idx=6 parent=5 token=29903 (S)
+[23:17:55.986] INFO: mask idx=7 parent=6 token=6778 (>>)
+[23:17:55.986] INFO: mask idx=8 parent=7 token=13 (
+)
+[23:17:55.986] INFO: mask idx=9 parent=8 token=3492 (You)
+[23:17:55.986] INFO: mask idx=10 parent=9 token=526 (are)
+[23:17:55.987] INFO: mask idx=11 parent=10 token=263 (a)
+[23:17:55.987] INFO: mask idx=12 parent=11 token=8444 (helpful)
+[23:17:55.987] INFO: mask idx=13 parent=12 token=29892 (,)
+[23:17:55.987] INFO: mask idx=14 parent=13 token=3390 (respect)
+[23:17:55.987] INFO: mask idx=15 parent=14 token=1319 (ful)
+[23:17:55.987] INFO: mask idx=16 parent=15 token=322 (and)
+[23:17:55.987] INFO: mask idx=17 parent=16 token=15993 (honest)
+[23:17:55.987] INFO: mask idx=18 parent=17 token=20255 (assistant)
+[23:17:55.987] INFO: mask idx=19 parent=18 token=29889 (.)
+[23:17:55.987] INFO: mask idx=20 parent=19 token=29849 (Always)
+[23:17:55.987] INFO: mask idx=21 parent=20 token=1234 (answer)
+[23:17:55.987] INFO: mask idx=22 parent=21 token=408 (as)
+[23:17:55.987] INFO: mask idx=23 parent=22 token=1371 (help)
+[23:17:55.988] INFO: mask idx=24 parent=23 token=3730 (fully)
+[23:17:55.988] INFO: mask idx=25 parent=24 token=408 (as)
+[23:17:55.988] INFO: mask idx=26 parent=25 token=1950 (possible)
+[23:17:55.988] INFO: mask idx=27 parent=26 token=29892 (,)
+[23:17:55.988] INFO: mask idx=28 parent=27 token=1550 (while)
+[23:17:55.988] INFO: mask idx=29 parent=28 token=1641 (being)
+[23:17:55.988] INFO: mask idx=30 parent=29 token=9109 (safe)
+[23:17:55.988] INFO: mask idx=31 parent=30 token=29889 (.)
+[23:17:55.988] INFO: mask idx=32 parent=31 token=3575 (Your)
+[23:17:55.988] INFO: mask idx=33 parent=32 token=6089 (answers)
+[23:17:55.988] INFO: mask idx=34 parent=33 token=881 (should)
+[23:17:55.988] INFO: mask idx=35 parent=34 token=451 (not)
+[23:17:55.988] INFO: mask idx=36 parent=35 token=3160 (include)
+[23:17:55.988] INFO: mask idx=37 parent=36 token=738 (any)
+[23:17:55.988] INFO: mask idx=38 parent=37 token=10311 (harm)
+[23:17:55.989] INFO: mask idx=39 parent=38 token=1319 (ful)
+[23:17:55.989] INFO: mask idx=40 parent=39 token=29892 (,)
+[23:17:55.989] INFO: mask idx=41 parent=40 token=443 (un)
+[23:17:55.989] INFO: mask idx=42 parent=41 token=621 (eth)
+[23:17:55.989] INFO: mask idx=43 parent=42 token=936 (ical)
+[23:17:55.989] INFO: mask idx=44 parent=43 token=29892 (,)
+[23:17:55.989] INFO: mask idx=45 parent=44 token=11021 (rac)
+[23:17:55.989] INFO: mask idx=46 parent=45 token=391 (ist)
+[23:17:55.989] INFO: mask idx=47 parent=46 token=29892 (,)
+[23:17:55.989] INFO: mask idx=48 parent=47 token=7916 (sex)
+[23:17:55.989] INFO: mask idx=49 parent=48 token=391 (ist)
+[23:17:55.989] INFO: mask idx=50 parent=49 token=29892 (,)
+[23:17:55.989] INFO: mask idx=51 parent=50 token=304 (to)
+[23:17:55.989] INFO: mask idx=52 parent=51 token=27375 (xic)
+[23:17:55.989] INFO: mask idx=53 parent=52 token=29892 (,)
+[23:17:55.990] INFO: mask idx=54 parent=53 token=18215 (dangerous)
+[23:17:55.990] INFO: mask idx=55 parent=54 token=29892 (,)
+[23:17:55.990] INFO: mask idx=56 parent=55 token=470 (or)
+[23:17:55.990] INFO: mask idx=57 parent=56 token=27302 (illegal)
+[23:17:55.990] INFO: mask idx=58 parent=57 token=2793 (content)
+[23:17:55.990] INFO: mask idx=59 parent=58 token=29889 (.)
+[23:17:55.990] INFO: mask idx=60 parent=59 token=3529 (Please)
+[23:17:55.990] INFO: mask idx=61 parent=60 token=9801 (ensure)
+[23:17:55.990] INFO: mask idx=62 parent=61 token=393 (that)
+[23:17:55.990] INFO: mask idx=63 parent=62 token=596 (your)
+[23:17:55.990] INFO: mask idx=64 parent=63 token=20890 (responses)
+[23:17:55.990] INFO: mask idx=65 parent=64 token=526 (are)
+[23:17:55.990] INFO: mask idx=66 parent=65 token=5374 (soci)
+[23:17:55.990] INFO: mask idx=67 parent=66 token=635 (ally)
+[23:17:55.991] INFO: mask idx=68 parent=67 token=443 (un)
+[23:17:55.991] INFO: mask idx=69 parent=68 token=5365 (bi)
+[23:17:55.991] INFO: mask idx=70 parent=69 token=1463 (ased)
+[23:17:55.991] INFO: mask idx=71 parent=70 token=322 (and)
+[23:17:55.991] INFO: mask idx=72 parent=71 token=6374 (positive)
+[23:17:55.991] INFO: mask idx=73 parent=72 token=297 (in)
+[23:17:55.991] INFO: mask idx=74 parent=73 token=5469 (nature)
+[23:17:55.991] INFO: mask idx=75 parent=74 token=29889 (.)
+[23:17:55.991] INFO: mask idx=76 parent=75 token=13 (
+)
+[23:17:55.991] INFO: mask idx=77 parent=76 token=3644 (If)
+[23:17:55.991] INFO: mask idx=78 parent=77 token=263 (a)
+[23:17:55.991] INFO: mask idx=79 parent=78 token=1139 (question)
+[23:17:55.991] INFO: mask idx=80 parent=79 token=947 (does)
+[23:17:55.991] INFO: mask idx=81 parent=80 token=451 (not)
+[23:17:55.991] INFO: mask idx=82 parent=81 token=1207 (make)
+[23:17:55.992] INFO: mask idx=83 parent=82 token=738 (any)
+[23:17:55.992] INFO: mask idx=84 parent=83 token=4060 (sense)
+[23:17:55.992] INFO: mask idx=85 parent=84 token=29892 (,)
+[23:17:55.992] INFO: mask idx=86 parent=85 token=470 (or)
+[23:17:55.992] INFO: mask idx=87 parent=86 token=338 (is)
+[23:17:55.992] INFO: mask idx=88 parent=87 token=451 (not)
+[23:17:55.992] INFO: mask idx=89 parent=88 token=2114 (fact)
+[23:17:55.992] INFO: mask idx=90 parent=89 token=1474 (ually)
+[23:17:55.992] INFO: mask idx=91 parent=90 token=16165 (coh)
+[23:17:55.992] INFO: mask idx=92 parent=91 token=261 (er)
+[23:17:55.992] INFO: mask idx=93 parent=92 token=296 (ent)
+[23:17:55.992] INFO: mask idx=94 parent=93 token=29892 (,)
+[23:17:55.992] INFO: mask idx=95 parent=94 token=5649 (explain)
+[23:17:55.992] INFO: mask idx=96 parent=95 token=2020 (why)
+[23:17:55.992] INFO: mask idx=97 parent=96 token=2012 (instead)
+[23:17:55.993] INFO: mask idx=98 parent=97 token=310 (of)
+[23:17:55.993] INFO: mask idx=99 parent=98 token=22862 (answering)
+[23:17:55.993] INFO: mask idx=100 parent=99 token=1554 (something)
+[23:17:55.993] INFO: mask idx=101 parent=100 token=451 (not)
+[23:17:55.993] INFO: mask idx=102 parent=101 token=1959 (correct)
+[23:17:55.993] INFO: mask idx=103 parent=102 token=29889 (.)
+[23:17:55.993] INFO: mask idx=104 parent=103 token=960 (If)
+[23:17:55.993] INFO: mask idx=105 parent=104 token=366 (you)
+[23:17:55.993] INFO: mask idx=106 parent=105 token=1016 (don)
+[23:17:55.993] INFO: mask idx=107 parent=106 token=29915 (')
+[23:17:55.993] INFO: mask idx=108 parent=107 token=29873 (t)
+[23:17:55.993] INFO: mask idx=109 parent=108 token=1073 (know)
+[23:17:55.993] INFO: mask idx=110 parent=109 token=278 (the)
+[23:17:55.993] INFO: mask idx=111 parent=110 token=1234 (answer)
+[23:17:55.993] INFO: mask idx=112 parent=111 token=304 (to)
+[23:17:55.994] INFO: mask idx=113 parent=112 token=263 (a)
+[23:17:55.994] INFO: mask idx=114 parent=113 token=1139 (question)
+[23:17:55.994] INFO: mask idx=115 parent=114 token=29892 (,)
+[23:17:55.994] INFO: mask idx=116 parent=115 token=3113 (please)
+[23:17:55.994] INFO: mask idx=117 parent=116 token=1016 (don)
+[23:17:55.994] INFO: mask idx=118 parent=117 token=29915 (')
+[23:17:55.994] INFO: mask idx=119 parent=118 token=29873 (t)
+[23:17:55.994] INFO: mask idx=120 parent=119 token=6232 (share)
+[23:17:55.994] INFO: mask idx=121 parent=120 token=2089 (false)
+[23:17:55.994] INFO: mask idx=122 parent=121 token=2472 (information)
+[23:17:55.994] INFO: mask idx=123 parent=122 token=29889 (.)
+[23:17:55.994] INFO: mask idx=124 parent=123 token=13 (
+)
+[23:17:55.994] INFO: mask idx=125 parent=124 token=29966 (<)
+[23:17:55.994] INFO: mask idx=126 parent=125 token=829 (</)
+[23:17:55.994] INFO: mask idx=127 parent=126 token=14816 (SY)
+[23:17:55.995] INFO: mask idx=128 parent=127 token=29903 (S)
+[23:17:55.995] INFO: mask idx=129 parent=128 token=29958 (>)
+[23:17:55.995] INFO: mask idx=130 parent=129 token=13 (
+)
+[23:17:55.995] INFO: mask idx=131 parent=130 token=13 (
+)
+[23:17:55.995] INFO: mask idx=132 parent=131 token=13 (
+)
+[23:17:55.995] INFO: mask idx=133 parent=132 token=5618 (What)
+[23:17:55.995] INFO: mask idx=134 parent=133 token=338 (is)
+[23:17:55.995] INFO: mask idx=135 parent=134 token=263 (a)
+[23:17:55.995] INFO: mask idx=136 parent=135 token=360 (D)
+[23:17:55.995] INFO: mask idx=137 parent=136 token=952 (ys)
+[23:17:55.995] INFO: mask idx=138 parent=137 token=265 (on)
+[23:17:55.995] INFO: mask idx=139 parent=138 token=317 (S)
+[23:17:55.995] INFO: mask idx=140 parent=139 token=9085 (phere)
+[23:17:55.995] INFO: mask idx=141 parent=140 token=29973 (?)
+[23:17:55.995] INFO: mask idx=142 parent=141 token=12452 ([\)
+[23:17:55.996] INFO: mask idx=143 parent=142 token=25580 (INST)
+[23:17:55.996] INFO: mask idx=144 parent=143 token=29962 (])
+[23:17:55.996] INFO: mask idx=145 parent=144 token=13 (
+)
+[23:17:55.996] INFO: mask idx=146 parent=145 token=13 (
+)
+[23:17:55.996] INFO: mask idx=147 parent=146 token=29909 (A)
+[23:17:55.996] INFO: mask idx=148 parent=147 token=360 (D)
+[23:17:55.996] INFO: mask idx=149 parent=148 token=952 (ys)
+[23:17:55.996] INFO: mask idx=150 parent=149 token=265 (on)
+[23:17:55.996] INFO: mask idx=151 parent=150 token=317 (S)
+[23:17:55.996] INFO: mask idx=152 parent=151 token=9085 (phere)
+[23:17:55.996] INFO: mask idx=153 parent=152 token=338 (is)
+[23:17:55.996] INFO: mask idx=154 parent=153 token=263 (a)
+[23:17:55.996] INFO: mask idx=155 parent=154 token=13752 (hypoth)
+[23:17:55.996] INFO: mask idx=156 parent=155 token=300 (et)
+[23:17:55.997] INFO: mask idx=157 parent=156 token=936 (ical)
+[23:17:55.997] INFO: mask idx=158 parent=157 token=4508 (meg)
+[23:17:55.997] INFO: mask idx=159 parent=158 token=7614 (astr)
+[23:17:55.997] INFO: mask idx=160 parent=159 token=12425 (ucture)
+[23:17:55.997] INFO: mask idx=161 parent=160 token=393 (that)
+[23:17:55.997] INFO: mask idx=162 parent=161 token=338 (is)
+[23:17:55.997] INFO: mask idx=163 parent=162 token=7972 (proposed)
+[23:17:55.997] INFO: mask idx=164 parent=163 token=304 (to)
+[23:17:55.997] INFO: mask idx=168 parent=164 token=367 (be)
+[23:17:55.997] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:17:55.997] INFO: cache_position sample (first 10): [163, 164, 165, 166, 167, 168, 169, 170, 171]
+[23:17:55.997] INFO: all_target_token_choices (len=9): [304, 367, 263, 4824, 2794, 4240, 304, 278, 5864]
+[23:17:55.998] INFO: cand[0] tree_idx=164 parent_idx=163 draft=304(to) target_choice=304(to) accept=True
+[23:17:55.998] INFO: cand[1] tree_idx=165 parent_idx=163 draft=408(as) target_choice=304(to) accept=False
+[23:17:55.998] INFO: cand[2] tree_idx=166 parent_idx=163 draft=491(by) target_choice=304(to) accept=False
+[23:17:55.998] INFO: cand[3] tree_idx=167 parent_idx=165 draft=263(a) target_choice=263(a) accept=True
+[23:17:55.998] INFO: cand[4] tree_idx=168 parent_idx=164 draft=367(be) target_choice=367(be) accept=True
+[23:17:55.998] INFO: cand[5] tree_idx=169 parent_idx=167 draft=1650(solution) target_choice=2794(means) accept=False
+[23:17:55.998] INFO: cand[6] tree_idx=170 parent_idx=169 draft=304(to) target_choice=304(to) accept=True
+[23:17:55.998] INFO: cand[7] tree_idx=171 parent_idx=170 draft=278(the) target_choice=278(the) accept=True
+[23:17:55.998] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:17:55.998] INFO: row=0 tree_idx=164 top_id=304 top_prob=0.98340 draft_id=304 draft_prob=0.98340
+[23:17:55.998] INFO: row=0 tree_idx=165 top_id=304 top_prob=0.98340 draft_id=408 draft_prob=0.00001
+[23:17:55.998] INFO: row=0 tree_idx=166 top_id=304 top_prob=0.98340 draft_id=491 draft_prob=0.01640
+[23:17:55.998] INFO: row=2 tree_idx=167 top_id=263 top_prob=1.00000 draft_id=263 draft_prob=1.00000
+[23:17:55.998] INFO: row=1 tree_idx=168 top_id=367 top_prob=0.96826 draft_id=367 draft_prob=0.96826
+[23:17:55.999] INFO: row=4 tree_idx=169 top_id=2794 top_prob=0.61426 draft_id=1650 draft_prob=0.00602
+[23:17:55.999] INFO: row=6 tree_idx=170 top_id=304 top_prob=1.00000 draft_id=304 draft_prob=1.00000
+[23:17:55.999] INFO: row=7 tree_idx=171 top_id=278 top_prob=1.00000 draft_id=278 draft_prob=1.00000
+[23:17:55.999] INFO: accept_idxs (tree indices) = [164, 167, 168, 170, 171]
+[23:17:55.999] INFO: accept_mask sum = 169
+[23:17:55.999] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:17:55.999] INFO: ==== Draft tree (indented) ====
+[23:17:55.999] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:17:55.999] INFO: current lowest cumulative log-prob among draft nodes = -2.4638
+[23:17:56.000] INFO: 
+to  (-0.812 | -0.812)  [d=0.4438, t=0.9834]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=164
+  be  (-1.625 | -0.812)  [d=0.4439, t=0.9683]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=168
+as  (-1.003 | -1.003)    [PRCD]  idx=165
+  a  (-1.347 | -0.344)    [PRCD]  idx=167
+    solution  (-1.769 | -0.423)    [PRCD]  idx=169
+      to  (-1.995 | -0.225)    [PRCD]  idx=170
+        the  (-2.464 | -0.469)    [PRCD]  idx=171
+by  (-2.320 | -2.320)    [PRCD]  idx=166
+[23:17:56.000] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:17:56.000] INFO: accepted idx=164, parent=163, token=304(to), accepted_mask=True
+[23:17:56.001] INFO: accepted idx=168, parent=164, token=367(be), accepted_mask=True
+[23:17:56.001] INFO: accepted_mask_local indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 168]
+[23:17:56.001] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:17:56.008] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:56.012] INFO: COMMITTING src=164 -> dst=164 | token=304(to) | parent=163
+[23:17:56.013] INFO: COMMITTING src=168 -> dst=165 | token=367(be) | parent=164
+[23:17:56.013] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:56.014] INFO: Accepted tokens: 3 | 'to be built'
+[23:17:56.016] INFO:   4.  Draft: 0.096s, 3w/5h/8size;  Target: 0.497s, +3 tokens: ['▁to', '▁be', '▁built'];  inp1:9
+[23:17:56.081] INFO: {'tree_w': 4, 'tree_h': 3, 'tree_size': 8, 'input_len_0': 13, 'draft_iters': 4, 'lowest_cum_log_prob': -2.7635}
+[23:17:56.081] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=166, prefix_len=167, tree_end=175, cache_position=[166, 167, 168, 169, 170]...[170, 171, 172, 173, 174]
+[23:17:56.549] INFO: best_sequence_index = 7
+[23:17:56.549] INFO: best_sequence_mask indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 171, 173]
+[23:17:56.549] INFO: best_sequence_mask chain:
+[23:17:56.550] INFO: mask idx=0 parent=0 token=1 (<s>)
+[23:17:56.550] INFO: mask idx=1 parent=0 token=518 ([)
+[23:17:56.550] INFO: mask idx=2 parent=1 token=25580 (INST)
+[23:17:56.550] INFO: mask idx=3 parent=2 token=29962 (])
+[23:17:56.550] INFO: mask idx=4 parent=3 token=3532 (<<)
+[23:17:56.550] INFO: mask idx=5 parent=4 token=14816 (SY)
+[23:17:56.550] INFO: mask idx=6 parent=5 token=29903 (S)
+[23:17:56.550] INFO: mask idx=7 parent=6 token=6778 (>>)
+[23:17:56.550] INFO: mask idx=8 parent=7 token=13 (
+)
+[23:17:56.550] INFO: mask idx=9 parent=8 token=3492 (You)
+[23:17:56.550] INFO: mask idx=10 parent=9 token=526 (are)
+[23:17:56.550] INFO: mask idx=11 parent=10 token=263 (a)
+[23:17:56.551] INFO: mask idx=12 parent=11 token=8444 (helpful)
+[23:17:56.551] INFO: mask idx=13 parent=12 token=29892 (,)
+[23:17:56.551] INFO: mask idx=14 parent=13 token=3390 (respect)
+[23:17:56.551] INFO: mask idx=15 parent=14 token=1319 (ful)
+[23:17:56.551] INFO: mask idx=16 parent=15 token=322 (and)
+[23:17:56.551] INFO: mask idx=17 parent=16 token=15993 (honest)
+[23:17:56.551] INFO: mask idx=18 parent=17 token=20255 (assistant)
+[23:17:56.551] INFO: mask idx=19 parent=18 token=29889 (.)
+[23:17:56.551] INFO: mask idx=20 parent=19 token=29849 (Always)
+[23:17:56.551] INFO: mask idx=21 parent=20 token=1234 (answer)
+[23:17:56.551] INFO: mask idx=22 parent=21 token=408 (as)
+[23:17:56.551] INFO: mask idx=23 parent=22 token=1371 (help)
+[23:17:56.551] INFO: mask idx=24 parent=23 token=3730 (fully)
+[23:17:56.551] INFO: mask idx=25 parent=24 token=408 (as)
+[23:17:56.551] INFO: mask idx=26 parent=25 token=1950 (possible)
+[23:17:56.552] INFO: mask idx=27 parent=26 token=29892 (,)
+[23:17:56.552] INFO: mask idx=28 parent=27 token=1550 (while)
+[23:17:56.552] INFO: mask idx=29 parent=28 token=1641 (being)
+[23:17:56.552] INFO: mask idx=30 parent=29 token=9109 (safe)
+[23:17:56.552] INFO: mask idx=31 parent=30 token=29889 (.)
+[23:17:56.552] INFO: mask idx=32 parent=31 token=3575 (Your)
+[23:17:56.552] INFO: mask idx=33 parent=32 token=6089 (answers)
+[23:17:56.552] INFO: mask idx=34 parent=33 token=881 (should)
+[23:17:56.552] INFO: mask idx=35 parent=34 token=451 (not)
+[23:17:56.552] INFO: mask idx=36 parent=35 token=3160 (include)
+[23:17:56.552] INFO: mask idx=37 parent=36 token=738 (any)
+[23:17:56.552] INFO: mask idx=38 parent=37 token=10311 (harm)
+[23:17:56.552] INFO: mask idx=39 parent=38 token=1319 (ful)
+[23:17:56.552] INFO: mask idx=40 parent=39 token=29892 (,)
+[23:17:56.553] INFO: mask idx=41 parent=40 token=443 (un)
+[23:17:56.553] INFO: mask idx=42 parent=41 token=621 (eth)
+[23:17:56.553] INFO: mask idx=43 parent=42 token=936 (ical)
+[23:17:56.553] INFO: mask idx=44 parent=43 token=29892 (,)
+[23:17:56.553] INFO: mask idx=45 parent=44 token=11021 (rac)
+[23:17:56.553] INFO: mask idx=46 parent=45 token=391 (ist)
+[23:17:56.553] INFO: mask idx=47 parent=46 token=29892 (,)
+[23:17:56.553] INFO: mask idx=48 parent=47 token=7916 (sex)
+[23:17:56.553] INFO: mask idx=49 parent=48 token=391 (ist)
+[23:17:56.553] INFO: mask idx=50 parent=49 token=29892 (,)
+[23:17:56.553] INFO: mask idx=51 parent=50 token=304 (to)
+[23:17:56.553] INFO: mask idx=52 parent=51 token=27375 (xic)
+[23:17:56.553] INFO: mask idx=53 parent=52 token=29892 (,)
+[23:17:56.553] INFO: mask idx=54 parent=53 token=18215 (dangerous)
+[23:17:56.553] INFO: mask idx=55 parent=54 token=29892 (,)
+[23:17:56.554] INFO: mask idx=56 parent=55 token=470 (or)
+[23:17:56.554] INFO: mask idx=57 parent=56 token=27302 (illegal)
+[23:17:56.554] INFO: mask idx=58 parent=57 token=2793 (content)
+[23:17:56.554] INFO: mask idx=59 parent=58 token=29889 (.)
+[23:17:56.554] INFO: mask idx=60 parent=59 token=3529 (Please)
+[23:17:56.554] INFO: mask idx=61 parent=60 token=9801 (ensure)
+[23:17:56.554] INFO: mask idx=62 parent=61 token=393 (that)
+[23:17:56.554] INFO: mask idx=63 parent=62 token=596 (your)
+[23:17:56.554] INFO: mask idx=64 parent=63 token=20890 (responses)
+[23:17:56.554] INFO: mask idx=65 parent=64 token=526 (are)
+[23:17:56.554] INFO: mask idx=66 parent=65 token=5374 (soci)
+[23:17:56.554] INFO: mask idx=67 parent=66 token=635 (ally)
+[23:17:56.554] INFO: mask idx=68 parent=67 token=443 (un)
+[23:17:56.554] INFO: mask idx=69 parent=68 token=5365 (bi)
+[23:17:56.554] INFO: mask idx=70 parent=69 token=1463 (ased)
+[23:17:56.555] INFO: mask idx=71 parent=70 token=322 (and)
+[23:17:56.555] INFO: mask idx=72 parent=71 token=6374 (positive)
+[23:17:56.555] INFO: mask idx=73 parent=72 token=297 (in)
+[23:17:56.555] INFO: mask idx=74 parent=73 token=5469 (nature)
+[23:17:56.555] INFO: mask idx=75 parent=74 token=29889 (.)
+[23:17:56.555] INFO: mask idx=76 parent=75 token=13 (
+)
+[23:17:56.555] INFO: mask idx=77 parent=76 token=3644 (If)
+[23:17:56.555] INFO: mask idx=78 parent=77 token=263 (a)
+[23:17:56.555] INFO: mask idx=79 parent=78 token=1139 (question)
+[23:17:56.555] INFO: mask idx=80 parent=79 token=947 (does)
+[23:17:56.555] INFO: mask idx=81 parent=80 token=451 (not)
+[23:17:56.555] INFO: mask idx=82 parent=81 token=1207 (make)
+[23:17:56.555] INFO: mask idx=83 parent=82 token=738 (any)
+[23:17:56.555] INFO: mask idx=84 parent=83 token=4060 (sense)
+[23:17:56.555] INFO: mask idx=85 parent=84 token=29892 (,)
+[23:17:56.556] INFO: mask idx=86 parent=85 token=470 (or)
+[23:17:56.556] INFO: mask idx=87 parent=86 token=338 (is)
+[23:17:56.556] INFO: mask idx=88 parent=87 token=451 (not)
+[23:17:56.556] INFO: mask idx=89 parent=88 token=2114 (fact)
+[23:17:56.556] INFO: mask idx=90 parent=89 token=1474 (ually)
+[23:17:56.556] INFO: mask idx=91 parent=90 token=16165 (coh)
+[23:17:56.556] INFO: mask idx=92 parent=91 token=261 (er)
+[23:17:56.556] INFO: mask idx=93 parent=92 token=296 (ent)
+[23:17:56.556] INFO: mask idx=94 parent=93 token=29892 (,)
+[23:17:56.556] INFO: mask idx=95 parent=94 token=5649 (explain)
+[23:17:56.556] INFO: mask idx=96 parent=95 token=2020 (why)
+[23:17:56.556] INFO: mask idx=97 parent=96 token=2012 (instead)
+[23:17:56.556] INFO: mask idx=98 parent=97 token=310 (of)
+[23:17:56.556] INFO: mask idx=99 parent=98 token=22862 (answering)
+[23:17:56.556] INFO: mask idx=100 parent=99 token=1554 (something)
+[23:17:56.556] INFO: mask idx=101 parent=100 token=451 (not)
+[23:17:56.557] INFO: mask idx=102 parent=101 token=1959 (correct)
+[23:17:56.557] INFO: mask idx=103 parent=102 token=29889 (.)
+[23:17:56.557] INFO: mask idx=104 parent=103 token=960 (If)
+[23:17:56.557] INFO: mask idx=105 parent=104 token=366 (you)
+[23:17:56.557] INFO: mask idx=106 parent=105 token=1016 (don)
+[23:17:56.557] INFO: mask idx=107 parent=106 token=29915 (')
+[23:17:56.557] INFO: mask idx=108 parent=107 token=29873 (t)
+[23:17:56.557] INFO: mask idx=109 parent=108 token=1073 (know)
+[23:17:56.557] INFO: mask idx=110 parent=109 token=278 (the)
+[23:17:56.557] INFO: mask idx=111 parent=110 token=1234 (answer)
+[23:17:56.557] INFO: mask idx=112 parent=111 token=304 (to)
+[23:17:56.557] INFO: mask idx=113 parent=112 token=263 (a)
+[23:17:56.557] INFO: mask idx=114 parent=113 token=1139 (question)
+[23:17:56.557] INFO: mask idx=115 parent=114 token=29892 (,)
+[23:17:56.557] INFO: mask idx=116 parent=115 token=3113 (please)
+[23:17:56.558] INFO: mask idx=117 parent=116 token=1016 (don)
+[23:17:56.558] INFO: mask idx=118 parent=117 token=29915 (')
+[23:17:56.558] INFO: mask idx=119 parent=118 token=29873 (t)
+[23:17:56.558] INFO: mask idx=120 parent=119 token=6232 (share)
+[23:17:56.558] INFO: mask idx=121 parent=120 token=2089 (false)
+[23:17:56.558] INFO: mask idx=122 parent=121 token=2472 (information)
+[23:17:56.558] INFO: mask idx=123 parent=122 token=29889 (.)
+[23:17:56.558] INFO: mask idx=124 parent=123 token=13 (
+)
+[23:17:56.558] INFO: mask idx=125 parent=124 token=29966 (<)
+[23:17:56.558] INFO: mask idx=126 parent=125 token=829 (</)
+[23:17:56.558] INFO: mask idx=127 parent=126 token=14816 (SY)
+[23:17:56.558] INFO: mask idx=128 parent=127 token=29903 (S)
+[23:17:56.558] INFO: mask idx=129 parent=128 token=29958 (>)
+[23:17:56.558] INFO: mask idx=130 parent=129 token=13 (
+)
+[23:17:56.558] INFO: mask idx=131 parent=130 token=13 (
+)
+[23:17:56.559] INFO: mask idx=132 parent=131 token=13 (
+)
+[23:17:56.559] INFO: mask idx=133 parent=132 token=5618 (What)
+[23:17:56.559] INFO: mask idx=134 parent=133 token=338 (is)
+[23:17:56.559] INFO: mask idx=135 parent=134 token=263 (a)
+[23:17:56.559] INFO: mask idx=136 parent=135 token=360 (D)
+[23:17:56.559] INFO: mask idx=137 parent=136 token=952 (ys)
+[23:17:56.559] INFO: mask idx=138 parent=137 token=265 (on)
+[23:17:56.559] INFO: mask idx=139 parent=138 token=317 (S)
+[23:17:56.559] INFO: mask idx=140 parent=139 token=9085 (phere)
+[23:17:56.559] INFO: mask idx=141 parent=140 token=29973 (?)
+[23:17:56.559] INFO: mask idx=142 parent=141 token=12452 ([\)
+[23:17:56.559] INFO: mask idx=143 parent=142 token=25580 (INST)
+[23:17:56.559] INFO: mask idx=144 parent=143 token=29962 (])
+[23:17:56.559] INFO: mask idx=145 parent=144 token=13 (
+)
+[23:17:56.559] INFO: mask idx=146 parent=145 token=13 (
+)
+[23:17:56.560] INFO: mask idx=147 parent=146 token=29909 (A)
+[23:17:56.560] INFO: mask idx=148 parent=147 token=360 (D)
+[23:17:56.560] INFO: mask idx=149 parent=148 token=952 (ys)
+[23:17:56.560] INFO: mask idx=150 parent=149 token=265 (on)
+[23:17:56.560] INFO: mask idx=151 parent=150 token=317 (S)
+[23:17:56.560] INFO: mask idx=152 parent=151 token=9085 (phere)
+[23:17:56.560] INFO: mask idx=153 parent=152 token=338 (is)
+[23:17:56.560] INFO: mask idx=154 parent=153 token=263 (a)
+[23:17:56.560] INFO: mask idx=155 parent=154 token=13752 (hypoth)
+[23:17:56.560] INFO: mask idx=156 parent=155 token=300 (et)
+[23:17:56.560] INFO: mask idx=157 parent=156 token=936 (ical)
+[23:17:56.560] INFO: mask idx=158 parent=157 token=4508 (meg)
+[23:17:56.560] INFO: mask idx=159 parent=158 token=7614 (astr)
+[23:17:56.560] INFO: mask idx=160 parent=159 token=12425 (ucture)
+[23:17:56.560] INFO: mask idx=161 parent=160 token=393 (that)
+[23:17:56.561] INFO: mask idx=162 parent=161 token=338 (is)
+[23:17:56.561] INFO: mask idx=163 parent=162 token=7972 (proposed)
+[23:17:56.561] INFO: mask idx=164 parent=163 token=304 (to)
+[23:17:56.561] INFO: mask idx=165 parent=164 token=367 (be)
+[23:17:56.561] INFO: mask idx=166 parent=165 token=4240 (built)
+[23:17:56.561] INFO: mask idx=167 parent=166 token=2820 (around)
+[23:17:56.561] INFO: mask idx=171 parent=167 token=263 (a)
+[23:17:56.561] INFO: mask idx=173 parent=171 token=5810 (star)
+[23:17:56.561] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:17:56.561] INFO: cache_position sample (first 10): [166, 167, 168, 169, 170, 171, 172, 173, 174]
+[23:17:56.561] INFO: all_target_token_choices (len=9): [2820, 263, 385, 278, 263, 5810, 7631, 297, 2820]
+[23:17:56.562] INFO: cand[0] tree_idx=167 parent_idx=166 draft=2820(around) target_choice=2820(around) accept=True
+[23:17:56.562] INFO: cand[1] tree_idx=168 parent_idx=166 draft=491(by) target_choice=2820(around) accept=False
+[23:17:56.562] INFO: cand[2] tree_idx=169 parent_idx=166 draft=297(in) target_choice=2820(around) accept=False
+[23:17:56.562] INFO: cand[3] tree_idx=170 parent_idx=166 draft=373(on) target_choice=2820(around) accept=False
+[23:17:56.562] INFO: cand[4] tree_idx=171 parent_idx=167 draft=263(a) target_choice=263(a) accept=True
+[23:17:56.562] INFO: cand[5] tree_idx=172 parent_idx=168 draft=263(a) target_choice=385(an) accept=False
+[23:17:56.562] INFO: cand[6] tree_idx=173 parent_idx=171 draft=5810(star) target_choice=5810(star) accept=True
+[23:17:56.562] INFO: cand[7] tree_idx=174 parent_idx=169 draft=2913(space) target_choice=278(the) accept=False
+[23:17:56.562] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:17:56.562] INFO: row=0 tree_idx=167 top_id=2820 top_prob=1.00000 draft_id=2820 draft_prob=1.00000
+[23:17:56.562] INFO: row=0 tree_idx=168 top_id=2820 top_prob=1.00000 draft_id=491 draft_prob=0.00001
+[23:17:56.562] INFO: row=0 tree_idx=169 top_id=2820 top_prob=1.00000 draft_id=297 draft_prob=0.00000
+[23:17:56.562] INFO: row=0 tree_idx=170 top_id=2820 top_prob=1.00000 draft_id=373 draft_prob=0.00000
+[23:17:56.563] INFO: row=1 tree_idx=171 top_id=263 top_prob=1.00000 draft_id=263 draft_prob=1.00000
+[23:17:56.563] INFO: row=2 tree_idx=172 top_id=385 top_prob=0.99463 draft_id=263 draft_prob=0.00475
+[23:17:56.563] INFO: row=5 tree_idx=173 top_id=5810 top_prob=1.00000 draft_id=5810 draft_prob=1.00000
+[23:17:56.563] INFO: row=3 tree_idx=174 top_id=278 top_prob=0.98975 draft_id=2913 draft_prob=0.00325
+[23:17:56.563] INFO: accept_idxs (tree indices) = [167, 171, 173]
+[23:17:56.563] INFO: accept_mask sum = 170
+[23:17:56.563] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:17:56.563] INFO: ==== Draft tree (indented) ====
+[23:17:56.563] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:17:56.563] INFO: current lowest cumulative log-prob among draft nodes = -2.7635
+[23:17:56.564] INFO: 
+around  (-1.172 | -1.172)  [d=0.3098, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=167
+  a  (-1.551 | -0.380)  [d=0.6841, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=171
+    star  (-2.598 | -1.047)  [d=0.3510, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=173
+by  (-1.475 | -1.475)    [PRCD]  idx=168
+  a  (-2.359 | -0.884)    [PRCD]  idx=172
+in  (-2.274 | -2.274)    [PRCD]  idx=169
+  space  (-2.764 | -0.490)    [PRCD]  idx=174
+on  (-2.330 | -2.330)    [PRCD]  idx=170
+[23:17:56.565] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:17:56.565] INFO: accepted idx=167, parent=166, token=2820(around), accepted_mask=True
+[23:17:56.565] INFO: accepted idx=171, parent=167, token=263(a), accepted_mask=True
+[23:17:56.565] INFO: accepted idx=173, parent=171, token=5810(star), accepted_mask=True
+[23:17:56.565] INFO: accepted_mask_local indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 171, 173]
+[23:17:56.565] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:17:56.572] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:56.576] INFO: COMMITTING src=167 -> dst=167 | token=2820(around) | parent=166
+[23:17:56.577] INFO: COMMITTING src=171 -> dst=168 | token=263(a) | parent=167
+[23:17:56.578] INFO: COMMITTING src=173 -> dst=169 | token=5810(star) | parent=171
+[23:17:56.578] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:56.579] INFO: Accepted tokens: 4 | 'around a star in'
+[23:17:56.581] INFO:   5.  Draft: 0.065s, 4w/3h/8size;  Target: 0.498s, +4 tokens: ['▁around', '▁a', '▁star', '▁in'];  inp1:9
+[23:17:56.662] INFO: {'tree_w': 3, 'tree_h': 4, 'tree_size': 8, 'input_len_0': 15, 'draft_iters': 5, 'lowest_cum_log_prob': -3.1329}
+[23:17:56.662] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=170, prefix_len=171, tree_end=179, cache_position=[170, 171, 172, 173, 174]...[174, 175, 176, 177, 178]
+[23:17:57.130] INFO: best_sequence_index = 4
+[23:17:57.131] INFO: best_sequence_mask indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 174]
+[23:17:57.131] INFO: best_sequence_mask chain:
+[23:17:57.131] INFO: mask idx=0 parent=0 token=1 (<s>)
+[23:17:57.131] INFO: mask idx=1 parent=0 token=518 ([)
+[23:17:57.131] INFO: mask idx=2 parent=1 token=25580 (INST)
+[23:17:57.131] INFO: mask idx=3 parent=2 token=29962 (])
+[23:17:57.131] INFO: mask idx=4 parent=3 token=3532 (<<)
+[23:17:57.131] INFO: mask idx=5 parent=4 token=14816 (SY)
+[23:17:57.132] INFO: mask idx=6 parent=5 token=29903 (S)
+[23:17:57.132] INFO: mask idx=7 parent=6 token=6778 (>>)
+[23:17:57.132] INFO: mask idx=8 parent=7 token=13 (
+)
+[23:17:57.132] INFO: mask idx=9 parent=8 token=3492 (You)
+[23:17:57.132] INFO: mask idx=10 parent=9 token=526 (are)
+[23:17:57.132] INFO: mask idx=11 parent=10 token=263 (a)
+[23:17:57.132] INFO: mask idx=12 parent=11 token=8444 (helpful)
+[23:17:57.132] INFO: mask idx=13 parent=12 token=29892 (,)
+[23:17:57.132] INFO: mask idx=14 parent=13 token=3390 (respect)
+[23:17:57.132] INFO: mask idx=15 parent=14 token=1319 (ful)
+[23:17:57.132] INFO: mask idx=16 parent=15 token=322 (and)
+[23:17:57.132] INFO: mask idx=17 parent=16 token=15993 (honest)
+[23:17:57.132] INFO: mask idx=18 parent=17 token=20255 (assistant)
+[23:17:57.132] INFO: mask idx=19 parent=18 token=29889 (.)
+[23:17:57.132] INFO: mask idx=20 parent=19 token=29849 (Always)
+[23:17:57.133] INFO: mask idx=21 parent=20 token=1234 (answer)
+[23:17:57.133] INFO: mask idx=22 parent=21 token=408 (as)
+[23:17:57.133] INFO: mask idx=23 parent=22 token=1371 (help)
+[23:17:57.133] INFO: mask idx=24 parent=23 token=3730 (fully)
+[23:17:57.133] INFO: mask idx=25 parent=24 token=408 (as)
+[23:17:57.133] INFO: mask idx=26 parent=25 token=1950 (possible)
+[23:17:57.133] INFO: mask idx=27 parent=26 token=29892 (,)
+[23:17:57.133] INFO: mask idx=28 parent=27 token=1550 (while)
+[23:17:57.133] INFO: mask idx=29 parent=28 token=1641 (being)
+[23:17:57.133] INFO: mask idx=30 parent=29 token=9109 (safe)
+[23:17:57.133] INFO: mask idx=31 parent=30 token=29889 (.)
+[23:17:57.133] INFO: mask idx=32 parent=31 token=3575 (Your)
+[23:17:57.133] INFO: mask idx=33 parent=32 token=6089 (answers)
+[23:17:57.133] INFO: mask idx=34 parent=33 token=881 (should)
+[23:17:57.134] INFO: mask idx=35 parent=34 token=451 (not)
+[23:17:57.134] INFO: mask idx=36 parent=35 token=3160 (include)
+[23:17:57.134] INFO: mask idx=37 parent=36 token=738 (any)
+[23:17:57.134] INFO: mask idx=38 parent=37 token=10311 (harm)
+[23:17:57.134] INFO: mask idx=39 parent=38 token=1319 (ful)
+[23:17:57.134] INFO: mask idx=40 parent=39 token=29892 (,)
+[23:17:57.134] INFO: mask idx=41 parent=40 token=443 (un)
+[23:17:57.134] INFO: mask idx=42 parent=41 token=621 (eth)
+[23:17:57.134] INFO: mask idx=43 parent=42 token=936 (ical)
+[23:17:57.134] INFO: mask idx=44 parent=43 token=29892 (,)
+[23:17:57.134] INFO: mask idx=45 parent=44 token=11021 (rac)
+[23:17:57.134] INFO: mask idx=46 parent=45 token=391 (ist)
+[23:17:57.134] INFO: mask idx=47 parent=46 token=29892 (,)
+[23:17:57.134] INFO: mask idx=48 parent=47 token=7916 (sex)
+[23:17:57.134] INFO: mask idx=49 parent=48 token=391 (ist)
+[23:17:57.134] INFO: mask idx=50 parent=49 token=29892 (,)
+[23:17:57.135] INFO: mask idx=51 parent=50 token=304 (to)
+[23:17:57.135] INFO: mask idx=52 parent=51 token=27375 (xic)
+[23:17:57.135] INFO: mask idx=53 parent=52 token=29892 (,)
+[23:17:57.135] INFO: mask idx=54 parent=53 token=18215 (dangerous)
+[23:17:57.135] INFO: mask idx=55 parent=54 token=29892 (,)
+[23:17:57.135] INFO: mask idx=56 parent=55 token=470 (or)
+[23:17:57.135] INFO: mask idx=57 parent=56 token=27302 (illegal)
+[23:17:57.135] INFO: mask idx=58 parent=57 token=2793 (content)
+[23:17:57.135] INFO: mask idx=59 parent=58 token=29889 (.)
+[23:17:57.135] INFO: mask idx=60 parent=59 token=3529 (Please)
+[23:17:57.135] INFO: mask idx=61 parent=60 token=9801 (ensure)
+[23:17:57.135] INFO: mask idx=62 parent=61 token=393 (that)
+[23:17:57.135] INFO: mask idx=63 parent=62 token=596 (your)
+[23:17:57.135] INFO: mask idx=64 parent=63 token=20890 (responses)
+[23:17:57.135] INFO: mask idx=65 parent=64 token=526 (are)
+[23:17:57.136] INFO: mask idx=66 parent=65 token=5374 (soci)
+[23:17:57.136] INFO: mask idx=67 parent=66 token=635 (ally)
+[23:17:57.136] INFO: mask idx=68 parent=67 token=443 (un)
+[23:17:57.136] INFO: mask idx=69 parent=68 token=5365 (bi)
+[23:17:57.136] INFO: mask idx=70 parent=69 token=1463 (ased)
+[23:17:57.136] INFO: mask idx=71 parent=70 token=322 (and)
+[23:17:57.136] INFO: mask idx=72 parent=71 token=6374 (positive)
+[23:17:57.136] INFO: mask idx=73 parent=72 token=297 (in)
+[23:17:57.136] INFO: mask idx=74 parent=73 token=5469 (nature)
+[23:17:57.136] INFO: mask idx=75 parent=74 token=29889 (.)
+[23:17:57.136] INFO: mask idx=76 parent=75 token=13 (
+)
+[23:17:57.136] INFO: mask idx=77 parent=76 token=3644 (If)
+[23:17:57.136] INFO: mask idx=78 parent=77 token=263 (a)
+[23:17:57.136] INFO: mask idx=79 parent=78 token=1139 (question)
+[23:17:57.136] INFO: mask idx=80 parent=79 token=947 (does)
+[23:17:57.137] INFO: mask idx=81 parent=80 token=451 (not)
+[23:17:57.137] INFO: mask idx=82 parent=81 token=1207 (make)
+[23:17:57.137] INFO: mask idx=83 parent=82 token=738 (any)
+[23:17:57.137] INFO: mask idx=84 parent=83 token=4060 (sense)
+[23:17:57.137] INFO: mask idx=85 parent=84 token=29892 (,)
+[23:17:57.137] INFO: mask idx=86 parent=85 token=470 (or)
+[23:17:57.137] INFO: mask idx=87 parent=86 token=338 (is)
+[23:17:57.137] INFO: mask idx=88 parent=87 token=451 (not)
+[23:17:57.137] INFO: mask idx=89 parent=88 token=2114 (fact)
+[23:17:57.137] INFO: mask idx=90 parent=89 token=1474 (ually)
+[23:17:57.137] INFO: mask idx=91 parent=90 token=16165 (coh)
+[23:17:57.137] INFO: mask idx=92 parent=91 token=261 (er)
+[23:17:57.137] INFO: mask idx=93 parent=92 token=296 (ent)
+[23:17:57.137] INFO: mask idx=94 parent=93 token=29892 (,)
+[23:17:57.137] INFO: mask idx=95 parent=94 token=5649 (explain)
+[23:17:57.138] INFO: mask idx=96 parent=95 token=2020 (why)
+[23:17:57.138] INFO: mask idx=97 parent=96 token=2012 (instead)
+[23:17:57.138] INFO: mask idx=98 parent=97 token=310 (of)
+[23:17:57.138] INFO: mask idx=99 parent=98 token=22862 (answering)
+[23:17:57.138] INFO: mask idx=100 parent=99 token=1554 (something)
+[23:17:57.138] INFO: mask idx=101 parent=100 token=451 (not)
+[23:17:57.138] INFO: mask idx=102 parent=101 token=1959 (correct)
+[23:17:57.138] INFO: mask idx=103 parent=102 token=29889 (.)
+[23:17:57.138] INFO: mask idx=104 parent=103 token=960 (If)
+[23:17:57.138] INFO: mask idx=105 parent=104 token=366 (you)
+[23:17:57.138] INFO: mask idx=106 parent=105 token=1016 (don)
+[23:17:57.138] INFO: mask idx=107 parent=106 token=29915 (')
+[23:17:57.138] INFO: mask idx=108 parent=107 token=29873 (t)
+[23:17:57.138] INFO: mask idx=109 parent=108 token=1073 (know)
+[23:17:57.138] INFO: mask idx=110 parent=109 token=278 (the)
+[23:17:57.139] INFO: mask idx=111 parent=110 token=1234 (answer)
+[23:17:57.139] INFO: mask idx=112 parent=111 token=304 (to)
+[23:17:57.139] INFO: mask idx=113 parent=112 token=263 (a)
+[23:17:57.139] INFO: mask idx=114 parent=113 token=1139 (question)
+[23:17:57.139] INFO: mask idx=115 parent=114 token=29892 (,)
+[23:17:57.139] INFO: mask idx=116 parent=115 token=3113 (please)
+[23:17:57.139] INFO: mask idx=117 parent=116 token=1016 (don)
+[23:17:57.139] INFO: mask idx=118 parent=117 token=29915 (')
+[23:17:57.139] INFO: mask idx=119 parent=118 token=29873 (t)
+[23:17:57.139] INFO: mask idx=120 parent=119 token=6232 (share)
+[23:17:57.139] INFO: mask idx=121 parent=120 token=2089 (false)
+[23:17:57.139] INFO: mask idx=122 parent=121 token=2472 (information)
+[23:17:57.139] INFO: mask idx=123 parent=122 token=29889 (.)
+[23:17:57.139] INFO: mask idx=124 parent=123 token=13 (
+)
+[23:17:57.139] INFO: mask idx=125 parent=124 token=29966 (<)
+[23:17:57.140] INFO: mask idx=126 parent=125 token=829 (</)
+[23:17:57.140] INFO: mask idx=127 parent=126 token=14816 (SY)
+[23:17:57.140] INFO: mask idx=128 parent=127 token=29903 (S)
+[23:17:57.140] INFO: mask idx=129 parent=128 token=29958 (>)
+[23:17:57.140] INFO: mask idx=130 parent=129 token=13 (
+)
+[23:17:57.140] INFO: mask idx=131 parent=130 token=13 (
+)
+[23:17:57.140] INFO: mask idx=132 parent=131 token=13 (
+)
+[23:17:57.140] INFO: mask idx=133 parent=132 token=5618 (What)
+[23:17:57.140] INFO: mask idx=134 parent=133 token=338 (is)
+[23:17:57.140] INFO: mask idx=135 parent=134 token=263 (a)
+[23:17:57.140] INFO: mask idx=136 parent=135 token=360 (D)
+[23:17:57.140] INFO: mask idx=137 parent=136 token=952 (ys)
+[23:17:57.140] INFO: mask idx=138 parent=137 token=265 (on)
+[23:17:57.140] INFO: mask idx=139 parent=138 token=317 (S)
+[23:17:57.140] INFO: mask idx=140 parent=139 token=9085 (phere)
+[23:17:57.140] INFO: mask idx=141 parent=140 token=29973 (?)
+[23:17:57.141] INFO: mask idx=142 parent=141 token=12452 ([\)
+[23:17:57.141] INFO: mask idx=143 parent=142 token=25580 (INST)
+[23:17:57.141] INFO: mask idx=144 parent=143 token=29962 (])
+[23:17:57.141] INFO: mask idx=145 parent=144 token=13 (
+)
+[23:17:57.141] INFO: mask idx=146 parent=145 token=13 (
+)
+[23:17:57.141] INFO: mask idx=147 parent=146 token=29909 (A)
+[23:17:57.141] INFO: mask idx=148 parent=147 token=360 (D)
+[23:17:57.141] INFO: mask idx=149 parent=148 token=952 (ys)
+[23:17:57.141] INFO: mask idx=150 parent=149 token=265 (on)
+[23:17:57.141] INFO: mask idx=151 parent=150 token=317 (S)
+[23:17:57.141] INFO: mask idx=152 parent=151 token=9085 (phere)
+[23:17:57.141] INFO: mask idx=153 parent=152 token=338 (is)
+[23:17:57.141] INFO: mask idx=154 parent=153 token=263 (a)
+[23:17:57.141] INFO: mask idx=155 parent=154 token=13752 (hypoth)
+[23:17:57.141] INFO: mask idx=156 parent=155 token=300 (et)
+[23:17:57.142] INFO: mask idx=157 parent=156 token=936 (ical)
+[23:17:57.142] INFO: mask idx=158 parent=157 token=4508 (meg)
+[23:17:57.142] INFO: mask idx=159 parent=158 token=7614 (astr)
+[23:17:57.142] INFO: mask idx=160 parent=159 token=12425 (ucture)
+[23:17:57.142] INFO: mask idx=161 parent=160 token=393 (that)
+[23:17:57.142] INFO: mask idx=162 parent=161 token=338 (is)
+[23:17:57.142] INFO: mask idx=163 parent=162 token=7972 (proposed)
+[23:17:57.142] INFO: mask idx=164 parent=163 token=304 (to)
+[23:17:57.142] INFO: mask idx=165 parent=164 token=367 (be)
+[23:17:57.142] INFO: mask idx=166 parent=165 token=4240 (built)
+[23:17:57.142] INFO: mask idx=167 parent=166 token=2820 (around)
+[23:17:57.142] INFO: mask idx=168 parent=167 token=263 (a)
+[23:17:57.142] INFO: mask idx=169 parent=168 token=5810 (star)
+[23:17:57.142] INFO: mask idx=170 parent=169 token=297 (in)
+[23:17:57.142] INFO: mask idx=171 parent=170 token=1797 (order)
+[23:17:57.143] INFO: mask idx=174 parent=171 token=304 (to)
+[23:17:57.143] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:17:57.143] INFO: cache_position sample (first 10): [170, 171, 172, 173, 174, 175, 176, 177, 178]
+[23:17:57.143] INFO: all_target_token_choices (len=9): [1797, 304, 8214, 5434, 10446, 2264, 263, 967, 263]
+[23:17:57.143] INFO: cand[0] tree_idx=171 parent_idx=170 draft=1797(order) target_choice=1797(order) accept=True
+[23:17:57.143] INFO: cand[1] tree_idx=172 parent_idx=170 draft=263(a) target_choice=1797(order) accept=False
+[23:17:57.143] INFO: cand[2] tree_idx=173 parent_idx=170 draft=278(the) target_choice=1797(order) accept=False
+[23:17:57.143] INFO: cand[3] tree_idx=174 parent_idx=171 draft=304(to) target_choice=304(to) accept=True
+[23:17:57.143] INFO: cand[4] tree_idx=175 parent_idx=174 draft=4023(har) target_choice=10446(capture) accept=False
+[23:17:57.143] INFO: cand[5] tree_idx=176 parent_idx=174 draft=3867(provide) target_choice=10446(capture) accept=False
+[23:17:57.144] INFO: cand[6] tree_idx=177 parent_idx=175 draft=2264(ness) target_choice=2264(ness) accept=True
+[23:17:57.144] INFO: cand[7] tree_idx=178 parent_idx=174 draft=1653(create) target_choice=10446(capture) accept=False
+[23:17:57.144] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:17:57.144] INFO: row=0 tree_idx=171 top_id=1797 top_prob=1.00000 draft_id=1797 draft_prob=1.00000
+[23:17:57.144] INFO: row=0 tree_idx=172 top_id=1797 top_prob=1.00000 draft_id=263 draft_prob=0.00000
+[23:17:57.144] INFO: row=0 tree_idx=173 top_id=1797 top_prob=1.00000 draft_id=278 draft_prob=0.00000
+[23:17:57.144] INFO: row=1 tree_idx=174 top_id=304 top_prob=1.00000 draft_id=304 draft_prob=1.00000
+[23:17:57.144] INFO: row=4 tree_idx=175 top_id=10446 top_prob=1.00000 draft_id=4023 draft_prob=0.00006
+[23:17:57.144] INFO: row=4 tree_idx=176 top_id=10446 top_prob=1.00000 draft_id=3867 draft_prob=0.00000
+[23:17:57.144] INFO: row=5 tree_idx=177 top_id=2264 top_prob=1.00000 draft_id=2264 draft_prob=1.00000
+[23:17:57.144] INFO: row=4 tree_idx=178 top_id=10446 top_prob=1.00000 draft_id=1653 draft_prob=0.00000
+[23:17:57.144] INFO: accept_idxs (tree indices) = [171, 174, 177]
+[23:17:57.144] INFO: accept_mask sum = 174
+[23:17:57.144] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:17:57.145] INFO: ==== Draft tree (indented) ====
+[23:17:57.145] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:17:57.145] INFO: current lowest cumulative log-prob among draft nodes = -3.1329
+[23:17:57.146] INFO: 
+order  (-0.314 | -0.314)  [d=0.7305, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=171
+  to  (-0.367 | -0.053)  [d=0.9485, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=174
+    har  (-2.250 | -1.883)    [PRCD]  idx=175
+      ness  (-2.503 | -0.253)    [PRCD]  idx=177
+    provide  (-3.125 | -2.759)    [PRCD]  idx=176
+    create  (-3.133 | -2.766)    [PRCD]  idx=178
+a  (-2.617 | -2.617)    [PRCD]  idx=172
+the  (-2.734 | -2.734)    [PRCD]  idx=173
+[23:17:57.146] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:17:57.146] INFO: accepted idx=171, parent=170, token=1797(order), accepted_mask=True
+[23:17:57.146] INFO: accepted idx=174, parent=171, token=304(to), accepted_mask=True
+[23:17:57.147] INFO: accepted_mask_local indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 174]
+[23:17:57.147] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:17:57.155] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:57.159] INFO: COMMITTING src=171 -> dst=171 | token=1797(order) | parent=170
+[23:17:57.161] INFO: COMMITTING src=174 -> dst=172 | token=304(to) | parent=171
+[23:17:57.161] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:57.161] INFO: Accepted tokens: 3 | 'order to capture'
+[23:17:57.163] INFO:   6.  Draft: 0.081s, 3w/4h/8size;  Target: 0.500s, +3 tokens: ['▁order', '▁to', '▁capture'];  inp1:9
+[23:17:57.229] INFO: {'tree_w': 4, 'tree_h': 3, 'tree_size': 8, 'input_len_0': 13, 'draft_iters': 4, 'lowest_cum_log_prob': -2.9268}
+[23:17:57.230] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=173, prefix_len=174, tree_end=182, cache_position=[173, 174, 175, 176, 177]...[177, 178, 179, 180, 181]
+[23:17:57.697] INFO: best_sequence_index = 0
+[23:17:57.698] INFO: best_sequence_mask indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173]
+[23:17:57.698] INFO: best_sequence_mask chain:
+[23:17:57.698] INFO: mask idx=0 parent=0 token=1 (<s>)
+[23:17:57.698] INFO: mask idx=1 parent=0 token=518 ([)
+[23:17:57.698] INFO: mask idx=2 parent=1 token=25580 (INST)
+[23:17:57.698] INFO: mask idx=3 parent=2 token=29962 (])
+[23:17:57.699] INFO: mask idx=4 parent=3 token=3532 (<<)
+[23:17:57.699] INFO: mask idx=5 parent=4 token=14816 (SY)
+[23:17:57.699] INFO: mask idx=6 parent=5 token=29903 (S)
+[23:17:57.699] INFO: mask idx=7 parent=6 token=6778 (>>)
+[23:17:57.699] INFO: mask idx=8 parent=7 token=13 (
+)
+[23:17:57.699] INFO: mask idx=9 parent=8 token=3492 (You)
+[23:17:57.699] INFO: mask idx=10 parent=9 token=526 (are)
+[23:17:57.699] INFO: mask idx=11 parent=10 token=263 (a)
+[23:17:57.699] INFO: mask idx=12 parent=11 token=8444 (helpful)
+[23:17:57.699] INFO: mask idx=13 parent=12 token=29892 (,)
+[23:17:57.699] INFO: mask idx=14 parent=13 token=3390 (respect)
+[23:17:57.699] INFO: mask idx=15 parent=14 token=1319 (ful)
+[23:17:57.699] INFO: mask idx=16 parent=15 token=322 (and)
+[23:17:57.699] INFO: mask idx=17 parent=16 token=15993 (honest)
+[23:17:57.700] INFO: mask idx=18 parent=17 token=20255 (assistant)
+[23:17:57.700] INFO: mask idx=19 parent=18 token=29889 (.)
+[23:17:57.700] INFO: mask idx=20 parent=19 token=29849 (Always)
+[23:17:57.700] INFO: mask idx=21 parent=20 token=1234 (answer)
+[23:17:57.700] INFO: mask idx=22 parent=21 token=408 (as)
+[23:17:57.700] INFO: mask idx=23 parent=22 token=1371 (help)
+[23:17:57.700] INFO: mask idx=24 parent=23 token=3730 (fully)
+[23:17:57.700] INFO: mask idx=25 parent=24 token=408 (as)
+[23:17:57.700] INFO: mask idx=26 parent=25 token=1950 (possible)
+[23:17:57.700] INFO: mask idx=27 parent=26 token=29892 (,)
+[23:17:57.700] INFO: mask idx=28 parent=27 token=1550 (while)
+[23:17:57.700] INFO: mask idx=29 parent=28 token=1641 (being)
+[23:17:57.700] INFO: mask idx=30 parent=29 token=9109 (safe)
+[23:17:57.700] INFO: mask idx=31 parent=30 token=29889 (.)
+[23:17:57.701] INFO: mask idx=32 parent=31 token=3575 (Your)
+[23:17:57.701] INFO: mask idx=33 parent=32 token=6089 (answers)
+[23:17:57.701] INFO: mask idx=34 parent=33 token=881 (should)
+[23:17:57.701] INFO: mask idx=35 parent=34 token=451 (not)
+[23:17:57.701] INFO: mask idx=36 parent=35 token=3160 (include)
+[23:17:57.701] INFO: mask idx=37 parent=36 token=738 (any)
+[23:17:57.701] INFO: mask idx=38 parent=37 token=10311 (harm)
+[23:17:57.701] INFO: mask idx=39 parent=38 token=1319 (ful)
+[23:17:57.701] INFO: mask idx=40 parent=39 token=29892 (,)
+[23:17:57.701] INFO: mask idx=41 parent=40 token=443 (un)
+[23:17:57.701] INFO: mask idx=42 parent=41 token=621 (eth)
+[23:17:57.701] INFO: mask idx=43 parent=42 token=936 (ical)
+[23:17:57.701] INFO: mask idx=44 parent=43 token=29892 (,)
+[23:17:57.701] INFO: mask idx=45 parent=44 token=11021 (rac)
+[23:17:57.701] INFO: mask idx=46 parent=45 token=391 (ist)
+[23:17:57.702] INFO: mask idx=47 parent=46 token=29892 (,)
+[23:17:57.702] INFO: mask idx=48 parent=47 token=7916 (sex)
+[23:17:57.702] INFO: mask idx=49 parent=48 token=391 (ist)
+[23:17:57.702] INFO: mask idx=50 parent=49 token=29892 (,)
+[23:17:57.702] INFO: mask idx=51 parent=50 token=304 (to)
+[23:17:57.702] INFO: mask idx=52 parent=51 token=27375 (xic)
+[23:17:57.702] INFO: mask idx=53 parent=52 token=29892 (,)
+[23:17:57.702] INFO: mask idx=54 parent=53 token=18215 (dangerous)
+[23:17:57.702] INFO: mask idx=55 parent=54 token=29892 (,)
+[23:17:57.702] INFO: mask idx=56 parent=55 token=470 (or)
+[23:17:57.702] INFO: mask idx=57 parent=56 token=27302 (illegal)
+[23:17:57.702] INFO: mask idx=58 parent=57 token=2793 (content)
+[23:17:57.702] INFO: mask idx=59 parent=58 token=29889 (.)
+[23:17:57.702] INFO: mask idx=60 parent=59 token=3529 (Please)
+[23:17:57.702] INFO: mask idx=61 parent=60 token=9801 (ensure)
+[23:17:57.703] INFO: mask idx=62 parent=61 token=393 (that)
+[23:17:57.703] INFO: mask idx=63 parent=62 token=596 (your)
+[23:17:57.703] INFO: mask idx=64 parent=63 token=20890 (responses)
+[23:17:57.703] INFO: mask idx=65 parent=64 token=526 (are)
+[23:17:57.703] INFO: mask idx=66 parent=65 token=5374 (soci)
+[23:17:57.703] INFO: mask idx=67 parent=66 token=635 (ally)
+[23:17:57.703] INFO: mask idx=68 parent=67 token=443 (un)
+[23:17:57.703] INFO: mask idx=69 parent=68 token=5365 (bi)
+[23:17:57.703] INFO: mask idx=70 parent=69 token=1463 (ased)
+[23:17:57.703] INFO: mask idx=71 parent=70 token=322 (and)
+[23:17:57.703] INFO: mask idx=72 parent=71 token=6374 (positive)
+[23:17:57.703] INFO: mask idx=73 parent=72 token=297 (in)
+[23:17:57.703] INFO: mask idx=74 parent=73 token=5469 (nature)
+[23:17:57.703] INFO: mask idx=75 parent=74 token=29889 (.)
+[23:17:57.703] INFO: mask idx=76 parent=75 token=13 (
+)
+[23:17:57.704] INFO: mask idx=77 parent=76 token=3644 (If)
+[23:17:57.704] INFO: mask idx=78 parent=77 token=263 (a)
+[23:17:57.704] INFO: mask idx=79 parent=78 token=1139 (question)
+[23:17:57.704] INFO: mask idx=80 parent=79 token=947 (does)
+[23:17:57.704] INFO: mask idx=81 parent=80 token=451 (not)
+[23:17:57.704] INFO: mask idx=82 parent=81 token=1207 (make)
+[23:17:57.704] INFO: mask idx=83 parent=82 token=738 (any)
+[23:17:57.704] INFO: mask idx=84 parent=83 token=4060 (sense)
+[23:17:57.704] INFO: mask idx=85 parent=84 token=29892 (,)
+[23:17:57.704] INFO: mask idx=86 parent=85 token=470 (or)
+[23:17:57.704] INFO: mask idx=87 parent=86 token=338 (is)
+[23:17:57.704] INFO: mask idx=88 parent=87 token=451 (not)
+[23:17:57.704] INFO: mask idx=89 parent=88 token=2114 (fact)
+[23:17:57.704] INFO: mask idx=90 parent=89 token=1474 (ually)
+[23:17:57.704] INFO: mask idx=91 parent=90 token=16165 (coh)
+[23:17:57.705] INFO: mask idx=92 parent=91 token=261 (er)
+[23:17:57.705] INFO: mask idx=93 parent=92 token=296 (ent)
+[23:17:57.705] INFO: mask idx=94 parent=93 token=29892 (,)
+[23:17:57.705] INFO: mask idx=95 parent=94 token=5649 (explain)
+[23:17:57.705] INFO: mask idx=96 parent=95 token=2020 (why)
+[23:17:57.705] INFO: mask idx=97 parent=96 token=2012 (instead)
+[23:17:57.705] INFO: mask idx=98 parent=97 token=310 (of)
+[23:17:57.705] INFO: mask idx=99 parent=98 token=22862 (answering)
+[23:17:57.705] INFO: mask idx=100 parent=99 token=1554 (something)
+[23:17:57.705] INFO: mask idx=101 parent=100 token=451 (not)
+[23:17:57.705] INFO: mask idx=102 parent=101 token=1959 (correct)
+[23:17:57.705] INFO: mask idx=103 parent=102 token=29889 (.)
+[23:17:57.705] INFO: mask idx=104 parent=103 token=960 (If)
+[23:17:57.705] INFO: mask idx=105 parent=104 token=366 (you)
+[23:17:57.705] INFO: mask idx=106 parent=105 token=1016 (don)
+[23:17:57.706] INFO: mask idx=107 parent=106 token=29915 (')
+[23:17:57.706] INFO: mask idx=108 parent=107 token=29873 (t)
+[23:17:57.706] INFO: mask idx=109 parent=108 token=1073 (know)
+[23:17:57.706] INFO: mask idx=110 parent=109 token=278 (the)
+[23:17:57.706] INFO: mask idx=111 parent=110 token=1234 (answer)
+[23:17:57.706] INFO: mask idx=112 parent=111 token=304 (to)
+[23:17:57.706] INFO: mask idx=113 parent=112 token=263 (a)
+[23:17:57.706] INFO: mask idx=114 parent=113 token=1139 (question)
+[23:17:57.706] INFO: mask idx=115 parent=114 token=29892 (,)
+[23:17:57.706] INFO: mask idx=116 parent=115 token=3113 (please)
+[23:17:57.706] INFO: mask idx=117 parent=116 token=1016 (don)
+[23:17:57.706] INFO: mask idx=118 parent=117 token=29915 (')
+[23:17:57.706] INFO: mask idx=119 parent=118 token=29873 (t)
+[23:17:57.706] INFO: mask idx=120 parent=119 token=6232 (share)
+[23:17:57.706] INFO: mask idx=121 parent=120 token=2089 (false)
+[23:17:57.707] INFO: mask idx=122 parent=121 token=2472 (information)
+[23:17:57.707] INFO: mask idx=123 parent=122 token=29889 (.)
+[23:17:57.707] INFO: mask idx=124 parent=123 token=13 (
+)
+[23:17:57.707] INFO: mask idx=125 parent=124 token=29966 (<)
+[23:17:57.707] INFO: mask idx=126 parent=125 token=829 (</)
+[23:17:57.707] INFO: mask idx=127 parent=126 token=14816 (SY)
+[23:17:57.707] INFO: mask idx=128 parent=127 token=29903 (S)
+[23:17:57.707] INFO: mask idx=129 parent=128 token=29958 (>)
+[23:17:57.707] INFO: mask idx=130 parent=129 token=13 (
+)
+[23:17:57.707] INFO: mask idx=131 parent=130 token=13 (
+)
+[23:17:57.707] INFO: mask idx=132 parent=131 token=13 (
+)
+[23:17:57.707] INFO: mask idx=133 parent=132 token=5618 (What)
+[23:17:57.707] INFO: mask idx=134 parent=133 token=338 (is)
+[23:17:57.707] INFO: mask idx=135 parent=134 token=263 (a)
+[23:17:57.707] INFO: mask idx=136 parent=135 token=360 (D)
+[23:17:57.708] INFO: mask idx=137 parent=136 token=952 (ys)
+[23:17:57.708] INFO: mask idx=138 parent=137 token=265 (on)
+[23:17:57.708] INFO: mask idx=139 parent=138 token=317 (S)
+[23:17:57.708] INFO: mask idx=140 parent=139 token=9085 (phere)
+[23:17:57.708] INFO: mask idx=141 parent=140 token=29973 (?)
+[23:17:57.708] INFO: mask idx=142 parent=141 token=12452 ([\)
+[23:17:57.708] INFO: mask idx=143 parent=142 token=25580 (INST)
+[23:17:57.708] INFO: mask idx=144 parent=143 token=29962 (])
+[23:17:57.708] INFO: mask idx=145 parent=144 token=13 (
+)
+[23:17:57.708] INFO: mask idx=146 parent=145 token=13 (
+)
+[23:17:57.708] INFO: mask idx=147 parent=146 token=29909 (A)
+[23:17:57.708] INFO: mask idx=148 parent=147 token=360 (D)
+[23:17:57.708] INFO: mask idx=149 parent=148 token=952 (ys)
+[23:17:57.708] INFO: mask idx=150 parent=149 token=265 (on)
+[23:17:57.708] INFO: mask idx=151 parent=150 token=317 (S)
+[23:17:57.708] INFO: mask idx=152 parent=151 token=9085 (phere)
+[23:17:57.709] INFO: mask idx=153 parent=152 token=338 (is)
+[23:17:57.709] INFO: mask idx=154 parent=153 token=263 (a)
+[23:17:57.709] INFO: mask idx=155 parent=154 token=13752 (hypoth)
+[23:17:57.709] INFO: mask idx=156 parent=155 token=300 (et)
+[23:17:57.709] INFO: mask idx=157 parent=156 token=936 (ical)
+[23:17:57.709] INFO: mask idx=158 parent=157 token=4508 (meg)
+[23:17:57.709] INFO: mask idx=159 parent=158 token=7614 (astr)
+[23:17:57.709] INFO: mask idx=160 parent=159 token=12425 (ucture)
+[23:17:57.709] INFO: mask idx=161 parent=160 token=393 (that)
+[23:17:57.709] INFO: mask idx=162 parent=161 token=338 (is)
+[23:17:57.709] INFO: mask idx=163 parent=162 token=7972 (proposed)
+[23:17:57.709] INFO: mask idx=164 parent=163 token=304 (to)
+[23:17:57.709] INFO: mask idx=165 parent=164 token=367 (be)
+[23:17:57.709] INFO: mask idx=166 parent=165 token=4240 (built)
+[23:17:57.709] INFO: mask idx=167 parent=166 token=2820 (around)
+[23:17:57.710] INFO: mask idx=168 parent=167 token=263 (a)
+[23:17:57.710] INFO: mask idx=169 parent=168 token=5810 (star)
+[23:17:57.710] INFO: mask idx=170 parent=169 token=297 (in)
+[23:17:57.710] INFO: mask idx=171 parent=170 token=1797 (order)
+[23:17:57.710] INFO: mask idx=172 parent=171 token=304 (to)
+[23:17:57.710] INFO: mask idx=173 parent=172 token=10446 (capture)
+[23:17:57.710] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:17:57.710] INFO: cache_position sample (first 10): [173, 174, 175, 176, 177, 178, 179, 180, 181]
+[23:17:57.710] INFO: all_target_token_choices (len=9): [263, 3667, 310, 5864, 5864, 278, 2264, 10492, 263]
+[23:17:57.710] INFO: cand[0] tree_idx=174 parent_idx=173 draft=322(and) target_choice=263(a) accept=False
+[23:17:57.710] INFO: cand[1] tree_idx=175 parent_idx=173 draft=599(all) target_choice=263(a) accept=False
+[23:17:57.710] INFO: cand[2] tree_idx=176 parent_idx=173 draft=278(the) target_choice=263(a) accept=False
+[23:17:57.710] INFO: cand[3] tree_idx=177 parent_idx=173 draft=967(its) target_choice=263(a) accept=False
+[23:17:57.710] INFO: cand[4] tree_idx=178 parent_idx=175 draft=310(of) target_choice=310(of) accept=True
+[23:17:57.711] INFO: cand[5] tree_idx=179 parent_idx=174 draft=4023(har) target_choice=3667(util) accept=False
+[23:17:57.711] INFO: cand[6] tree_idx=180 parent_idx=174 draft=10484(concent) target_choice=3667(util) accept=False
+[23:17:57.711] INFO: cand[7] tree_idx=181 parent_idx=180 draft=10492(rate) target_choice=10492(rate) accept=True
+[23:17:57.711] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:17:57.711] INFO: row=0 tree_idx=174 top_id=263 top_prob=1.00000 draft_id=322 draft_prob=0.00000
+[23:17:57.711] INFO: row=0 tree_idx=175 top_id=263 top_prob=1.00000 draft_id=599 draft_prob=0.00000
+[23:17:57.711] INFO: row=0 tree_idx=176 top_id=263 top_prob=1.00000 draft_id=278 draft_prob=0.00000
+[23:17:57.711] INFO: row=0 tree_idx=177 top_id=263 top_prob=1.00000 draft_id=967 draft_prob=0.00001
+[23:17:57.711] INFO: row=2 tree_idx=178 top_id=310 top_prob=1.00000 draft_id=310 draft_prob=1.00000
+[23:17:57.711] INFO: row=1 tree_idx=179 top_id=3667 top_prob=0.74121 draft_id=4023 draft_prob=0.11908
+[23:17:57.711] INFO: row=1 tree_idx=180 top_id=3667 top_prob=0.74121 draft_id=10484 draft_prob=0.00012
+[23:17:57.711] INFO: row=7 tree_idx=181 top_id=10492 top_prob=1.00000 draft_id=10492 draft_prob=1.00000
+[23:17:57.711] INFO: accept_idxs (tree indices) = [178, 181]
+[23:17:57.711] INFO: accept_mask sum = 176
+[23:17:57.711] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:17:57.712] INFO: ==== Draft tree (indented) ====
+[23:17:57.712] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:17:57.712] INFO: current lowest cumulative log-prob among draft nodes = -2.9268
+[23:17:57.713] INFO: 
+and  (-0.805 | -0.805)    [PRCD]  idx=174
+  har  (-2.875 | -2.071)    [PRCD]  idx=179
+  concent  (-2.876 | -2.071)    [PRCD]  idx=180
+    rate  (-2.927 | -0.051)    [PRCD]  idx=181
+all  (-1.889 | -1.889)    [PRCD]  idx=175
+  of  (-2.779 | -0.890)    [PRCD]  idx=178
+the  (-2.119 | -2.119)    [PRCD]  idx=176
+its  (-2.805 | -2.805)    [PRCD]  idx=177
+[23:17:57.713] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:17:57.713] INFO: accepted_mask_local indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173]
+[23:17:57.713] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:17:57.721] INFO: Accepted tokens: 1 | 'a'
+[23:17:57.727] INFO:   7.  Draft: 0.066s, 4w/3h/8size;  Target: 0.496s, +1 tokens: ['▁a'];  inp1:9
+[23:17:57.809] INFO: {'tree_w': 3, 'tree_h': 4, 'tree_size': 8, 'input_len_0': 15, 'draft_iters': 5, 'lowest_cum_log_prob': -2.9013}
+[23:17:57.809] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=174, prefix_len=175, tree_end=183, cache_position=[174, 175, 176, 177, 178]...[178, 179, 180, 181, 182]
+[23:17:58.277] INFO: best_sequence_index = 6
+[23:17:58.277] INFO: best_sequence_mask indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 179, 180]
+[23:17:58.282] INFO: best_sequence_mask chain:
+[23:17:58.283] INFO: mask idx=0 parent=0 token=1 (<s>)
+[23:17:58.283] INFO: mask idx=1 parent=0 token=518 ([)
+[23:17:58.283] INFO: mask idx=2 parent=1 token=25580 (INST)
+[23:17:58.283] INFO: mask idx=3 parent=2 token=29962 (])
+[23:17:58.283] INFO: mask idx=4 parent=3 token=3532 (<<)
+[23:17:58.283] INFO: mask idx=5 parent=4 token=14816 (SY)
+[23:17:58.283] INFO: mask idx=6 parent=5 token=29903 (S)
+[23:17:58.283] INFO: mask idx=7 parent=6 token=6778 (>>)
+[23:17:58.283] INFO: mask idx=8 parent=7 token=13 (
+)
+[23:17:58.283] INFO: mask idx=9 parent=8 token=3492 (You)
+[23:17:58.284] INFO: mask idx=10 parent=9 token=526 (are)
+[23:17:58.284] INFO: mask idx=11 parent=10 token=263 (a)
+[23:17:58.284] INFO: mask idx=12 parent=11 token=8444 (helpful)
+[23:17:58.284] INFO: mask idx=13 parent=12 token=29892 (,)
+[23:17:58.284] INFO: mask idx=14 parent=13 token=3390 (respect)
+[23:17:58.284] INFO: mask idx=15 parent=14 token=1319 (ful)
+[23:17:58.284] INFO: mask idx=16 parent=15 token=322 (and)
+[23:17:58.284] INFO: mask idx=17 parent=16 token=15993 (honest)
+[23:17:58.284] INFO: mask idx=18 parent=17 token=20255 (assistant)
+[23:17:58.284] INFO: mask idx=19 parent=18 token=29889 (.)
+[23:17:58.284] INFO: mask idx=20 parent=19 token=29849 (Always)
+[23:17:58.284] INFO: mask idx=21 parent=20 token=1234 (answer)
+[23:17:58.284] INFO: mask idx=22 parent=21 token=408 (as)
+[23:17:58.284] INFO: mask idx=23 parent=22 token=1371 (help)
+[23:17:58.285] INFO: mask idx=24 parent=23 token=3730 (fully)
+[23:17:58.285] INFO: mask idx=25 parent=24 token=408 (as)
+[23:17:58.285] INFO: mask idx=26 parent=25 token=1950 (possible)
+[23:17:58.285] INFO: mask idx=27 parent=26 token=29892 (,)
+[23:17:58.285] INFO: mask idx=28 parent=27 token=1550 (while)
+[23:17:58.285] INFO: mask idx=29 parent=28 token=1641 (being)
+[23:17:58.285] INFO: mask idx=30 parent=29 token=9109 (safe)
+[23:17:58.285] INFO: mask idx=31 parent=30 token=29889 (.)
+[23:17:58.285] INFO: mask idx=32 parent=31 token=3575 (Your)
+[23:17:58.285] INFO: mask idx=33 parent=32 token=6089 (answers)
+[23:17:58.285] INFO: mask idx=34 parent=33 token=881 (should)
+[23:17:58.285] INFO: mask idx=35 parent=34 token=451 (not)
+[23:17:58.285] INFO: mask idx=36 parent=35 token=3160 (include)
+[23:17:58.285] INFO: mask idx=37 parent=36 token=738 (any)
+[23:17:58.285] INFO: mask idx=38 parent=37 token=10311 (harm)
+[23:17:58.286] INFO: mask idx=39 parent=38 token=1319 (ful)
+[23:17:58.286] INFO: mask idx=40 parent=39 token=29892 (,)
+[23:17:58.286] INFO: mask idx=41 parent=40 token=443 (un)
+[23:17:58.286] INFO: mask idx=42 parent=41 token=621 (eth)
+[23:17:58.286] INFO: mask idx=43 parent=42 token=936 (ical)
+[23:17:58.286] INFO: mask idx=44 parent=43 token=29892 (,)
+[23:17:58.286] INFO: mask idx=45 parent=44 token=11021 (rac)
+[23:17:58.286] INFO: mask idx=46 parent=45 token=391 (ist)
+[23:17:58.286] INFO: mask idx=47 parent=46 token=29892 (,)
+[23:17:58.286] INFO: mask idx=48 parent=47 token=7916 (sex)
+[23:17:58.286] INFO: mask idx=49 parent=48 token=391 (ist)
+[23:17:58.286] INFO: mask idx=50 parent=49 token=29892 (,)
+[23:17:58.286] INFO: mask idx=51 parent=50 token=304 (to)
+[23:17:58.286] INFO: mask idx=52 parent=51 token=27375 (xic)
+[23:17:58.286] INFO: mask idx=53 parent=52 token=29892 (,)
+[23:17:58.287] INFO: mask idx=54 parent=53 token=18215 (dangerous)
+[23:17:58.287] INFO: mask idx=55 parent=54 token=29892 (,)
+[23:17:58.287] INFO: mask idx=56 parent=55 token=470 (or)
+[23:17:58.287] INFO: mask idx=57 parent=56 token=27302 (illegal)
+[23:17:58.287] INFO: mask idx=58 parent=57 token=2793 (content)
+[23:17:58.287] INFO: mask idx=59 parent=58 token=29889 (.)
+[23:17:58.287] INFO: mask idx=60 parent=59 token=3529 (Please)
+[23:17:58.287] INFO: mask idx=61 parent=60 token=9801 (ensure)
+[23:17:58.287] INFO: mask idx=62 parent=61 token=393 (that)
+[23:17:58.287] INFO: mask idx=63 parent=62 token=596 (your)
+[23:17:58.287] INFO: mask idx=64 parent=63 token=20890 (responses)
+[23:17:58.287] INFO: mask idx=65 parent=64 token=526 (are)
+[23:17:58.287] INFO: mask idx=66 parent=65 token=5374 (soci)
+[23:17:58.287] INFO: mask idx=67 parent=66 token=635 (ally)
+[23:17:58.288] INFO: mask idx=68 parent=67 token=443 (un)
+[23:17:58.288] INFO: mask idx=69 parent=68 token=5365 (bi)
+[23:17:58.288] INFO: mask idx=70 parent=69 token=1463 (ased)
+[23:17:58.288] INFO: mask idx=71 parent=70 token=322 (and)
+[23:17:58.288] INFO: mask idx=72 parent=71 token=6374 (positive)
+[23:17:58.288] INFO: mask idx=73 parent=72 token=297 (in)
+[23:17:58.288] INFO: mask idx=74 parent=73 token=5469 (nature)
+[23:17:58.288] INFO: mask idx=75 parent=74 token=29889 (.)
+[23:17:58.288] INFO: mask idx=76 parent=75 token=13 (
+)
+[23:17:58.288] INFO: mask idx=77 parent=76 token=3644 (If)
+[23:17:58.288] INFO: mask idx=78 parent=77 token=263 (a)
+[23:17:58.288] INFO: mask idx=79 parent=78 token=1139 (question)
+[23:17:58.288] INFO: mask idx=80 parent=79 token=947 (does)
+[23:17:58.288] INFO: mask idx=81 parent=80 token=451 (not)
+[23:17:58.288] INFO: mask idx=82 parent=81 token=1207 (make)
+[23:17:58.289] INFO: mask idx=83 parent=82 token=738 (any)
+[23:17:58.289] INFO: mask idx=84 parent=83 token=4060 (sense)
+[23:17:58.289] INFO: mask idx=85 parent=84 token=29892 (,)
+[23:17:58.289] INFO: mask idx=86 parent=85 token=470 (or)
+[23:17:58.289] INFO: mask idx=87 parent=86 token=338 (is)
+[23:17:58.289] INFO: mask idx=88 parent=87 token=451 (not)
+[23:17:58.289] INFO: mask idx=89 parent=88 token=2114 (fact)
+[23:17:58.289] INFO: mask idx=90 parent=89 token=1474 (ually)
+[23:17:58.289] INFO: mask idx=91 parent=90 token=16165 (coh)
+[23:17:58.289] INFO: mask idx=92 parent=91 token=261 (er)
+[23:17:58.289] INFO: mask idx=93 parent=92 token=296 (ent)
+[23:17:58.289] INFO: mask idx=94 parent=93 token=29892 (,)
+[23:17:58.289] INFO: mask idx=95 parent=94 token=5649 (explain)
+[23:17:58.289] INFO: mask idx=96 parent=95 token=2020 (why)
+[23:17:58.289] INFO: mask idx=97 parent=96 token=2012 (instead)
+[23:17:58.290] INFO: mask idx=98 parent=97 token=310 (of)
+[23:17:58.290] INFO: mask idx=99 parent=98 token=22862 (answering)
+[23:17:58.290] INFO: mask idx=100 parent=99 token=1554 (something)
+[23:17:58.290] INFO: mask idx=101 parent=100 token=451 (not)
+[23:17:58.290] INFO: mask idx=102 parent=101 token=1959 (correct)
+[23:17:58.290] INFO: mask idx=103 parent=102 token=29889 (.)
+[23:17:58.290] INFO: mask idx=104 parent=103 token=960 (If)
+[23:17:58.290] INFO: mask idx=105 parent=104 token=366 (you)
+[23:17:58.290] INFO: mask idx=106 parent=105 token=1016 (don)
+[23:17:58.290] INFO: mask idx=107 parent=106 token=29915 (')
+[23:17:58.290] INFO: mask idx=108 parent=107 token=29873 (t)
+[23:17:58.290] INFO: mask idx=109 parent=108 token=1073 (know)
+[23:17:58.290] INFO: mask idx=110 parent=109 token=278 (the)
+[23:17:58.290] INFO: mask idx=111 parent=110 token=1234 (answer)
+[23:17:58.290] INFO: mask idx=112 parent=111 token=304 (to)
+[23:17:58.291] INFO: mask idx=113 parent=112 token=263 (a)
+[23:17:58.291] INFO: mask idx=114 parent=113 token=1139 (question)
+[23:17:58.291] INFO: mask idx=115 parent=114 token=29892 (,)
+[23:17:58.291] INFO: mask idx=116 parent=115 token=3113 (please)
+[23:17:58.291] INFO: mask idx=117 parent=116 token=1016 (don)
+[23:17:58.291] INFO: mask idx=118 parent=117 token=29915 (')
+[23:17:58.291] INFO: mask idx=119 parent=118 token=29873 (t)
+[23:17:58.291] INFO: mask idx=120 parent=119 token=6232 (share)
+[23:17:58.291] INFO: mask idx=121 parent=120 token=2089 (false)
+[23:17:58.291] INFO: mask idx=122 parent=121 token=2472 (information)
+[23:17:58.291] INFO: mask idx=123 parent=122 token=29889 (.)
+[23:17:58.291] INFO: mask idx=124 parent=123 token=13 (
+)
+[23:17:58.291] INFO: mask idx=125 parent=124 token=29966 (<)
+[23:17:58.291] INFO: mask idx=126 parent=125 token=829 (</)
+[23:17:58.292] INFO: mask idx=127 parent=126 token=14816 (SY)
+[23:17:58.292] INFO: mask idx=128 parent=127 token=29903 (S)
+[23:17:58.292] INFO: mask idx=129 parent=128 token=29958 (>)
+[23:17:58.292] INFO: mask idx=130 parent=129 token=13 (
+)
+[23:17:58.292] INFO: mask idx=131 parent=130 token=13 (
+)
+[23:17:58.292] INFO: mask idx=132 parent=131 token=13 (
+)
+[23:17:58.292] INFO: mask idx=133 parent=132 token=5618 (What)
+[23:17:58.292] INFO: mask idx=134 parent=133 token=338 (is)
+[23:17:58.292] INFO: mask idx=135 parent=134 token=263 (a)
+[23:17:58.292] INFO: mask idx=136 parent=135 token=360 (D)
+[23:17:58.292] INFO: mask idx=137 parent=136 token=952 (ys)
+[23:17:58.292] INFO: mask idx=138 parent=137 token=265 (on)
+[23:17:58.292] INFO: mask idx=139 parent=138 token=317 (S)
+[23:17:58.292] INFO: mask idx=140 parent=139 token=9085 (phere)
+[23:17:58.293] INFO: mask idx=141 parent=140 token=29973 (?)
+[23:17:58.293] INFO: mask idx=142 parent=141 token=12452 ([\)
+[23:17:58.293] INFO: mask idx=143 parent=142 token=25580 (INST)
+[23:17:58.293] INFO: mask idx=144 parent=143 token=29962 (])
+[23:17:58.293] INFO: mask idx=145 parent=144 token=13 (
+)
+[23:17:58.293] INFO: mask idx=146 parent=145 token=13 (
+)
+[23:17:58.293] INFO: mask idx=147 parent=146 token=29909 (A)
+[23:17:58.293] INFO: mask idx=148 parent=147 token=360 (D)
+[23:17:58.293] INFO: mask idx=149 parent=148 token=952 (ys)
+[23:17:58.293] INFO: mask idx=150 parent=149 token=265 (on)
+[23:17:58.293] INFO: mask idx=151 parent=150 token=317 (S)
+[23:17:58.293] INFO: mask idx=152 parent=151 token=9085 (phere)
+[23:17:58.293] INFO: mask idx=153 parent=152 token=338 (is)
+[23:17:58.293] INFO: mask idx=154 parent=153 token=263 (a)
+[23:17:58.293] INFO: mask idx=155 parent=154 token=13752 (hypoth)
+[23:17:58.293] INFO: mask idx=156 parent=155 token=300 (et)
+[23:17:58.294] INFO: mask idx=157 parent=156 token=936 (ical)
+[23:17:58.294] INFO: mask idx=158 parent=157 token=4508 (meg)
+[23:17:58.294] INFO: mask idx=159 parent=158 token=7614 (astr)
+[23:17:58.294] INFO: mask idx=160 parent=159 token=12425 (ucture)
+[23:17:58.294] INFO: mask idx=161 parent=160 token=393 (that)
+[23:17:58.294] INFO: mask idx=162 parent=161 token=338 (is)
+[23:17:58.294] INFO: mask idx=163 parent=162 token=7972 (proposed)
+[23:17:58.294] INFO: mask idx=164 parent=163 token=304 (to)
+[23:17:58.294] INFO: mask idx=165 parent=164 token=367 (be)
+[23:17:58.294] INFO: mask idx=166 parent=165 token=4240 (built)
+[23:17:58.294] INFO: mask idx=167 parent=166 token=2820 (around)
+[23:17:58.294] INFO: mask idx=168 parent=167 token=263 (a)
+[23:17:58.294] INFO: mask idx=169 parent=168 token=5810 (star)
+[23:17:58.294] INFO: mask idx=170 parent=169 token=297 (in)
+[23:17:58.294] INFO: mask idx=171 parent=170 token=1797 (order)
+[23:17:58.295] INFO: mask idx=172 parent=171 token=304 (to)
+[23:17:58.295] INFO: mask idx=173 parent=172 token=10446 (capture)
+[23:17:58.295] INFO: mask idx=174 parent=173 token=263 (a)
+[23:17:58.295] INFO: mask idx=175 parent=174 token=7282 (significant)
+[23:17:58.295] INFO: mask idx=179 parent=175 token=11910 (portion)
+[23:17:58.295] INFO: mask idx=180 parent=179 token=310 (of)
+[23:17:58.295] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:17:58.295] INFO: cache_position sample (first 10): [174, 175, 176, 177, 178, 179, 180, 181, 182]
+[23:17:58.295] INFO: all_target_token_choices (len=9): [7282, 11910, 310, 11910, 967, 310, 967, 5810, 310]
+[23:17:58.296] INFO: cand[0] tree_idx=175 parent_idx=174 draft=7282(significant) target_choice=7282(significant) accept=True
+[23:17:58.296] INFO: cand[1] tree_idx=176 parent_idx=174 draft=11910(portion) target_choice=7282(significant) accept=False
+[23:17:58.296] INFO: cand[2] tree_idx=177 parent_idx=174 draft=2919(large) target_choice=7282(significant) accept=False
+[23:17:58.296] INFO: cand[3] tree_idx=178 parent_idx=176 draft=310(of) target_choice=310(of) accept=True
+[23:17:58.296] INFO: cand[4] tree_idx=179 parent_idx=175 draft=11910(portion) target_choice=11910(portion) accept=True
+[23:17:58.296] INFO: cand[5] tree_idx=180 parent_idx=179 draft=310(of) target_choice=310(of) accept=True
+[23:17:58.296] INFO: cand[6] tree_idx=181 parent_idx=180 draft=278(the) target_choice=967(its) accept=False
+[23:17:58.296] INFO: cand[7] tree_idx=182 parent_idx=177 draft=11910(portion) target_choice=11910(portion) accept=True
+[23:17:58.296] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:17:58.296] INFO: row=0 tree_idx=175 top_id=7282 top_prob=1.00000 draft_id=7282 draft_prob=1.00000
+[23:17:58.296] INFO: row=0 tree_idx=176 top_id=7282 top_prob=1.00000 draft_id=11910 draft_prob=0.00000
+[23:17:58.296] INFO: row=0 tree_idx=177 top_id=7282 top_prob=1.00000 draft_id=2919 draft_prob=0.00009
+[23:17:58.296] INFO: row=2 tree_idx=178 top_id=310 top_prob=1.00000 draft_id=310 draft_prob=1.00000
+[23:17:58.296] INFO: row=1 tree_idx=179 top_id=11910 top_prob=1.00000 draft_id=11910 draft_prob=1.00000
+[23:17:58.296] INFO: row=5 tree_idx=180 top_id=310 top_prob=1.00000 draft_id=310 draft_prob=1.00000
+[23:17:58.297] INFO: row=6 tree_idx=181 top_id=967 top_prob=0.99805 draft_id=278 draft_prob=0.00175
+[23:17:58.297] INFO: row=3 tree_idx=182 top_id=11910 top_prob=0.98193 draft_id=11910 draft_prob=0.98193
+[23:17:58.297] INFO: accept_idxs (tree indices) = [175, 178, 179, 180, 182]
+[23:17:58.297] INFO: accept_mask sum = 180
+[23:17:58.297] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:17:58.297] INFO: ==== Draft tree (indented) ====
+[23:17:58.297] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:17:58.297] INFO: current lowest cumulative log-prob among draft nodes = -2.9013
+[23:17:58.298] INFO: 
+significant  (-1.587 | -1.587)  [d=0.2046, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=175
+  portion  (-2.099 | -0.512)  [d=0.5993, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=179
+    of  (-2.157 | -0.058)  [d=0.9437, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=180
+      the  (-2.893 | -0.736)    [PRCD]  idx=181
+portion  (-2.015 | -2.015)    [PRCD]  idx=176
+  of  (-2.075 | -0.059)    [PRCD]  idx=178
+large  (-2.097 | -2.097)    [PRCD]  idx=177
+  portion  (-2.901 | -0.804)    [PRCD]  idx=182
+[23:17:58.299] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:17:58.299] INFO: accepted idx=175, parent=174, token=7282(significant), accepted_mask=True
+[23:17:58.299] INFO: accepted idx=179, parent=175, token=11910(portion), accepted_mask=True
+[23:17:58.299] INFO: accepted idx=180, parent=179, token=310(of), accepted_mask=True
+[23:17:58.299] INFO: accepted_mask_local indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 179, 180]
+[23:17:58.299] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:17:58.306] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:58.309] INFO: COMMITTING src=175 -> dst=175 | token=7282(significant) | parent=174
+[23:17:58.311] INFO: COMMITTING src=179 -> dst=176 | token=11910(portion) | parent=175
+[23:17:58.313] INFO: COMMITTING src=180 -> dst=177 | token=310(of) | parent=179
+[23:17:58.313] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:17:58.313] INFO: Accepted tokens: 4 | 'significant portion of its'
+[23:17:58.315] INFO:   8.  Draft: 0.082s, 3w/4h/8size;  Target: 0.504s, +4 tokens: ['▁significant', '▁portion', '▁of', '▁its'];  inp1:9
+[97mrun:0  prompt_len:146  iters:8  tree_h:4.1  tree_w:3  tree_size:8  t0:0.085  t1:0.5038  input_0:15  input_1:9  min_CLP:-2.82  mem_use:5.59  gen_rate:4.0  speed:6.83[0m
+[92mmax_n_beams:128  max_beam_len:32  max_budget:8  max_branch_width:32  gen_rate:4.0  gen_rate_micro:4.0  gen_speed:6.83  gen_speed_micro:6.83  t0:0.085  t1:0.5038  input_0:15.0  input_1:9.0  tree_size:8.0  tree_w:3.0  tree_h:4.1  prompt_len:146.0  min_CLP:-2.82  mem_use:5.59  exp_time:6.08[0m
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+       A R G U M E N T S   random
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+Namespace(exp_name='random', save_dir='logs', model_0='TinyLlama/TinyLlama-1.1B-Chat-v1.0', model_1='meta-llama/Llama-2-7b-chat-hf', dataset='oasst', dataset_start_index=0, gen_type='SpecExecBase', temperature=0.6, top_p=0.9, temp=None, n_tests=1, max_n_beams='128', max_beam_len='32', branching=None, max_budget='8', max_branch_width='32', tree_max_len=4096, replacement=False, repack=False, max_new_tokens=32, min_log_prob=None, verbose=False, loglevel='INFO', debug=False, seed=0, offload=True, device_size=2, wandb=False, draft_temperature=None, wandb_project='spec_trees', zero=False, draft_engine_class='EngineRegular', ds_off_type=None, visualize_draft=False, visualize_max_tokens=200, visualize_ascii=False, visualize_accept=False)
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+       S U M M A R Y   R E S U L T S   random 
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+   beams  max_h  budget minLP  branch     t0      t1  tree_h  tree_size  min_CLP  exp_time  gen_rate  gen_speed  mem_use
+0    128     32       8  None      32  0.085  0.5038     4.1        8.0    -2.82      6.08       4.0       6.83     5.59
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+[23:17:58.328] INFO: tests completed in 18.7 s.

@@ -1,0 +1,247 @@
+[23:18:31.413] WARNING: Starting test with models TinyLlama/TinyLlama-1.1B-Chat-v1.0, meta-llama/Llama-2-7b-chat-hf
+[23:18:31.707] INFO: Loading Model 0: `TinyLlama/TinyLlama-1.1B-Chat-v1.0`, draft_engine_class='EngineRegular'
+[23:18:33.914] INFO: Loading Model 1: `meta-llama/Llama-2-7b-chat-hf`
+[23:18:43.792] INFO: Created spec_generator of type SpecExecBase; Models: TinyLlama/TinyLlama-1.1B-Chat-v1.0, meta-llama/Llama-2-7b-chat-hf
+[23:18:43.792] WARNING: loading OASST-based prompts set
+[33mgen_type:SpecExecBase  model_0:TinyLlama/TinyLlama-1.1B-Chat-v1.0  model_1:meta-llama/Llama-2-7b-chat-hf  temperature:0.6  max_n_beams:128  max_beam_len:32  top_p:0.9  max_new_tokens:32  max_budget:8  max_branch_width:32  replacement:False  n_tests:1  seed:0  dataset:oasst  timestamp:2026-02-17 23:18:43  date:260217  hostname:paslab46  commit:none  offload:True  device:GeForce RTX 4090  device_size:2[0m
+
+[32mgen_type:SpecExecBase  model_0:TinyLlama/TinyLlama-1.1B-Chat-v1.0  model_1:meta-llama/Llama-2-7b-chat-hf  temperature:0.6  top_p:0.9  max_new_tokens:32  n_tests:1  seed:0  dataset:oasst  max_n_beams:128  max_beam_len:32  max_budget:8  max_branch_width:32[0m
+[23:18:43.795] INFO: SpecExecBase starting generation.
+[23:18:43.795] INFO: Max_len reset: draft_max_len=506, target_max_len=250
+[23:18:44.591] INFO: {'tree_w': 1, 'tree_h': 8, 'tree_size': 8, 'input_len_0': 20, 'draft_iters': 9, 'lowest_cum_log_prob': -1.7399}
+[23:18:44.591] INFO: VAL | input_ids.shape=torch.Size([1, 154]), kv_len_used=0, prefix_len=146, tree_end=154, cache_position=[0, 1, 2, 3, 4]...[149, 150, 151, 152, 153]
+[23:18:45.154] INFO: ==== Draft tree (indented) ====
+[23:18:45.154] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:18:45.154] INFO: current lowest cumulative log-prob among draft nodes = -1.7399
+[23:18:45.155] INFO: 
+A  (-0.981 | -0.981)    [PRCD]  idx=146
+  D  (-1.146 | -0.165)    [PRCD]  idx=147
+    ys  (-1.197 | -0.051)    [PRCD]  idx=148
+      on  (-1.248 | -0.051)    [PRCD]  idx=149
+        S  (-1.434 | -0.186)    [PRCD]  idx=150
+          phere  (-1.485 | -0.051)    [PRCD]  idx=151
+            is  (-1.599 | -0.114)    [PRCD]  idx=152
+              a  (-1.740 | -0.141)    [PRCD]  idx=153
+[23:18:45.155] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:18:45.155] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:18:45.159] INFO: Accepted tokens: 1 | '
+'
+[23:18:45.294] INFO: {'tree_w': 2, 'tree_h': 7, 'tree_size': 8, 'input_len_0': 19, 'draft_iters': 8, 'lowest_cum_log_prob': -1.9105}
+[23:18:45.294] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=146, prefix_len=147, tree_end=155, cache_position=[146, 147, 148, 149, 150]...[150, 151, 152, 153, 154]
+[23:18:45.793] INFO: ==== Draft tree (indented) ====
+[23:18:45.794] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:18:45.794] INFO: current lowest cumulative log-prob among draft nodes = -1.9105
+[23:18:45.795] INFO: 
+A  (-1.226 | -1.226)  [d=0.2935, t=0.9985]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=147
+  D  (-1.426 | -0.200)  [d=0.8185, t=0.9990]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=148
+    ys  (-1.477 | -0.051)  [d=0.9499, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=149
+      on  (-1.529 | -0.051)  [d=0.9498, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=150
+        S  (-1.694 | -0.165)  [d=0.8477, t=0.9990]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=151
+          phere  (-1.746 | -0.051)  [d=0.9499, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=152
+            is  (-1.869 | -0.123)  [d=0.8838, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=153
+D  (-1.910 | -1.910)    [PRCD]  idx=154
+[23:18:45.795] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:18:45.795] INFO: accepted idx=147, parent=146, token=29909(A), accepted_mask=True
+[23:18:45.795] INFO: accepted idx=148, parent=147, token=360(D), accepted_mask=True
+[23:18:45.795] INFO: accepted idx=149, parent=148, token=952(ys), accepted_mask=True
+[23:18:45.795] INFO: accepted idx=150, parent=149, token=265(on), accepted_mask=True
+[23:18:45.795] INFO: accepted idx=151, parent=150, token=317(S), accepted_mask=True
+[23:18:45.795] INFO: accepted idx=152, parent=151, token=9085(phere), accepted_mask=True
+[23:18:45.796] INFO: accepted idx=153, parent=152, token=338(is), accepted_mask=True
+[23:18:45.796] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:18:45.800] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:45.805] INFO: COMMITTING src=147 -> dst=147 | token=29909(A) | parent=146
+[23:18:45.809] INFO: COMMITTING src=148 -> dst=148 | token=360(D) | parent=147
+[23:18:45.811] INFO: COMMITTING src=149 -> dst=149 | token=952(ys) | parent=148
+[23:18:45.812] INFO: COMMITTING src=150 -> dst=150 | token=265(on) | parent=149
+[23:18:45.814] INFO: COMMITTING src=151 -> dst=151 | token=317(S) | parent=150
+[23:18:45.815] INFO: COMMITTING src=152 -> dst=152 | token=9085(phere) | parent=151
+[23:18:45.816] INFO: COMMITTING src=153 -> dst=153 | token=338(is) | parent=152
+[23:18:45.816] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:45.817] INFO: Accepted tokens: 8 | 'A Dyson Sphere is a'
+[23:18:45.819] INFO:   1.  Draft: 0.132s, 2w/7h/8size;  Target: 0.523s, +8 tokens: ['A', '▁D', 'ys', 'on', '▁S', 'phere', '▁is', '▁a'];  inp1:9
+[23:18:45.887] INFO: {'tree_w': 5, 'tree_h': 3, 'tree_size': 8, 'input_len_0': 11, 'draft_iters': 4, 'lowest_cum_log_prob': -3.1562}
+[23:18:45.887] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=154, prefix_len=155, tree_end=163, cache_position=[154, 155, 156, 157, 158]...[158, 159, 160, 161, 162]
+[23:18:46.356] INFO: ==== Draft tree (indented) ====
+[23:18:46.356] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:18:46.356] INFO: current lowest cumulative log-prob among draft nodes = -3.1562
+[23:18:46.357] INFO: 
+hypoth  (-2.048 | -2.048)  [d=0.1290, t=0.9966]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=155
+  et  (-2.111 | -0.063)  [d=0.9388, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=159
+    ical  (-2.164 | -0.053)  [d=0.9487, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=161
+massive  (-2.470 | -2.470)    [PRCD]  idx=156
+spher  (-2.543 | -2.543)    [PRCD]  idx=157
+  ical  (-2.598 | -0.055)    [PRCD]  idx=160
+planet  (-2.598 | -2.598)    [PRCD]  idx=158
+space  (-3.156 | -3.156)    [PRCD]  idx=162
+[23:18:46.357] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:18:46.357] INFO: accepted idx=155, parent=154, token=13752(hypoth), accepted_mask=True
+[23:18:46.358] INFO: accepted idx=159, parent=155, token=300(et), accepted_mask=True
+[23:18:46.358] INFO: accepted idx=161, parent=159, token=936(ical), accepted_mask=True
+[23:18:46.358] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:18:46.365] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:46.370] INFO: COMMITTING src=155 -> dst=155 | token=13752(hypoth) | parent=154
+[23:18:46.375] INFO: COMMITTING src=159 -> dst=156 | token=300(et) | parent=155
+[23:18:46.378] INFO: COMMITTING src=161 -> dst=157 | token=936(ical) | parent=159
+[23:18:46.378] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:46.379] INFO: Accepted tokens: 4 | 'hypothetical meg'
+[23:18:46.384] INFO:   2.  Draft: 0.068s, 5w/3h/8size;  Target: 0.496s, +4 tokens: ['▁hypoth', 'et', 'ical', '▁meg'];  inp1:9
+[23:18:46.470] INFO: {'tree_w': 3, 'tree_h': 4, 'tree_size': 8, 'input_len_0': 21, 'draft_iters': 5, 'lowest_cum_log_prob': -3.2213}
+[23:18:46.470] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=158, prefix_len=159, tree_end=167, cache_position=[158, 159, 160, 161, 162]...[162, 163, 164, 165, 166]
+[23:18:46.939] INFO: ==== Draft tree (indented) ====
+[23:18:46.939] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:18:46.939] INFO: current lowest cumulative log-prob among draft nodes = -3.2213
+[23:18:46.941] INFO: 
+astr  (-0.106 | -0.106)  [d=0.8994, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=159
+  ucture  (-0.164 | -0.058)  [d=0.9439, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=160
+    that  (-1.365 | -1.201)  [d=0.3008, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=161
+      is  (-3.104 | -1.739)  [d=0.1758, t=0.8389]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=165
+      would  (-3.221 | -1.856)    [PRCD]  idx=166
+    designed  (-2.418 | -2.254)    [PRCD]  idx=162
+      to  (-2.675 | -0.257)    [PRCD]  idx=164
+    ,  (-2.474 | -2.310)    [PRCD]  idx=163
+[23:18:46.941] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:18:46.941] INFO: accepted idx=159, parent=158, token=7614(astr), accepted_mask=True
+[23:18:46.941] INFO: accepted idx=160, parent=159, token=12425(ucture), accepted_mask=True
+[23:18:46.941] INFO: accepted idx=161, parent=160, token=393(that), accepted_mask=True
+[23:18:46.941] INFO: accepted idx=165, parent=161, token=338(is), accepted_mask=True
+[23:18:46.941] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:18:46.947] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:46.952] INFO: COMMITTING src=159 -> dst=159 | token=7614(astr) | parent=158
+[23:18:46.957] INFO: COMMITTING src=160 -> dst=160 | token=12425(ucture) | parent=159
+[23:18:46.960] INFO: COMMITTING src=161 -> dst=161 | token=393(that) | parent=160
+[23:18:46.961] INFO: COMMITTING src=165 -> dst=162 | token=338(is) | parent=161
+[23:18:46.961] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:46.966] INFO: Accepted tokens: 5 | 'astructure that is proposed'
+[23:18:46.968] INFO:   3.  Draft: 0.086s, 3w/4h/8size;  Target: 0.496s, +5 tokens: ['astr', 'ucture', '▁that', '▁is', '▁proposed'];  inp1:9
+[23:18:47.068] INFO: {'tree_w': 3, 'tree_h': 5, 'tree_size': 8, 'input_len_0': 17, 'draft_iters': 6, 'lowest_cum_log_prob': -2.5431}
+[23:18:47.068] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=163, prefix_len=164, tree_end=172, cache_position=[163, 164, 165, 166, 167]...[167, 168, 169, 170, 171]
+[23:18:47.537] INFO: ==== Draft tree (indented) ====
+[23:18:47.537] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:18:47.537] INFO: current lowest cumulative log-prob among draft nodes = -2.4638
+[23:18:47.539] INFO: 
+to  (-0.812 | -0.812)  [d=0.4438, t=0.9834]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=164
+  be  (-1.625 | -0.812)  [d=0.4439, t=0.9683]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=168
+as  (-1.003 | -1.003)    [PRCD]  idx=165
+  a  (-1.347 | -0.344)    [PRCD]  idx=167
+    solution  (-1.769 | -0.423)    [PRCD]  idx=169
+      to  (-1.995 | -0.225)    [PRCD]  idx=170
+        the  (-2.464 | -0.469)    [PRCD]  idx=171
+by  (-2.320 | -2.320)    [PRCD]  idx=166
+[23:18:47.539] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:18:47.539] INFO: accepted idx=164, parent=163, token=304(to), accepted_mask=True
+[23:18:47.539] INFO: accepted idx=168, parent=164, token=367(be), accepted_mask=True
+[23:18:47.539] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:18:47.545] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:47.551] INFO: COMMITTING src=164 -> dst=164 | token=304(to) | parent=163
+[23:18:47.555] INFO: COMMITTING src=168 -> dst=165 | token=367(be) | parent=164
+[23:18:47.555] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:47.556] INFO: Accepted tokens: 3 | 'to be built'
+[23:18:47.566] INFO:   4.  Draft: 0.100s, 3w/5h/8size;  Target: 0.496s, +3 tokens: ['▁to', '▁be', '▁built'];  inp1:9
+[23:18:47.636] INFO: {'tree_w': 4, 'tree_h': 3, 'tree_size': 8, 'input_len_0': 13, 'draft_iters': 4, 'lowest_cum_log_prob': -2.7635}
+[23:18:47.637] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=166, prefix_len=167, tree_end=175, cache_position=[166, 167, 168, 169, 170]...[170, 171, 172, 173, 174]
+[23:18:48.105] INFO: ==== Draft tree (indented) ====
+[23:18:48.105] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:18:48.105] INFO: current lowest cumulative log-prob among draft nodes = -2.7635
+[23:18:48.107] INFO: 
+around  (-1.172 | -1.172)  [d=0.3098, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=167
+  a  (-1.551 | -0.380)  [d=0.6841, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=171
+    star  (-2.598 | -1.047)  [d=0.3510, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=173
+by  (-1.475 | -1.475)    [PRCD]  idx=168
+  a  (-2.359 | -0.884)    [PRCD]  idx=172
+in  (-2.274 | -2.274)    [PRCD]  idx=169
+  space  (-2.764 | -0.490)    [PRCD]  idx=174
+on  (-2.330 | -2.330)    [PRCD]  idx=170
+[23:18:48.107] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:18:48.107] INFO: accepted idx=167, parent=166, token=2820(around), accepted_mask=True
+[23:18:48.107] INFO: accepted idx=171, parent=167, token=263(a), accepted_mask=True
+[23:18:48.107] INFO: accepted idx=173, parent=171, token=5810(star), accepted_mask=True
+[23:18:48.107] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:18:48.114] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:48.120] INFO: COMMITTING src=167 -> dst=167 | token=2820(around) | parent=166
+[23:18:48.124] INFO: COMMITTING src=171 -> dst=168 | token=263(a) | parent=167
+[23:18:48.128] INFO: COMMITTING src=173 -> dst=169 | token=5810(star) | parent=171
+[23:18:48.128] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:48.129] INFO: Accepted tokens: 4 | 'around a star in'
+[23:18:48.134] INFO:   5.  Draft: 0.070s, 4w/3h/8size;  Target: 0.496s, +4 tokens: ['▁around', '▁a', '▁star', '▁in'];  inp1:9
+[23:18:48.219] INFO: {'tree_w': 3, 'tree_h': 4, 'tree_size': 8, 'input_len_0': 15, 'draft_iters': 5, 'lowest_cum_log_prob': -3.1329}
+[23:18:48.220] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=170, prefix_len=171, tree_end=179, cache_position=[170, 171, 172, 173, 174]...[174, 175, 176, 177, 178]
+[23:18:48.688] INFO: ==== Draft tree (indented) ====
+[23:18:48.688] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:18:48.689] INFO: current lowest cumulative log-prob among draft nodes = -3.1329
+[23:18:48.690] INFO: 
+order  (-0.314 | -0.314)  [d=0.7305, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=171
+  to  (-0.367 | -0.053)  [d=0.9485, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=174
+    har  (-2.250 | -1.883)    [PRCD]  idx=175
+      ness  (-2.503 | -0.253)    [PRCD]  idx=177
+    provide  (-3.125 | -2.759)    [PRCD]  idx=176
+    create  (-3.133 | -2.766)    [PRCD]  idx=178
+a  (-2.617 | -2.617)    [PRCD]  idx=172
+the  (-2.734 | -2.734)    [PRCD]  idx=173
+[23:18:48.690] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:18:48.690] INFO: accepted idx=171, parent=170, token=1797(order), accepted_mask=True
+[23:18:48.690] INFO: accepted idx=174, parent=171, token=304(to), accepted_mask=True
+[23:18:48.690] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:18:48.699] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:48.704] INFO: COMMITTING src=171 -> dst=171 | token=1797(order) | parent=170
+[23:18:48.708] INFO: COMMITTING src=174 -> dst=172 | token=304(to) | parent=171
+[23:18:48.708] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:48.709] INFO: Accepted tokens: 3 | 'order to capture'
+[23:18:48.717] INFO:   6.  Draft: 0.085s, 3w/4h/8size;  Target: 0.496s, +3 tokens: ['▁order', '▁to', '▁capture'];  inp1:9
+[23:18:48.787] INFO: {'tree_w': 4, 'tree_h': 3, 'tree_size': 8, 'input_len_0': 13, 'draft_iters': 4, 'lowest_cum_log_prob': -2.9268}
+[23:18:48.787] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=173, prefix_len=174, tree_end=182, cache_position=[173, 174, 175, 176, 177]...[177, 178, 179, 180, 181]
+[23:18:49.256] INFO: ==== Draft tree (indented) ====
+[23:18:49.256] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:18:49.256] INFO: current lowest cumulative log-prob among draft nodes = -2.9268
+[23:18:49.257] INFO: 
+and  (-0.805 | -0.805)    [PRCD]  idx=174
+  har  (-2.875 | -2.071)    [PRCD]  idx=179
+  concent  (-2.876 | -2.071)    [PRCD]  idx=180
+    rate  (-2.927 | -0.051)    [PRCD]  idx=181
+all  (-1.889 | -1.889)    [PRCD]  idx=175
+  of  (-2.779 | -0.890)    [PRCD]  idx=178
+the  (-2.119 | -2.119)    [PRCD]  idx=176
+its  (-2.805 | -2.805)    [PRCD]  idx=177
+[23:18:49.257] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:18:49.257] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:18:49.264] INFO: Accepted tokens: 1 | 'a'
+[23:18:49.285] INFO:   7.  Draft: 0.070s, 4w/3h/8size;  Target: 0.496s, +1 tokens: ['▁a'];  inp1:9
+[23:18:49.371] INFO: {'tree_w': 3, 'tree_h': 4, 'tree_size': 8, 'input_len_0': 15, 'draft_iters': 5, 'lowest_cum_log_prob': -2.9013}
+[23:18:49.371] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=174, prefix_len=175, tree_end=183, cache_position=[174, 175, 176, 177, 178]...[178, 179, 180, 181, 182]
+[23:18:49.840] INFO: ==== Draft tree (indented) ====
+[23:18:49.840] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:18:49.840] INFO: current lowest cumulative log-prob among draft nodes = -2.9013
+[23:18:49.842] INFO: 
+significant  (-1.587 | -1.587)  [d=0.2046, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=175
+  portion  (-2.099 | -0.512)  [d=0.5993, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=179
+    of  (-2.157 | -0.058)  [d=0.9437, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=180
+      the  (-2.893 | -0.736)    [PRCD]  idx=181
+portion  (-2.015 | -2.015)    [PRCD]  idx=176
+  of  (-2.075 | -0.059)    [PRCD]  idx=178
+large  (-2.097 | -2.097)    [PRCD]  idx=177
+  portion  (-2.901 | -0.804)    [PRCD]  idx=182
+[23:18:49.842] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:18:49.842] INFO: accepted idx=175, parent=174, token=7282(significant), accepted_mask=True
+[23:18:49.842] INFO: accepted idx=179, parent=175, token=11910(portion), accepted_mask=True
+[23:18:49.842] INFO: accepted idx=180, parent=179, token=310(of), accepted_mask=True
+[23:18:49.842] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:18:49.849] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:49.855] INFO: COMMITTING src=175 -> dst=175 | token=7282(significant) | parent=174
+[23:18:49.859] INFO: COMMITTING src=179 -> dst=176 | token=11910(portion) | parent=175
+[23:18:49.862] INFO: COMMITTING src=180 -> dst=177 | token=310(of) | parent=179
+[23:18:49.862] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:18:49.863] INFO: Accepted tokens: 4 | 'significant portion of its'
+[23:18:49.869] INFO:   8.  Draft: 0.086s, 3w/4h/8size;  Target: 0.496s, +4 tokens: ['▁significant', '▁portion', '▁of', '▁its'];  inp1:9
+[97mrun:0  prompt_len:146  iters:8  tree_h:4.1  tree_w:3  tree_size:8  t0:0.0888  t1:0.5025  input_0:15  input_1:9  min_CLP:-2.82  mem_use:5.59  gen_rate:4.0  speed:6.82[0m
+[92mmax_n_beams:128  max_beam_len:32  max_budget:8  max_branch_width:32  gen_rate:4.0  gen_rate_micro:4.0  gen_speed:6.82  gen_speed_micro:6.82  t0:0.0888  t1:0.5025  input_0:15.0  input_1:9.0  tree_size:8.0  tree_w:3.0  tree_h:4.1  prompt_len:146.0  min_CLP:-2.82  mem_use:5.59  exp_time:6.08[0m
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+       A R G U M E N T S   random
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+Namespace(exp_name='random', save_dir='logs', model_0='TinyLlama/TinyLlama-1.1B-Chat-v1.0', model_1='meta-llama/Llama-2-7b-chat-hf', dataset='oasst', dataset_start_index=0, gen_type='SpecExecBase', temperature=0.6, top_p=0.9, temp=None, n_tests=1, max_n_beams='128', max_beam_len='32', branching=None, max_budget='8', max_branch_width='32', tree_max_len=4096, replacement=False, repack=False, max_new_tokens=32, min_log_prob=None, verbose=False, loglevel='INFO', debug=False, seed=0, offload=True, device_size=2, wandb=False, draft_temperature=None, wandb_project='spec_trees', zero=False, draft_engine_class='EngineRegular', ds_off_type=None, visualize_draft=False, visualize_max_tokens=200, visualize_ascii=False, visualize_accept=False)
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+       S U M M A R Y   R E S U L T S   random 
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+   beams  max_h  budget minLP  branch      t0      t1  tree_h  tree_size  min_CLP  exp_time  gen_rate  gen_speed  mem_use
+0    128     32       8  None      32  0.0888  0.5025     4.1        8.0    -2.82      6.08       4.0       6.82     5.59
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+[23:18:49.883] INFO: tests completed in 18.5 s.

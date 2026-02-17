@@ -1,0 +1,613 @@
+[23:28:00.289] WARNING: Starting test with models TechxGenus/DeepSeek-V2-Lite-AWQ, deepseek-ai/DeepSeek-V2-Lite
+[23:28:00.703] INFO: Loading Model 0: `TechxGenus/DeepSeek-V2-Lite-AWQ`, draft_engine_class='EngineRegular'
+[23:28:18.976] INFO: Loading Model 1: `deepseek-ai/DeepSeek-V2-Lite`
+🔧 Loading DeepSeek-V2-Lite with MoE offloading...
+📥 Loading full CPU model to extract experts...
+[23:28:39.327] WARNING: Some parameters are on the meta device because they were offloaded to the cpu.
+🎯 Using user-specified buffer size: 64
+📥 Registering experts into cache...
+✅ Model ready.
+[23:28:56.514] INFO: Created spec_generator of type SpecExecBase; Models: TechxGenus/DeepSeek-V2-Lite-AWQ, deepseek-ai/DeepSeek-V2-Lite
+[23:28:56.514] WARNING: loading OASST-based prompts set
+[33mgen_type:SpecExecBase  model_0:TechxGenus/DeepSeek-V2-Lite-AWQ  model_1:deepseek-ai/DeepSeek-V2-Lite  temperature:0.6  max_n_beams:128  max_beam_len:32  top_p:0.9  max_new_tokens:32  max_budget:8  max_branch_width:32  replacement:False  n_tests:1  seed:0  dataset:oasst  timestamp:2026-02-17 23:28:56  date:260217  hostname:paslab46  commit:none  offload:True  device:GeForce RTX 4090  device_size:64[0m
+
+[32mgen_type:SpecExecBase  model_0:TechxGenus/DeepSeek-V2-Lite-AWQ  model_1:deepseek-ai/DeepSeek-V2-Lite  temperature:0.6  top_p:0.9  max_new_tokens:32  n_tests:1  seed:0  dataset:oasst  max_n_beams:128  max_beam_len:32  max_budget:8  max_branch_width:32[0m
+[23:28:56.517] INFO: SpecExecBase starting generation.
+[23:28:56.518] INFO: Max_len reset: draft_max_len=493, target_max_len=237
+[23:28:58.172] INFO: ✅ DeepSeek-V2 warmup completed, kv_len_used=133
+[23:29:00.069] INFO: {'tree_w': 3, 'tree_h': 4, 'tree_size': 8, 'input_len_0': 14, 'draft_iters': 5, 'lowest_cum_log_prob': -2.7915}
+[23:29:00.070] INFO: VAL | input_ids.shape=torch.Size([1, 141]), kv_len_used=0, prefix_len=133, tree_end=141, cache_position=[0, 1, 2, 3, 4]...[136, 137, 138, 139, 140]
+[23:29:01.390] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:29:01.390] INFO: cache_position sample (first 10): [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[23:29:01.390] INFO: all_target_token_choices (len=141): [2, 16, 2117, 185, 207, 5094, 185, 38, 418, 245, 21611, 20838, 21391, 11, 53837, 20308, 13, 304, 4599, 946]
+[23:29:01.390] INFO: cand[0] tree_idx=133 parent_idx=132 draft=185(
+) target_choice=185(
+) accept=True
+[23:29:01.390] INFO: cand[1] tree_idx=134 parent_idx=132 draft=27(<) target_choice=185(
+) accept=False
+[23:29:01.390] INFO: cand[2] tree_idx=135 parent_idx=132 draft=32(A) target_choice=185(
+) accept=False
+[23:29:01.390] INFO: cand[3] tree_idx=136 parent_idx=133 draft=185(
+) target_choice=185(
+) accept=True
+[23:29:01.390] INFO: cand[4] tree_idx=137 parent_idx=134 draft=535(</) target_choice=535(</) accept=True
+[23:29:01.391] INFO: cand[5] tree_idx=138 parent_idx=135 draft=414( D) target_choice=414( D) accept=True
+[23:29:01.391] INFO: cand[6] tree_idx=139 parent_idx=138 draft=35623(yson) target_choice=35623(yson) accept=True
+[23:29:01.391] INFO: cand[7] tree_idx=140 parent_idx=139 draft=2575( Sp) target_choice=2575( Sp) accept=True
+[23:29:01.391] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:29:01.391] INFO: row=132 tree_idx=133 top_id=185 top_prob=0.86713 draft_id=185 draft_prob=0.86713
+[23:29:01.391] INFO: row=132 tree_idx=134 top_id=185 top_prob=0.86713 draft_id=27 draft_prob=0.05345
+[23:29:01.391] INFO: row=132 tree_idx=135 top_id=185 top_prob=0.86713 draft_id=32 draft_prob=0.05208
+[23:29:01.391] INFO: row=133 tree_idx=136 top_id=185 top_prob=0.66374 draft_id=185 draft_prob=0.66374
+[23:29:01.391] INFO: row=134 tree_idx=137 top_id=535 top_prob=0.93519 draft_id=535 draft_prob=0.93519
+[23:29:01.391] INFO: row=135 tree_idx=138 top_id=414 top_prob=0.99389 draft_id=414 draft_prob=0.99389
+[23:29:01.391] INFO: row=138 tree_idx=139 top_id=35623 top_prob=0.99998 draft_id=35623 draft_prob=0.99998
+[23:29:01.391] INFO: row=139 tree_idx=140 top_id=2575 top_prob=0.97841 draft_id=2575 draft_prob=0.97841
+[23:29:01.391] INFO: accept_idxs (tree indices) = [133, 136, 137, 138, 139, 140]
+[23:29:01.391] INFO: accept_mask sum = 139
+[23:29:01.392] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:29:01.392] INFO: ==== Draft tree (indented) ====
+[23:29:01.393] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:29:01.393] INFO: current lowest cumulative log-prob among draft nodes = -2.7915
+[23:29:01.393] INFO: 
+
+  (-1.083 | -1.083)  [d=0.3385, t=0.8671]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=133
+  
+  (-2.070 | -0.987)  [d=0.3726, t=0.6637]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=136
+<  (-1.591 | -1.591)    [PRCD]  idx=134
+  </  (-2.254 | -0.663)    [PRCD]  idx=137
+A  (-2.443 | -2.443)    [PRCD]  idx=135
+   D  (-2.614 | -0.171)    [PRCD]  idx=138
+    yson  (-2.676 | -0.062)    [PRCD]  idx=139
+       Sp  (-2.791 | -0.116)    [PRCD]  idx=140
+[23:29:01.393] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:29:01.394] INFO: accepted idx=133, parent=132, token=185(
+), accepted_mask=True
+[23:29:01.394] INFO: accepted idx=136, parent=133, token=185(
+), accepted_mask=True
+[23:29:01.394] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:29:01.400] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:01.417] INFO: COMMITTING src=133 -> dst=133 | token=185(
+) | parent=132
+[23:29:01.430] INFO: COMMITTING src=136 -> dst=134 | token=185(
+) | parent=133
+[23:29:01.431] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:01.431] INFO: Accepted tokens: 3 | '
+
+It'
+[23:29:03.273] INFO: {'tree_w': 2, 'tree_h': 4, 'tree_size': 8, 'input_len_0': 16, 'draft_iters': 5, 'lowest_cum_log_prob': -2.7891}
+[23:29:03.274] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=135, prefix_len=136, tree_end=144, cache_position=[135, 136, 137, 138, 139]...[139, 140, 141, 142, 143]
+[23:29:03.761] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:29:03.761] INFO: cache_position sample (first 10): [135, 136, 137, 138, 139, 140, 141, 142, 143]
+[23:29:03.761] INFO: all_target_token_choices (len=9): [317, 245, 82, 245, 48184, 6378, 6406, 4327, 4327]
+[23:29:03.761] INFO: cand[0] tree_idx=136 parent_idx=135 draft=317( is) target_choice=317( is) accept=True
+[23:29:03.761] INFO: cand[1] tree_idx=137 parent_idx=135 draft=6(') target_choice=317( is) accept=False
+[23:29:03.762] INFO: cand[2] tree_idx=138 parent_idx=137 draft=82(s) target_choice=82(s) accept=True
+[23:29:03.762] INFO: cand[3] tree_idx=139 parent_idx=136 draft=245( a) target_choice=245( a) accept=True
+[23:29:03.762] INFO: cand[4] tree_idx=140 parent_idx=138 draft=245( a) target_choice=245( a) accept=True
+[23:29:03.762] INFO: cand[5] tree_idx=141 parent_idx=139 draft=48184( hypothetical) target_choice=48184( hypothetical) accept=True
+[23:29:03.762] INFO: cand[6] tree_idx=142 parent_idx=140 draft=48184( hypothetical) target_choice=6378( proposed) accept=False
+[23:29:03.762] INFO: cand[7] tree_idx=143 parent_idx=141 draft=48184( hypothetical) target_choice=6406( construction) accept=False
+[23:29:03.762] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:29:03.762] INFO: row=0 tree_idx=136 top_id=317 top_prob=0.88095 draft_id=317 draft_prob=0.88095
+[23:29:03.762] INFO: row=0 tree_idx=137 top_id=317 top_prob=0.88095 draft_id=6 draft_prob=0.10687
+[23:29:03.762] INFO: row=2 tree_idx=138 top_id=82 top_prob=0.99999 draft_id=82 draft_prob=0.99999
+[23:29:03.762] INFO: row=1 tree_idx=139 top_id=245 top_prob=0.94397 draft_id=245 draft_prob=0.94397
+[23:29:03.762] INFO: row=3 tree_idx=140 top_id=245 top_prob=0.91685 draft_id=245 draft_prob=0.91685
+[23:29:03.762] INFO: row=4 tree_idx=141 top_id=48184 top_prob=0.66087 draft_id=48184 draft_prob=0.66087
+[23:29:03.762] INFO: row=5 tree_idx=142 top_id=6378 top_prob=0.01680 draft_id=48184 draft_prob=0.36307
+[23:29:03.763] INFO: row=6 tree_idx=143 top_id=6406 top_prob=0.01898 draft_id=48184 draft_prob=0.10864
+[23:29:03.763] INFO: accept_idxs (tree indices) = [136, 138, 139, 140, 141]
+[23:29:03.763] INFO: accept_mask sum = 141
+[23:29:03.763] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:29:03.764] INFO: ==== Draft tree (indented) ====
+[23:29:03.764] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:29:03.764] INFO: current lowest cumulative log-prob among draft nodes = -2.7891
+[23:29:03.765] INFO: 
+ is  (-1.015 | -1.015)  [d=0.3624, t=0.8810]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=136
+   a  (-1.341 | -0.326)  [d=0.7219, t=0.9440]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=139
+     hypothetical  (-1.986 | -0.645)  [d=0.5248, t=0.6609]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=141
+       hypothetical  (-2.789 | -0.804)    [PRCD]  idx=143
+'  (-1.156 | -1.156)    [PRCD]  idx=137
+  s  (-1.244 | -0.088)    [PRCD]  idx=138
+     a  (-1.619 | -0.375)    [PRCD]  idx=140
+       hypothetical  (-2.260 | -0.641)    [PRCD]  idx=142
+[23:29:03.765] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:29:03.765] INFO: accepted idx=136, parent=135, token=317( is), accepted_mask=True
+[23:29:03.765] INFO: accepted idx=139, parent=136, token=245( a), accepted_mask=True
+[23:29:03.765] INFO: accepted idx=141, parent=139, token=48184( hypothetical), accepted_mask=True
+[23:29:03.765] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:29:03.769] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:03.786] INFO: COMMITTING src=136 -> dst=136 | token=317( is) | parent=135
+[23:29:03.801] INFO: COMMITTING src=139 -> dst=137 | token=245( a) | parent=136
+[23:29:03.812] INFO: COMMITTING src=141 -> dst=138 | token=48184( hypothetical) | parent=139
+[23:29:03.812] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:03.813] INFO: Accepted tokens: 4 | ' is a hypothetical construction'
+[23:29:03.819] INFO:   1.  Draft: 1.784s, 2w/4h/8size;  Target: 0.540s, +4 tokens: ['Ġis', 'Ġa', 'Ġhypothetical', 'Ġconstruction'];  inp1:9
+[23:29:05.050] INFO: {'tree_w': 4, 'tree_h': 2, 'tree_size': 8, 'input_len_0': 12, 'draft_iters': 3, 'lowest_cum_log_prob': -3.2931}
+[23:29:05.051] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=139, prefix_len=140, tree_end=148, cache_position=[139, 140, 141, 142, 143]...[143, 144, 145, 146, 147]
+[23:29:05.601] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:29:05.601] INFO: cache_position sample (first 10): [139, 140, 141, 142, 143, 144, 145, 146, 147]
+[23:29:05.601] INFO: all_target_token_choices (len=9): [344, 317, 588, 63375, 330, 245, 254, 317, 6378]
+[23:29:05.602] INFO: cand[0] tree_idx=140 parent_idx=139 draft=344( that) target_choice=344( that) accept=True
+[23:29:05.602] INFO: cand[1] tree_idx=141 parent_idx=139 draft=279( in) target_choice=344( that) accept=False
+[23:29:05.602] INFO: cand[2] tree_idx=142 parent_idx=140 draft=317( is) target_choice=317( is) accept=True
+[23:29:05.602] INFO: cand[3] tree_idx=143 parent_idx=140 draft=744( would) target_choice=317( is) accept=False
+[23:29:05.602] INFO: cand[4] tree_idx=144 parent_idx=141 draft=588( which) target_choice=588( which) accept=True
+[23:29:05.602] INFO: cand[5] tree_idx=145 parent_idx=140 draft=31662( captures) target_choice=317( is) accept=False
+[23:29:05.602] INFO: cand[6] tree_idx=146 parent_idx=139 draft=588( which) target_choice=344( that) accept=False
+[23:29:05.602] INFO: cand[7] tree_idx=147 parent_idx=139 draft=11(,) target_choice=344( that) accept=False
+[23:29:05.602] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:29:05.602] INFO: row=0 tree_idx=140 top_id=344 top_prob=0.78679 draft_id=344 draft_prob=0.78679
+[23:29:05.602] INFO: row=0 tree_idx=141 top_id=344 top_prob=0.78679 draft_id=279 draft_prob=0.01389
+[23:29:05.603] INFO: row=1 tree_idx=142 top_id=317 top_prob=0.23808 draft_id=317 draft_prob=0.23808
+[23:29:05.603] INFO: row=1 tree_idx=143 top_id=317 top_prob=0.23808 draft_id=744 draft_prob=0.50664
+[23:29:05.603] INFO: row=2 tree_idx=144 top_id=588 top_prob=0.84303 draft_id=588 draft_prob=0.84303
+[23:29:05.603] INFO: row=1 tree_idx=145 top_id=317 top_prob=0.23808 draft_id=31662 draft_prob=0.00103
+[23:29:05.603] INFO: row=0 tree_idx=146 top_id=344 top_prob=0.78679 draft_id=588 draft_prob=0.02108
+[23:29:05.603] INFO: row=0 tree_idx=147 top_id=344 top_prob=0.78679 draft_id=11 draft_prob=0.04604
+[23:29:05.603] INFO: accept_idxs (tree indices) = [140, 142, 144]
+[23:29:05.603] INFO: accept_mask sum = 143
+[23:29:05.603] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:29:05.604] INFO: ==== Draft tree (indented) ====
+[23:29:05.604] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:29:05.604] INFO: current lowest cumulative log-prob among draft nodes = -3.2931
+[23:29:05.605] INFO: 
+ that  (-0.699 | -0.699)  [d=0.4969, t=0.7868]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=140
+   is  (-1.834 | -1.134)  [d=0.3217, t=0.2381]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=142
+   would  (-2.849 | -2.150)    [PRCD]  idx=143
+   captures  (-3.224 | -2.525)    [PRCD]  idx=145
+ in  (-2.402 | -2.402)    [PRCD]  idx=141
+   which  (-3.205 | -0.803)    [PRCD]  idx=144
+ which  (-3.293 | -3.293)    [PRCD]  idx=146
+,  (-3.293 | -3.293)    [PRCD]  idx=147
+[23:29:05.605] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:29:05.605] INFO: accepted idx=140, parent=139, token=344( that), accepted_mask=True
+[23:29:05.605] INFO: accepted idx=142, parent=140, token=317( is), accepted_mask=True
+[23:29:05.605] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:29:05.609] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:05.626] INFO: COMMITTING src=140 -> dst=140 | token=344( that) | parent=139
+[23:29:05.641] INFO: COMMITTING src=142 -> dst=141 | token=317( is) | parent=140
+[23:29:05.641] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:05.642] INFO: Accepted tokens: 3 | ' that is theor'
+[23:29:05.648] INFO:   2.  Draft: 1.232s, 4w/2h/8size;  Target: 0.592s, +3 tokens: ['Ġthat', 'Ġis', 'Ġtheor'];  inp1:9
+[23:29:07.451] INFO: {'tree_w': 3, 'tree_h': 4, 'tree_size': 8, 'input_len_0': 19, 'draft_iters': 5, 'lowest_cum_log_prob': -3.1374}
+[23:29:07.452] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=142, prefix_len=143, tree_end=151, cache_position=[142, 143, 144, 145, 146]...[146, 147, 148, 149, 150]
+[23:29:07.973] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:29:07.973] INFO: cache_position sample (first 10): [142, 143, 144, 145, 146, 147, 148, 149, 150]
+[23:29:07.973] INFO: all_target_token_choices (len=9): [1614, 276, 276, 330, 2249, 1983, 245, 245, 330]
+[23:29:07.973] INFO: cand[0] tree_idx=143 parent_idx=142 draft=1614(ized) target_choice=1614(ized) accept=True
+[23:29:07.973] INFO: cand[1] tree_idx=144 parent_idx=142 draft=2345(ised) target_choice=1614(ized) accept=False
+[23:29:07.973] INFO: cand[2] tree_idx=145 parent_idx=143 draft=276( to) target_choice=276( to) accept=True
+[23:29:07.973] INFO: cand[3] tree_idx=146 parent_idx=145 draft=330( be) target_choice=330( be) accept=True
+[23:29:07.974] INFO: cand[4] tree_idx=147 parent_idx=145 draft=2639( exist) target_choice=330( be) accept=False
+[23:29:07.974] INFO: cand[5] tree_idx=148 parent_idx=145 draft=7333( surround) target_choice=330( be) accept=False
+[23:29:07.974] INFO: cand[6] tree_idx=149 parent_idx=147 draft=279( in) target_choice=1983( around) accept=False
+[23:29:07.974] INFO: cand[7] tree_idx=150 parent_idx=144 draft=276( to) target_choice=276( to) accept=True
+[23:29:07.974] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:29:07.974] INFO: row=0 tree_idx=143 top_id=1614 top_prob=0.98023 draft_id=1614 draft_prob=0.98023
+[23:29:07.974] INFO: row=0 tree_idx=144 top_id=1614 top_prob=0.98023 draft_id=2345 draft_prob=0.01972
+[23:29:07.974] INFO: row=1 tree_idx=145 top_id=276 top_prob=0.99131 draft_id=276 draft_prob=0.99131
+[23:29:07.974] INFO: row=3 tree_idx=146 top_id=330 top_prob=0.55690 draft_id=330 draft_prob=0.55690
+[23:29:07.974] INFO: row=3 tree_idx=147 top_id=330 top_prob=0.55690 draft_id=2639 draft_prob=0.06413
+[23:29:07.974] INFO: row=3 tree_idx=148 top_id=330 top_prob=0.55690 draft_id=7333 draft_prob=0.30595
+[23:29:07.974] INFO: row=5 tree_idx=149 top_id=1983 top_prob=0.82457 draft_id=279 draft_prob=0.14784
+[23:29:07.974] INFO: row=2 tree_idx=150 top_id=276 top_prob=0.99340 draft_id=276 draft_prob=0.99340
+[23:29:07.974] INFO: accept_idxs (tree indices) = [143, 145, 146, 150]
+[23:29:07.974] INFO: accept_mask sum = 147
+[23:29:07.974] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:29:07.975] INFO: ==== Draft tree (indented) ====
+[23:29:07.975] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:29:07.975] INFO: current lowest cumulative log-prob among draft nodes = -3.1374
+[23:29:07.976] INFO: 
+ized  (-0.114 | -0.114)  [d=0.8920, t=0.9802]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=143
+   to  (-0.275 | -0.161)  [d=0.8517, t=0.9913]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=145
+     be  (-1.222 | -0.948)  [d=0.3877, t=0.5569]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=146
+     exist  (-1.988 | -1.713)    [PRCD]  idx=147
+       in  (-2.774 | -0.786)    [PRCD]  idx=149
+     surround  (-2.879 | -2.604)    [PRCD]  idx=148
+ised  (-3.021 | -3.021)    [PRCD]  idx=144
+   to  (-3.137 | -0.117)    [PRCD]  idx=150
+[23:29:07.976] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:29:07.976] INFO: accepted idx=143, parent=142, token=1614(ized), accepted_mask=True
+[23:29:07.977] INFO: accepted idx=145, parent=143, token=276( to), accepted_mask=True
+[23:29:07.977] INFO: accepted idx=146, parent=145, token=330( be), accepted_mask=True
+[23:29:07.977] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:29:07.981] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:07.998] INFO: COMMITTING src=143 -> dst=143 | token=1614(ized) | parent=142
+[23:29:08.014] INFO: COMMITTING src=145 -> dst=144 | token=276( to) | parent=143
+[23:29:08.026] INFO: COMMITTING src=146 -> dst=145 | token=330( be) | parent=145
+[23:29:08.026] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:08.027] INFO: Accepted tokens: 4 | 'ized to be able'
+[23:29:08.033] INFO:   3.  Draft: 1.803s, 3w/4h/8size;  Target: 0.576s, +4 tokens: ['ized', 'Ġto', 'Ġbe', 'Ġable'];  inp1:9
+[23:29:09.513] INFO: {'tree_w': 6, 'tree_h': 3, 'tree_size': 8, 'input_len_0': 16, 'draft_iters': 4, 'lowest_cum_log_prob': -3.4072}
+[23:29:09.514] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=146, prefix_len=147, tree_end=155, cache_position=[146, 147, 148, 149, 150]...[150, 151, 152, 153, 154]
+[23:29:10.031] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:29:10.031] INFO: cache_position sample (first 10): [146, 147, 148, 149, 150, 151, 152, 153, 154]
+[23:29:10.031] INFO: all_target_token_choices (len=9): [276, 31516, 254, 254, 245, 245, 254, 3164, 254]
+[23:29:10.031] INFO: cand[0] tree_idx=147 parent_idx=146 draft=276( to) target_choice=276( to) accept=True
+[23:29:10.031] INFO: cand[1] tree_idx=148 parent_idx=147 draft=31516( harness) target_choice=31516( harness) accept=True
+[23:29:10.031] INFO: cand[2] tree_idx=149 parent_idx=147 draft=2558( house) target_choice=31516( harness) accept=False
+[23:29:10.031] INFO: cand[3] tree_idx=150 parent_idx=147 draft=3780( contain) target_choice=31516( harness) accept=False
+[23:29:10.031] INFO: cand[4] tree_idx=151 parent_idx=147 draft=7333( surround) target_choice=31516( harness) accept=False
+[23:29:10.031] INFO: cand[5] tree_idx=152 parent_idx=147 draft=2774( provide) target_choice=31516( harness) accept=False
+[23:29:10.032] INFO: cand[6] tree_idx=153 parent_idx=148 draft=254( the) target_choice=254( the) accept=True
+[23:29:10.032] INFO: cand[7] tree_idx=154 parent_idx=147 draft=8708( solve) target_choice=31516( harness) accept=False
+[23:29:10.032] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:29:10.032] INFO: row=0 tree_idx=147 top_id=276 top_prob=0.99996 draft_id=276 draft_prob=0.99996
+[23:29:10.032] INFO: row=1 tree_idx=148 top_id=31516 top_prob=0.24536 draft_id=31516 draft_prob=0.24536
+[23:29:10.032] INFO: row=1 tree_idx=149 top_id=31516 top_prob=0.24536 draft_id=2558 draft_prob=0.03303
+[23:29:10.032] INFO: row=1 tree_idx=150 top_id=31516 top_prob=0.24536 draft_id=3780 draft_prob=0.05143
+[23:29:10.032] INFO: row=1 tree_idx=151 top_id=31516 top_prob=0.24536 draft_id=7333 draft_prob=0.02417
+[23:29:10.032] INFO: row=1 tree_idx=152 top_id=31516 top_prob=0.24536 draft_id=2774 draft_prob=0.01294
+[23:29:10.032] INFO: row=2 tree_idx=153 top_id=254 top_prob=0.79401 draft_id=254 draft_prob=0.79401
+[23:29:10.032] INFO: row=1 tree_idx=154 top_id=31516 top_prob=0.24536 draft_id=8708 draft_prob=0.00469
+[23:29:10.032] INFO: accept_idxs (tree indices) = [147, 148, 153]
+[23:29:10.032] INFO: accept_mask sum = 150
+[23:29:10.032] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:29:10.033] INFO: ==== Draft tree (indented) ====
+[23:29:10.033] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:29:10.033] INFO: current lowest cumulative log-prob among draft nodes = -3.4072
+[23:29:10.034] INFO: 
+ to  (-0.080 | -0.080)  [d=0.9233, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=147
+   harness  (-1.751 | -1.671)  [d=0.1880, t=0.2454]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=148
+     the  (-2.284 | -0.533)  [d=0.5866, t=0.7940]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=153
+   house  (-2.751 | -2.671)    [PRCD]  idx=149
+   contain  (-2.970 | -2.890)    [PRCD]  idx=150
+   surround  (-3.173 | -3.093)    [PRCD]  idx=151
+   provide  (-3.298 | -3.218)    [PRCD]  idx=152
+   solve  (-3.407 | -3.327)    [PRCD]  idx=154
+[23:29:10.034] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:29:10.034] INFO: accepted idx=147, parent=146, token=276( to), accepted_mask=True
+[23:29:10.035] INFO: accepted idx=148, parent=147, token=31516( harness), accepted_mask=True
+[23:29:10.035] INFO: accepted idx=153, parent=148, token=254( the), accepted_mask=True
+[23:29:10.035] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:29:10.040] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:10.058] INFO: COMMITTING src=147 -> dst=147 | token=276( to) | parent=146
+[23:29:10.073] INFO: COMMITTING src=148 -> dst=148 | token=31516( harness) | parent=147
+[23:29:10.084] INFO: COMMITTING src=153 -> dst=149 | token=254( the) | parent=148
+[23:29:10.084] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:10.085] INFO: Accepted tokens: 4 | ' to harness the energy'
+[23:29:10.091] INFO:   4.  Draft: 1.480s, 6w/3h/8size;  Target: 0.572s, +4 tokens: ['Ġto', 'Ġharness', 'Ġthe', 'Ġenergy'];  inp1:9
+[23:29:11.546] INFO: {'tree_w': 3, 'tree_h': 3, 'tree_size': 8, 'input_len_0': 15, 'draft_iters': 4, 'lowest_cum_log_prob': -3.0205}
+[23:29:11.546] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=150, prefix_len=151, tree_end=159, cache_position=[150, 151, 152, 153, 154]...[154, 155, 156, 157, 158]
+[23:29:12.046] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:29:12.047] INFO: cache_position sample (first 10): [150, 151, 152, 153, 154, 155, 156, 157, 158]
+[23:29:12.047] INFO: all_target_token_choices (len=9): [280, 245, 280, 5395, 245, 3882, 457, 5395, 245]
+[23:29:12.047] INFO: cand[0] tree_idx=151 parent_idx=150 draft=280( of) target_choice=280( of) accept=True
+[23:29:12.047] INFO: cand[1] tree_idx=152 parent_idx=150 draft=2827( output) target_choice=280( of) accept=False
+[23:29:12.047] INFO: cand[2] tree_idx=153 parent_idx=151 draft=245( a) target_choice=245( a) accept=True
+[23:29:12.047] INFO: cand[3] tree_idx=154 parent_idx=152 draft=280( of) target_choice=280( of) accept=True
+[23:29:12.047] INFO: cand[4] tree_idx=155 parent_idx=151 draft=254( the) target_choice=245( a) accept=False
+[23:29:12.047] INFO: cand[5] tree_idx=156 parent_idx=153 draft=5395( star) target_choice=5395( star) accept=True
+[23:29:12.047] INFO: cand[6] tree_idx=157 parent_idx=154 draft=245( a) target_choice=245( a) accept=True
+[23:29:12.047] INFO: cand[7] tree_idx=158 parent_idx=150 draft=473( from) target_choice=280( of) accept=False
+[23:29:12.048] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:29:12.048] INFO: row=0 tree_idx=151 top_id=280 top_prob=0.61532 draft_id=280 draft_prob=0.61532
+[23:29:12.048] INFO: row=0 tree_idx=152 top_id=280 top_prob=0.61532 draft_id=2827 draft_prob=0.22873
+[23:29:12.048] INFO: row=1 tree_idx=153 top_id=245 top_prob=0.91263 draft_id=245 draft_prob=0.91263
+[23:29:12.048] INFO: row=2 tree_idx=154 top_id=280 top_prob=0.97882 draft_id=280 draft_prob=0.97882
+[23:29:12.048] INFO: row=1 tree_idx=155 top_id=245 top_prob=0.91263 draft_id=254 draft_prob=0.02445
+[23:29:12.048] INFO: row=3 tree_idx=156 top_id=5395 top_prob=0.99218 draft_id=5395 draft_prob=0.99218
+[23:29:12.048] INFO: row=4 tree_idx=157 top_id=245 top_prob=0.97344 draft_id=245 draft_prob=0.97344
+[23:29:12.048] INFO: row=0 tree_idx=158 top_id=280 top_prob=0.61532 draft_id=473 draft_prob=0.11929
+[23:29:12.048] INFO: accept_idxs (tree indices) = [151, 153, 154, 156, 157]
+[23:29:12.048] INFO: accept_mask sum = 156
+[23:29:12.048] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:29:12.049] INFO: ==== Draft tree (indented) ====
+[23:29:12.049] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:29:12.049] INFO: current lowest cumulative log-prob among draft nodes = -2.3275
+[23:29:12.050] INFO: 
+ of  (-0.687 | -0.687)  [d=0.5031, t=0.6153]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=151
+   a  (-1.293 | -0.606)  [d=0.5457, t=0.9126]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=153
+     star  (-1.744 | -0.452)  [d=0.6365, t=0.9922]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=156
+   the  (-2.324 | -1.637)    [PRCD]  idx=155
+ output  (-1.859 | -1.859)    [PRCD]  idx=152
+   of  (-1.945 | -0.086)    [PRCD]  idx=154
+     a  (-2.219 | -0.275)    [PRCD]  idx=157
+ from  (-2.328 | -2.328)    [PRCD]  idx=158
+[23:29:12.050] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:29:12.050] INFO: accepted idx=151, parent=150, token=280( of), accepted_mask=True
+[23:29:12.050] INFO: accepted idx=153, parent=151, token=245( a), accepted_mask=True
+[23:29:12.051] INFO: accepted idx=156, parent=153, token=5395( star), accepted_mask=True
+[23:29:12.051] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:29:12.055] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:12.073] INFO: COMMITTING src=151 -> dst=151 | token=280( of) | parent=150
+[23:29:12.086] INFO: COMMITTING src=153 -> dst=152 | token=245( a) | parent=151
+[23:29:12.096] INFO: COMMITTING src=156 -> dst=153 | token=5395( star) | parent=153
+[23:29:12.096] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:12.097] INFO: Accepted tokens: 4 | ' of a star by'
+[23:29:12.103] INFO:   5.  Draft: 1.455s, 3w/3h/8size;  Target: 0.551s, +4 tokens: ['Ġof', 'Ġa', 'Ġstar', 'Ġby'];  inp1:9
+[23:29:13.323] INFO: {'tree_w': 5, 'tree_h': 3, 'tree_size': 8, 'input_len_0': 11, 'draft_iters': 4, 'lowest_cum_log_prob': -3.0205}
+[23:29:13.324] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=154, prefix_len=155, tree_end=163, cache_position=[154, 155, 156, 157, 158]...[158, 159, 160, 161, 162]
+[23:29:13.798] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:29:13.798] INFO: cache_position sample (first 10): [154, 155, 156, 157, 158, 159, 160, 161, 162]
+[23:29:13.798] INFO: all_target_token_choices (len=9): [13254, 3795, 245, 245, 254, 245, 359, 5395, 2317]
+[23:29:13.798] INFO: cand[0] tree_idx=155 parent_idx=154 draft=2338( enc) target_choice=13254( surrounding) accept=False
+[23:29:13.799] INFO: cand[1] tree_idx=156 parent_idx=154 draft=2497( having) target_choice=13254( surrounding) accept=False
+[23:29:13.799] INFO: cand[2] tree_idx=157 parent_idx=154 draft=19501( placing) target_choice=13254( surrounding) accept=False
+[23:29:13.799] INFO: cand[3] tree_idx=158 parent_idx=154 draft=77213( enclosing) target_choice=13254( surrounding) accept=False
+[23:29:13.799] INFO: cand[4] tree_idx=159 parent_idx=154 draft=1244( using) target_choice=13254( surrounding) accept=False
+[23:29:13.799] INFO: cand[5] tree_idx=160 parent_idx=155 draft=3795(asing) target_choice=3795(asing) accept=True
+[23:29:13.799] INFO: cand[6] tree_idx=161 parent_idx=160 draft=254( the) target_choice=359( it) accept=False
+[23:29:13.799] INFO: cand[7] tree_idx=162 parent_idx=157 draft=245( a) target_choice=245( a) accept=True
+[23:29:13.799] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:29:13.799] INFO: row=0 tree_idx=155 top_id=13254 top_prob=0.47937 draft_id=2338 draft_prob=0.06288
+[23:29:13.799] INFO: row=0 tree_idx=156 top_id=13254 top_prob=0.47937 draft_id=2497 draft_prob=0.01043
+[23:29:13.799] INFO: row=0 tree_idx=157 top_id=13254 top_prob=0.47937 draft_id=19501 draft_prob=0.02733
+[23:29:13.799] INFO: row=0 tree_idx=158 top_id=13254 top_prob=0.47937 draft_id=77213 draft_prob=0.16057
+[23:29:13.800] INFO: row=0 tree_idx=159 top_id=13254 top_prob=0.47937 draft_id=1244 draft_prob=0.07744
+[23:29:13.800] INFO: row=1 tree_idx=160 top_id=3795 top_prob=0.99992 draft_id=3795 draft_prob=0.99992
+[23:29:13.800] INFO: row=6 tree_idx=161 top_id=359 top_prob=0.47554 draft_id=254 draft_prob=0.51418
+[23:29:13.800] INFO: row=3 tree_idx=162 top_id=245 top_prob=0.83200 draft_id=245 draft_prob=0.83200
+[23:29:13.800] INFO: accept_idxs (tree indices) = [160, 162]
+[23:29:13.800] INFO: accept_mask sum = 157
+[23:29:13.800] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:29:13.801] INFO: ==== Draft tree (indented) ====
+[23:29:13.801] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:29:13.801] INFO: current lowest cumulative log-prob among draft nodes = -2.9882
+[23:29:13.802] INFO: 
+ enc  (-2.029 | -2.029)    [PRCD]  idx=155
+  asing  (-2.124 | -0.095)    [PRCD]  idx=160
+     the  (-2.802 | -0.679)    [PRCD]  idx=161
+ having  (-2.623 | -2.623)    [PRCD]  idx=156
+ placing  (-2.638 | -2.638)    [PRCD]  idx=157
+   a  (-2.988 | -0.350)    [PRCD]  idx=162
+ enclosing  (-2.716 | -2.716)    [PRCD]  idx=158
+ using  (-2.748 | -2.748)    [PRCD]  idx=159
+[23:29:13.802] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:29:13.802] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:29:13.806] INFO: Accepted tokens: 1 | ' surrounding'
+[23:29:13.813] INFO:   6.  Draft: 1.220s, 5w/3h/8size;  Target: 0.483s, +1 tokens: ['Ġsurrounding'];  inp1:9
+[23:29:15.459] INFO: {'tree_w': 4, 'tree_h': 3, 'tree_size': 8, 'input_len_0': 16, 'draft_iters': 4, 'lowest_cum_log_prob': -3.0205}
+[23:29:15.459] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=155, prefix_len=156, tree_end=164, cache_position=[155, 156, 157, 158, 159]...[159, 160, 161, 162, 163]
+[23:29:16.051] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:29:16.051] INFO: cache_position sample (first 10): [155, 156, 157, 158, 159, 160, 161, 162, 163]
+[23:29:16.051] INFO: all_target_token_choices (len=9): [359, 13, 5395, 245, 366, 11, 809, 245, 16310]
+[23:29:16.051] INFO: cand[0] tree_idx=156 parent_idx=155 draft=359( it) target_choice=359( it) accept=True
+[23:29:16.052] INFO: cand[1] tree_idx=157 parent_idx=155 draft=254( the) target_choice=359( it) accept=False
+[23:29:16.052] INFO: cand[2] tree_idx=158 parent_idx=156 draft=366( with) target_choice=13(.) accept=False
+[23:29:16.052] INFO: cand[3] tree_idx=159 parent_idx=157 draft=5395( star) target_choice=5395( star) accept=True
+[23:29:16.052] INFO: cand[4] tree_idx=160 parent_idx=156 draft=5522( completely) target_choice=13(.) accept=False
+[23:29:16.052] INFO: cand[5] tree_idx=161 parent_idx=156 draft=13(.) target_choice=13(.) accept=True
+[23:29:16.052] INFO: cand[6] tree_idx=162 parent_idx=159 draft=366( with) target_choice=366( with) accept=True
+[23:29:16.052] INFO: cand[7] tree_idx=163 parent_idx=158 draft=245( a) target_choice=245( a) accept=True
+[23:29:16.052] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:29:16.052] INFO: row=0 tree_idx=156 top_id=359 top_prob=0.84169 draft_id=359 draft_prob=0.84169
+[23:29:16.052] INFO: row=0 tree_idx=157 top_id=359 top_prob=0.84169 draft_id=254 draft_prob=0.15489
+[23:29:16.052] INFO: row=1 tree_idx=158 top_id=13 top_prob=0.09237 draft_id=366 draft_prob=0.74187
+[23:29:16.052] INFO: row=2 tree_idx=159 top_id=5395 top_prob=0.93197 draft_id=5395 draft_prob=0.93197
+[23:29:16.052] INFO: row=1 tree_idx=160 top_id=13 top_prob=0.09237 draft_id=5522 draft_prob=0.10252
+[23:29:16.052] INFO: row=1 tree_idx=161 top_id=13 top_prob=0.09237 draft_id=13 draft_prob=0.09237
+[23:29:16.053] INFO: row=4 tree_idx=162 top_id=366 top_prob=0.85523 draft_id=366 draft_prob=0.85523
+[23:29:16.053] INFO: row=3 tree_idx=163 top_id=245 top_prob=0.94565 draft_id=245 draft_prob=0.94565
+[23:29:16.053] INFO: accept_idxs (tree indices) = [156, 159, 161, 162, 163]
+[23:29:16.053] INFO: accept_mask sum = 161
+[23:29:16.053] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:29:16.054] INFO: ==== Draft tree (indented) ====
+[23:29:16.054] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:29:16.054] INFO: current lowest cumulative log-prob among draft nodes = -2.6325
+[23:29:16.055] INFO: 
+ it  (-0.424 | -0.424)  [d=0.6543, t=0.8417]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=156
+   with  (-1.458 | -1.033)    [PRCD]  idx=158
+     a  (-2.633 | -1.175)    [PRCD]  idx=163
+   completely  (-2.036 | -1.611)    [PRCD]  idx=160
+  .  (-2.504 | -2.080)  [d=0.1249, t=0.0924]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=161
+ the  (-1.690 | -1.690)    [PRCD]  idx=157
+   star  (-1.947 | -0.257)    [PRCD]  idx=159
+     with  (-2.547 | -0.600)    [PRCD]  idx=162
+[23:29:16.055] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:29:16.055] INFO: accepted idx=156, parent=155, token=359( it), accepted_mask=True
+[23:29:16.055] INFO: accepted idx=161, parent=156, token=13(.), accepted_mask=True
+[23:29:16.055] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:29:16.061] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:16.079] INFO: COMMITTING src=156 -> dst=156 | token=359( it) | parent=155
+[23:29:16.094] INFO: COMMITTING src=161 -> dst=157 | token=13(.) | parent=156
+[23:29:16.095] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:16.095] INFO: Accepted tokens: 3 | ' it. It'
+[23:29:16.101] INFO:   7.  Draft: 1.646s, 4w/3h/8size;  Target: 0.637s, +3 tokens: ['Ġit', '.', 'ĠIt'];  inp1:9
+[23:29:17.617] INFO: {'tree_w': 3, 'tree_h': 3, 'tree_size': 8, 'input_len_0': 14, 'draft_iters': 4, 'lowest_cum_log_prob': -3.2778}
+[23:29:17.617] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=158, prefix_len=159, tree_end=167, cache_position=[158, 159, 160, 161, 162]...[162, 163, 164, 165, 166]
+[23:29:18.164] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:29:18.164] INFO: cache_position sample (first 10): [158, 159, 160, 161, 162, 163, 164, 165, 166]
+[23:29:18.164] INFO: all_target_token_choices (len=9): [438, 4828, 1022, 803, 6405, 6378, 457, 344, 6378]
+[23:29:18.165] INFO: cand[0] tree_idx=159 parent_idx=158 draft=317( is) target_choice=438( was) accept=False
+[23:29:18.165] INFO: cand[1] tree_idx=160 parent_idx=158 draft=438( was) target_choice=438( was) accept=True
+[23:29:18.165] INFO: cand[2] tree_idx=161 parent_idx=158 draft=643( has) target_choice=438( was) accept=False
+[23:29:18.165] INFO: cand[3] tree_idx=162 parent_idx=159 draft=245( a) target_choice=4828( considered) accept=False
+[23:29:18.165] INFO: cand[4] tree_idx=163 parent_idx=160 draft=1022( first) target_choice=1022( first) accept=True
+[23:29:18.165] INFO: cand[5] tree_idx=164 parent_idx=163 draft=6378( proposed) target_choice=6378( proposed) accept=True
+[23:29:18.165] INFO: cand[6] tree_idx=165 parent_idx=162 draft=6405( concept) target_choice=6405( concept) accept=True
+[23:29:18.165] INFO: cand[7] tree_idx=166 parent_idx=162 draft=5588( theory) target_choice=6405( concept) accept=False
+[23:29:18.165] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:29:18.165] INFO: row=0 tree_idx=159 top_id=438 top_prob=0.06440 draft_id=317 draft_prob=0.80531
+[23:29:18.165] INFO: row=0 tree_idx=160 top_id=438 top_prob=0.06440 draft_id=438 draft_prob=0.06440
+[23:29:18.166] INFO: row=0 tree_idx=161 top_id=438 top_prob=0.06440 draft_id=643 draft_prob=0.03538
+[23:29:18.166] INFO: row=1 tree_idx=162 top_id=4828 top_prob=0.01883 draft_id=245 draft_prob=0.33036
+[23:29:18.166] INFO: row=2 tree_idx=163 top_id=1022 top_prob=0.88787 draft_id=1022 draft_prob=0.88787
+[23:29:18.166] INFO: row=5 tree_idx=164 top_id=6378 top_prob=0.54371 draft_id=6378 draft_prob=0.54371
+[23:29:18.166] INFO: row=4 tree_idx=165 top_id=6405 top_prob=0.50716 draft_id=6405 draft_prob=0.50716
+[23:29:18.166] INFO: row=4 tree_idx=166 top_id=6405 top_prob=0.50716 draft_id=5588 draft_prob=0.17896
+[23:29:18.166] INFO: accept_idxs (tree indices) = [160, 163, 164, 165]
+[23:29:18.166] INFO: accept_mask sum = 163
+[23:29:18.166] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:29:18.167] INFO: ==== Draft tree (indented) ====
+[23:29:18.167] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:29:18.167] INFO: current lowest cumulative log-prob among draft nodes = -3.2778
+[23:29:18.168] INFO: 
+ is  (-0.597 | -0.597)    [PRCD]  idx=159
+   a  (-1.567 | -0.970)    [PRCD]  idx=162
+     concept  (-3.137 | -1.570)    [PRCD]  idx=165
+     theory  (-3.278 | -1.711)    [PRCD]  idx=166
+ was  (-1.831 | -1.831)  [d=0.1602, t=0.0644]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=160
+   first  (-2.122 | -0.291)  [d=0.7476, t=0.8879]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=163
+     proposed  (-2.862 | -0.740)  [d=0.4773, t=0.5437]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=164
+ has  (-3.066 | -3.066)    [PRCD]  idx=161
+[23:29:18.168] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:29:18.168] INFO: accepted idx=160, parent=158, token=438( was), accepted_mask=True
+[23:29:18.168] INFO: accepted idx=163, parent=160, token=1022( first), accepted_mask=True
+[23:29:18.168] INFO: accepted idx=164, parent=163, token=6378( proposed), accepted_mask=True
+[23:29:18.168] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:29:18.174] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:18.192] INFO: COMMITTING src=160 -> dst=159 | token=438( was) | parent=158
+[23:29:18.207] INFO: COMMITTING src=163 -> dst=160 | token=1022( first) | parent=160
+[23:29:18.218] INFO: COMMITTING src=164 -> dst=161 | token=6378( proposed) | parent=163
+[23:29:18.218] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:18.219] INFO: Accepted tokens: 4 | ' was first proposed by'
+[23:29:18.225] INFO:   8.  Draft: 1.516s, 3w/3h/8size;  Target: 0.602s, +4 tokens: ['Ġwas', 'Ġfirst', 'Ġproposed', 'Ġby'];  inp1:9
+[23:29:19.610] INFO: {'tree_w': 4, 'tree_h': 3, 'tree_size': 8, 'input_len_0': 13, 'draft_iters': 4, 'lowest_cum_log_prob': -3.3668}
+[23:29:19.611] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=162, prefix_len=163, tree_end=171, cache_position=[162, 163, 164, 165, 166]...[166, 167, 168, 169, 170]
+[23:29:20.113] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:29:20.113] INFO: cache_position sample (first 10): [162, 163, 164, 165, 166, 167, 168, 169, 170]
+[23:29:20.114] INFO: all_target_token_choices (len=9): [3326, 13011, 433, 250, 13011, 57335, 292, 1062, 47043]
+[23:29:20.114] INFO: cand[0] tree_idx=163 parent_idx=162 draft=254( the) target_choice=3326( John) accept=False
+[23:29:20.114] INFO: cand[1] tree_idx=164 parent_idx=162 draft=3326( John) target_choice=3326( John) accept=True
+[23:29:20.114] INFO: cand[2] tree_idx=165 parent_idx=162 draft=39267( astronom) target_choice=3326( John) accept=False
+[23:29:20.114] INFO: cand[3] tree_idx=166 parent_idx=162 draft=245( a) target_choice=3326( John) accept=False
+[23:29:20.114] INFO: cand[4] tree_idx=167 parent_idx=163 draft=13011( Russian) target_choice=13011( Russian) accept=True
+[23:29:20.114] INFO: cand[5] tree_idx=168 parent_idx=165 draft=250(er) target_choice=250(er) accept=True
+[23:29:20.114] INFO: cand[6] tree_idx=169 parent_idx=163 draft=35915( Soviet) target_choice=13011( Russian) accept=False
+[23:29:20.114] INFO: cand[7] tree_idx=170 parent_idx=167 draft=12(-) target_choice=57335( physic) accept=False
+[23:29:20.114] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:29:20.114] INFO: row=0 tree_idx=163 top_id=3326 top_prob=0.02200 draft_id=254 draft_prob=0.27513
+[23:29:20.114] INFO: row=0 tree_idx=164 top_id=3326 top_prob=0.02200 draft_id=3326 draft_prob=0.02200
+[23:29:20.115] INFO: row=0 tree_idx=165 top_id=3326 top_prob=0.02200 draft_id=39267 draft_prob=0.01787
+[23:29:20.115] INFO: row=0 tree_idx=166 top_id=3326 top_prob=0.02200 draft_id=245 draft_prob=0.00982
+[23:29:20.115] INFO: row=1 tree_idx=167 top_id=13011 top_prob=0.78936 draft_id=13011 draft_prob=0.78936
+[23:29:20.115] INFO: row=3 tree_idx=168 top_id=250 top_prob=0.99362 draft_id=250 draft_prob=0.99362
+[23:29:20.115] INFO: row=1 tree_idx=169 top_id=13011 top_prob=0.78936 draft_id=35915 draft_prob=0.13789
+[23:29:20.115] INFO: row=5 tree_idx=170 top_id=57335 top_prob=0.51691 draft_id=12 draft_prob=0.00377
+[23:29:20.115] INFO: accept_idxs (tree indices) = [164, 167, 168]
+[23:29:20.115] INFO: accept_mask sum = 166
+[23:29:20.115] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:29:20.116] INFO: ==== Draft tree (indented) ====
+[23:29:20.116] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:29:20.116] INFO: current lowest cumulative log-prob among draft nodes = -3.3668
+[23:29:20.117] INFO: 
+ the  (-1.099 | -1.099)    [PRCD]  idx=163
+   Russian  (-1.929 | -0.830)    [PRCD]  idx=167
+    -  (-3.367 | -1.438)    [PRCD]  idx=170
+   Soviet  (-2.710 | -1.611)    [PRCD]  idx=169
+ John  (-2.178 | -2.178)  [d=0.1133, t=0.0220]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=164
+ astronom  (-2.443 | -2.443)    [PRCD]  idx=165
+  er  (-2.542 | -0.099)    [PRCD]  idx=168
+ a  (-2.787 | -2.787)    [PRCD]  idx=166
+[23:29:20.117] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:29:20.117] INFO: accepted idx=164, parent=162, token=3326( John), accepted_mask=True
+[23:29:20.117] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:29:20.121] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:20.139] INFO: COMMITTING src=164 -> dst=163 | token=3326( John) | parent=162
+[23:29:20.139] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:20.140] INFO: Accepted tokens: 2 | ' John R'
+[23:29:20.141] INFO:   9.  Draft: 1.386s, 4w/3h/8size;  Target: 0.530s, +2 tokens: ['ĠJohn', 'ĠR'];  inp1:9
+[23:29:21.429] INFO: {'tree_w': 6, 'tree_h': 2, 'tree_size': 8, 'input_len_0': 14, 'draft_iters': 3, 'lowest_cum_log_prob': -4.2968}
+[23:29:21.430] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=164, prefix_len=165, tree_end=173, cache_position=[164, 165, 166, 167, 168]...[168, 169, 170, 171, 172]
+[23:29:21.912] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:29:21.912] INFO: cache_position sample (first 10): [164, 165, 166, 167, 168, 169, 170, 171, 172]
+[23:29:21.912] INFO: all_target_token_choices (len=9): [13, 2293, 50, 13, 418, 279, 11, 5876, 279]
+[23:29:21.913] INFO: cand[0] tree_idx=165 parent_idx=164 draft=13(.) target_choice=13(.) accept=True
+[23:29:21.913] INFO: cand[1] tree_idx=166 parent_idx=165 draft=185(
+) target_choice=2293( Pl) accept=False
+[23:29:21.913] INFO: cand[2] tree_idx=167 parent_idx=165 draft=413( L) target_choice=2293( Pl) accept=False
+[23:29:21.913] INFO: cand[3] tree_idx=168 parent_idx=165 draft=657( they) target_choice=2293( Pl) accept=False
+[23:29:21.913] INFO: cand[4] tree_idx=169 parent_idx=165 draft=49143( Newman) target_choice=2293( Pl) accept=False
+[23:29:21.913] INFO: cand[5] tree_idx=170 parent_idx=165 draft=5129( See) target_choice=2293( Pl) accept=False
+[23:29:21.913] INFO: cand[6] tree_idx=171 parent_idx=165 draft=415( H) target_choice=2293( Pl) accept=False
+[23:29:21.913] INFO: cand[7] tree_idx=172 parent_idx=164 draft=1118(ood) target_choice=13(.) accept=False
+[23:29:21.913] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:29:21.913] INFO: row=0 tree_idx=165 top_id=13 top_prob=0.99803 draft_id=13 draft_prob=0.99803
+[23:29:21.913] INFO: row=1 tree_idx=166 top_id=2293 top_prob=0.00708 draft_id=185 draft_prob=0.01588
+[23:29:21.913] INFO: row=1 tree_idx=167 top_id=2293 top_prob=0.00708 draft_id=413 draft_prob=0.08856
+[23:29:21.913] INFO: row=1 tree_idx=168 top_id=2293 top_prob=0.00708 draft_id=657 draft_prob=0.00005
+[23:29:21.913] INFO: row=1 tree_idx=169 top_id=2293 top_prob=0.00708 draft_id=49143 draft_prob=0.20378
+[23:29:21.914] INFO: row=1 tree_idx=170 top_id=2293 top_prob=0.00708 draft_id=5129 draft_prob=0.00198
+[23:29:21.914] INFO: row=1 tree_idx=171 top_id=2293 top_prob=0.00708 draft_id=415 draft_prob=0.00178
+[23:29:21.914] INFO: row=0 tree_idx=172 top_id=13 top_prob=0.99803 draft_id=1118 draft_prob=0.00065
+[23:29:21.914] INFO: accept_idxs (tree indices) = [165]
+[23:29:21.914] INFO: accept_mask sum = 166
+[23:29:21.914] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:29:21.914] INFO: ==== Draft tree (indented) ====
+[23:29:21.915] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:29:21.915] INFO: current lowest cumulative log-prob among draft nodes = -4.2968
+[23:29:21.915] INFO: 
+.  (-0.281 | -0.281)  [d=0.7549, t=0.9980]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=165
+  
+  (-2.521 | -2.240)    [PRCD]  idx=166
+   L  (-3.514 | -3.233)    [PRCD]  idx=167
+   they  (-3.615 | -3.334)    [PRCD]  idx=168
+   Newman  (-3.709 | -3.428)    [PRCD]  idx=169
+   See  (-3.951 | -3.670)    [PRCD]  idx=170
+   H  (-4.217 | -3.936)    [PRCD]  idx=171
+ood  (-4.297 | -4.297)    [PRCD]  idx=172
+[23:29:21.915] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:29:21.916] INFO: accepted idx=165, parent=164, token=13(.), accepted_mask=True
+[23:29:21.916] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:29:21.920] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:21.938] INFO: COMMITTING src=165 -> dst=165 | token=13(.) | parent=164
+[23:29:21.938] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:21.939] INFO: Accepted tokens: 2 | '. Pl'
+[23:29:21.943] INFO:  10.  Draft: 1.288s, 6w/2h/8size;  Target: 0.510s, +2 tokens: ['.', 'ĠPl'];  inp1:9
+[23:29:23.541] INFO: {'tree_w': 2, 'tree_h': 4, 'tree_size': 8, 'input_len_0': 14, 'draft_iters': 5, 'lowest_cum_log_prob': -3.0655}
+[23:29:23.542] INFO: VAL | input_ids.shape=torch.Size([1, 9]), kv_len_used=166, prefix_len=167, tree_end=175, cache_position=[166, 167, 168, 169, 170]...[170, 171, 172, 173, 174]
+[23:29:24.094] INFO: ---- ACCEPTANCE DIAGNOSTICS ----
+[23:29:24.094] INFO: cache_position sample (first 10): [166, 167, 168, 169, 170, 171, 172, 173, 174]
+[23:29:24.094] INFO: all_target_token_choices (len=9): [1989, 279, 9829, 207, 279, 16, 254, 23, 16]
+[23:29:24.095] INFO: cand[0] tree_idx=167 parent_idx=166 draft=1989(att) target_choice=1989(att) accept=True
+[23:29:24.095] INFO: cand[1] tree_idx=168 parent_idx=166 draft=1984(ask) target_choice=1989(att) accept=False
+[23:29:24.095] INFO: cand[2] tree_idx=169 parent_idx=167 draft=279( in) target_choice=279( in) accept=True
+[23:29:24.095] INFO: cand[3] tree_idx=170 parent_idx=168 draft=9829(ett) target_choice=9829(ett) accept=True
+[23:29:24.095] INFO: cand[4] tree_idx=171 parent_idx=169 draft=207( ) target_choice=207( ) accept=True
+[23:29:24.095] INFO: cand[5] tree_idx=172 parent_idx=170 draft=279( in) target_choice=279( in) accept=True
+[23:29:24.095] INFO: cand[6] tree_idx=173 parent_idx=171 draft=16(1) target_choice=16(1) accept=True
+[23:29:24.095] INFO: cand[7] tree_idx=174 parent_idx=172 draft=207( ) target_choice=254( the) accept=False
+[23:29:24.095] INFO: Target-probs available: showing per-candidate row/top_prob/draft_prob.
+[23:29:24.095] INFO: row=0 tree_idx=167 top_id=1989 top_prob=0.91024 draft_id=1989 draft_prob=0.91024
+[23:29:24.096] INFO: row=0 tree_idx=168 top_id=1989 top_prob=0.91024 draft_id=1984 draft_prob=0.06067
+[23:29:24.096] INFO: row=1 tree_idx=169 top_id=279 top_prob=0.95026 draft_id=279 draft_prob=0.95026
+[23:29:24.096] INFO: row=2 tree_idx=170 top_id=9829 top_prob=0.99989 draft_id=9829 draft_prob=0.99989
+[23:29:24.096] INFO: row=3 tree_idx=171 top_id=207 top_prob=0.90464 draft_id=207 draft_prob=0.90464
+[23:29:24.096] INFO: row=4 tree_idx=172 top_id=279 top_prob=0.96409 draft_id=279 draft_prob=0.96409
+[23:29:24.096] INFO: row=5 tree_idx=173 top_id=16 top_prob=0.99996 draft_id=16 draft_prob=0.99996
+[23:29:24.096] INFO: row=6 tree_idx=174 top_id=254 top_prob=0.05280 draft_id=207 draft_prob=0.92618
+[23:29:24.096] INFO: accept_idxs (tree indices) = [167, 169, 170, 171, 172, 173]
+[23:29:24.096] INFO: accept_mask sum = 173
+[23:29:24.096] INFO: ---- END ACCEPTANCE DIAGNOSTICS ----
+[23:29:24.097] INFO: ==== Draft tree (indented) ====
+[23:29:24.097] INFO: (budget=8) prune threshold (approx) = 0.0
+[23:29:24.097] INFO: current lowest cumulative log-prob among draft nodes = -2.8007
+[23:29:24.098] INFO: 
+att  (-1.133 | -1.133)  [d=0.3221, t=0.9102]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=167
+   in  (-1.439 | -0.306)  [d=0.7361, t=0.9503]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=169
+       (-1.983 | -0.544)  [d=0.5806, t=0.9046]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=171
+      1  (-2.584 | -0.601)  [d=0.5484, t=1.0000]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=173
+ask  (-1.680 | -1.680)    [PRCD]  idx=168
+  ett  (-1.853 | -0.173)    [PRCD]  idx=170
+     in  (-2.222 | -0.370)    [PRCD]  idx=172
+         (-2.801 | -0.578)    [PRCD]  idx=174
+[23:29:24.098] INFO: ==== ACCEPTED IDX CHAIN DEBUG ====
+[23:29:24.098] INFO: accepted idx=167, parent=166, token=1989(att), accepted_mask=True
+[23:29:24.098] INFO: accepted idx=169, parent=167, token=279( in), accepted_mask=True
+[23:29:24.098] INFO: accepted idx=171, parent=169, token=207( ), accepted_mask=True
+[23:29:24.098] INFO: accepted idx=173, parent=171, token=16(1), accepted_mask=True
+[23:29:24.098] INFO: ==== END ACCEPTED IDX CHAIN DEBUG ====
+[23:29:24.103] INFO: ---- RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:24.120] INFO: COMMITTING src=167 -> dst=167 | token=1989(att) | parent=166
+[23:29:24.136] INFO: COMMITTING src=169 -> dst=168 | token=279( in) | parent=167
+[23:29:24.148] INFO: COMMITTING src=171 -> dst=169 | token=207( ) | parent=169
+[23:29:24.157] INFO: COMMITTING src=173 -> dst=170 | token=16(1) | parent=171
+[23:29:24.157] INFO: ---- END RESET_TO_SEQUENCE DEBUG CHAIN ----
+[23:29:24.158] INFO: Accepted tokens: 5 | 'att in 18'
+[23:29:24.165] INFO:  11.  Draft: 1.598s, 2w/4h/8size;  Target: 0.617s, +5 tokens: ['att', 'Ġin', 'Ġ', '1', '8'];  inp1:9
+[97mrun:0  prompt_len:133  iters:11  tree_h:3.1  tree_w:3  tree_size:8  t0:1.4918  t1:0.5645  input_0:14  input_1:9  min_CLP:-3.25  mem_use:14.54  gen_rate:3.3  speed:1.59[0m
+[92mmax_n_beams:128  max_beam_len:32  max_budget:8  max_branch_width:32  gen_rate:3.27  gen_rate_micro:3.27  gen_speed:1.59  gen_speed_micro:1.59  t0:1.4918  t1:0.5645  input_0:14.0  input_1:9.0  tree_size:8.0  tree_w:3.0  tree_h:3.1  prompt_len:133.0  min_CLP:-3.25  mem_use:14.54  exp_time:27.65[0m
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+       A R G U M E N T S   random
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+Namespace(exp_name='random', save_dir='logs', model_0='TechxGenus/DeepSeek-V2-Lite-AWQ', model_1='deepseek-ai/DeepSeek-V2-Lite', dataset='oasst', dataset_start_index=0, gen_type='SpecExecBase', temperature=0.6, top_p=0.9, temp=None, n_tests=1, max_n_beams='128', max_beam_len='32', branching=None, max_budget='8', max_branch_width='32', tree_max_len=4096, replacement=False, repack=False, max_new_tokens=32, min_log_prob=None, verbose=False, loglevel='INFO', debug=False, seed=0, offload=True, device_size=64, wandb=False, draft_temperature=None, wandb_project='spec_trees', zero=False, draft_engine_class='EngineRegular', ds_off_type='v4', visualize_draft=False, visualize_max_tokens=200, visualize_ascii=False, visualize_accept=False)
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+       S U M M A R Y   R E S U L T S   random 
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+   beams  max_h  budget minLP  branch      t0      t1  tree_h  tree_size  min_CLP  exp_time  gen_rate  gen_speed  mem_use
+0    128     32       8  None      32  1.4918  0.5645     3.1        8.0    -3.25     27.65      3.27       1.59    14.54
+[32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
+[23:29:24.223] INFO: tests completed in 83.9 s.
