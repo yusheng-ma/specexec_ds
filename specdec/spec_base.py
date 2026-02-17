@@ -158,59 +158,78 @@ class SpecBase(ABC):
         self.draft_engine.clear_kv()
         self.target_engine.clear_kv()
 
-    # 新增於 SpecBase 類 (或其父類) 中
-    def visualize_draft_tree(self, max_tokens: int = 200, show_ascii: bool = False) -> None:
+    # 新增或替換 visualize_draft_tree，支援只列出 draft (非 prefix) 節點
+    def visualize_draft_tree(self, max_tokens: int = 200, show_ascii: bool = False, only_draft: bool = True) -> None:
         """
-        Print a human-readable snapshot of the current tree (tokens, positions, parents, status).
-        - max_tokens: 最多列出的 token 行數
-        - show_ascii: 顯示簡單的 position -> indices 的 ASCII 層級視圖
+        Print a snapshot of the current tree.
+        - max_tokens: maximum lines to print
+        - show_ascii: show simple position grouping
+        - only_draft: if True, print only nodes with idx >= prefix_len (非 prefix 節點)
         """
         try:
-            import torch
+            if not hasattr(self, "tree") or self.tree is None:
+                logger.info("visualize_draft_tree: no tree present")
+                return
+
+            end = int(self.tree.end)
+            prefix_len = int(getattr(self.tree, "prefix_len", 0))
+
+            header = f"==== Draft tree snapshot (first {max_tokens} tokens) ===="
+            logger.info(header)
+            lines = []
+
+            for idx in range(end):
+                if only_draft and idx < prefix_len:
+                    continue
+                if len(lines) >= max_tokens:
+                    break
+
+                # token id safe extraction
+                try:
+                    tok = self.tree.tokens[idx]
+                    tid = int(tok.item()) if hasattr(tok, "item") else int(tok)
+                except Exception:
+                    tid = None
+                try:
+                    token_str = self.tokenizer.decode([tid], skip_special_tokens=False) if tid is not None else "<unk>"
+                except Exception:
+                    token_str = f"<tok_{tid}>"
+
+                try:
+                    pos = int(self.tree.positions[idx].item()) if hasattr(self.tree.positions[idx], "item") else int(self.tree.positions[idx])
+                except Exception:
+                    pos = -1
+                try:
+                    parent = int(self.tree.parents[idx].item()) if hasattr(self.tree.parents[idx], "item") else int(self.tree.parents[idx])
+                except Exception:
+                    parent = -1
+                try:
+                    status_val = int(self.tree.status[idx].item()) if hasattr(self.tree.status[idx], "item") else int(self.tree.status[idx])
+                except Exception:
+                    status_val = -1
+
+                status_label = "PFX" if idx < prefix_len else ("PRCD" if status_val >= getattr(self.tree, "PROCESSED", 1) else "DRFT")
+                line = f"{idx:4d} {status_label:4s} id={tid if tid is not None else -1:6d} pos={pos:3d} par={parent:3d} tok={token_str}"
+                lines.append(line)
+
+            if not lines:
+                logger.info("(no nodes to show with current filters)")
+            else:
+                logger.info("\n" + "\n".join(lines))
+
+            if show_ascii:
+                # 只顯示 draft 部分的 position grouping（或全部）
+                levels = {}
+                start_idx = prefix_len if only_draft else 0
+                for idx in range(start_idx, end):
+                    try:
+                        p = int(self.tree.positions[idx].item()) if hasattr(self.tree.positions[idx], "item") else int(self.tree.positions[idx])
+                    except Exception:
+                        p = -1
+                    levels.setdefault(p, []).append(idx)
+                logger.info("---- Simple position grouping ----")
+                for pos in sorted(levels.keys()):
+                    logger.info("Pos %3d: %s", pos, " ".join(str(i) for i in levels[pos]))
+
         except Exception:
-            torch = None
-
-        if not hasattr(self, "tree") or self.tree is None:
-            logger.info("visualize_draft_tree: no tree present")
-            return
-
-        end = int(self.tree.end)
-        prefix_len = int(getattr(self.tree, "prefix_len", 0))
-        lines = []
-        for idx in range(end):
-            # token id 轉 int
-            tok_tensor = self.tree.tokens[idx]
-            try:
-                tid = int(tok_tensor.item()) if hasattr(tok_tensor, "item") else int(tok_tensor)
-            except Exception:
-                tid = int(tok_tensor) if isinstance(tok_tensor, (int,)) else None
-
-            # decode token safely
-            try:
-                token_str = self.tokenizer.decode([tid], skip_special_tokens=False) if tid is not None else "<unk>"
-            except Exception:
-                token_str = f"<tok_{tid}>"
-
-            pos = int(self.tree.positions[idx]) if hasattr(self.tree.positions[idx], "item") else int(self.tree.positions[idx])
-            parent = int(self.tree.parents[idx]) if hasattr(self.tree.parents[idx], "item") else int(self.tree.parents[idx])
-            status_val = int(self.tree.status[idx]) if hasattr(self.tree.status[idx], "item") else int(self.tree.status[idx])
-
-            # status label
-            status_label = "PFX" if idx < prefix_len else ("PRCD" if status_val >= getattr(self.tree, "PROCESSED", 1) else "DRFT")
-            line = f"{idx:4d} {status_label:4s} id={tid:6d} pos={pos:3d} par={parent:3d} tok={token_str}"
-            lines.append(line)
-            if len(lines) >= max_tokens:
-                break
-
-        logger.info("==== Draft tree snapshot (first %d tokens) ====", max_tokens)
-        logger.info("\n" + "\n".join(lines))
-
-        if show_ascii:
-            # group by positions to show simple level -> indices listing
-            levels = {}
-            for idx in range(prefix_len, end):
-                pos = int(self.tree.positions[idx])
-                levels.setdefault(pos, []).append(idx)
-            logger.info("---- Simple position grouping ----")
-            for pos in sorted(levels.keys()):
-                logger.info("Pos %3d: %s", pos, " ".join(str(i) for i in levels[pos]))
+            logger.exception("visualize_draft_tree failed")
