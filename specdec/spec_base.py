@@ -158,40 +158,30 @@ class SpecBase(ABC):
         self.draft_engine.clear_kv()
         self.target_engine.clear_kv()
 
-    # 改寫 / 新增 visualize_draft_tree（放到 SpecBase 類內）
+    # --- 用以取代 / 更新原有 visualize_draft_tree 的實作 ---
     def visualize_draft_tree(
         self,
         max_lines: int = 200,
-        indent_step: int = 2,
+        indent_step: int = 4,
         only_draft: bool = True,
         show_threshold: bool = True,
         budget: int | None = None,
         accepted_idxs: list | None = None,
-        accepted_mask: torch.Tensor | None = None,
+        accepted_mask: object | None = None,  # torch.Tensor or None
         draft_prob_map: dict | None = None,
         target_prob_map: dict | None = None,
-        highlight_best_seq: tuple | None = None,
     ) -> None:
         """
         Pretty-print tree as indented list and (optionally) show acceptance info.
-
-        Params:
-        - max_lines: max printed lines
-        - indent_step: spaces per level
-        - only_draft: only show nodes after prefix
-        - show_threshold: call tree.get_best_min_prob(budget) if budget set
-        - budget: int budget to compute threshold
-        - accepted_idxs: list of accepted node indices (fresh_token_idxs)
-        - accepted_mask: boolean mask (length tree.end) for best sequence
-        - draft_prob_map: dict {idx: draft_prob_for_token} (optional)
-        - target_prob_map: dict {idx: target_prob_for_token} (optional)
-        - highlight_best_seq: (best_sequence_index, best_sequence_mask) optional to mark chosen path
+        If target_prob_map is not provided, attempt to use self._last_validate_tprobs and
+        self._last_validate_logits_offset to construct it (saved from validate_tree).
         """
         import math
         try:
             if not hasattr(self, "tree") or self.tree is None:
                 logger.info("visualize_draft_tree: no tree present")
                 return
+
             prefix_len = int(getattr(self.tree, "prefix_len", 0))
             end = int(self.tree.end)
 
@@ -208,10 +198,13 @@ class SpecBase(ABC):
             if show_threshold and budget is not None and hasattr(self.tree, "get_best_min_prob"):
                 try:
                     threshold = float(self.tree.get_best_min_prob(budget))
+                    # treat sentinel extreme as N/A for readability
+                    if threshold == torch.finfo(self.tree.log_probs.dtype).min:
+                        threshold = None
                 except Exception:
                     threshold = None
 
-            # build children map for nodes after prefix_len (stems)
+            # Build children map for nodes after prefix (stems)
             children = {}
             for idx in range(prefix_len, end):
                 try:
@@ -222,7 +215,36 @@ class SpecBase(ABC):
             for p in children:
                 children[p].sort(key=lambda i: int(self.tree.positions[i].item()) if hasattr(self.tree.positions[i], "item") else int(self.tree.positions[i]))
 
-            # helpers
+            # If target_prob_map not provided, attempt to build from saved self._last_validate_tprobs
+            if (not target_prob_map) and hasattr(self, "_last_validate_tprobs") and getattr(self, "_last_validate_tprobs", None) is not None:
+                try:
+                    tprobs = getattr(self, "_last_validate_tprobs")
+                    offset = getattr(self, "_last_validate_logits_offset", None)
+                    # tprobs is CPU tensor [rows, vocab]
+                    built = {}
+                    for idx in range(prefix_len, end):
+                        try:
+                            parent_idx = int(self.tree.parents[idx].item()) if hasattr(self.tree.parents[idx], "item") else int(self.tree.parents[idx])
+                            if offset is not None:
+                                row = parent_idx - offset
+                            else:
+                                pos = int(self.tree.positions[idx].item())
+                                kv_used = getattr(self.target_engine, "kv_len_used", 0) or 0
+                                row = pos - (self.tree.prefix_len - kv_used)
+                            row = int(row)
+                            tokid = int(self.tree.tokens[idx].item())
+                            if 0 <= row < tprobs.shape[0]:
+                                built[idx] = float(tprobs[row, tokid].item())
+                            else:
+                                built[idx] = None
+                        except Exception:
+                            built[idx] = None
+                    target_prob_map = built
+                except Exception:
+                    # fallback: leave target_prob_map as None
+                    target_prob_map = target_prob_map or {}
+
+            # helpers for printing
             def tok_str(i):
                 try:
                     tid = int(self.tree.tokens[i].item()) if hasattr(self.tree.tokens[i], "item") else int(self.tree.tokens[i])
@@ -243,7 +265,7 @@ class SpecBase(ABC):
                 except Exception:
                     return math.nan
 
-            # root stems are nodes whose parent < prefix_len
+            # find roots (parent < prefix_len)
             roots = []
             for i in range(prefix_len, end):
                 try:
@@ -254,52 +276,67 @@ class SpecBase(ABC):
                     roots.append(i)
             roots.sort()
 
-            # printer
+            # prepare accepted structures
+            accepted_set = set(accepted_idxs or [])
+            accepted_mask_tensor = None
+            try:
+                if accepted_mask is not None:
+                    # ensure boolean tensor on cpu
+                    if isinstance(accepted_mask, torch.Tensor):
+                        accepted_mask_tensor = accepted_mask.detach().cpu()
+                    else:
+                        # attempt conversion
+                        accepted_mask_tensor = torch.as_tensor(list(accepted_mask)).to(torch.bool).cpu()
+            except Exception:
+                accepted_mask_tensor = None
+
             lines = []
             printed = 0
-            def walk(idx, depth):
+
+            def walk(node_idx, depth):
                 nonlocal printed
                 if printed >= max_lines:
                     return
-                s_label = "PRCD" if (int(self.tree.status[idx].item()) if hasattr(self.tree.status[idx], "item") else int(self.tree.status[idx])) >= getattr(self.tree, "PROCESSED", 1) else "DRFT"
-                text = tok_str(idx)
-                c = cum_lp(idx)
-                l = local_lp(idx)
-                dprob = None
-                if draft_prob_map and idx in draft_prob_map:
-                    dprob = draft_prob_map[idx]
-                tprob = None
-                if target_prob_map and idx in target_prob_map:
-                    tprob = target_prob_map[idx]
+                try:
+                    status_val = int(self.tree.status[node_idx].item()) if hasattr(self.tree.status[node_idx], "item") else int(self.tree.status[node_idx])
+                except Exception:
+                    status_val = -1
+                status_label = "PRCD" if status_val >= getattr(self.tree, "PROCESSED", 1) else "DRFT"
+
+                text = tok_str(node_idx)
+                c = cum_lp(node_idx)
+                l = local_lp(node_idx)
+                dprob = draft_prob_map.get(node_idx) if draft_prob_map else None
+                tprob = target_prob_map.get(node_idx) if target_prob_map else None
                 acc_mark = ""
-                if accepted_idxs and idx in accepted_idxs:
-                    acc_mark = " <ACCEPTED>"
-                if accepted_mask is not None:
+                if node_idx in accepted_set:
+                    acc_mark += " <ACCEPTED>"
+                if accepted_mask_tensor is not None:
                     try:
-                        if bool(accepted_mask[idx]):
+                        if bool(accepted_mask_tensor[node_idx]):
                             acc_mark += " <IN_SEQ>"
                     except Exception:
                         pass
 
-                # formatted line: token (cum | local) [draft_prob tgt_prob] [status] idx
+                # format line
                 prob_part = ""
                 if not math.isnan(c):
                     if not math.isnan(l):
                         prob_part = f"({c:.3f} | {l:+.3f})"
                     else:
                         prob_part = f"({c:.3f})"
-                extra_probs = []
+                extra = []
                 if dprob is not None:
-                    extra_probs.append(f"d={dprob:.4f}")
+                    extra.append(f"d={dprob:.4f}")
                 if tprob is not None:
-                    extra_probs.append(f"t={tprob:.4f}")
-                extra = " ".join(extra_probs)
-                line = f"{' ' * (depth * indent_step)}{text}  {prob_part}  {('[' + extra + ']') if extra else ''}  [{s_label}]{acc_mark}  idx={idx}"
+                    extra.append(f"t={tprob:.4f}")
+                extra_str = f"[{', '.join(extra)}]" if extra else ""
+                line = f"{' ' * (depth * indent_step)}{text}  {prob_part}  {extra_str}  [{status_label}]{acc_mark}  idx={node_idx}"
                 lines.append(line)
                 printed += 1
                 if printed >= max_lines:
                     return
-                for ch in children.get(idx, []):
+                for ch in children.get(node_idx, []):
                     walk(ch, depth + 1)
 
             logger.info("==== Draft tree (indented) ====")
@@ -317,7 +354,6 @@ class SpecBase(ABC):
                         if printed >= max_lines:
                             break
             else:
-                # show draft stems (and could include minimal prefix summary)
                 for r in roots:
                     walk(r, 0)
                     if printed >= max_lines:

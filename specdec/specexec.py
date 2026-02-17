@@ -202,6 +202,7 @@ class SpecExecBase(SpecBase):
 
         target_logits = target_logits.squeeze(0)
 
+        
         # --- [NEW] Check logits for NaN/Inf ---
         if torch.isnan(target_logits).any() or torch.isinf(target_logits).any():
             logger.info(
@@ -251,66 +252,78 @@ class SpecExecBase(SpecBase):
         fresh_token_idxs = torch.where(best_sequence_mask[self.tree.prefix_len :])[0] + self.tree.prefix_len
         fresh_token_ids = self.tree.tokens[fresh_token_idxs].tolist()
 
-        # --- build maps for visualization ---
-        # accepted indices and mask
+        # (放在 fresh_token_idxs, fresh_token_ids, best_sequence_mask 計算完後，且在 reset_to_sequence 前)
+        import math
+
+        # --- 1. 準備 accepted 資料結構 ---
         accepted_idxs_list = fresh_token_idxs.tolist() if isinstance(fresh_token_idxs, torch.Tensor) else list(fresh_token_idxs)
         accepted_mask_local = best_sequence_mask.clone().to(torch.bool) if isinstance(best_sequence_mask, torch.Tensor) else None
 
-        # draft_prob_map: try compute token-level draft prob if tree.log_probs available
+        # --- 2. 取得 target 的 softmax/probas 與 logits_offset（盡量用 validate 階段的變數） ---
+        # 優先使用已在此函式 scope 的 target_softmax_probas 與 logits_offset（如果存在）
+        tprobs = locals().get("target_softmax_probas", None)
+        logits_offset_local = locals().get("logits_offset", None)
+
+        # 如果沒有，嘗試從 target_logits 與已知 offset 推得
+        if tprobs is None and 'target_logits' in locals():
+            try:
+                tprobs = torch.softmax(target_logits, dim=-1)  # shape [logits_rows, vocab]
+            except Exception:
+                tprobs = None
+
+        # 嘗試推 logits_offset，如果沒在 locals() 中，根據 validate 中常見的計算方式估算：
+        # 在某些實作裡，logits rows 對應於 (父 index - logits_offset) 或 (position - logits_offset)
+        if logits_offset_local is None:
+            try:
+                initial_kv_len = locals().get("initial_kv_len", None)
+                if initial_kv_len is None and hasattr(self.target_engine, "kv_len_used"):
+                    initial_kv_len = self.target_engine.kv_len_used
+                # num_unprocessed_tokens = prefix_len - initial_kv_len
+                num_unprocessed_tokens = self.tree.prefix_len - (initial_kv_len if initial_kv_len is not None else 0)
+                logits_offset_local = self.tree.prefix_len - num_unprocessed_tokens
+            except Exception:
+                logits_offset_local = None
+
+        # --- 3. 建出 draft_prob_map 與 target_prob_map ---
         draft_prob_map = {}
-        try:
-            for idx in accepted_idxs_list:
-                # local token logprob approximated as cum(idx)-cum(parent)
-                try:
-                    parent = int(self.tree.parents[idx].item()) if hasattr(self.tree.parents[idx], "item") else int(self.tree.parents[idx])
-                    lp = float(self.tree.log_probs[idx].item())
-                    plp = float(self.tree.log_probs[parent].item()) if parent >= 0 else 0.0
-                    token_lp = lp - plp
-                    draft_prob = math.exp(token_lp)
-                    draft_prob_map[idx] = float(draft_prob)
-                except Exception:
-                    continue
-        except Exception:
-            draft_prob_map = {}
-
-        # target_prob_map: try to extract target probability for the draft token at the appropriate logits index
         target_prob_map = {}
-        try:
-            # obtain target softmax probabilities if not present
-            if "target_softmax_probas" in locals():
-                tprobs = target_softmax_probas  # expected shape [logits_len, vocab]
-            else:
-                # fallback: compute softmax from target_logits if available (squeezing batch)
+
+        # draft token-level prob: token_lp = cum(idx) - cum(parent)
+        for idx in accepted_idxs_list:
+            try:
+                parent = int(self.tree.parents[idx].item()) if hasattr(self.tree.parents[idx], "item") else int(self.tree.parents[idx])
+                cum = float(self.tree.log_probs[idx].item())
+                parent_cum = float(self.tree.log_probs[parent].item()) if parent >= 0 else 0.0
+                token_lp = cum - parent_cum
+                draft_prob_map[idx] = float(math.exp(token_lp))
+            except Exception:
+                draft_prob_map[idx] = None
+
+        # target mapping: use the same mapping method validate 用來建立 all_target_token_choices 的方式
+        if tprobs is not None:
+            for idx in accepted_idxs_list:
                 try:
-                    tprobs = torch.softmax(target_logits, dim=-1)  # target_logits from earlier forward, shape [seq, vocab] or [len, vocab]
-                except Exception:
-                    tprobs = None
-
-            if tprobs is not None:
-                # map each accepted idx (absolute tree index) to its logits-row index
-                # for legacy models logits indices offset by logits_offset computed earlier; try to re-use it if available
-                logits_offset_local = locals().get("logits_offset", None)
-                for idx in accepted_idxs_list:
-                    # if logits_offset known and positions available:
-                    try:
+                    # 嘗試用 parent index - logits_offset 的方式找對應的 logits row（在 validate 中常見）
+                    parent_idx = int(self.tree.parents[idx].item()) if hasattr(self.tree.parents[idx], "item") else int(self.tree.parents[idx])
+                    if logits_offset_local is not None:
+                        row = parent_idx - logits_offset_local
+                    else:
+                        # fallback: use position-based heuristic
                         pos = int(self.tree.positions[idx].item())
-                        if logits_offset_local is None:
-                            # attempt to infer: for typical code, logits row corresponds to parent index - logits_offset, but safe fallback:
-                            row = pos - (self.tree.prefix_len - (0 if self.target_engine.kv_len_used is None else self.target_engine.kv_len_used))
-                        else:
-                            row = pos - logits_offset_local
-                        tokid = int(self.tree.tokens[idx].item())
-                        if 0 <= row < tprobs.shape[0]:
-                            target_prob_map[idx] = float(tprobs[row, tokid].item())
-                    except Exception:
-                        continue
-        except Exception:
-            target_prob_map = {}
+                        row = pos - (self.tree.prefix_len - (self.target_engine.kv_len_used or 0))
+                    row = int(row)
+                    tokid = int(self.tree.tokens[idx].item())
+                    if 0 <= row < tprobs.shape[0]:
+                        target_prob_map[idx] = float(tprobs[row, tokid].item())
+                    else:
+                        target_prob_map[idx] = None
+                except Exception:
+                    target_prob_map[idx] = None
 
-        # call visualize with these maps (backward-compatible kwargs names)
+        # --- 4. 呼叫 visualize（在 commit/reset 前） ---
         try:
             self.visualize_draft_tree(
-                max_lines=kwargs.get("visualize_max_tokens", kwargs.get("visualize_max_lines", 200)),
+                max_lines=kwargs.get("visualize_max_tokens", 200),
                 indent_step=kwargs.get("visualize_indent_step", 2),
                 only_draft=kwargs.get("visualize_only_draft", True),
                 show_threshold=kwargs.get("visualize_show_threshold", True),
@@ -321,7 +334,7 @@ class SpecExecBase(SpecBase):
                 target_prob_map=target_prob_map,
             )
         except Exception:
-            logger.exception("visualize_draft_tree (post-accept) failed")
+            logger.exception("visualize_draft_tree (pre-reset with tprobs) failed")
 
         last_accepted_token_position = fresh_token_idxs[-1] if fresh_token_idxs.numel() else self.tree.prefix_len - 1
         self.tree.reset_to_sequence(best_sequence_mask, target_engine=self.target_engine)

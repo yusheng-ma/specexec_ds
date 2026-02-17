@@ -1,1449 +1,1449 @@
-[17:01:53.641] WARNING: Starting test with models TinyLlama/TinyLlama-1.1B-Chat-v1.0, meta-llama/Llama-2-7b-chat-hf
-[17:01:53.956] INFO: Loading Model 0: `TinyLlama/TinyLlama-1.1B-Chat-v1.0`, draft_engine_class='EngineRegular'
-[17:01:57.334] INFO: Loading Model 1: `meta-llama/Llama-2-7b-chat-hf`
-[17:02:26.603] INFO: Created spec_generator of type SpecExecBase; Models: TinyLlama/TinyLlama-1.1B-Chat-v1.0, meta-llama/Llama-2-7b-chat-hf
-[17:02:26.613] WARNING: loading OASST-based prompts set
-[33mgen_type:SpecExecBase  model_0:TinyLlama/TinyLlama-1.1B-Chat-v1.0  model_1:meta-llama/Llama-2-7b-chat-hf  temperature:0.6  max_n_beams:128  max_beam_len:32  top_p:0.9  max_new_tokens:32  max_budget:4  max_branch_width:32  replacement:False  n_tests:10  seed:0  dataset:oasst  timestamp:2026-02-17 17:02:26  date:260217  hostname:paslab51  commit:none  offload:True  device:GeForce RTX 4090  device_size:2[0m
+[17:30:30.894] WARNING: Starting test with models TinyLlama/TinyLlama-1.1B-Chat-v1.0, meta-llama/Llama-2-7b-chat-hf
+[17:30:31.206] INFO: Loading Model 0: `TinyLlama/TinyLlama-1.1B-Chat-v1.0`, draft_engine_class='EngineRegular'
+[17:30:33.054] INFO: Loading Model 1: `meta-llama/Llama-2-7b-chat-hf`
+[17:31:26.769] INFO: Created spec_generator of type SpecExecBase; Models: TinyLlama/TinyLlama-1.1B-Chat-v1.0, meta-llama/Llama-2-7b-chat-hf
+[17:31:26.770] WARNING: loading OASST-based prompts set
+[33mgen_type:SpecExecBase  model_0:TinyLlama/TinyLlama-1.1B-Chat-v1.0  model_1:meta-llama/Llama-2-7b-chat-hf  temperature:0.6  max_n_beams:128  max_beam_len:32  top_p:0.9  max_new_tokens:32  max_budget:4  max_branch_width:32  replacement:False  n_tests:10  seed:0  dataset:oasst  timestamp:2026-02-17 17:31:26  date:260217  hostname:paslab51  commit:none  offload:True  device:GeForce RTX 4090  device_size:2[0m
 
 [32mgen_type:SpecExecBase  model_0:TinyLlama/TinyLlama-1.1B-Chat-v1.0  model_1:meta-llama/Llama-2-7b-chat-hf  temperature:0.6  top_p:0.9  max_new_tokens:32  n_tests:10  seed:0  dataset:oasst  max_n_beams:128  max_beam_len:32  max_budget:4  max_branch_width:32[0m
-[17:02:26.708] INFO: SpecExecBase starting generation.
-[17:02:26.731] INFO: Max_len reset: draft_max_len=502, target_max_len=246
-[17:02:30.093] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.2484}
-[17:02:30.095] INFO: VAL | input_ids.shape=torch.Size([1, 150]), kv_len_used=0, prefix_len=146, tree_end=150, cache_position=[0, 1, 2, 3, 4]...[145, 146, 147, 148, 149]
-[17:02:30.756] INFO: ==== Draft tree (indented) ====
-[17:02:30.756] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:30.756] INFO: current lowest cumulative log-prob among draft nodes = -1.2484
-[17:02:30.757] INFO: 
+[17:31:26.776] INFO: SpecExecBase starting generation.
+[17:31:26.778] INFO: Max_len reset: draft_max_len=502, target_max_len=246
+[17:31:27.606] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.2484}
+[17:31:27.606] INFO: VAL | input_ids.shape=torch.Size([1, 150]), kv_len_used=0, prefix_len=146, tree_end=150, cache_position=[0, 1, 2, 3, 4]...[145, 146, 147, 148, 149]
+[17:31:28.286] INFO: ==== Draft tree (indented) ====
+[17:31:28.287] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:28.287] INFO: current lowest cumulative log-prob among draft nodes = -1.2484
+[17:31:28.287] INFO: 
 A  (-0.981 | -0.981)    [PRCD]  idx=146
   D  (-1.146 | -0.165)    [PRCD]  idx=147
     ys  (-1.197 | -0.051)    [PRCD]  idx=148
       on  (-1.248 | -0.051)    [PRCD]  idx=149
-[17:02:30.764] INFO: Accepted tokens: 1 | '
+[17:31:28.294] INFO: Accepted tokens: 1 | '
 '
-[17:02:30.832] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.5289}
-[17:02:30.832] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=146, prefix_len=147, tree_end=151, cache_position=[146, 147, 148, 149, 150]...[]
-[17:02:31.327] INFO: ==== Draft tree (indented) ====
-[17:02:31.327] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:31.328] INFO: current lowest cumulative log-prob among draft nodes = -1.5289
-[17:02:31.328] INFO: 
+[17:31:28.412] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.5289}
+[17:31:28.413] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=146, prefix_len=147, tree_end=151, cache_position=[146, 147, 148, 149, 150]...[]
+[17:31:28.915] INFO: ==== Draft tree (indented) ====
+[17:31:28.915] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:28.915] INFO: current lowest cumulative log-prob among draft nodes = -1.5289
+[17:31:28.916] INFO: 
 A  (-1.226 | -1.226)  [d=0.2935]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=147
   D  (-1.426 | -0.200)  [d=0.8185]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=148
     ys  (-1.477 | -0.051)  [d=0.9499]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=149
       on  (-1.529 | -0.051)  [d=0.9498]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=150
-[17:02:31.332] INFO: Accepted tokens: 5 | 'A Dyson S'
-[17:02:31.334] INFO:   1.  Draft: 0.066s, 1w/4h/4size;  Target: 0.500s, +5 tokens: ['A', '▁D', 'ys', 'on', '▁S'];  inp1:5
-[17:02:31.411] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 10, 'draft_iters': 5, 'lowest_cum_log_prob': -2.3717}
-[17:02:31.412] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=151, prefix_len=152, tree_end=156, cache_position=[151, 152, 153, 154, 155]...[]
-[17:02:31.871] INFO: ==== Draft tree (indented) ====
-[17:02:31.871] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:31.871] INFO: current lowest cumulative log-prob among draft nodes = -2.3717
-[17:02:31.872] INFO: 
+[17:31:28.922] INFO: Accepted tokens: 5 | 'A Dyson S'
+[17:31:28.924] INFO:   1.  Draft: 0.117s, 1w/4h/4size;  Target: 0.510s, +5 tokens: ['A', '▁D', 'ys', 'on', '▁S'];  inp1:5
+[17:31:29.038] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 10, 'draft_iters': 5, 'lowest_cum_log_prob': -2.3717}
+[17:31:29.039] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=151, prefix_len=152, tree_end=156, cache_position=[151, 152, 153, 154, 155]...[]
+[17:31:29.506] INFO: ==== Draft tree (indented) ====
+[17:31:29.506] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:29.506] INFO: current lowest cumulative log-prob among draft nodes = -2.3717
+[17:31:29.507] INFO: 
 phere  (-0.051 | -0.051)  [d=0.9499]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=152
   is  (-0.175 | -0.123)  [d=0.8838]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=153
     a  (-0.324 | -0.149)  [d=0.8616]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=154
       hypoth  (-2.372 | -2.048)  [d=0.1290]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=155
-[17:02:31.877] INFO: Accepted tokens: 5 | 'phere is a hypothet'
-[17:02:31.898] INFO:   2.  Draft: 0.077s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['phere', '▁is', '▁a', '▁hypoth', 'et'];  inp1:5
-[17:02:31.940] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 3, 'lowest_cum_log_prob': -2.4453}
-[17:02:31.941] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=156, prefix_len=157, tree_end=161, cache_position=[156, 157, 158, 159, 160]...[]
-[17:02:32.398] INFO: ==== Draft tree (indented) ====
-[17:02:32.398] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:32.398] INFO: current lowest cumulative log-prob among draft nodes = -2.4453
-[17:02:32.398] INFO: 
+[17:31:29.515] INFO: Accepted tokens: 5 | 'phere is a hypothet'
+[17:31:29.533] INFO:   2.  Draft: 0.114s, 1w/4h/4size;  Target: 0.493s, +5 tokens: ['phere', '▁is', '▁a', '▁hypoth', 'et'];  inp1:5
+[17:31:29.606] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 3, 'lowest_cum_log_prob': -2.4453}
+[17:31:29.606] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=156, prefix_len=157, tree_end=161, cache_position=[156, 157, 158, 159, 160]...[]
+[17:31:30.064] INFO: ==== Draft tree (indented) ====
+[17:31:30.064] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:30.064] INFO: current lowest cumulative log-prob among draft nodes = -2.4453
+[17:31:30.065] INFO: 
 ical  (-0.053 | -0.053)  [d=0.9487]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=157
   planet  (-1.910 | -1.857)    [PRCD]  idx=158
   space  (-2.434 | -2.381)    [PRCD]  idx=159
   artificial  (-2.445 | -2.393)    [PRCD]  idx=160
-[17:02:32.404] INFO: Accepted tokens: 2 | 'ical meg'
-[17:02:32.426] INFO:   3.  Draft: 0.042s, 3w/2h/4size;  Target: 0.485s, +2 tokens: ['ical', '▁meg'];  inp1:5
-[17:02:32.480] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -2.4175}
-[17:02:32.481] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=158, prefix_len=159, tree_end=163, cache_position=[158, 159, 160, 161, 162]...[]
-[17:02:32.937] INFO: ==== Draft tree (indented) ====
-[17:02:32.937] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:32.937] INFO: current lowest cumulative log-prob among draft nodes = -2.4175
-[17:02:32.938] INFO: 
+[17:31:30.070] INFO: Accepted tokens: 2 | 'ical meg'
+[17:31:30.093] INFO:   3.  Draft: 0.073s, 3w/2h/4size;  Target: 0.486s, +2 tokens: ['ical', '▁meg'];  inp1:5
+[17:31:30.144] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -2.4175}
+[17:31:30.144] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=158, prefix_len=159, tree_end=163, cache_position=[158, 159, 160, 161, 162]...[]
+[17:31:30.603] INFO: ==== Draft tree (indented) ====
+[17:31:30.603] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:30.604] INFO: current lowest cumulative log-prob among draft nodes = -2.4175
+[17:31:30.604] INFO: 
 astr  (-0.106 | -0.106)  [d=0.8994]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=159
   ucture  (-0.164 | -0.058)  [d=0.9439]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=160
     that  (-1.365 | -1.201)  [d=0.3008]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=161
     designed  (-2.418 | -2.254)    [PRCD]  idx=162
-[17:02:32.943] INFO: Accepted tokens: 4 | 'astructure that is'
-[17:02:32.966] INFO:   4.  Draft: 0.054s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['astr', 'ucture', '▁that', '▁is'];  inp1:5
-[17:02:33.005] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.653}
-[17:02:33.006] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=162, prefix_len=163, tree_end=167, cache_position=[162, 163, 164, 165, 166]...[]
-[17:02:33.462] INFO: ==== Draft tree (indented) ====
-[17:02:33.462] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:33.462] INFO: current lowest cumulative log-prob among draft nodes = -2.6530
-[17:02:33.463] INFO: 
+[17:31:30.613] INFO: Accepted tokens: 4 | 'astructure that is'
+[17:31:30.630] INFO:   4.  Draft: 0.051s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['astr', 'ucture', '▁that', '▁is'];  inp1:5
+[17:31:30.706] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.653}
+[17:31:30.707] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=162, prefix_len=163, tree_end=167, cache_position=[162, 163, 164, 165, 166]...[]
+[17:31:31.166] INFO: ==== Draft tree (indented) ====
+[17:31:31.166] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:31.166] INFO: current lowest cumulative log-prob among draft nodes = -2.6530
+[17:31:31.167] INFO: 
 designed  (-1.550 | -1.550)    [PRCD]  idx=163
   to  (-1.658 | -0.108)    [PRCD]  idx=165
 the  (-2.580 | -2.580)    [PRCD]  idx=164
 capable  (-2.653 | -2.653)    [PRCD]  idx=166
-[17:02:33.468] INFO: Accepted tokens: 1 | 'proposed'
-[17:02:33.492] INFO:   5.  Draft: 0.039s, 3w/2h/4size;  Target: 0.485s, +1 tokens: ['▁proposed'];  inp1:5
-[17:02:33.532] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.3717}
-[17:02:33.532] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=163, prefix_len=164, tree_end=168, cache_position=[163, 164, 165, 166, 167]...[]
-[17:02:33.996] INFO: ==== Draft tree (indented) ====
-[17:02:33.996] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:33.996] INFO: current lowest cumulative log-prob among draft nodes = -1.6245
-[17:02:33.997] INFO: 
+[17:31:31.175] INFO: Accepted tokens: 1 | 'proposed'
+[17:31:31.194] INFO:   5.  Draft: 0.076s, 3w/2h/4size;  Target: 0.486s, +1 tokens: ['▁proposed'];  inp1:5
+[17:31:31.267] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.3717}
+[17:31:31.267] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=163, prefix_len=164, tree_end=168, cache_position=[163, 164, 165, 166, 167]...[]
+[17:31:31.734] INFO: ==== Draft tree (indented) ====
+[17:31:31.734] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:31.734] INFO: current lowest cumulative log-prob among draft nodes = -1.6245
+[17:31:31.735] INFO: 
 to  (-0.812 | -0.812)  [d=0.4438]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=164
   be  (-1.625 | -0.812)  [d=0.4439]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=167
 as  (-1.003 | -1.003)    [PRCD]  idx=165
   a  (-1.347 | -0.344)    [PRCD]  idx=166
-[17:02:34.003] INFO: Accepted tokens: 3 | 'to be built'
-[17:02:34.025] INFO:   6.  Draft: 0.040s, 2w/2h/4size;  Target: 0.492s, +3 tokens: ['▁to', '▁be', '▁built'];  inp1:5
-[17:02:34.064] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.3717}
-[17:02:34.064] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=166, prefix_len=167, tree_end=171, cache_position=[166, 167, 168, 169, 170]...[]
-[17:02:34.521] INFO: ==== Draft tree (indented) ====
-[17:02:34.521] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:34.521] INFO: current lowest cumulative log-prob among draft nodes = -2.2737
-[17:02:34.522] INFO: 
+[17:31:31.744] INFO: Accepted tokens: 3 | 'to be built'
+[17:31:31.761] INFO:   6.  Draft: 0.072s, 2w/2h/4size;  Target: 0.493s, +3 tokens: ['▁to', '▁be', '▁built'];  inp1:5
+[17:31:31.838] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.3717}
+[17:31:31.839] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=166, prefix_len=167, tree_end=171, cache_position=[166, 167, 168, 169, 170]...[]
+[17:31:32.298] INFO: ==== Draft tree (indented) ====
+[17:31:32.298] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:32.298] INFO: current lowest cumulative log-prob among draft nodes = -2.2737
+[17:31:32.299] INFO: 
 around  (-1.172 | -1.172)  [d=0.3098]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=167
   a  (-1.551 | -0.380)  [d=0.6841]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=169
 by  (-1.475 | -1.475)    [PRCD]  idx=168
 in  (-2.274 | -2.274)    [PRCD]  idx=170
-[17:02:34.528] INFO: Accepted tokens: 3 | 'around a star'
-[17:02:34.551] INFO:   7.  Draft: 0.039s, 3w/2h/4size;  Target: 0.485s, +3 tokens: ['▁around', '▁a', '▁star'];  inp1:5
-[17:02:34.576] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.6436}
-[17:02:34.576] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=169, prefix_len=170, tree_end=174, cache_position=[169, 170, 171, 172, 173]...[]
-[17:02:35.033] INFO: ==== Draft tree (indented) ====
-[17:02:35.033] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:35.033] INFO: current lowest cumulative log-prob among draft nodes = -2.6436
-[17:02:35.034] INFO: 
+[17:31:32.307] INFO: Accepted tokens: 3 | 'around a star'
+[17:31:32.326] INFO:   7.  Draft: 0.077s, 3w/2h/4size;  Target: 0.486s, +3 tokens: ['▁around', '▁a', '▁star'];  inp1:5
+[17:31:32.364] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.6436}
+[17:31:32.365] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=169, prefix_len=170, tree_end=174, cache_position=[169, 170, 171, 172, 173]...[]
+[17:31:32.824] INFO: ==== Draft tree (indented) ====
+[17:31:32.824] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:32.824] INFO: current lowest cumulative log-prob among draft nodes = -2.6436
+[17:31:32.825] INFO: 
 ,  (-1.531 | -1.531)    [PRCD]  idx=170
 .  (-1.905 | -1.905)    [PRCD]  idx=171
 to  (-2.034 | -2.034)    [PRCD]  idx=172
 or  (-2.644 | -2.644)    [PRCD]  idx=173
-[17:02:35.042] INFO: Accepted tokens: 1 | 'in'
-[17:02:35.062] INFO:   8.  Draft: 0.025s, 4w/1h/4size;  Target: 0.485s, +1 tokens: ['▁in'];  inp1:5
-[17:02:35.125] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -2.503}
-[17:02:35.125] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=170, prefix_len=171, tree_end=175, cache_position=[170, 171, 172, 173, 174]...[]
-[17:02:35.582] INFO: ==== Draft tree (indented) ====
-[17:02:35.582] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:35.582] INFO: current lowest cumulative log-prob among draft nodes = -2.5030
-[17:02:35.583] INFO: 
+[17:31:32.837] INFO: Accepted tokens: 1 | 'in'
+[17:31:32.852] INFO:   8.  Draft: 0.038s, 4w/1h/4size;  Target: 0.486s, +1 tokens: ['▁in'];  inp1:5
+[17:31:32.975] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -2.503}
+[17:31:32.976] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=170, prefix_len=171, tree_end=175, cache_position=[170, 171, 172, 173, 174]...[]
+[17:31:33.435] INFO: ==== Draft tree (indented) ====
+[17:31:33.435] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:33.435] INFO: current lowest cumulative log-prob among draft nodes = -2.5030
+[17:31:33.436] INFO: 
 order  (-0.314 | -0.314)  [d=0.7305]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=171
   to  (-0.367 | -0.053)  [d=0.9485]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=172
     har  (-2.250 | -1.883)    [PRCD]  idx=173
       ness  (-2.503 | -0.253)    [PRCD]  idx=174
-[17:02:35.590] INFO: Accepted tokens: 3 | 'order to capture'
-[17:02:35.612] INFO:   9.  Draft: 0.063s, 1w/4h/4size;  Target: 0.485s, +3 tokens: ['▁order', '▁to', '▁capture'];  inp1:5
-[17:02:35.662] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.7789}
-[17:02:35.662] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=173, prefix_len=174, tree_end=178, cache_position=[173, 174, 175, 176, 177]...[]
-[17:02:36.119] INFO: ==== Draft tree (indented) ====
-[17:02:36.119] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:36.119] INFO: current lowest cumulative log-prob among draft nodes = -2.7789
-[17:02:36.120] INFO: 
+[17:31:33.445] INFO: Accepted tokens: 3 | 'order to capture'
+[17:31:33.463] INFO:   9.  Draft: 0.123s, 1w/4h/4size;  Target: 0.486s, +3 tokens: ['▁order', '▁to', '▁capture'];  inp1:5
+[17:31:33.523] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.7789}
+[17:31:33.523] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=173, prefix_len=174, tree_end=178, cache_position=[173, 174, 175, 176, 177]...[]
+[17:31:33.980] INFO: ==== Draft tree (indented) ====
+[17:31:33.980] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:33.980] INFO: current lowest cumulative log-prob among draft nodes = -2.7789
+[17:31:33.980] INFO: 
 and  (-0.805 | -0.805)    [PRCD]  idx=174
 all  (-1.889 | -1.889)    [PRCD]  idx=175
   of  (-2.779 | -0.890)    [PRCD]  idx=177
 the  (-2.119 | -2.119)    [PRCD]  idx=176
-[17:02:36.126] INFO: Accepted tokens: 1 | 'a'
-[17:02:36.149] INFO:  10.  Draft: 0.050s, 3w/2h/4size;  Target: 0.485s, +1 tokens: ['▁a'];  inp1:5
-[17:02:36.187] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.3717}
-[17:02:36.188] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=174, prefix_len=175, tree_end=179, cache_position=[174, 175, 176, 177, 178]...[]
-[17:02:36.644] INFO: ==== Draft tree (indented) ====
-[17:02:36.644] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:36.644] INFO: current lowest cumulative log-prob among draft nodes = -2.0969
-[17:02:36.645] INFO: 
+[17:31:33.986] INFO: Accepted tokens: 1 | 'a'
+[17:31:34.009] INFO:  10.  Draft: 0.060s, 3w/2h/4size;  Target: 0.485s, +1 tokens: ['▁a'];  inp1:5
+[17:31:34.047] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.3717}
+[17:31:34.048] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=174, prefix_len=175, tree_end=179, cache_position=[174, 175, 176, 177, 178]...[]
+[17:31:34.504] INFO: ==== Draft tree (indented) ====
+[17:31:34.504] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:34.504] INFO: current lowest cumulative log-prob among draft nodes = -2.0969
+[17:31:34.505] INFO: 
 significant  (-1.587 | -1.587)  [d=0.2046]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=175
 portion  (-2.015 | -2.015)    [PRCD]  idx=176
   of  (-2.075 | -0.059)    [PRCD]  idx=177
 large  (-2.097 | -2.097)    [PRCD]  idx=178
-[17:02:36.651] INFO: Accepted tokens: 2 | 'significant portion'
-[17:02:36.674] INFO:  11.  Draft: 0.038s, 3w/2h/4size;  Target: 0.485s, +2 tokens: ['▁significant', '▁portion'];  inp1:5
-[17:02:36.738] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -2.3717}
-[17:02:36.738] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=176, prefix_len=177, tree_end=181, cache_position=[176, 177, 178, 179, 180]...[]
-[17:02:37.194] INFO: ==== Draft tree (indented) ====
-[17:02:37.195] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:37.195] INFO: current lowest cumulative log-prob among draft nodes = -1.0171
-[17:02:37.195] INFO: 
+[17:31:34.511] INFO: Accepted tokens: 2 | 'significant portion'
+[17:31:34.534] INFO:  11.  Draft: 0.038s, 3w/2h/4size;  Target: 0.485s, +2 tokens: ['▁significant', '▁portion'];  inp1:5
+[17:31:34.596] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -2.3717}
+[17:31:34.597] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=176, prefix_len=177, tree_end=181, cache_position=[176, 177, 178, 179, 180]...[]
+[17:31:35.053] INFO: ==== Draft tree (indented) ====
+[17:31:35.053] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:35.053] INFO: current lowest cumulative log-prob among draft nodes = -1.0171
+[17:31:35.054] INFO: 
 of  (-0.058 | -0.058)  [d=0.9437]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=177
   the  (-0.794 | -0.736)    [PRCD]  idx=178
     star  (-0.952 | -0.157)    [PRCD]  idx=179
       '  (-1.017 | -0.066)    [PRCD]  idx=180
-[17:02:37.200] INFO: Accepted tokens: 2 | 'of its'
-[17:02:37.224] INFO:  12.  Draft: 0.064s, 1w/4h/4size;  Target: 0.485s, +2 tokens: ['▁of', '▁its'];  inp1:5
-[97mrun:0  prompt_len:146  iters:12  tree_h:2.7  tree_w:2  tree_size:4  t0:0.05  t1:0.4833  input_0:6  input_1:5  min_CLP:-2.4  mem_use:5.57  gen_rate:2.7  speed:4.97[0m
-[17:02:37.254] INFO: SpecExecBase starting generation.
-[17:02:37.255] INFO: Max_len reset: draft_max_len=792, target_max_len=536
-[17:02:37.306] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.6017}
-[17:02:37.306] INFO: VAL | input_ids.shape=torch.Size([1, 440]), kv_len_used=0, prefix_len=436, tree_end=440, cache_position=[0, 1, 2, 3, 4]...[435, 436, 437, 438, 439]
-[17:02:37.773] INFO: ==== Draft tree (indented) ====
-[17:02:37.773] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:37.773] INFO: current lowest cumulative log-prob among draft nodes = -2.6017
-[17:02:37.773] INFO: 
+[17:31:35.059] INFO: Accepted tokens: 2 | 'of its'
+[17:31:35.082] INFO:  12.  Draft: 0.063s, 1w/4h/4size;  Target: 0.485s, +2 tokens: ['▁of', '▁its'];  inp1:5
+[97mrun:0  prompt_len:146  iters:12  tree_h:2.7  tree_w:2  tree_size:4  t0:0.075  t1:0.4883  input_0:6  input_1:5  min_CLP:-2.4  mem_use:5.57  gen_rate:2.7  speed:4.73[0m
+[17:31:35.093] INFO: SpecExecBase starting generation.
+[17:31:35.093] INFO: Max_len reset: draft_max_len=792, target_max_len=536
+[17:31:35.141] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.6017}
+[17:31:35.142] INFO: VAL | input_ids.shape=torch.Size([1, 440]), kv_len_used=0, prefix_len=436, tree_end=440, cache_position=[0, 1, 2, 3, 4]...[435, 436, 437, 438, 439]
+[17:31:35.609] INFO: ==== Draft tree (indented) ====
+[17:31:35.609] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:35.609] INFO: current lowest cumulative log-prob among draft nodes = -2.6017
+[17:31:35.609] INFO: 
 The  (-2.239 | -2.239)    [PRCD]  idx=436
 
   (-2.311 | -2.311)    [PRCD]  idx=437
 I  (-2.478 | -2.478)    [PRCD]  idx=438
 S  (-2.602 | -2.602)    [PRCD]  idx=439
-[17:02:37.795] INFO: Accepted tokens: 1 | 'My'
-[17:02:37.868] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.1477}
-[17:02:37.869] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=436, prefix_len=437, tree_end=441, cache_position=[436, 437, 438, 439, 440]...[]
-[17:02:38.326] INFO: ==== Draft tree (indented) ====
-[17:02:38.326] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:38.326] INFO: current lowest cumulative log-prob among draft nodes = -1.1477
-[17:02:38.326] INFO: 
+[17:31:35.623] INFO: Accepted tokens: 1 | 'My'
+[17:31:35.699] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.1477}
+[17:31:35.700] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=436, prefix_len=437, tree_end=441, cache_position=[436, 437, 438, 439, 440]...[]
+[17:31:36.156] INFO: ==== Draft tree (indented) ====
+[17:31:36.156] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:36.156] INFO: current lowest cumulative log-prob among draft nodes = -1.1477
+[17:31:36.157] INFO: 
 ap  (-0.357 | -0.357)  [d=0.6998]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=437
   ologies  (-0.420 | -0.063)  [d=0.9394]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=438
     for  (-0.830 | -0.411)    [PRCD]  idx=439
       the  (-1.148 | -0.317)    [PRCD]  idx=440
-[17:02:38.335] INFO: Accepted tokens: 3 | 'apologies,'
-[17:02:38.358] INFO:   1.  Draft: 0.065s, 1w/4h/4size;  Target: 0.485s, +3 tokens: ['▁ap', 'ologies', ','];  inp1:5
-[17:02:38.410] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -2.7832}
-[17:02:38.410] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=439, prefix_len=440, tree_end=444, cache_position=[439, 440, 441, 442, 443]...[]
-[17:02:38.867] INFO: ==== Draft tree (indented) ====
-[17:02:38.867] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:38.867] INFO: current lowest cumulative log-prob among draft nodes = -2.7832
-[17:02:38.868] INFO: 
+[17:31:36.165] INFO: Accepted tokens: 3 | 'apologies,'
+[17:31:36.188] INFO:   1.  Draft: 0.064s, 1w/4h/4size;  Target: 0.485s, +3 tokens: ['▁ap', 'ologies', ','];  inp1:5
+[17:31:36.240] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -2.7832}
+[17:31:36.240] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=439, prefix_len=440, tree_end=444, cache_position=[439, 440, 441, 442, 443]...[]
+[17:31:36.697] INFO: ==== Draft tree (indented) ====
+[17:31:36.697] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:36.697] INFO: current lowest cumulative log-prob among draft nodes = -2.7832
+[17:31:36.697] INFO: 
 I  (-1.031 | -1.031)    [PRCD]  idx=440
 the  (-1.203 | -1.203)    [PRCD]  idx=441
   fast  (-2.732 | -1.529)    [PRCD]  idx=442
     est  (-2.783 | -0.051)    [PRCD]  idx=443
-[17:02:38.882] INFO: Accepted tokens: 1 | 'you'
-[17:02:38.898] INFO:   2.  Draft: 0.052s, 2w/3h/4size;  Target: 0.485s, +1 tokens: ['▁you'];  inp1:5
-[17:02:38.963] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.4849}
-[17:02:38.963] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=440, prefix_len=441, tree_end=445, cache_position=[440, 441, 442, 443, 444]...[]
-[17:02:39.420] INFO: ==== Draft tree (indented) ====
-[17:02:39.420] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:39.420] INFO: current lowest cumulative log-prob among draft nodes = -1.4849
-[17:02:39.421] INFO: 
+[17:31:36.712] INFO: Accepted tokens: 1 | 'you'
+[17:31:36.728] INFO:   2.  Draft: 0.052s, 2w/3h/4size;  Target: 0.485s, +1 tokens: ['▁you'];  inp1:5
+[17:31:36.792] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.4849}
+[17:31:36.792] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=440, prefix_len=441, tree_end=445, cache_position=[440, 441, 442, 443, 444]...[]
+[17:31:37.249] INFO: ==== Draft tree (indented) ====
+[17:31:37.249] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:37.249] INFO: current lowest cumulative log-prob among draft nodes = -1.4849
+[17:31:37.249] INFO: 
 are  (-0.517 | -0.517)  [d=0.5966]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=441
   correct  (-0.688 | -0.172)  [d=0.8421]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=442
     .  (-0.977 | -0.289)  [d=0.7492]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=443
       The  (-1.485 | -0.508)  [d=0.6019]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=444
-[17:02:39.433] INFO: Accepted tokens: 5 | 'are correct. The fast'
-[17:02:39.452] INFO:   3.  Draft: 0.065s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁are', '▁correct', '.', '▁The', '▁fast'];  inp1:5
-[17:02:39.519] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.4849}
-[17:02:39.519] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=445, prefix_len=446, tree_end=450, cache_position=[445, 446, 447, 448, 449]...[]
-[17:02:39.976] INFO: ==== Draft tree (indented) ====
-[17:02:39.976] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:39.976] INFO: current lowest cumulative log-prob among draft nodes = -0.3739
-[17:02:39.976] INFO: 
+[17:31:37.260] INFO: Accepted tokens: 5 | 'are correct. The fast'
+[17:31:37.281] INFO:   3.  Draft: 0.063s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁are', '▁correct', '.', '▁The', '▁fast'];  inp1:5
+[17:31:37.345] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.4849}
+[17:31:37.345] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=445, prefix_len=446, tree_end=450, cache_position=[445, 446, 447, 448, 449]...[]
+[17:31:37.802] INFO: ==== Draft tree (indented) ====
+[17:31:37.802] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:37.802] INFO: current lowest cumulative log-prob among draft nodes = -0.3739
+[17:31:37.803] INFO: 
 est  (-0.051 | -0.051)  [d=0.9499]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=446
   circ  (-0.271 | -0.219)  [d=0.8030]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=447
     umn  (-0.322 | -0.051)  [d=0.9498]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=448
       avigation  (-0.374 | -0.052)  [d=0.9496]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=449
-[17:02:39.992] INFO: Accepted tokens: 5 | 'est circumnavigation of'
-[17:02:40.007] INFO:   4.  Draft: 0.066s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['est', '▁circ', 'umn', 'avigation', '▁of'];  inp1:5
-[17:02:40.073] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.4849}
-[17:02:40.073] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=450, prefix_len=451, tree_end=455, cache_position=[450, 451, 452, 453, 454]...[]
-[17:02:40.530] INFO: ==== Draft tree (indented) ====
-[17:02:40.530] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:40.530] INFO: current lowest cumulative log-prob among draft nodes = -1.3968
-[17:02:40.530] INFO: 
+[17:31:37.817] INFO: Accepted tokens: 5 | 'est circumnavigation of'
+[17:31:37.833] INFO:   4.  Draft: 0.064s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['est', '▁circ', 'umn', 'avigation', '▁of'];  inp1:5
+[17:31:37.897] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.4849}
+[17:31:37.898] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=450, prefix_len=451, tree_end=455, cache_position=[450, 451, 452, 453, 454]...[]
+[17:31:38.354] INFO: ==== Draft tree (indented) ====
+[17:31:38.355] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:38.355] INFO: current lowest cumulative log-prob among draft nodes = -1.3968
+[17:31:38.355] INFO: 
 the  (-0.052 | -0.052)  [d=0.9495]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=451
   glo  (-0.145 | -0.093)  [d=0.9112]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=452
     be  (-0.196 | -0.051)  [d=0.9500]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=453
       recorded  (-1.397 | -1.201)    [PRCD]  idx=454
-[17:02:40.543] INFO: Accepted tokens: 4 | 'the globe by'
-[17:02:40.562] INFO:   5.  Draft: 0.066s, 1w/4h/4size;  Target: 0.485s, +4 tokens: ['▁the', '▁glo', 'be', '▁by'];  inp1:5
-[17:02:40.626] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.6658}
-[17:02:40.626] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=454, prefix_len=455, tree_end=459, cache_position=[454, 455, 456, 457, 458]...[]
-[17:02:41.083] INFO: ==== Draft tree (indented) ====
-[17:02:41.083] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:41.083] INFO: current lowest cumulative log-prob among draft nodes = -1.6658
-[17:02:41.083] INFO: 
+[17:31:38.366] INFO: Accepted tokens: 4 | 'the globe by'
+[17:31:38.387] INFO:   5.  Draft: 0.064s, 1w/4h/4size;  Target: 0.485s, +4 tokens: ['▁the', '▁glo', 'be', '▁by'];  inp1:5
+[17:31:38.450] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.6658}
+[17:31:38.450] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=454, prefix_len=455, tree_end=459, cache_position=[454, 455, 456, 457, 458]...[]
+[17:31:38.907] INFO: ==== Draft tree (indented) ====
+[17:31:38.907] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:38.907] INFO: current lowest cumulative log-prob among draft nodes = -1.6658
+[17:31:38.908] INFO: 
 a  (-1.319 | -1.319)  [d=0.2673]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=455
   team  (-1.534 | -0.214)  [d=0.8071]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=456
     of  (-1.604 | -0.070)  [d=0.9320]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=457
       pil  (-1.666 | -0.062)  [d=0.9402]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=458
-[17:02:41.098] INFO: Accepted tokens: 5 | 'a team of pilots'
-[17:02:41.114] INFO:   6.  Draft: 0.064s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁a', '▁team', '▁of', '▁pil', 'ots'];  inp1:5
-[17:02:41.165] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 4, 'lowest_cum_log_prob': -1.6658}
-[17:02:41.165] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=459, prefix_len=460, tree_end=464, cache_position=[459, 460, 461, 462, 463]...[]
-[17:02:41.622] INFO: ==== Draft tree (indented) ====
-[17:02:41.622] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:41.622] INFO: current lowest cumulative log-prob among draft nodes = -1.4747
-[17:02:41.623] INFO: 
+[17:31:38.923] INFO: Accepted tokens: 5 | 'a team of pilots'
+[17:31:38.938] INFO:   6.  Draft: 0.063s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁a', '▁team', '▁of', '▁pil', 'ots'];  inp1:5
+[17:31:38.989] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 4, 'lowest_cum_log_prob': -1.6658}
+[17:31:38.989] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=459, prefix_len=460, tree_end=464, cache_position=[459, 460, 461, 462, 463]...[]
+[17:31:39.446] INFO: ==== Draft tree (indented) ====
+[17:31:39.446] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:39.446] INFO: current lowest cumulative log-prob among draft nodes = -1.4747
+[17:31:39.446] INFO: 
 flying  (-1.237 | -1.237)  [d=0.2902]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=460
   a  (-1.322 | -0.085)  [d=0.9187]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=461
     spe  (-1.434 | -0.112)  [d=0.8938]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=462
 was  (-1.475 | -1.475)    [PRCD]  idx=463
-[17:02:41.633] INFO: Accepted tokens: 4 | 'flying a specially'
-[17:02:41.655] INFO:   7.  Draft: 0.051s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['▁flying', '▁a', '▁spe', 'cially'];  inp1:5
-[17:02:41.719] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.6658}
-[17:02:41.719] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=463, prefix_len=464, tree_end=468, cache_position=[463, 464, 465, 466, 467]...[]
-[17:02:42.176] INFO: ==== Draft tree (indented) ====
-[17:02:42.176] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:42.176] INFO: current lowest cumulative log-prob among draft nodes = -0.3557
-[17:02:42.177] INFO: 
+[17:31:39.456] INFO: Accepted tokens: 4 | 'flying a specially'
+[17:31:39.478] INFO:   7.  Draft: 0.051s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['▁flying', '▁a', '▁spe', 'cially'];  inp1:5
+[17:31:39.546] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.6658}
+[17:31:39.546] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=463, prefix_len=464, tree_end=468, cache_position=[463, 464, 465, 466, 467]...[]
+[17:31:40.004] INFO: ==== Draft tree (indented) ====
+[17:31:40.004] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:40.004] INFO: current lowest cumulative log-prob among draft nodes = -0.3557
+[17:31:40.004] INFO: 
 -  (-0.181 | -0.181)  [d=0.8345]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=464
   des  (-0.235 | -0.054)  [d=0.9470]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=465
     igned  (-0.287 | -0.051)  [d=0.9500]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=466
       jet  (-0.356 | -0.069)  [d=0.9333]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=467
-[17:02:42.192] INFO: Accepted tokens: 5 | '-designed jet was'
-[17:02:42.208] INFO:   8.  Draft: 0.064s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['-', 'des', 'igned', '▁jet', '▁was'];  inp1:5
-[97mrun:1  prompt_len:436  iters:8  tree_h:3.8  tree_w:1  tree_size:4  t0:0.0612  t1:0.4813  input_0:7  input_1:5  min_CLP:-1.67  mem_use:6.0  gen_rate:4.0  speed:7.32[0m
-[17:02:42.219] INFO: SpecExecBase starting generation.
-[17:02:42.219] INFO: Max_len reset: draft_max_len=953, target_max_len=697
-[17:02:42.299] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.6016}
-[17:02:42.299] INFO: VAL | input_ids.shape=torch.Size([1, 601]), kv_len_used=0, prefix_len=597, tree_end=601, cache_position=[0, 1, 2, 3, 4]...[596, 597, 598, 599, 600]
-[17:02:42.769] INFO: ==== Draft tree (indented) ====
-[17:02:42.769] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:42.769] INFO: current lowest cumulative log-prob among draft nodes = -2.6016
-[17:02:42.769] INFO: 
+[17:31:40.020] INFO: Accepted tokens: 5 | '-designed jet was'
+[17:31:40.036] INFO:   8.  Draft: 0.068s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['-', 'des', 'igned', '▁jet', '▁was'];  inp1:5
+[97mrun:1  prompt_len:436  iters:8  tree_h:3.8  tree_w:1  tree_size:4  t0:0.0587  t1:0.48  input_0:7  input_1:5  min_CLP:-1.67  mem_use:6.0  gen_rate:4.0  speed:7.33[0m
+[17:31:40.039] INFO: SpecExecBase starting generation.
+[17:31:40.040] INFO: Max_len reset: draft_max_len=953, target_max_len=697
+[17:31:40.120] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.6016}
+[17:31:40.121] INFO: VAL | input_ids.shape=torch.Size([1, 601]), kv_len_used=0, prefix_len=597, tree_end=601, cache_position=[0, 1, 2, 3, 4]...[596, 597, 598, 599, 600]
+[17:31:40.596] INFO: ==== Draft tree (indented) ====
+[17:31:40.596] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:40.596] INFO: current lowest cumulative log-prob among draft nodes = -2.6016
+[17:31:40.597] INFO: 
 
   (-0.437 | -0.437)    [PRCD]  idx=597
   I  (-1.708 | -1.271)    [PRCD]  idx=599
 4  (-2.549 | -2.549)    [PRCD]  idx=598
   .  (-2.602 | -0.052)    [PRCD]  idx=600
-[17:02:42.787] INFO: Accepted tokens: 1 | 'S'
-[17:02:42.853] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.6207}
-[17:02:42.853] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=597, prefix_len=598, tree_end=602, cache_position=[597, 598, 599, 600, 601]...[]
-[17:02:43.310] INFO: ==== Draft tree (indented) ====
-[17:02:43.310] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:43.310] INFO: current lowest cumulative log-prob among draft nodes = -1.6207
-[17:02:43.310] INFO: 
+[17:31:40.616] INFO: Accepted tokens: 1 | 'S'
+[17:31:40.680] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.6207}
+[17:31:40.680] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=597, prefix_len=598, tree_end=602, cache_position=[597, 598, 599, 600, 601]...[]
+[17:31:41.137] INFO: ==== Draft tree (indented) ====
+[17:31:41.137] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:41.137] INFO: current lowest cumulative log-prob among draft nodes = -1.6207
+[17:31:41.137] INFO: 
 ure  (-0.066 | -0.066)  [d=0.9364]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=598
   ,  (-0.563 | -0.497)  [d=0.6084]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=599
     here  (-1.621 | -1.058)  [d=0.3471]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=601
   !  (-1.271 | -1.205)    [PRCD]  idx=600
-[17:02:43.323] INFO: Accepted tokens: 4 | 'ure, here are'
-[17:02:43.343] INFO:   1.  Draft: 0.055s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['ure', ',', '▁here', '▁are'];  inp1:5
-[17:02:43.397] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.8893}
-[17:02:43.398] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=601, prefix_len=602, tree_end=606, cache_position=[601, 602, 603, 604, 605]...[]
-[17:02:43.854] INFO: ==== Draft tree (indented) ====
-[17:02:43.854] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:43.854] INFO: current lowest cumulative log-prob among draft nodes = -1.8893
-[17:02:43.855] INFO: 
+[17:31:41.150] INFO: Accepted tokens: 4 | 'ure, here are'
+[17:31:41.170] INFO:   1.  Draft: 0.054s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['ure', ',', '▁here', '▁are'];  inp1:5
+[17:31:41.224] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.8893}
+[17:31:41.224] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=601, prefix_len=602, tree_end=606, cache_position=[601, 602, 603, 604, 605]...[]
+[17:31:41.681] INFO: ==== Draft tree (indented) ====
+[17:31:41.681] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:41.681] INFO: current lowest cumulative log-prob among draft nodes = -1.8893
+[17:31:41.682] INFO: 
 some  (-0.473 | -0.473)  [d=0.6231]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=602
   specific  (-1.263 | -0.790)    [PRCD]  idx=604
     s  (-1.889 | -0.626)    [PRCD]  idx=605
 the  (-1.641 | -1.641)    [PRCD]  idx=603
-[17:02:43.872] INFO: Accepted tokens: 2 | 'some general'
-[17:02:43.887] INFO:   2.  Draft: 0.054s, 2w/3h/4size;  Target: 0.485s, +2 tokens: ['▁some', '▁general'];  inp1:5
-[17:02:43.954] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.6312}
-[17:02:43.955] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=603, prefix_len=604, tree_end=608, cache_position=[603, 604, 605, 606, 607]...[]
-[17:02:44.412] INFO: ==== Draft tree (indented) ====
-[17:02:44.412] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:44.412] INFO: current lowest cumulative log-prob among draft nodes = -1.6312
-[17:02:44.412] INFO: 
+[17:31:41.700] INFO: Accepted tokens: 2 | 'some general'
+[17:31:41.714] INFO:   2.  Draft: 0.054s, 2w/3h/4size;  Target: 0.485s, +2 tokens: ['▁some', '▁general'];  inp1:5
+[17:31:41.795] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.6312}
+[17:31:41.795] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=603, prefix_len=604, tree_end=608, cache_position=[603, 604, 605, 606, 607]...[]
+[17:31:42.252] INFO: ==== Draft tree (indented) ====
+[17:31:42.252] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:42.252] INFO: current lowest cumulative log-prob among draft nodes = -1.6312
+[17:31:42.253] INFO: 
 gu  (-1.104 | -1.104)  [d=0.3316]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=604
   idel  (-1.159 | -0.055)  [d=0.9464]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=605
     ines  (-1.210 | -0.051)  [d=0.9500]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=606
       for  (-1.631 | -0.421)  [d=0.6564]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=607
-[17:02:44.428] INFO: Accepted tokens: 5 | 'guidelines for streaming'
-[17:02:44.445] INFO:   3.  Draft: 0.068s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁gu', 'idel', 'ines', '▁for', '▁streaming'];  inp1:5
-[17:02:44.498] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 4, 'lowest_cum_log_prob': -1.9835}
-[17:02:44.499] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=608, prefix_len=609, tree_end=613, cache_position=[608, 609, 610, 611, 612]...[]
-[17:02:44.955] INFO: ==== Draft tree (indented) ====
-[17:02:44.956] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:44.956] INFO: current lowest cumulative log-prob among draft nodes = -1.9835
-[17:02:44.956] INFO: 
+[17:31:42.269] INFO: Accepted tokens: 5 | 'guidelines for streaming'
+[17:31:42.285] INFO:   3.  Draft: 0.081s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁gu', 'idel', 'ines', '▁for', '▁streaming'];  inp1:5
+[17:31:42.338] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 4, 'lowest_cum_log_prob': -1.9835}
+[17:31:42.339] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=608, prefix_len=609, tree_end=613, cache_position=[608, 609, 610, 611, 612]...[]
+[17:31:42.795] INFO: ==== Draft tree (indented) ====
+[17:31:42.795] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:42.795] INFO: current lowest cumulative log-prob among draft nodes = -1.9835
+[17:31:42.796] INFO: 
 Mine  (-0.926 | -0.926)    [PRCD]  idx=609
   craft  (-0.978 | -0.052)    [PRCD]  idx=610
     and  (-1.697 | -0.720)    [PRCD]  idx=611
 games  (-1.983 | -1.983)    [PRCD]  idx=612
-[17:02:44.973] INFO: Accepted tokens: 1 | 'each'
-[17:02:44.988] INFO:   4.  Draft: 0.053s, 2w/3h/4size;  Target: 0.485s, +1 tokens: ['▁each'];  inp1:5
-[17:02:45.044] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.6312}
-[17:02:45.044] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=609, prefix_len=610, tree_end=614, cache_position=[609, 610, 611, 612, 613]...[]
-[17:02:45.501] INFO: ==== Draft tree (indented) ====
-[17:02:45.501] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:45.501] INFO: current lowest cumulative log-prob among draft nodes = -1.5308
-[17:02:45.502] INFO: 
+[17:31:42.813] INFO: Accepted tokens: 1 | 'each'
+[17:31:42.828] INFO:   4.  Draft: 0.053s, 2w/3h/4size;  Target: 0.485s, +1 tokens: ['▁each'];  inp1:5
+[17:31:42.882] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.6312}
+[17:31:42.882] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=609, prefix_len=610, tree_end=614, cache_position=[609, 610, 611, 612, 613]...[]
+[17:31:43.339] INFO: ==== Draft tree (indented) ====
+[17:31:43.339] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:43.339] INFO: current lowest cumulative log-prob among draft nodes = -1.5308
+[17:31:43.340] INFO: 
 game  (-0.743 | -0.743)    [PRCD]  idx=610
   :  (-1.473 | -0.730)    [PRCD]  idx=612
     
   (-1.531 | -0.057)    [PRCD]  idx=613
 of  (-0.849 | -0.849)  [d=0.4277]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=611
-[17:02:45.517] INFO: Accepted tokens: 2 | 'of those'
-[17:02:45.535] INFO:   5.  Draft: 0.056s, 2w/3h/4size;  Target: 0.485s, +2 tokens: ['▁of', '▁those'];  inp1:5
-[17:02:45.590] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.6312}
-[17:02:45.590] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=611, prefix_len=612, tree_end=616, cache_position=[611, 612, 613, 614, 615]...[]
-[17:02:46.047] INFO: ==== Draft tree (indented) ====
-[17:02:46.047] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:46.047] INFO: current lowest cumulative log-prob among draft nodes = -1.0780
-[17:02:46.047] INFO: 
+[17:31:43.355] INFO: Accepted tokens: 2 | 'of those'
+[17:31:43.373] INFO:   5.  Draft: 0.054s, 2w/3h/4size;  Target: 0.485s, +2 tokens: ['▁of', '▁those'];  inp1:5
+[17:31:43.427] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.6312}
+[17:31:43.427] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=611, prefix_len=612, tree_end=616, cache_position=[611, 612, 613, 614, 615]...[]
+[17:31:43.884] INFO: ==== Draft tree (indented) ====
+[17:31:43.884] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:43.884] INFO: current lowest cumulative log-prob among draft nodes = -1.0780
+[17:31:43.884] INFO: 
 games  (-0.085 | -0.085)  [d=0.9187]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=612
   :  (-0.974 | -0.889)    [PRCD]  idx=613
     
   (-1.031 | -0.057)    [PRCD]  idx=614
   on  (-1.078 | -0.993)  [d=0.3704]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=615
-[17:02:46.065] INFO: Accepted tokens: 3 | 'games on Tw'
-[17:02:46.079] INFO:   6.  Draft: 0.055s, 2w/3h/4size;  Target: 0.485s, +3 tokens: ['▁games', '▁on', '▁Tw'];  inp1:5
-[17:02:46.146] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.6312}
-[17:02:46.147] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=614, prefix_len=615, tree_end=619, cache_position=[614, 615, 616, 617, 618]...[]
-[17:02:46.603] INFO: ==== Draft tree (indented) ====
-[17:02:46.603] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:46.603] INFO: current lowest cumulative log-prob among draft nodes = -0.6800
-[17:02:46.604] INFO: 
+[17:31:43.903] INFO: Accepted tokens: 3 | 'games on Tw'
+[17:31:43.916] INFO:   6.  Draft: 0.054s, 2w/3h/4size;  Target: 0.485s, +3 tokens: ['▁games', '▁on', '▁Tw'];  inp1:5
+[17:31:43.983] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.6312}
+[17:31:43.983] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=614, prefix_len=615, tree_end=619, cache_position=[614, 615, 616, 617, 618]...[]
+[17:31:44.440] INFO: ==== Draft tree (indented) ====
+[17:31:44.440] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:44.440] INFO: current lowest cumulative log-prob among draft nodes = -0.6800
+[17:31:44.440] INFO: 
 itch  (-0.051 | -0.051)  [d=0.9500]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=615
   :  (-0.530 | -0.479)  [d=0.6196]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=616
     
   (-0.587 | -0.057)  [d=0.9445]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=617
       
   (-0.680 | -0.093)  [d=0.9112]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=618
-[17:02:46.619] INFO: Accepted tokens: 5 | 'itch:
+[17:31:44.455] INFO: Accepted tokens: 5 | 'itch:
 
 1'
-[17:02:46.637] INFO:   7.  Draft: 0.067s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['itch', ':', '<0x0A>', '<0x0A>', '1'];  inp1:5
-[17:02:46.704] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.6312}
-[17:02:46.705] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=619, prefix_len=620, tree_end=624, cache_position=[619, 620, 621, 622, 623]...[]
-[17:02:47.161] INFO: ==== Draft tree (indented) ====
-[17:02:47.161] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:47.161] INFO: current lowest cumulative log-prob among draft nodes = -0.4701
-[17:02:47.162] INFO: 
+[17:31:44.473] INFO:   7.  Draft: 0.066s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['itch', ':', '<0x0A>', '<0x0A>', '1'];  inp1:5
+[17:31:44.540] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.6312}
+[17:31:44.540] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=619, prefix_len=620, tree_end=624, cache_position=[619, 620, 621, 622, 623]...[]
+[17:31:44.997] INFO: ==== Draft tree (indented) ====
+[17:31:44.997] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:44.997] INFO: current lowest cumulative log-prob among draft nodes = -0.4701
+[17:31:44.997] INFO: 
 .  (-0.060 | -0.060)  [d=0.9421]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=620
   Mine  (-0.130 | -0.070)  [d=0.9321]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=621
     craft  (-0.181 | -0.051)  [d=0.9499]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=622
       :  (-0.470 | -0.289)  [d=0.7492]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=623
-[17:02:47.180] INFO: Accepted tokens: 5 | '. Minecraft:
+[17:31:45.016] INFO: Accepted tokens: 5 | '. Minecraft:
 '
-[17:02:47.194] INFO:   8.  Draft: 0.067s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['.', '▁Mine', 'craft', ':', '<0x0A>'];  inp1:5
-[17:02:47.236] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.6702}
-[17:02:47.236] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=624, prefix_len=625, tree_end=629, cache_position=[624, 625, 626, 627, 628]...[]
-[17:02:47.693] INFO: ==== Draft tree (indented) ====
-[17:02:47.693] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:47.693] INFO: current lowest cumulative log-prob among draft nodes = -2.6702
-[17:02:47.693] INFO: 
+[17:31:45.029] INFO:   8.  Draft: 0.066s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['.', '▁Mine', 'craft', ':', '<0x0A>'];  inp1:5
+[17:31:45.071] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.6702}
+[17:31:45.071] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=624, prefix_len=625, tree_end=629, cache_position=[624, 625, 626, 627, 628]...[]
+[17:31:45.528] INFO: ==== Draft tree (indented) ====
+[17:31:45.528] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:45.528] INFO: current lowest cumulative log-prob among draft nodes = -2.6702
+[17:31:45.528] INFO: 
 -  (-0.744 | -0.744)    [PRCD]  idx=625
   Mine  (-2.670 | -1.926)    [PRCD]  idx=628
 
   (-2.017 | -2.017)    [PRCD]  idx=626
   -  (-2.501 | -0.483)    [PRCD]  idx=627
-[17:02:47.707] INFO: Accepted tokens: 1 | '*'
-[17:02:47.727] INFO:   9.  Draft: 0.042s, 2w/2h/4size;  Target: 0.485s, +1 tokens: ['*'];  inp1:5
-[17:02:47.768] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.9548}
-[17:02:47.768] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=625, prefix_len=626, tree_end=630, cache_position=[625, 626, 627, 628, 629]...[]
-[17:02:48.225] INFO: ==== Draft tree (indented) ====
-[17:02:48.225] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:48.225] INFO: current lowest cumulative log-prob among draft nodes = -2.9548
-[17:02:48.225] INFO: 
+[17:31:45.542] INFO: Accepted tokens: 1 | '*'
+[17:31:45.562] INFO:   9.  Draft: 0.042s, 2w/2h/4size;  Target: 0.485s, +1 tokens: ['*'];  inp1:5
+[17:31:45.602] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.9548}
+[17:31:45.602] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=625, prefix_len=626, tree_end=630, cache_position=[625, 626, 627, 628, 629]...[]
+[17:31:46.059] INFO: ==== Draft tree (indented) ====
+[17:31:46.059] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:46.059] INFO: current lowest cumulative log-prob among draft nodes = -2.9548
+[17:31:46.060] INFO: 
   (-2.361 | -2.361)    [PRCD]  idx=626
 Mine  (-2.627 | -2.627)    [PRCD]  idx=627
   craft  (-2.680 | -0.052)    [PRCD]  idx=628
 Min  (-2.955 | -2.955)    [PRCD]  idx=629
-[17:02:48.244] INFO: Accepted tokens: 1 | 'Video'
-[17:02:48.257] INFO:  10.  Draft: 0.041s, 3w/2h/4size;  Target: 0.485s, +1 tokens: ['▁Video'];  inp1:5
-[17:02:48.313] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.6312}
-[17:02:48.313] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=626, prefix_len=627, tree_end=631, cache_position=[626, 627, 628, 629, 630]...[]
-[17:02:48.770] INFO: ==== Draft tree (indented) ====
-[17:02:48.770] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:48.770] INFO: current lowest cumulative log-prob among draft nodes = -1.5544
-[17:02:48.770] INFO: 
+[17:31:46.078] INFO: Accepted tokens: 1 | 'Video'
+[17:31:46.092] INFO:  10.  Draft: 0.040s, 3w/2h/4size;  Target: 0.485s, +1 tokens: ['▁Video'];  inp1:5
+[17:31:46.146] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.6312}
+[17:31:46.146] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=626, prefix_len=627, tree_end=631, cache_position=[626, 627, 628, 629, 630]...[]
+[17:31:46.603] INFO: ==== Draft tree (indented) ====
+[17:31:46.603] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:46.603] INFO: current lowest cumulative log-prob among draft nodes = -1.5544
+[17:31:46.603] INFO: 
 bit  (-1.212 | -1.212)  [d=0.2976]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=627
   rate  (-1.276 | -0.065)  [d=0.9375]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=628
     :  (-1.487 | -0.210)  [d=0.8104]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=629
 Bit  (-1.554 | -1.554)    [PRCD]  idx=630
-[17:02:48.785] INFO: Accepted tokens: 4 | 'bitrate: '
-[17:02:48.804] INFO:  11.  Draft: 0.055s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['▁bit', 'rate', ':', '▁'];  inp1:5
-[97mrun:2  prompt_len:597  iters:11  tree_h:3.1  tree_w:1  tree_size:4  t0:0.0564  t1:0.48  input_0:7  input_1:5  min_CLP:-1.9  mem_use:6.24  gen_rate:3.0  speed:5.55[0m
-[17:02:48.808] INFO: SpecExecBase starting generation.
-[17:02:48.808] INFO: Max_len reset: draft_max_len=537, target_max_len=281
-[17:02:48.853] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.6996}
-[17:02:48.853] INFO: VAL | input_ids.shape=torch.Size([1, 185]), kv_len_used=0, prefix_len=181, tree_end=185, cache_position=[0, 1, 2, 3, 4]...[180, 181, 182, 183, 184]
-[17:02:49.340] INFO: ==== Draft tree (indented) ====
-[17:02:49.341] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:49.341] INFO: current lowest cumulative log-prob among draft nodes = -2.6996
-[17:02:49.341] INFO: 
+[17:31:46.618] INFO: Accepted tokens: 4 | 'bitrate: '
+[17:31:46.637] INFO:  11.  Draft: 0.054s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['▁bit', 'rate', ':', '▁'];  inp1:5
+[97mrun:2  prompt_len:597  iters:11  tree_h:3.1  tree_w:1  tree_size:4  t0:0.0545  t1:0.48  input_0:7  input_1:5  min_CLP:-1.9  mem_use:6.24  gen_rate:3.0  speed:5.55[0m
+[17:31:46.640] INFO: SpecExecBase starting generation.
+[17:31:46.640] INFO: Max_len reset: draft_max_len=537, target_max_len=281
+[17:31:46.685] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.6996}
+[17:31:46.685] INFO: VAL | input_ids.shape=torch.Size([1, 185]), kv_len_used=0, prefix_len=181, tree_end=185, cache_position=[0, 1, 2, 3, 4]...[180, 181, 182, 183, 184]
+[17:31:47.172] INFO: ==== Draft tree (indented) ====
+[17:31:47.172] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:47.172] INFO: current lowest cumulative log-prob among draft nodes = -2.6996
+[17:31:47.173] INFO: 
 <  (-1.970 | -1.970)    [PRCD]  idx=181
   |  (-2.304 | -0.334)    [PRCD]  idx=183
 
   (-2.594 | -2.594)  [d=0.0747]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=182
 </s>  (-2.700 | -2.700)    [PRCD]  idx=184
-[17:02:49.344] INFO: Accepted tokens: 2 | '
+[17:31:47.176] INFO: Accepted tokens: 2 | '
 I'
-[17:02:49.387] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.0416}
-[17:02:49.387] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=182, prefix_len=183, tree_end=187, cache_position=[182, 183, 184, 185, 186]...[]
-[17:02:49.844] INFO: ==== Draft tree (indented) ====
-[17:02:49.844] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:49.844] INFO: current lowest cumulative log-prob among draft nodes = -2.0416
-[17:02:49.844] INFO: 
+[17:31:47.218] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.0416}
+[17:31:47.218] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=182, prefix_len=183, tree_end=187, cache_position=[182, 183, 184, 185, 186]...[]
+[17:31:47.675] INFO: ==== Draft tree (indented) ====
+[17:31:47.675] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:47.675] INFO: current lowest cumulative log-prob among draft nodes = -2.0416
+[17:31:47.675] INFO: 
 am  (-1.845 | -1.845)    [PRCD]  idx=183
 '  (-1.872 | -1.872)  [d=0.1538]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=184
 don  (-1.981 | -1.981)    [PRCD]  idx=185
   '  (-2.042 | -0.061)    [PRCD]  idx=186
-[17:02:49.848] INFO: Accepted tokens: 2 | ''m'
-[17:02:49.873] INFO:   1.  Draft: 0.039s, 3w/2h/4size;  Target: 0.485s, +2 tokens: ["'", 'm'];  inp1:5
-[17:02:49.925] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -2.6538}
-[17:02:49.926] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=184, prefix_len=185, tree_end=189, cache_position=[184, 185, 186, 187, 188]...[]
-[17:02:50.382] INFO: ==== Draft tree (indented) ====
-[17:02:50.382] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:50.382] INFO: current lowest cumulative log-prob among draft nodes = -2.6538
-[17:02:50.383] INFO: 
+[17:31:47.679] INFO: Accepted tokens: 2 | ''m'
+[17:31:47.704] INFO:   1.  Draft: 0.038s, 3w/2h/4size;  Target: 0.485s, +2 tokens: ["'", 'm'];  inp1:5
+[17:31:47.755] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -2.6538}
+[17:31:47.755] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=184, prefix_len=185, tree_end=189, cache_position=[184, 185, 186, 187, 188]...[]
+[17:31:48.212] INFO: ==== Draft tree (indented) ====
+[17:31:48.212] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:48.212] INFO: current lowest cumulative log-prob among draft nodes = -2.6538
+[17:31:48.212] INFO: 
 not  (-0.503 | -0.503)  [d=0.6045]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=185
   able  (-1.589 | -1.086)  [d=0.3376]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=186
     to  (-1.642 | -0.053)  [d=0.9485]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=187
   very  (-2.654 | -2.150)    [PRCD]  idx=188
-[17:02:50.389] INFO: Accepted tokens: 4 | 'not able to create'
-[17:02:50.412] INFO:   2.  Draft: 0.052s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['▁not', '▁able', '▁to', '▁create'];  inp1:5
-[17:02:50.463] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.9916}
-[17:02:50.463] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=188, prefix_len=189, tree_end=193, cache_position=[188, 189, 190, 191, 192]...[]
-[17:02:50.920] INFO: ==== Draft tree (indented) ====
-[17:02:50.920] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:50.920] INFO: current lowest cumulative log-prob among draft nodes = -1.9916
-[17:02:50.921] INFO: 
+[17:31:48.218] INFO: Accepted tokens: 4 | 'not able to create'
+[17:31:48.241] INFO:   2.  Draft: 0.051s, 2w/3h/4size;  Target: 0.484s, +4 tokens: ['▁not', '▁able', '▁to', '▁create'];  inp1:5
+[17:31:48.292] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.9916}
+[17:31:48.292] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=188, prefix_len=189, tree_end=193, cache_position=[188, 189, 190, 191, 192]...[]
+[17:31:48.748] INFO: ==== Draft tree (indented) ====
+[17:31:48.749] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:48.749] INFO: current lowest cumulative log-prob among draft nodes = -1.9916
+[17:31:48.749] INFO: 
 a  (-0.586 | -0.586)  [d=0.5565]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=189
   python  (-0.955 | -0.369)    [PRCD]  idx=190
     script  (-1.072 | -0.118)    [PRCD]  idx=191
 python  (-1.992 | -1.992)    [PRCD]  idx=192
-[17:02:50.927] INFO: Accepted tokens: 2 | 'a Python'
-[17:02:50.950] INFO:   3.  Draft: 0.051s, 2w/3h/4size;  Target: 0.485s, +2 tokens: ['▁a', '▁Python'];  inp1:5
-[17:02:51.001] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.9702}
-[17:02:51.002] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=190, prefix_len=191, tree_end=195, cache_position=[190, 191, 192, 193, 194]...[]
-[17:02:51.458] INFO: ==== Draft tree (indented) ====
-[17:02:51.458] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:51.458] INFO: current lowest cumulative log-prob among draft nodes = -1.4543
-[17:02:51.459] INFO: 
+[17:31:48.755] INFO: Accepted tokens: 2 | 'a Python'
+[17:31:48.778] INFO:   3.  Draft: 0.051s, 2w/3h/4size;  Target: 0.484s, +2 tokens: ['▁a', '▁Python'];  inp1:5
+[17:31:48.829] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.9702}
+[17:31:48.829] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=190, prefix_len=191, tree_end=195, cache_position=[190, 191, 192, 193, 194]...[]
+[17:31:49.286] INFO: ==== Draft tree (indented) ====
+[17:31:49.286] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:49.286] INFO: current lowest cumulative log-prob among draft nodes = -1.4543
+[17:31:49.286] INFO: 
 script  (-0.139 | -0.139)  [d=0.8702]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=191
   ,  (-1.229 | -1.090)    [PRCD]  idx=192
     but  (-1.389 | -0.160)    [PRCD]  idx=193
   .  (-1.454 | -1.315)    [PRCD]  idx=194
-[17:02:51.465] INFO: Accepted tokens: 2 | 'script for'
-[17:02:51.488] INFO:   4.  Draft: 0.052s, 2w/3h/4size;  Target: 0.485s, +2 tokens: ['▁script', '▁for'];  inp1:5
-[17:02:51.539] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.9702}
-[17:02:51.539] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=192, prefix_len=193, tree_end=197, cache_position=[192, 193, 194, 195, 196]...[]
-[17:02:51.996] INFO: ==== Draft tree (indented) ====
-[17:02:51.996] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:51.996] INFO: current lowest cumulative log-prob among draft nodes = -1.6636
-[17:02:51.996] INFO: 
+[17:31:49.292] INFO: Accepted tokens: 2 | 'script for'
+[17:31:49.315] INFO:   4.  Draft: 0.051s, 2w/3h/4size;  Target: 0.484s, +2 tokens: ['▁script', '▁for'];  inp1:5
+[17:31:49.366] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.9702}
+[17:31:49.366] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=192, prefix_len=193, tree_end=197, cache_position=[192, 193, 194, 195, 196]...[]
+[17:31:49.822] INFO: ==== Draft tree (indented) ====
+[17:31:49.822] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:49.822] INFO: current lowest cumulative log-prob among draft nodes = -1.6636
+[17:31:49.823] INFO: 
 you  (-0.501 | -0.501)  [d=0.6058]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=193
   .  (-1.441 | -0.940)    [PRCD]  idx=194
   ,  (-1.510 | -1.008)  [d=0.3648]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=195
     but  (-1.664 | -0.154)    [PRCD]  idx=196
-[17:02:52.002] INFO: Accepted tokens: 3 | 'you, as'
-[17:02:52.025] INFO:   5.  Draft: 0.051s, 2w/3h/4size;  Target: 0.485s, +3 tokens: ['▁you', ',', '▁as'];  inp1:5
-[17:02:52.088] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.9702}
-[17:02:52.088] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=195, prefix_len=196, tree_end=200, cache_position=[195, 196, 197, 198, 199]...[]
-[17:02:52.545] INFO: ==== Draft tree (indented) ====
-[17:02:52.545] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:52.545] INFO: current lowest cumulative log-prob among draft nodes = -1.2334
-[17:02:52.545] INFO: 
+[17:31:49.829] INFO: Accepted tokens: 3 | 'you, as'
+[17:31:49.851] INFO:   5.  Draft: 0.050s, 2w/3h/4size;  Target: 0.484s, +3 tokens: ['▁you', ',', '▁as'];  inp1:5
+[17:31:49.914] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.9702}
+[17:31:49.914] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=195, prefix_len=196, tree_end=200, cache_position=[195, 196, 197, 198, 199]...[]
+[17:31:50.371] INFO: ==== Draft tree (indented) ====
+[17:31:50.371] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:50.371] INFO: current lowest cumulative log-prob among draft nodes = -1.2334
+[17:31:50.371] INFO: 
 I  (-0.407 | -0.407)    [PRCD]  idx=196
   don  (-1.130 | -0.723)    [PRCD]  idx=197
     '  (-1.182 | -0.052)    [PRCD]  idx=198
       t  (-1.233 | -0.051)    [PRCD]  idx=199
-[17:02:52.550] INFO: Accepted tokens: 1 | 'it'
-[17:02:52.574] INFO:   6.  Draft: 0.063s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['▁it'];  inp1:5
-[17:02:52.625] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 4, 'lowest_cum_log_prob': -2.0439}
-[17:02:52.625] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=196, prefix_len=197, tree_end=201, cache_position=[196, 197, 198, 199, 200]...[]
-[17:02:53.082] INFO: ==== Draft tree (indented) ====
-[17:02:53.082] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:53.082] INFO: current lowest cumulative log-prob among draft nodes = -2.0439
-[17:02:53.082] INFO: 
+[17:31:50.376] INFO: Accepted tokens: 1 | 'it'
+[17:31:50.400] INFO:   6.  Draft: 0.062s, 1w/4h/4size;  Target: 0.484s, +1 tokens: ['▁it'];  inp1:5
+[17:31:50.450] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 4, 'lowest_cum_log_prob': -2.0439}
+[17:31:50.451] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=196, prefix_len=197, tree_end=201, cache_position=[196, 197, 198, 199, 200]...[]
+[17:31:50.907] INFO: ==== Draft tree (indented) ====
+[17:31:50.907] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:50.907] INFO: current lowest cumulative log-prob among draft nodes = -2.0439
+[17:31:50.908] INFO: 
 '  (-1.156 | -1.156)    [PRCD]  idx=197
   s  (-1.209 | -0.053)    [PRCD]  idx=199
     not  (-2.044 | -0.834)    [PRCD]  idx=200
 requires  (-1.508 | -1.508)    [PRCD]  idx=198
-[17:02:53.089] INFO: Accepted tokens: 1 | 'is'
-[17:02:53.111] INFO:   7.  Draft: 0.050s, 2w/3h/4size;  Target: 0.485s, +1 tokens: ['▁is'];  inp1:5
-[17:02:53.149] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.8753}
-[17:02:53.150] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=197, prefix_len=198, tree_end=202, cache_position=[197, 198, 199, 200, 201]...[]
-[17:02:53.606] INFO: ==== Draft tree (indented) ====
-[17:02:53.606] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:53.606] INFO: current lowest cumulative log-prob among draft nodes = -2.8753
-[17:02:53.607] INFO: 
+[17:31:50.915] INFO: Accepted tokens: 1 | 'is'
+[17:31:50.937] INFO:   7.  Draft: 0.050s, 2w/3h/4size;  Target: 0.485s, +1 tokens: ['▁is'];  inp1:5
+[17:31:50.975] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.8753}
+[17:31:50.975] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=197, prefix_len=198, tree_end=202, cache_position=[197, 198, 199, 200, 201]...[]
+[17:31:51.432] INFO: ==== Draft tree (indented) ====
+[17:31:51.432] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:51.432] INFO: current lowest cumulative log-prob among draft nodes = -2.8753
+[17:31:51.433] INFO: 
 not  (-0.825 | -0.825)  [d=0.4382]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=198
   my  (-2.875 | -2.050)    [PRCD]  idx=201
 a  (-2.053 | -2.053)    [PRCD]  idx=199
 beyond  (-2.665 | -2.665)    [PRCD]  idx=200
-[17:02:53.613] INFO: Accepted tokens: 2 | 'not within'
-[17:02:53.636] INFO:   8.  Draft: 0.038s, 3w/2h/4size;  Target: 0.485s, +2 tokens: ['▁not', '▁within'];  inp1:5
-[17:02:53.687] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.9702}
-[17:02:53.687] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=199, prefix_len=200, tree_end=204, cache_position=[199, 200, 201, 202, 203]...[]
-[17:02:54.144] INFO: ==== Draft tree (indented) ====
-[17:02:54.144] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:54.144] INFO: current lowest cumulative log-prob among draft nodes = -1.5098
-[17:02:54.144] INFO: 
+[17:31:51.439] INFO: Accepted tokens: 2 | 'not within'
+[17:31:51.462] INFO:   8.  Draft: 0.038s, 3w/2h/4size;  Target: 0.484s, +2 tokens: ['▁not', '▁within'];  inp1:5
+[17:31:51.512] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.9702}
+[17:31:51.513] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=199, prefix_len=200, tree_end=204, cache_position=[199, 200, 201, 202, 203]...[]
+[17:31:51.970] INFO: ==== Draft tree (indented) ====
+[17:31:51.970] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:51.970] INFO: current lowest cumulative log-prob among draft nodes = -1.5098
+[17:31:51.970] INFO: 
 my  (-0.457 | -0.457)  [d=0.6332]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=200
 the  (-1.221 | -1.221)    [PRCD]  idx=201
   scope  (-1.450 | -0.230)    [PRCD]  idx=202
     of  (-1.510 | -0.060)    [PRCD]  idx=203
-[17:02:54.151] INFO: Accepted tokens: 2 | 'my capabilities'
-[17:02:54.173] INFO:   9.  Draft: 0.051s, 2w/3h/4size;  Target: 0.485s, +2 tokens: ['▁my', '▁capabilities'];  inp1:5
-[17:02:54.234] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.9702}
-[17:02:54.235] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=201, prefix_len=202, tree_end=206, cache_position=[201, 202, 203, 204, 205]...[]
-[17:02:54.691] INFO: ==== Draft tree (indented) ====
-[17:02:54.691] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:54.691] INFO: current lowest cumulative log-prob among draft nodes = -1.1446
-[17:02:54.692] INFO: 
+[17:31:51.977] INFO: Accepted tokens: 2 | 'my capabilities'
+[17:31:51.999] INFO:   9.  Draft: 0.051s, 2w/3h/4size;  Target: 0.485s, +2 tokens: ['▁my', '▁capabilities'];  inp1:5
+[17:31:52.074] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.9702}
+[17:31:52.075] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=201, prefix_len=202, tree_end=206, cache_position=[201, 202, 203, 204, 205]...[]
+[17:31:52.534] INFO: ==== Draft tree (indented) ====
+[17:31:52.534] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:52.534] INFO: current lowest cumulative log-prob among draft nodes = -1.1446
+[17:31:52.534] INFO: 
 .  (-0.233 | -0.233)    [PRCD]  idx=202
   However  (-0.420 | -0.187)    [PRCD]  idx=203
     ,  (-0.474 | -0.054)    [PRCD]  idx=204
       I  (-1.145 | -0.671)    [PRCD]  idx=205
-[17:02:54.697] INFO: Accepted tokens: 1 | 'to'
-[17:02:54.721] INFO:  10.  Draft: 0.061s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['▁to'];  inp1:5
-[17:02:54.784] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.9702}
-[17:02:54.784] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=202, prefix_len=203, tree_end=207, cache_position=[202, 203, 204, 205, 206]...[]
-[17:02:55.241] INFO: ==== Draft tree (indented) ====
-[17:02:55.241] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:55.241] INFO: current lowest cumulative log-prob among draft nodes = -1.4233
-[17:02:55.242] INFO: 
+[17:31:52.543] INFO: Accepted tokens: 1 | 'to'
+[17:31:52.562] INFO:  10.  Draft: 0.075s, 1w/4h/4size;  Target: 0.486s, +1 tokens: ['▁to'];  inp1:5
+[17:31:52.682] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.9702}
+[17:31:52.682] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=202, prefix_len=203, tree_end=207, cache_position=[202, 203, 204, 205, 206]...[]
+[17:31:53.144] INFO: ==== Draft tree (indented) ====
+[17:31:53.144] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:53.144] INFO: current lowest cumulative log-prob among draft nodes = -1.4233
+[17:31:53.145] INFO: 
 do  (-0.892 | -0.892)    [PRCD]  idx=203
   so  (-1.122 | -0.230)    [PRCD]  idx=204
     .  (-1.232 | -0.110)    [PRCD]  idx=205
       However  (-1.423 | -0.192)    [PRCD]  idx=206
-[17:02:55.249] INFO: Accepted tokens: 1 | 'create'
-[17:02:55.271] INFO:  11.  Draft: 0.063s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['▁create'];  inp1:5
-[17:02:55.309] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.4534}
-[17:02:55.309] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=203, prefix_len=204, tree_end=208, cache_position=[203, 204, 205, 206, 207]...[]
-[17:02:55.766] INFO: ==== Draft tree (indented) ====
-[17:02:55.766] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:55.766] INFO: current lowest cumulative log-prob among draft nodes = -2.4534
-[17:02:55.766] INFO: 
+[17:31:53.152] INFO: Accepted tokens: 1 | 'create'
+[17:31:53.174] INFO:  11.  Draft: 0.119s, 1w/4h/4size;  Target: 0.491s, +1 tokens: ['▁create'];  inp1:5
+[17:31:53.212] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.4534}
+[17:31:53.212] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=203, prefix_len=204, tree_end=208, cache_position=[203, 204, 205, 206, 207]...[]
+[17:31:53.668] INFO: ==== Draft tree (indented) ====
+[17:31:53.668] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:53.668] INFO: current lowest cumulative log-prob among draft nodes = -2.4534
+[17:31:53.669] INFO: 
 a  (-1.362 | -1.362)    [PRCD]  idx=204
 one  (-2.097 | -2.097)    [PRCD]  idx=205
   .  (-2.453 | -0.357)    [PRCD]  idx=207
 code  (-2.369 | -2.369)    [PRCD]  idx=206
-[17:02:55.772] INFO: Accepted tokens: 1 | 'executable'
-[17:02:55.795] INFO:  12.  Draft: 0.038s, 3w/2h/4size;  Target: 0.485s, +1 tokens: ['▁executable'];  inp1:5
-[17:02:55.857] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.9702}
-[17:02:55.857] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=204, prefix_len=205, tree_end=209, cache_position=[204, 205, 206, 207, 208]...[]
-[17:02:56.314] INFO: ==== Draft tree (indented) ====
-[17:02:56.314] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:56.314] INFO: current lowest cumulative log-prob among draft nodes = -1.1240
-[17:02:56.315] INFO: 
+[17:31:53.675] INFO: Accepted tokens: 1 | 'executable'
+[17:31:53.698] INFO:  12.  Draft: 0.038s, 3w/2h/4size;  Target: 0.484s, +1 tokens: ['▁executable'];  inp1:5
+[17:31:53.771] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.9702}
+[17:31:53.771] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=204, prefix_len=205, tree_end=209, cache_position=[204, 205, 206, 207, 208]...[]
+[17:31:54.228] INFO: ==== Draft tree (indented) ====
+[17:31:54.228] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:54.228] INFO: current lowest cumulative log-prob among draft nodes = -1.1240
+[17:31:54.229] INFO: 
 code  (-0.652 | -0.652)  [d=0.5208]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=205
   .  (-0.872 | -0.220)  [d=0.8028]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=206
     However  (-1.070 | -0.198)  [d=0.8202]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=207
       ,  (-1.124 | -0.054)  [d=0.9477]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=208
-[17:02:56.321] INFO: Accepted tokens: 5 | 'code. However, I'
-[17:02:56.344] INFO:  13.  Draft: 0.062s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁code', '.', '▁However', ',', '▁I'];  inp1:5
-[17:02:56.407] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.9702}
-[17:02:56.407] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=209, prefix_len=210, tree_end=214, cache_position=[209, 210, 211, 212, 213]...[]
-[17:02:56.864] INFO: ==== Draft tree (indented) ====
-[17:02:56.864] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:56.864] INFO: current lowest cumulative log-prob among draft nodes = -0.9958
-[17:02:56.864] INFO: 
+[17:31:54.235] INFO: Accepted tokens: 5 | 'code. However, I'
+[17:31:54.257] INFO:  13.  Draft: 0.073s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁code', '.', '▁However', ',', '▁I'];  inp1:5
+[17:31:54.320] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.9702}
+[17:31:54.320] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=209, prefix_len=210, tree_end=214, cache_position=[209, 210, 211, 212, 213]...[]
+[17:31:54.777] INFO: ==== Draft tree (indented) ====
+[17:31:54.777] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:54.777] INFO: current lowest cumulative log-prob among draft nodes = -0.9958
+[17:31:54.778] INFO: 
 can  (-0.239 | -0.239)  [d=0.7872]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=210
   provide  (-0.705 | -0.465)  [d=0.6279]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=211
     you  (-0.913 | -0.208)  [d=0.8122]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=212
       with  (-0.996 | -0.083)  [d=0.9202]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=213
-[17:02:56.871] INFO: Accepted tokens: 5 | 'can provide you with the'
-[17:02:56.893] INFO:  14.  Draft: 0.063s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁can', '▁provide', '▁you', '▁with', '▁the'];  inp1:5
-[97mrun:3  prompt_len:181  iters:14  tree_h:3.1  tree_w:1  tree_size:4  t0:0.0514  t1:0.48  input_0:6  input_1:5  min_CLP:-2.13  mem_use:5.69  gen_rate:2.3  speed:4.26[0m
-[17:02:56.902] INFO: SpecExecBase starting generation.
-[17:02:56.902] INFO: Max_len reset: draft_max_len=504, target_max_len=248
-[17:02:56.946] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.6894}
-[17:02:56.947] INFO: VAL | input_ids.shape=torch.Size([1, 152]), kv_len_used=0, prefix_len=148, tree_end=152, cache_position=[0, 1, 2, 3, 4]...[147, 148, 149, 150, 151]
-[17:02:57.407] INFO: ==== Draft tree (indented) ====
-[17:02:57.407] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:57.407] INFO: current lowest cumulative log-prob among draft nodes = -2.6894
-[17:02:57.408] INFO: 
+[17:31:54.785] INFO: Accepted tokens: 5 | 'can provide you with the'
+[17:31:54.806] INFO:  14.  Draft: 0.062s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁can', '▁provide', '▁you', '▁with', '▁the'];  inp1:5
+[97mrun:3  prompt_len:181  iters:14  tree_h:3.1  tree_w:1  tree_size:4  t0:0.0579  t1:0.4814  input_0:6  input_1:5  min_CLP:-2.13  mem_use:5.69  gen_rate:2.3  speed:4.21[0m
+[17:31:54.808] INFO: SpecExecBase starting generation.
+[17:31:54.808] INFO: Max_len reset: draft_max_len=504, target_max_len=248
+[17:31:54.853] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.6894}
+[17:31:54.853] INFO: VAL | input_ids.shape=torch.Size([1, 152]), kv_len_used=0, prefix_len=148, tree_end=152, cache_position=[0, 1, 2, 3, 4]...[147, 148, 149, 150, 151]
+[17:31:55.313] INFO: ==== Draft tree (indented) ====
+[17:31:55.313] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:55.313] INFO: current lowest cumulative log-prob among draft nodes = -2.6894
+[17:31:55.313] INFO: 
 I  (-1.852 | -1.852)    [PRCD]  idx=148
 S  (-2.509 | -2.509)    [PRCD]  idx=149
   ure  (-2.566 | -0.056)    [PRCD]  idx=150
 Yes  (-2.689 | -2.689)    [PRCD]  idx=151
-[17:02:57.410] INFO: Accepted tokens: 1 | '
+[17:31:55.316] INFO: Accepted tokens: 1 | '
 '
-[17:02:57.484] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 4, 'lowest_cum_log_prob': -2.9222}
-[17:02:57.484] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=148, prefix_len=149, tree_end=153, cache_position=[148, 149, 150, 151, 152]...[]
-[17:02:57.941] INFO: ==== Draft tree (indented) ====
-[17:02:57.941] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:57.947] INFO: current lowest cumulative log-prob among draft nodes = -2.9222
-[17:02:57.948] INFO: 
+[17:31:55.389] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 4, 'lowest_cum_log_prob': -2.9222}
+[17:31:55.389] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=148, prefix_len=149, tree_end=153, cache_position=[148, 149, 150, 151, 152]...[]
+[17:31:55.846] INFO: ==== Draft tree (indented) ====
+[17:31:55.846] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:55.846] INFO: current lowest cumulative log-prob among draft nodes = -2.9222
+[17:31:55.846] INFO: 
 I  (-2.076 | -2.076)    [PRCD]  idx=149
 My  (-2.578 | -2.578)    [PRCD]  idx=150
   name  (-2.864 | -0.286)    [PRCD]  idx=151
     is  (-2.922 | -0.058)    [PRCD]  idx=152
-[17:02:57.952] INFO: Accepted tokens: 1 | 'Of'
-[17:02:57.970] INFO:   1.  Draft: 0.050s, 2w/3h/4size;  Target: 0.485s, +1 tokens: ['Of'];  inp1:5
-[17:02:58.022] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.3249}
-[17:02:58.022] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=149, prefix_len=150, tree_end=154, cache_position=[149, 150, 151, 152, 153]...[]
-[17:02:58.478] INFO: ==== Draft tree (indented) ====
-[17:02:58.479] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:58.479] INFO: current lowest cumulative log-prob among draft nodes = -1.3249
-[17:02:58.479] INFO: 
+[17:31:55.849] INFO: Accepted tokens: 1 | 'Of'
+[17:31:55.875] INFO:   1.  Draft: 0.049s, 2w/3h/4size;  Target: 0.485s, +1 tokens: ['Of'];  inp1:5
+[17:31:55.926] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.3249}
+[17:31:55.926] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=149, prefix_len=150, tree_end=154, cache_position=[149, 150, 151, 152, 153]...[]
+[17:31:56.383] INFO: ==== Draft tree (indented) ====
+[17:31:56.383] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:56.383] INFO: current lowest cumulative log-prob among draft nodes = -1.3249
+[17:31:56.384] INFO: 
 course  (-0.083 | -0.083)  [d=0.9204]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=150
   ,  (-0.746 | -0.663)  [d=0.5152]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=151
     I  (-1.325 | -0.579)  [d=0.5606]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=153
   !  (-0.975 | -0.892)    [PRCD]  idx=152
-[17:02:58.484] INFO: Accepted tokens: 4 | 'course, I''
-[17:02:58.508] INFO:   2.  Draft: 0.051s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['▁course', ',', '▁I', "'"];  inp1:5
-[17:02:58.558] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.2484}
-[17:02:58.559] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=153, prefix_len=154, tree_end=158, cache_position=[153, 154, 155, 156, 157]...[]
-[17:02:59.015] INFO: ==== Draft tree (indented) ====
-[17:02:59.015] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:59.015] INFO: current lowest cumulative log-prob among draft nodes = -1.2484
-[17:02:59.016] INFO: 
+[17:31:56.389] INFO: Accepted tokens: 4 | 'course, I''
+[17:31:56.412] INFO:   2.  Draft: 0.051s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['▁course', ',', '▁I', "'"];  inp1:5
+[17:31:56.463] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.2484}
+[17:31:56.463] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=153, prefix_len=154, tree_end=158, cache_position=[153, 154, 155, 156, 157]...[]
+[17:31:56.920] INFO: ==== Draft tree (indented) ====
+[17:31:56.920] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:56.920] INFO: current lowest cumulative log-prob among draft nodes = -1.2484
+[17:31:56.920] INFO: 
 d  (-0.487 | -0.487)  [d=0.6146]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=154
   be  (-0.867 | -0.380)  [d=0.6838]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=156
     happy  (-1.248 | -0.382)  [d=0.6828]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=157
 m  (-1.139 | -1.139)    [PRCD]  idx=155
-[17:02:59.021] INFO: Accepted tokens: 4 | 'd be happy to'
-[17:02:59.044] INFO:   3.  Draft: 0.051s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['d', '▁be', '▁happy', '▁to'];  inp1:5
-[17:02:59.107] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.2484}
-[17:02:59.107] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=157, prefix_len=158, tree_end=162, cache_position=[157, 158, 159, 160, 161]...[]
-[17:02:59.564] INFO: ==== Draft tree (indented) ====
-[17:02:59.564] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:02:59.564] INFO: current lowest cumulative log-prob among draft nodes = -1.2484
-[17:02:59.565] INFO: 
+[17:31:56.925] INFO: Accepted tokens: 4 | 'd be happy to'
+[17:31:56.948] INFO:   3.  Draft: 0.051s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['d', '▁be', '▁happy', '▁to'];  inp1:5
+[17:31:57.011] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.2484}
+[17:31:57.011] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=157, prefix_len=158, tree_end=162, cache_position=[157, 158, 159, 160, 161]...[]
+[17:31:57.468] INFO: ==== Draft tree (indented) ====
+[17:31:57.468] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:57.468] INFO: current lowest cumulative log-prob among draft nodes = -1.2484
+[17:31:57.468] INFO: 
 help  (-0.451 | -0.451)  [d=0.6369]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=158
   you  (-0.705 | -0.254)  [d=0.7755]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=159
     write  (-1.156 | -0.451)  [d=0.6370]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=160
       your  (-1.248 | -0.092)  [d=0.9121]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=161
-[17:02:59.570] INFO: Accepted tokens: 5 | 'help you write your mem'
-[17:02:59.593] INFO:   4.  Draft: 0.063s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁help', '▁you', '▁write', '▁your', '▁mem'];  inp1:5
-[17:02:59.655] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -2.2357}
-[17:02:59.656] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=162, prefix_len=163, tree_end=167, cache_position=[162, 163, 164, 165, 166]...[]
-[17:03:00.115] INFO: ==== Draft tree (indented) ====
-[17:03:00.115] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:00.115] INFO: current lowest cumulative log-prob among draft nodes = -2.2357
-[17:03:00.116] INFO: 
+[17:31:57.474] INFO: Accepted tokens: 5 | 'help you write your mem'
+[17:31:57.497] INFO:   4.  Draft: 0.062s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁help', '▁you', '▁write', '▁your', '▁mem'];  inp1:5
+[17:31:57.548] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -2.2357}
+[17:31:57.548] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=162, prefix_len=163, tree_end=167, cache_position=[162, 163, 164, 165, 166]...[]
+[17:31:58.005] INFO: ==== Draft tree (indented) ====
+[17:31:58.005] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:58.010] INFO: current lowest cumulative log-prob among draft nodes = -2.2357
+[17:31:58.011] INFO: 
 oir  (-0.051 | -0.051)  [d=0.9499]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=163
   .  (-0.410 | -0.358)    [PRCD]  idx=164
     Here  (-2.236 | -1.826)    [PRCD]  idx=166
   !  (-1.711 | -1.660)  [d=0.1901]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=165
-[17:03:00.122] INFO: Accepted tokens: 3 | 'oir! Can'
-[17:03:00.144] INFO:   5.  Draft: 0.063s, 2w/3h/4size;  Target: 0.487s, +3 tokens: ['oir', '!', '▁Can'];  inp1:5
-[17:03:00.196] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.8373}
-[17:03:00.196] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=165, prefix_len=166, tree_end=170, cache_position=[165, 166, 167, 168, 169]...[]
-[17:03:00.653] INFO: ==== Draft tree (indented) ====
-[17:03:00.653] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:00.653] INFO: current lowest cumulative log-prob among draft nodes = -1.8373
-[17:03:00.654] INFO: 
+[17:31:58.018] INFO: Accepted tokens: 3 | 'oir! Can'
+[17:31:58.034] INFO:   5.  Draft: 0.051s, 2w/3h/4size;  Target: 0.484s, +3 tokens: ['oir', '!', '▁Can'];  inp1:5
+[17:31:58.085] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.8373}
+[17:31:58.085] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=165, prefix_len=166, tree_end=170, cache_position=[165, 166, 167, 168, 169]...[]
+[17:31:58.542] INFO: ==== Draft tree (indented) ====
+[17:31:58.542] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:58.542] INFO: current lowest cumulative log-prob among draft nodes = -1.8373
+[17:31:58.542] INFO: 
 you  (-0.054 | -0.054)  [d=0.9473]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=166
   tell  (-1.384 | -1.329)  [d=0.2646]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=167
     me  (-1.438 | -0.055)  [d=0.9466]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=168
   provide  (-1.837 | -1.783)    [PRCD]  idx=169
-[17:03:00.658] INFO: Accepted tokens: 4 | 'you tell me a'
-[17:03:00.682] INFO:   6.  Draft: 0.052s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['▁you', '▁tell', '▁me', '▁a'];  inp1:5
-[17:03:00.721] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -1.4936}
-[17:03:00.722] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=169, prefix_len=170, tree_end=174, cache_position=[169, 170, 171, 172, 173]...[]
-[17:03:01.178] INFO: ==== Draft tree (indented) ====
-[17:03:01.178] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:01.178] INFO: current lowest cumulative log-prob among draft nodes = -1.4936
-[17:03:01.179] INFO: 
+[17:31:58.547] INFO: Accepted tokens: 4 | 'you tell me a'
+[17:31:58.571] INFO:   6.  Draft: 0.051s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['▁you', '▁tell', '▁me', '▁a'];  inp1:5
+[17:31:58.610] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -1.4936}
+[17:31:58.610] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=169, prefix_len=170, tree_end=174, cache_position=[169, 170, 171, 172, 173]...[]
+[17:31:59.067] INFO: ==== Draft tree (indented) ====
+[17:31:59.067] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:59.067] INFO: current lowest cumulative log-prob among draft nodes = -1.4936
+[17:31:59.067] INFO: 
 bit  (-0.656 | -0.656)  [d=0.5191]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=170
   about  (-1.109 | -0.454)    [PRCD]  idx=172
 little  (-0.933 | -0.933)    [PRCD]  idx=171
   bit  (-1.494 | -0.561)    [PRCD]  idx=173
-[17:03:01.185] INFO: Accepted tokens: 2 | 'bit more'
-[17:03:01.208] INFO:   7.  Draft: 0.039s, 2w/2h/4size;  Target: 0.485s, +2 tokens: ['▁bit', '▁more'];  inp1:5
-[17:03:01.247] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 3, 'lowest_cum_log_prob': -1.7997}
-[17:03:01.248] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=171, prefix_len=172, tree_end=176, cache_position=[171, 172, 173, 174, 175]...[]
-[17:03:01.704] INFO: ==== Draft tree (indented) ====
-[17:03:01.704] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:01.704] INFO: current lowest cumulative log-prob among draft nodes = -1.7997
-[17:03:01.705] INFO: 
+[17:31:59.073] INFO: Accepted tokens: 2 | 'bit more'
+[17:31:59.096] INFO:   7.  Draft: 0.039s, 2w/2h/4size;  Target: 0.485s, +2 tokens: ['▁bit', '▁more'];  inp1:5
+[17:31:59.136] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 3, 'lowest_cum_log_prob': -1.7997}
+[17:31:59.136] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=171, prefix_len=172, tree_end=176, cache_position=[171, 172, 173, 174, 175]...[]
+[17:31:59.593] INFO: ==== Draft tree (indented) ====
+[17:31:59.593] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:31:59.593] INFO: current lowest cumulative log-prob among draft nodes = -1.7997
+[17:31:59.593] INFO: 
 about  (-0.052 | -0.052)  [d=0.9491]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=172
   your  (-1.207 | -1.154)  [d=0.3153]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=173
   what  (-1.569 | -1.517)    [PRCD]  idx=174
   yourself  (-1.800 | -1.747)    [PRCD]  idx=175
-[17:03:01.711] INFO: Accepted tokens: 3 | 'about your mem'
-[17:03:01.733] INFO:   8.  Draft: 0.040s, 3w/2h/4size;  Target: 0.485s, +3 tokens: ['▁about', '▁your', '▁mem'];  inp1:5
-[17:03:01.773] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.3888}
-[17:03:01.773] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=174, prefix_len=175, tree_end=179, cache_position=[174, 175, 176, 177, 178]...[]
-[17:03:02.230] INFO: ==== Draft tree (indented) ====
-[17:03:02.230] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:02.230] INFO: current lowest cumulative log-prob among draft nodes = -2.3888
-[17:03:02.230] INFO: 
+[17:31:59.599] INFO: Accepted tokens: 3 | 'about your mem'
+[17:31:59.622] INFO:   8.  Draft: 0.039s, 3w/2h/4size;  Target: 0.485s, +3 tokens: ['▁about', '▁your', '▁mem'];  inp1:5
+[17:31:59.661] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.3888}
+[17:31:59.662] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=174, prefix_len=175, tree_end=179, cache_position=[174, 175, 176, 177, 178]...[]
+[17:32:00.118] INFO: ==== Draft tree (indented) ====
+[17:32:00.118] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:00.118] INFO: current lowest cumulative log-prob among draft nodes = -2.3888
+[17:32:00.119] INFO: 
 oir  (-0.353 | -0.353)  [d=0.7027]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=175
   ?  (-1.361 | -1.008)    [PRCD]  idx=177
   ,  (-2.389 | -2.036)    [PRCD]  idx=178
 ories  (-1.398 | -1.398)    [PRCD]  idx=176
-[17:03:02.235] INFO: Accepted tokens: 2 | 'oir and'
-[17:03:02.259] INFO:   9.  Draft: 0.040s, 2w/2h/4size;  Target: 0.485s, +2 tokens: ['oir', '▁and'];  inp1:5
-[17:03:02.323] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -2.0251}
-[17:03:02.323] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=176, prefix_len=177, tree_end=181, cache_position=[176, 177, 178, 179, 180]...[]
-[17:03:02.780] INFO: ==== Draft tree (indented) ====
-[17:03:02.780] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:02.780] INFO: current lowest cumulative log-prob among draft nodes = -2.0251
-[17:03:02.781] INFO: 
+[17:32:00.124] INFO: Accepted tokens: 2 | 'oir and'
+[17:32:00.148] INFO:   9.  Draft: 0.039s, 2w/2h/4size;  Target: 0.485s, +2 tokens: ['oir', '▁and'];  inp1:5
+[17:32:00.212] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -2.0251}
+[17:32:00.212] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=176, prefix_len=177, tree_end=181, cache_position=[176, 177, 178, 179, 180]...[]
+[17:32:00.669] INFO: ==== Draft tree (indented) ====
+[17:32:00.669] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:00.669] INFO: current lowest cumulative log-prob among draft nodes = -2.0251
+[17:32:00.669] INFO: 
 what  (-0.464 | -0.464)  [d=0.6286]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=177
   you  (-0.958 | -0.494)  [d=0.6100]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=178
     hope  (-1.967 | -1.009)    [PRCD]  idx=179
       to  (-2.025 | -0.058)    [PRCD]  idx=180
-[17:03:02.787] INFO: Accepted tokens: 3 | 'what you would'
-[17:03:02.809] INFO:  10.  Draft: 0.064s, 1w/4h/4size;  Target: 0.485s, +3 tokens: ['▁what', '▁you', '▁would'];  inp1:5
-[17:03:02.859] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.5009}
-[17:03:02.859] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=179, prefix_len=180, tree_end=184, cache_position=[179, 180, 181, 182, 183]...[]
-[17:03:03.316] INFO: ==== Draft tree (indented) ====
-[17:03:03.316] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:03.316] INFO: current lowest cumulative log-prob among draft nodes = -1.5009
-[17:03:03.317] INFO: 
+[17:32:00.675] INFO: Accepted tokens: 3 | 'what you would'
+[17:32:00.698] INFO:  10.  Draft: 0.064s, 1w/4h/4size;  Target: 0.484s, +3 tokens: ['▁what', '▁you', '▁would'];  inp1:5
+[17:32:00.749] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.5009}
+[17:32:00.749] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=179, prefix_len=180, tree_end=184, cache_position=[179, 180, 181, 182, 183]...[]
+[17:32:01.205] INFO: ==== Draft tree (indented) ====
+[17:32:01.206] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:01.206] INFO: current lowest cumulative log-prob among draft nodes = -1.5009
+[17:32:01.206] INFO: 
 like  (-0.107 | -0.107)  [d=0.8984]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=180
   to  (-0.671 | -0.564)  [d=0.5692]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=181
   me  (-1.449 | -1.342)    [PRCD]  idx=182
     to  (-1.501 | -0.052)    [PRCD]  idx=183
-[17:03:03.328] INFO: Accepted tokens: 3 | 'like to include'
-[17:03:03.345] INFO:  11.  Draft: 0.050s, 2w/3h/4size;  Target: 0.485s, +3 tokens: ['▁like', '▁to', '▁include'];  inp1:5
-[97mrun:4  prompt_len:148  iters:11  tree_h:2.9  tree_w:1  tree_size:4  t0:0.05  t1:0.4809  input_0:7  input_1:5  min_CLP:-1.82  mem_use:5.58  gen_rate:3.1  speed:5.77[0m
-[17:03:03.352] INFO: SpecExecBase starting generation.
-[17:03:03.352] INFO: Max_len reset: draft_max_len=988, target_max_len=732
-[17:03:03.457] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.3998}
-[17:03:03.457] INFO: VAL | input_ids.shape=torch.Size([1, 636]), kv_len_used=0, prefix_len=632, tree_end=636, cache_position=[0, 1, 2, 3, 4]...[631, 632, 633, 634, 635]
-[17:03:03.933] INFO: ==== Draft tree (indented) ====
-[17:03:03.933] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:03.933] INFO: current lowest cumulative log-prob among draft nodes = -1.3998
-[17:03:03.934] INFO: 
+[17:32:01.211] INFO: Accepted tokens: 3 | 'like to include'
+[17:32:01.235] INFO:  11.  Draft: 0.051s, 2w/3h/4size;  Target: 0.485s, +3 tokens: ['▁like', '▁to', '▁include'];  inp1:5
+[97mrun:4  prompt_len:148  iters:11  tree_h:2.9  tree_w:1  tree_size:4  t0:0.0491  t1:0.48  input_0:7  input_1:5  min_CLP:-1.82  mem_use:5.58  gen_rate:3.1  speed:5.78[0m
+[17:32:01.237] INFO: SpecExecBase starting generation.
+[17:32:01.237] INFO: Max_len reset: draft_max_len=988, target_max_len=732
+[17:32:01.341] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.3998}
+[17:32:01.341] INFO: VAL | input_ids.shape=torch.Size([1, 636]), kv_len_used=0, prefix_len=632, tree_end=636, cache_position=[0, 1, 2, 3, 4]...[631, 632, 633, 634, 635]
+[17:32:01.817] INFO: ==== Draft tree (indented) ====
+[17:32:01.817] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:01.817] INFO: current lowest cumulative log-prob among draft nodes = -1.3998
+[17:32:01.818] INFO: 
 S  (-0.947 | -0.947)    [PRCD]  idx=632
   ure  (-0.999 | -0.052)    [PRCD]  idx=633
     ,  (-1.245 | -0.246)    [PRCD]  idx=634
       here  (-1.400 | -0.154)    [PRCD]  idx=635
-[17:03:03.939] INFO: Accepted tokens: 1 | 'C'
-[17:03:04.030] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -0.6487}
-[17:03:04.030] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=632, prefix_len=633, tree_end=637, cache_position=[632, 633, 634, 635, 636]...[]
-[17:03:04.487] INFO: ==== Draft tree (indented) ====
-[17:03:04.487] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:04.487] INFO: current lowest cumulative log-prob among draft nodes = -0.6487
-[17:03:04.488] INFO: 
+[17:32:01.824] INFO: Accepted tokens: 1 | 'C'
+[17:32:01.913] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -0.6487}
+[17:32:01.914] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=632, prefix_len=633, tree_end=637, cache_position=[632, 633, 634, 635, 636]...[]
+[17:32:02.371] INFO: ==== Draft tree (indented) ====
+[17:32:02.371] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:02.371] INFO: current lowest cumulative log-prob among draft nodes = -0.6487
+[17:32:02.371] INFO: 
 ertain  (-0.063 | -0.063)  [d=0.9388]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=633
   ly  (-0.116 | -0.053)  [d=0.9486]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=634
     !  (-0.572 | -0.456)  [d=0.6335]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=635
       Here  (-0.649 | -0.076)  [d=0.9265]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=636
-[17:03:04.502] INFO: Accepted tokens: 5 | 'ertainly! Here are'
-[17:03:04.520] INFO:   1.  Draft: 0.067s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['ertain', 'ly', '!', '▁Here', '▁are'];  inp1:5
-[17:03:04.575] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.0841}
-[17:03:04.575] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=637, prefix_len=638, tree_end=642, cache_position=[637, 638, 639, 640, 641]...[]
-[17:03:05.032] INFO: ==== Draft tree (indented) ====
-[17:03:05.032] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:05.032] INFO: current lowest cumulative log-prob among draft nodes = -1.0841
-[17:03:05.033] INFO: 
+[17:32:02.384] INFO: Accepted tokens: 5 | 'ertainly! Here are'
+[17:32:02.404] INFO:   1.  Draft: 0.066s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['ertain', 'ly', '!', '▁Here', '▁are'];  inp1:5
+[17:32:02.459] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.0841}
+[17:32:02.460] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=637, prefix_len=638, tree_end=642, cache_position=[637, 638, 639, 640, 641]...[]
+[17:32:02.916] INFO: ==== Draft tree (indented) ====
+[17:32:02.917] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:02.917] INFO: current lowest cumulative log-prob among draft nodes = -1.0841
+[17:32:02.917] INFO: 
 some  (-0.143 | -0.143)  [d=0.8666]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=638
   bullet  (-1.001 | -0.858)    [PRCD]  idx=639
     points  (-1.071 | -0.070)    [PRCD]  idx=640
   potential  (-1.084 | -0.941)  [d=0.3903]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=641
-[17:03:05.052] INFO: Accepted tokens: 3 | 'some potential bullet'
-[17:03:05.065] INFO:   2.  Draft: 0.055s, 2w/3h/4size;  Target: 0.485s, +3 tokens: ['▁some', '▁potential', '▁bullet'];  inp1:5
-[17:03:05.134] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.001}
-[17:03:05.134] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=640, prefix_len=641, tree_end=645, cache_position=[640, 641, 642, 643, 644]...[]
-[17:03:05.591] INFO: ==== Draft tree (indented) ====
-[17:03:05.591] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:05.591] INFO: current lowest cumulative log-prob among draft nodes = -0.7386
-[17:03:05.592] INFO: 
+[17:32:02.938] INFO: Accepted tokens: 3 | 'some potential bullet'
+[17:32:02.951] INFO:   2.  Draft: 0.055s, 2w/3h/4size;  Target: 0.485s, +3 tokens: ['▁some', '▁potential', '▁bullet'];  inp1:5
+[17:32:03.020] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.001}
+[17:32:03.020] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=640, prefix_len=641, tree_end=645, cache_position=[640, 641, 642, 643, 644]...[]
+[17:32:03.484] INFO: ==== Draft tree (indented) ====
+[17:32:03.484] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:03.484] INFO: current lowest cumulative log-prob among draft nodes = -0.7386
+[17:32:03.484] INFO: 
 points  (-0.060 | -0.060)  [d=0.9422]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=641
   for  (-0.126 | -0.066)  [d=0.9360]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=642
     a  (-0.526 | -0.401)  [d=0.6700]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=643
       video  (-0.739 | -0.212)  [d=0.8087]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=644
-[17:03:05.615] INFO: Accepted tokens: 5 | 'points for a video with'
-[17:03:05.625] INFO:   3.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁points', '▁for', '▁a', '▁video', '▁with'];  inp1:5
-[17:03:05.693] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.001}
-[17:03:05.694] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=645, prefix_len=646, tree_end=650, cache_position=[645, 646, 647, 648, 649]...[]
-[17:03:06.150] INFO: ==== Draft tree (indented) ====
-[17:03:06.150] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:06.151] INFO: current lowest cumulative log-prob among draft nodes = -0.2679
-[17:03:06.151] INFO: 
+[17:32:03.513] INFO: Accepted tokens: 5 | 'points for a video with'
+[17:32:03.521] INFO:   3.  Draft: 0.069s, 1w/4h/4size;  Target: 0.493s, +5 tokens: ['▁points', '▁for', '▁a', '▁video', '▁with'];  inp1:5
+[17:32:03.590] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.001}
+[17:32:03.590] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=645, prefix_len=646, tree_end=650, cache_position=[645, 646, 647, 648, 649]...[]
+[17:32:04.047] INFO: ==== Draft tree (indented) ====
+[17:32:04.047] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:04.047] INFO: current lowest cumulative log-prob among draft nodes = -0.2679
+[17:32:04.047] INFO: 
 the  (-0.064 | -0.064)  [d=0.9383]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=646
   title  (-0.122 | -0.058)  [d=0.9435]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=647
     "  (-0.211 | -0.090)  [d=0.9143]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=648
       L  (-0.268 | -0.056)  [d=0.9451]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=649
-[17:03:06.170] INFO: Accepted tokens: 5 | 'the title "Living'
-[17:03:06.186] INFO:   4.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁the', '▁title', '▁"', 'L', 'iving'];  inp1:5
-[17:03:06.255] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.001}
-[17:03:06.256] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=650, prefix_len=651, tree_end=655, cache_position=[650, 651, 652, 653, 654]...[]
-[17:03:06.713] INFO: ==== Draft tree (indented) ====
-[17:03:06.713] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:06.713] INFO: current lowest cumulative log-prob among draft nodes = -0.4317
-[17:03:06.714] INFO: 
+[17:32:04.072] INFO: Accepted tokens: 5 | 'the title "Living'
+[17:32:04.083] INFO:   4.  Draft: 0.068s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁the', '▁title', '▁"', 'L', 'iving'];  inp1:5
+[17:32:04.149] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.001}
+[17:32:04.149] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=650, prefix_len=651, tree_end=655, cache_position=[650, 651, 652, 653, 654]...[]
+[17:32:04.606] INFO: ==== Draft tree (indented) ====
+[17:32:04.607] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:04.607] INFO: current lowest cumulative log-prob among draft nodes = -0.4317
+[17:32:04.607] INFO: 
 the  (-0.063 | -0.063)  [d=0.9388]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=651
   Good  (-0.115 | -0.051)  [d=0.9499]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=652
     Life  (-0.166 | -0.052)  [d=0.9497]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=653
       ":  (-0.432 | -0.266)  [d=0.7668]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=654
-[17:03:06.737] INFO: Accepted tokens: 5 | 'the Good Life":
+[17:32:04.634] INFO: Accepted tokens: 5 | 'the Good Life":
 '
-[17:03:06.747] INFO:   5.  Draft: 0.070s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁the', '▁Good', '▁Life', '":', '<0x0A>'];  inp1:5
-[17:03:06.813] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.001}
-[17:03:06.814] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=655, prefix_len=656, tree_end=660, cache_position=[655, 656, 657, 658, 659]...[]
-[17:03:07.270] INFO: ==== Draft tree (indented) ====
-[17:03:07.270] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:07.270] INFO: current lowest cumulative log-prob among draft nodes = -0.3363
-[17:03:07.271] INFO: 
+[17:32:04.643] INFO:   5.  Draft: 0.066s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁the', '▁Good', '▁Life', '":', '<0x0A>'];  inp1:5
+[17:32:04.718] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.001}
+[17:32:04.718] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=655, prefix_len=656, tree_end=660, cache_position=[655, 656, 657, 658, 659]...[]
+[17:32:05.176] INFO: ==== Draft tree (indented) ====
+[17:32:05.176] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:05.176] INFO: current lowest cumulative log-prob among draft nodes = -0.3363
+[17:32:05.176] INFO: 
 
   (-0.099 | -0.099)  [d=0.9054]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=656
   1  (-0.170 | -0.070)  [d=0.9321]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=657
     .  (-0.231 | -0.062)  [d=0.9402]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=658
       Introduction  (-0.336 | -0.105)  [d=0.9004]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=659
-[17:03:07.289] INFO: Accepted tokens: 5 | '
+[17:32:05.203] INFO: Accepted tokens: 5 | '
 1. Introduction:'
-[17:03:07.306] INFO:   6.  Draft: 0.067s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['<0x0A>', '1', '.', '▁Introduction', ':'];  inp1:5
-[17:03:07.348] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.2596}
-[17:03:07.349] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=660, prefix_len=661, tree_end=665, cache_position=[660, 661, 662, 663, 664]...[]
-[17:03:07.805] INFO: ==== Draft tree (indented) ====
-[17:03:07.805] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:07.805] INFO: current lowest cumulative log-prob among draft nodes = -2.2596
-[17:03:07.806] INFO: 
+[17:32:05.211] INFO:   6.  Draft: 0.075s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['<0x0A>', '1', '.', '▁Introduction', ':'];  inp1:5
+[17:32:05.255] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -2.2596}
+[17:32:05.255] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=660, prefix_len=661, tree_end=665, cache_position=[660, 661, 662, 663, 664]...[]
+[17:32:05.712] INFO: ==== Draft tree (indented) ====
+[17:32:05.712] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:05.712] INFO: current lowest cumulative log-prob among draft nodes = -2.2596
+[17:32:05.712] INFO: 
 Begin  (-1.110 | -1.110)    [PRCD]  idx=661
   by  (-1.828 | -0.717)    [PRCD]  idx=663
   with  (-2.260 | -1.149)    [PRCD]  idx=664
 Start  (-1.684 | -1.684)    [PRCD]  idx=662
-[17:03:07.829] INFO: Accepted tokens: 1 | 'Define'
-[17:03:07.839] INFO:   7.  Draft: 0.042s, 2w/2h/4size;  Target: 0.485s, +1 tokens: ['▁Define'];  inp1:5
-[17:03:07.905] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.001}
-[17:03:07.905] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=661, prefix_len=662, tree_end=666, cache_position=[661, 662, 663, 664, 665]...[]
-[17:03:08.362] INFO: ==== Draft tree (indented) ====
-[17:03:08.362] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:08.362] INFO: current lowest cumulative log-prob among draft nodes = -0.9698
-[17:03:08.362] INFO: 
+[17:32:05.738] INFO: Accepted tokens: 1 | 'Define'
+[17:32:05.749] INFO:   7.  Draft: 0.044s, 2w/2h/4size;  Target: 0.485s, +1 tokens: ['▁Define'];  inp1:5
+[17:32:05.817] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.001}
+[17:32:05.817] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=661, prefix_len=662, tree_end=666, cache_position=[661, 662, 663, 664, 665]...[]
+[17:32:06.274] INFO: ==== Draft tree (indented) ====
+[17:32:06.274] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:06.274] INFO: current lowest cumulative log-prob among draft nodes = -0.9698
+[17:32:06.274] INFO: 
 the  (-0.482 | -0.482)    [PRCD]  idx=662
   concept  (-0.588 | -0.106)    [PRCD]  idx=663
     of  (-0.642 | -0.054)    [PRCD]  idx=664
       living  (-0.970 | -0.328)    [PRCD]  idx=665
-[17:03:08.381] INFO: Accepted tokens: 1 | 'what'
-[17:03:08.397] INFO:   8.  Draft: 0.066s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['▁what'];  inp1:5
-[17:03:08.465] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.0873}
-[17:03:08.465] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=662, prefix_len=663, tree_end=667, cache_position=[662, 663, 664, 665, 666]...[]
-[17:03:08.921] INFO: ==== Draft tree (indented) ====
-[17:03:08.921] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:08.921] INFO: current lowest cumulative log-prob among draft nodes = -1.0873
-[17:03:08.922] INFO: 
+[17:32:06.300] INFO: Accepted tokens: 1 | 'what'
+[17:32:06.310] INFO:   8.  Draft: 0.068s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['▁what'];  inp1:5
+[17:32:06.378] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.0873}
+[17:32:06.378] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=662, prefix_len=663, tree_end=667, cache_position=[662, 663, 664, 665, 666]...[]
+[17:32:06.835] INFO: ==== Draft tree (indented) ====
+[17:32:06.835] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:06.835] INFO: current lowest cumulative log-prob among draft nodes = -1.0873
+[17:32:06.835] INFO: 
 living  (-0.840 | -0.840)    [PRCD]  idx=663
   the  (-0.980 | -0.140)    [PRCD]  idx=664
     good  (-1.036 | -0.056)    [PRCD]  idx=665
       life  (-1.087 | -0.051)    [PRCD]  idx=666
-[17:03:08.945] INFO: Accepted tokens: 1 | '"'
-[17:03:08.955] INFO:   9.  Draft: 0.067s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['▁"'];  inp1:5
-[17:03:09.022] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.001}
-[17:03:09.022] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=663, prefix_len=664, tree_end=668, cache_position=[663, 664, 665, 666, 667]...[]
-[17:03:09.479] INFO: ==== Draft tree (indented) ====
-[17:03:09.479] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:09.479] INFO: current lowest cumulative log-prob among draft nodes = -0.3437
-[17:03:09.480] INFO: 
+[17:32:06.860] INFO: Accepted tokens: 1 | '"'
+[17:32:06.872] INFO:   9.  Draft: 0.068s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['▁"'];  inp1:5
+[17:32:06.938] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.001}
+[17:32:06.939] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=663, prefix_len=664, tree_end=668, cache_position=[663, 664, 665, 666, 667]...[]
+[17:32:07.395] INFO: ==== Draft tree (indented) ====
+[17:32:07.395] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:07.395] INFO: current lowest cumulative log-prob among draft nodes = -0.3437
+[17:32:07.396] INFO: 
 l  (-0.164 | -0.164)    [PRCD]  idx=664
   iving  (-0.216 | -0.051)    [PRCD]  idx=665
     the  (-0.292 | -0.076)    [PRCD]  idx=666
       good  (-0.344 | -0.052)    [PRCD]  idx=667
-[17:03:09.499] INFO: Accepted tokens: 1 | 'the'
-[17:03:09.515] INFO:  10.  Draft: 0.067s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['the'];  inp1:5
-[97mrun:5  prompt_len:632  iters:10  tree_h:3.7  tree_w:1  tree_size:4  t0:0.065  t1:0.48  input_0:7  input_1:5  min_CLP:-1.11  mem_use:6.3  gen_rate:3.2  speed:5.83[0m
-[17:03:09.521] INFO: SpecExecBase starting generation.
-[17:03:09.522] INFO: Max_len reset: draft_max_len=1084, target_max_len=828
-[17:03:09.611] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -1.435}
-[17:03:09.612] INFO: VAL | input_ids.shape=torch.Size([1, 732]), kv_len_used=0, prefix_len=728, tree_end=732, cache_position=[0, 1, 2, 3, 4]...[727, 728, 729, 730, 731]
-[17:03:10.084] INFO: ==== Draft tree (indented) ====
-[17:03:10.084] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:10.084] INFO: current lowest cumulative log-prob among draft nodes = -1.4350
-[17:03:10.084] INFO: 
+[17:32:07.425] INFO: Accepted tokens: 1 | 'the'
+[17:32:07.433] INFO:  10.  Draft: 0.067s, 1w/4h/4size;  Target: 0.486s, +1 tokens: ['the'];  inp1:5
+[97mrun:5  prompt_len:632  iters:10  tree_h:3.7  tree_w:1  tree_size:4  t0:0.067  t1:0.483  input_0:7  input_1:5  min_CLP:-1.11  mem_use:6.3  gen_rate:3.2  speed:5.81[0m
+[17:32:07.437] INFO: SpecExecBase starting generation.
+[17:32:07.438] INFO: Max_len reset: draft_max_len=1084, target_max_len=828
+[17:32:07.531] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -1.435}
+[17:32:07.532] INFO: VAL | input_ids.shape=torch.Size([1, 732]), kv_len_used=0, prefix_len=728, tree_end=732, cache_position=[0, 1, 2, 3, 4]...[727, 728, 729, 730, 731]
+[17:32:08.006] INFO: ==== Draft tree (indented) ====
+[17:32:08.007] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:08.007] INFO: current lowest cumulative log-prob among draft nodes = -1.4350
+[17:32:08.007] INFO: 
 S  (-1.298 | -1.298)    [PRCD]  idx=728
   ure  (-1.350 | -0.052)    [PRCD]  idx=730
 C  (-1.383 | -1.383)    [PRCD]  idx=729
   ertain  (-1.435 | -0.052)    [PRCD]  idx=731
-[17:03:10.091] INFO: Accepted tokens: 1 | 'There'
-[17:03:10.181] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.3064}
-[17:03:10.182] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=728, prefix_len=729, tree_end=733, cache_position=[728, 729, 730, 731, 732]...[]
-[17:03:10.639] INFO: ==== Draft tree (indented) ====
-[17:03:10.639] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:10.639] INFO: current lowest cumulative log-prob among draft nodes = -1.3064
-[17:03:10.639] INFO: 
+[17:32:08.014] INFO: Accepted tokens: 1 | 'There'
+[17:32:08.106] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.3064}
+[17:32:08.106] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=728, prefix_len=729, tree_end=733, cache_position=[728, 729, 730, 731, 732]...[]
+[17:32:08.569] INFO: ==== Draft tree (indented) ====
+[17:32:08.569] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:08.569] INFO: current lowest cumulative log-prob among draft nodes = -1.3064
+[17:32:08.570] INFO: 
 are  (-0.062 | -0.062)  [d=0.9397]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=729
   several  (-0.974 | -0.912)  [d=0.4016]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=730
     other  (-1.087 | -0.112)  [d=0.8936]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=731
       options  (-1.306 | -0.220)  [d=0.8029]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=732
-[17:03:10.649] INFO: Accepted tokens: 5 | 'are several other options to'
-[17:03:10.674] INFO:   1.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁are', '▁several', '▁other', '▁options', '▁to'];  inp1:5
-[17:03:10.743] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.3064}
-[17:03:10.744] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=733, prefix_len=734, tree_end=738, cache_position=[733, 734, 735, 736, 737]...[]
-[17:03:11.201] INFO: ==== Draft tree (indented) ====
-[17:03:11.201] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:11.201] INFO: current lowest cumulative log-prob among draft nodes = -1.1541
-[17:03:11.201] INFO: 
+[17:32:08.584] INFO: Accepted tokens: 5 | 'are several other options to'
+[17:32:08.603] INFO:   1.  Draft: 0.069s, 1w/4h/4size;  Target: 0.491s, +5 tokens: ['▁are', '▁several', '▁other', '▁options', '▁to'];  inp1:5
+[17:32:08.673] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.3064}
+[17:32:08.673] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=733, prefix_len=734, tree_end=738, cache_position=[733, 734, 735, 736, 737]...[]
+[17:32:09.130] INFO: ==== Draft tree (indented) ====
+[17:32:09.130] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:09.130] INFO: current lowest cumulative log-prob among draft nodes = -1.1541
+[17:32:09.131] INFO: 
 enh  (-0.065 | -0.065)  [d=0.9368]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=734
   ance  (-0.117 | -0.051)  [d=0.9500]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=735
     images  (-0.176 | -0.059)  [d=0.9422]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=736
       besides  (-1.154 | -0.978)    [PRCD]  idx=737
-[17:03:11.225] INFO: Accepted tokens: 4 | 'enhance images beyond'
-[17:03:11.234] INFO:   2.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +4 tokens: ['▁enh', 'ance', '▁images', '▁beyond'];  inp1:5
-[17:03:11.303] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.3064}
-[17:03:11.304] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=737, prefix_len=738, tree_end=742, cache_position=[737, 738, 739, 740, 741]...[]
-[17:03:11.761] INFO: ==== Draft tree (indented) ====
-[17:03:11.761] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:11.761] INFO: current lowest cumulative log-prob among draft nodes = -1.0795
-[17:03:11.761] INFO: 
+[17:32:09.150] INFO: Accepted tokens: 4 | 'enhance images beyond'
+[17:32:09.165] INFO:   2.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +4 tokens: ['▁enh', 'ance', '▁images', '▁beyond'];  inp1:5
+[17:32:09.237] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.3064}
+[17:32:09.238] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=737, prefix_len=738, tree_end=742, cache_position=[737, 738, 739, 740, 741]...[]
+[17:32:09.694] INFO: ==== Draft tree (indented) ====
+[17:32:09.695] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:09.695] INFO: current lowest cumulative log-prob among draft nodes = -1.0795
+[17:32:09.695] INFO: 
 the  (-0.760 | -0.760)  [d=0.4678]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=738
   St  (-0.976 | -0.217)  [d=0.8053]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=739
     able  (-1.028 | -0.051)  [d=0.9499]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=740
       D  (-1.079 | -0.052)  [d=0.9495]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=741
-[17:03:11.782] INFO: Accepted tokens: 5 | 'the Stable Diff'
-[17:03:11.798] INFO:   3.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁the', '▁St', 'able', '▁D', 'iff'];  inp1:5
-[17:03:11.868] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 10, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7925}
-[17:03:11.869] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=742, prefix_len=743, tree_end=747, cache_position=[742, 743, 744, 745, 746]...[]
-[17:03:12.326] INFO: ==== Draft tree (indented) ====
-[17:03:12.326] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:12.326] INFO: current lowest cumulative log-prob among draft nodes = -1.7925
-[17:03:12.326] INFO: 
+[17:32:09.717] INFO: Accepted tokens: 5 | 'the Stable Diff'
+[17:32:09.729] INFO:   3.  Draft: 0.073s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁the', '▁St', 'able', '▁D', 'iff'];  inp1:5
+[17:32:09.800] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 10, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7925}
+[17:32:09.800] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=742, prefix_len=743, tree_end=747, cache_position=[742, 743, 744, 745, 746]...[]
+[17:32:10.257] INFO: ==== Draft tree (indented) ====
+[17:32:10.257] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:10.257] INFO: current lowest cumulative log-prob among draft nodes = -1.7925
+[17:32:10.258] INFO: 
 usion  (-0.051 | -0.051)  [d=0.9499]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=743
   Algorithm  (-0.230 | -0.179)  [d=0.8363]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=744
     .  (-0.735 | -0.505)  [d=0.6035]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=745
       Here  (-1.792 | -1.057)  [d=0.3474]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=746
-[17:03:12.351] INFO: Accepted tokens: 5 | 'usion Algorithm. Here are'
-[17:03:12.360] INFO:   4.  Draft: 0.071s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['usion', '▁Algorithm', '.', '▁Here', '▁are'];  inp1:5
-[17:03:12.430] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7925}
-[17:03:12.431] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=747, prefix_len=748, tree_end=752, cache_position=[747, 748, 749, 750, 751]...[]
-[17:03:12.887] INFO: ==== Draft tree (indented) ====
-[17:03:12.887] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:12.887] INFO: current lowest cumulative log-prob among draft nodes = -0.8627
-[17:03:12.888] INFO: 
+[17:32:10.278] INFO: Accepted tokens: 5 | 'usion Algorithm. Here are'
+[17:32:10.293] INFO:   4.  Draft: 0.071s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['usion', '▁Algorithm', '.', '▁Here', '▁are'];  inp1:5
+[17:32:10.375] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7925}
+[17:32:10.375] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=747, prefix_len=748, tree_end=752, cache_position=[747, 748, 749, 750, 751]...[]
+[17:32:10.832] INFO: ==== Draft tree (indented) ====
+[17:32:10.832] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:10.832] INFO: current lowest cumulative log-prob among draft nodes = -0.8627
+[17:32:10.832] INFO: 
 a  (-0.166 | -0.166)    [PRCD]  idx=748
   few  (-0.221 | -0.054)    [PRCD]  idx=749
     examples  (-0.805 | -0.584)    [PRCD]  idx=750
       :  (-0.863 | -0.058)    [PRCD]  idx=751
-[17:03:12.908] INFO: Accepted tokens: 1 | 'some'
-[17:03:12.925] INFO:   5.  Draft: 0.070s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['▁some'];  inp1:5
-[17:03:12.992] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7925}
-[17:03:12.993] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=748, prefix_len=749, tree_end=753, cache_position=[748, 749, 750, 751, 752]...[]
-[17:03:13.450] INFO: ==== Draft tree (indented) ====
-[17:03:13.450] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:13.450] INFO: current lowest cumulative log-prob among draft nodes = -1.0540
-[17:03:13.450] INFO: 
+[17:32:10.856] INFO: Accepted tokens: 1 | 'some'
+[17:32:10.867] INFO:   5.  Draft: 0.082s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['▁some'];  inp1:5
+[17:32:10.935] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7925}
+[17:32:10.935] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=748, prefix_len=749, tree_end=753, cache_position=[748, 749, 750, 751, 752]...[]
+[17:32:11.392] INFO: ==== Draft tree (indented) ====
+[17:32:11.392] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:11.392] INFO: current lowest cumulative log-prob among draft nodes = -1.0540
+[17:32:11.393] INFO: 
 examples  (-0.828 | -0.828)  [d=0.4368]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=749
   :  (-0.887 | -0.059)  [d=0.9428]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=750
     
   (-0.939 | -0.052)  [d=0.9491]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=751
       
   (-1.054 | -0.115)  [d=0.8917]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=752
-[17:03:13.475] INFO: Accepted tokens: 5 | 'examples:
+[17:32:11.412] INFO: Accepted tokens: 5 | 'examples:
 
 1'
-[17:03:13.484] INFO:   6.  Draft: 0.068s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁examples', ':', '<0x0A>', '<0x0A>', '1'];  inp1:5
-[17:03:13.528] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 3, 'lowest_cum_log_prob': -2.7363}
-[17:03:13.528] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=753, prefix_len=754, tree_end=758, cache_position=[753, 754, 755, 756, 757]...[]
-[17:03:13.985] INFO: ==== Draft tree (indented) ====
-[17:03:13.985] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:13.985] INFO: current lowest cumulative log-prob among draft nodes = -2.7363
-[17:03:13.986] INFO: 
+[17:32:11.428] INFO:   6.  Draft: 0.068s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁examples', ':', '<0x0A>', '<0x0A>', '1'];  inp1:5
+[17:32:11.472] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 3, 'lowest_cum_log_prob': -2.7363}
+[17:32:11.472] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=753, prefix_len=754, tree_end=758, cache_position=[753, 754, 755, 756, 757]...[]
+[17:32:11.929] INFO: ==== Draft tree (indented) ====
+[17:32:11.929] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:11.929] INFO: current lowest cumulative log-prob among draft nodes = -2.7363
+[17:32:11.929] INFO: 
 .  (-0.070 | -0.070)  [d=0.9321]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=754
   Deep  (-2.637 | -2.567)    [PRCD]  idx=755
   Image  (-2.700 | -2.629)    [PRCD]  idx=756
   Super  (-2.736 | -2.666)    [PRCD]  idx=757
-[17:03:14.006] INFO: Accepted tokens: 2 | '. Con'
-[17:03:14.022] INFO:   7.  Draft: 0.044s, 3w/2h/4size;  Target: 0.485s, +2 tokens: ['.', '▁Con'];  inp1:5
-[17:03:14.091] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7925}
-[17:03:14.091] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=755, prefix_len=756, tree_end=760, cache_position=[755, 756, 757, 758, 759]...[]
-[17:03:14.548] INFO: ==== Draft tree (indented) ====
-[17:03:14.548] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:14.548] INFO: current lowest cumulative log-prob among draft nodes = -0.5228
-[17:03:14.549] INFO: 
+[17:32:11.953] INFO: Accepted tokens: 2 | '. Con'
+[17:32:11.964] INFO:   7.  Draft: 0.044s, 3w/2h/4size;  Target: 0.485s, +2 tokens: ['.', '▁Con'];  inp1:5
+[17:32:12.033] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7925}
+[17:32:12.034] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=755, prefix_len=756, tree_end=760, cache_position=[755, 756, 757, 758, 759]...[]
+[17:32:12.491] INFO: ==== Draft tree (indented) ====
+[17:32:12.491] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:12.491] INFO: current lowest cumulative log-prob among draft nodes = -0.5228
+[17:32:12.491] INFO: 
 volution  (-0.181 | -0.181)  [d=0.8346]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=756
   al  (-0.325 | -0.144)  [d=0.8661]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=757
     Ne  (-0.471 | -0.146)  [d=0.8641]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=758
       ural  (-0.523 | -0.052)  [d=0.9492]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=759
-[17:03:14.573] INFO: Accepted tokens: 5 | 'volutional Neural Network'
-[17:03:14.582] INFO:   8.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['volution', 'al', '▁Ne', 'ural', '▁Network'];  inp1:5
-[97mrun:6  prompt_len:728  iters:8  tree_h:3.8  tree_w:1  tree_size:4  t0:0.0663  t1:0.48  input_0:8  input_1:5  min_CLP:-1.73  mem_use:6.44  gen_rate:4.0  speed:7.26[0m
-[17:03:14.590] INFO: SpecExecBase starting generation.
-[17:03:14.590] INFO: Max_len reset: draft_max_len=1562, target_max_len=1306
-[17:03:14.695] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.7544}
-[17:03:14.695] INFO: VAL | input_ids.shape=torch.Size([1, 1210]), kv_len_used=0, prefix_len=1206, tree_end=1210, cache_position=[0, 1, 2, 3, 4]...[1205, 1206, 1207, 1208, 1209]
-[17:03:15.179] INFO: ==== Draft tree (indented) ====
-[17:03:15.179] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:15.179] INFO: current lowest cumulative log-prob among draft nodes = -2.7544
-[17:03:15.179] INFO: 
+[17:32:12.514] INFO: Accepted tokens: 5 | 'volutional Neural Network'
+[17:32:12.526] INFO:   8.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['volution', 'al', '▁Ne', 'ural', '▁Network'];  inp1:5
+[97mrun:6  prompt_len:728  iters:8  tree_h:3.8  tree_w:1  tree_size:4  t0:0.0675  t1:0.4813  input_0:8  input_1:5  min_CLP:-1.73  mem_use:6.44  gen_rate:4.0  speed:7.22[0m
+[17:32:12.532] INFO: SpecExecBase starting generation.
+[17:32:12.532] INFO: Max_len reset: draft_max_len=1562, target_max_len=1306
+[17:32:12.646] INFO: {'tree_w': 4, 'tree_h': 1, 'tree_size': 4, 'input_len_0': 4, 'draft_iters': 2, 'lowest_cum_log_prob': -2.7544}
+[17:32:12.647] INFO: VAL | input_ids.shape=torch.Size([1, 1210]), kv_len_used=0, prefix_len=1206, tree_end=1210, cache_position=[0, 1, 2, 3, 4]...[1205, 1206, 1207, 1208, 1209]
+[17:32:13.150] INFO: ==== Draft tree (indented) ====
+[17:32:13.150] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:13.155] INFO: current lowest cumulative log-prob among draft nodes = -2.7544
+[17:32:13.156] INFO: 
 
   (-1.717 | -1.717)    [PRCD]  idx=1206
 To  (-2.179 | -2.179)    [PRCD]  idx=1207
 I  (-2.386 | -2.386)    [PRCD]  idx=1208
 So  (-2.754 | -2.754)    [PRCD]  idx=1209
-[17:03:15.187] INFO: Accepted tokens: 1 | 'Gre'
-[17:03:15.254] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 3, 'lowest_cum_log_prob': -1.6242}
-[17:03:15.254] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1206, prefix_len=1207, tree_end=1211, cache_position=[1206, 1207, 1208, 1209, 1210]...[]
-[17:03:15.711] INFO: ==== Draft tree (indented) ====
-[17:03:15.711] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:15.711] INFO: current lowest cumulative log-prob among draft nodes = -1.6242
-[17:03:15.711] INFO: 
+[17:32:13.168] INFO: Accepted tokens: 1 | 'Gre'
+[17:32:13.237] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 3, 'lowest_cum_log_prob': -1.6242}
+[17:32:13.237] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1206, prefix_len=1207, tree_end=1211, cache_position=[1206, 1207, 1208, 1209, 1210]...[]
+[17:32:13.694] INFO: ==== Draft tree (indented) ====
+[17:32:13.694] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:13.694] INFO: current lowest cumulative log-prob among draft nodes = -1.6242
+[17:32:13.695] INFO: 
 at  (-0.051 | -0.051)  [d=0.9499]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1207
   to  (-1.497 | -1.446)    [PRCD]  idx=1208
   ,  (-1.555 | -1.504)  [d=0.2222]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1209
   !  (-1.624 | -1.573)    [PRCD]  idx=1210
-[17:03:15.729] INFO: Accepted tokens: 3 | 'at, let'
-[17:03:15.741] INFO:   1.  Draft: 0.046s, 3w/2h/4size;  Target: 0.485s, +3 tokens: ['at', ',', '▁let'];  inp1:5
-[17:03:15.816] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.4974}
-[17:03:15.817] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1209, prefix_len=1210, tree_end=1214, cache_position=[1209, 1210, 1211, 1212, 1213]...[]
-[17:03:16.274] INFO: ==== Draft tree (indented) ====
-[17:03:16.274] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:16.274] INFO: current lowest cumulative log-prob among draft nodes = -0.9610
-[17:03:16.274] INFO: 
+[17:32:13.714] INFO: Accepted tokens: 3 | 'at, let'
+[17:32:13.724] INFO:   1.  Draft: 0.047s, 3w/2h/4size;  Target: 0.485s, +3 tokens: ['at', ',', '▁let'];  inp1:5
+[17:32:13.799] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.4974}
+[17:32:13.799] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1209, prefix_len=1210, tree_end=1214, cache_position=[1209, 1210, 1211, 1212, 1213]...[]
+[17:32:14.256] INFO: ==== Draft tree (indented) ====
+[17:32:14.256] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:14.256] INFO: current lowest cumulative log-prob among draft nodes = -0.9610
+[17:32:14.257] INFO: 
 '  (-0.206 | -0.206)  [d=0.8141]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1210
   s  (-0.257 | -0.051)  [d=0.9499]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1211
     d  (-0.909 | -0.652)  [d=0.5209]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1212
       ive  (-0.961 | -0.052)  [d=0.9495]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1213
-[17:03:16.301] INFO: Accepted tokens: 5 | ''s dive deeper'
-[17:03:16.310] INFO:   2.  Draft: 0.075s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ["'", 's', '▁d', 'ive', '▁deeper'];  inp1:5
-[17:03:16.385] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.4974}
-[17:03:16.386] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1214, prefix_len=1215, tree_end=1219, cache_position=[1214, 1215, 1216, 1217, 1218]...[]
-[17:03:16.842] INFO: ==== Draft tree (indented) ====
-[17:03:16.842] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:16.842] INFO: current lowest cumulative log-prob among draft nodes = -0.7392
-[17:03:16.843] INFO: 
+[17:32:14.276] INFO: Accepted tokens: 5 | ''s dive deeper'
+[17:32:14.290] INFO:   2.  Draft: 0.075s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ["'", 's', '▁d', 'ive', '▁deeper'];  inp1:5
+[17:32:14.365] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.4974}
+[17:32:14.365] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1214, prefix_len=1215, tree_end=1219, cache_position=[1214, 1215, 1216, 1217, 1218]...[]
+[17:32:14.822] INFO: ==== Draft tree (indented) ====
+[17:32:14.822] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:14.822] INFO: current lowest cumulative log-prob among draft nodes = -0.7392
+[17:32:14.823] INFO: 
 into  (-0.078 | -0.078)  [d=0.9254]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1215
   social  (-0.589 | -0.512)    [PRCD]  idx=1216
     media  (-0.641 | -0.052)    [PRCD]  idx=1217
       market  (-0.739 | -0.098)    [PRCD]  idx=1218
-[17:03:16.877] INFO: Accepted tokens: 2 | 'into each'
-[17:03:16.884] INFO:   3.  Draft: 0.076s, 1w/4h/4size;  Target: 0.491s, +2 tokens: ['▁into', '▁each'];  inp1:5
-[17:03:16.939] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -1.7217}
-[17:03:16.940] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1216, prefix_len=1217, tree_end=1221, cache_position=[1216, 1217, 1218, 1219, 1220]...[]
-[17:03:17.396] INFO: ==== Draft tree (indented) ====
-[17:03:17.397] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:17.397] INFO: current lowest cumulative log-prob among draft nodes = -1.7217
-[17:03:17.397] INFO: 
+[17:32:14.852] INFO: Accepted tokens: 2 | 'into each'
+[17:32:14.856] INFO:   3.  Draft: 0.075s, 1w/4h/4size;  Target: 0.487s, +2 tokens: ['▁into', '▁each'];  inp1:5
+[17:32:14.903] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -1.7217}
+[17:32:14.904] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1216, prefix_len=1217, tree_end=1221, cache_position=[1216, 1217, 1218, 1219, 1220]...[]
+[17:32:15.363] INFO: ==== Draft tree (indented) ====
+[17:32:15.363] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:15.363] INFO: current lowest cumulative log-prob among draft nodes = -1.7217
+[17:32:15.364] INFO: 
 of  (-0.501 | -0.501)  [d=0.6060]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1217
   those  (-1.266 | -0.766)    [PRCD]  idx=1218
   these  (-1.462 | -0.962)  [d=0.3823]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1219
 strategy  (-1.722 | -1.722)    [PRCD]  idx=1220
-[17:03:17.423] INFO: Accepted tokens: 3 | 'of these strateg'
-[17:03:17.436] INFO:   4.  Draft: 0.055s, 2w/2h/4size;  Target: 0.485s, +3 tokens: ['▁of', '▁these', '▁strateg'];  inp1:5
-[17:03:17.512] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.4974}
-[17:03:17.513] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1219, prefix_len=1220, tree_end=1224, cache_position=[1219, 1220, 1221, 1222, 1223]...[]
-[17:03:17.969] INFO: ==== Draft tree (indented) ====
-[17:03:17.970] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:17.970] INFO: current lowest cumulative log-prob among draft nodes = -1.0209
-[17:03:17.970] INFO: 
+[17:32:15.381] INFO: Accepted tokens: 3 | 'of these strateg'
+[17:32:15.400] INFO:   4.  Draft: 0.047s, 2w/2h/4size;  Target: 0.487s, +3 tokens: ['▁of', '▁these', '▁strateg'];  inp1:5
+[17:32:15.476] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.4974}
+[17:32:15.476] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1219, prefix_len=1220, tree_end=1224, cache_position=[1219, 1220, 1221, 1222, 1223]...[]
+[17:32:15.933] INFO: ==== Draft tree (indented) ====
+[17:32:15.933] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:15.933] INFO: current lowest cumulative log-prob among draft nodes = -1.0209
+[17:32:15.933] INFO: 
 ies  (-0.051 | -0.051)  [d=0.9499]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1220
   .  (-0.675 | -0.624)    [PRCD]  idx=1221
     
   (-0.953 | -0.279)    [PRCD]  idx=1222
       
   (-1.021 | -0.067)    [PRCD]  idx=1223
-[17:03:18.004] INFO: Accepted tokens: 2 | 'ies to'
-[17:03:18.011] INFO:   5.  Draft: 0.076s, 1w/4h/4size;  Target: 0.491s, +2 tokens: ['ies', '▁to'];  inp1:5
-[17:03:18.057] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.1838}
-[17:03:18.057] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1221, prefix_len=1222, tree_end=1226, cache_position=[1221, 1222, 1223, 1224, 1225]...[]
-[17:03:18.515] INFO: ==== Draft tree (indented) ====
-[17:03:18.515] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:18.515] INFO: current lowest cumulative log-prob among draft nodes = -2.1838
-[17:03:18.515] INFO: 
+[17:32:15.969] INFO: Accepted tokens: 2 | 'ies to'
+[17:32:15.974] INFO:   5.  Draft: 0.076s, 1w/4h/4size;  Target: 0.494s, +2 tokens: ['ies', '▁to'];  inp1:5
+[17:32:16.035] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.1838}
+[17:32:16.036] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1221, prefix_len=1222, tree_end=1226, cache_position=[1221, 1222, 1223, 1224, 1225]...[]
+[17:32:16.494] INFO: ==== Draft tree (indented) ====
+[17:32:16.494] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:16.494] INFO: current lowest cumulative log-prob among draft nodes = -2.1838
+[17:32:16.494] INFO: 
 see  (-1.248 | -1.248)    [PRCD]  idx=1222
   how  (-2.184 | -0.936)    [PRCD]  idx=1225
 help  (-1.993 | -1.993)  [d=0.1363]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1223
 understand  (-2.094 | -2.094)    [PRCD]  idx=1224
-[17:03:18.540] INFO: Accepted tokens: 2 | 'help you'
-[17:03:18.555] INFO:   6.  Draft: 0.046s, 3w/2h/4size;  Target: 0.486s, +2 tokens: ['▁help', '▁you'];  inp1:5
-[17:03:18.600] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.6598}
-[17:03:18.601] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1223, prefix_len=1224, tree_end=1228, cache_position=[1223, 1224, 1225, 1226, 1227]...[]
-[17:03:19.057] INFO: ==== Draft tree (indented) ====
-[17:03:19.057] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:19.057] INFO: current lowest cumulative log-prob among draft nodes = -2.6598
-[17:03:19.058] INFO: 
+[17:32:16.527] INFO: Accepted tokens: 2 | 'help you'
+[17:32:16.539] INFO:   6.  Draft: 0.061s, 3w/2h/4size;  Target: 0.492s, +2 tokens: ['▁help', '▁you'];  inp1:5
+[17:32:16.587] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.6598}
+[17:32:16.587] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1223, prefix_len=1224, tree_end=1228, cache_position=[1223, 1224, 1225, 1226, 1227]...[]
+[17:32:17.044] INFO: ==== Draft tree (indented) ====
+[17:32:17.044] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:17.044] INFO: current lowest cumulative log-prob among draft nodes = -2.6598
+[17:32:17.045] INFO: 
 get  (-2.214 | -2.214)    [PRCD]  idx=1224
   started  (-2.660 | -0.446)    [PRCD]  idx=1227
 build  (-2.262 | -2.262)    [PRCD]  idx=1225
 attract  (-2.320 | -2.320)  [d=0.0983]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1226
-[17:03:19.092] INFO: Accepted tokens: 2 | 'attract the'
-[17:03:19.100] INFO:   7.  Draft: 0.046s, 3w/2h/4size;  Target: 0.491s, +2 tokens: ['▁attract', '▁the'];  inp1:5
-[17:03:19.176] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -2.2138}
-[17:03:19.177] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1225, prefix_len=1226, tree_end=1230, cache_position=[1225, 1226, 1227, 1228, 1229]...[]
-[17:03:19.634] INFO: ==== Draft tree (indented) ====
-[17:03:19.634] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:19.634] INFO: current lowest cumulative log-prob among draft nodes = -0.7199
-[17:03:19.634] INFO: 
+[17:32:17.079] INFO: Accepted tokens: 2 | 'attract the'
+[17:32:17.089] INFO:   7.  Draft: 0.047s, 3w/2h/4size;  Target: 0.492s, +2 tokens: ['▁attract', '▁the'];  inp1:5
+[17:32:17.171] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -2.2138}
+[17:32:17.171] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1225, prefix_len=1226, tree_end=1230, cache_position=[1225, 1226, 1227, 1228, 1229]...[]
+[17:32:17.628] INFO: ==== Draft tree (indented) ====
+[17:32:17.628] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:17.628] INFO: current lowest cumulative log-prob among draft nodes = -0.7199
+[17:32:17.628] INFO: 
 right  (-0.066 | -0.066)  [d=0.9360]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1226
   customers  (-0.161 | -0.095)  [d=0.9096]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1227
     .  (-0.477 | -0.316)    [PRCD]  idx=1228
       
   (-0.720 | -0.243)    [PRCD]  idx=1229
-[17:03:19.668] INFO: Accepted tokens: 3 | 'right customers for'
-[17:03:19.681] INFO:   8.  Draft: 0.077s, 1w/4h/4size;  Target: 0.492s, +3 tokens: ['▁right', '▁customers', '▁for'];  inp1:5
-[17:03:19.765] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -2.2138}
-[17:03:19.765] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1228, prefix_len=1229, tree_end=1233, cache_position=[1228, 1229, 1230, 1231, 1232]...[]
-[17:03:20.222] INFO: ==== Draft tree (indented) ====
-[17:03:20.222] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:20.222] INFO: current lowest cumulative log-prob among draft nodes = -1.0503
-[17:03:20.223] INFO: 
+[17:32:17.662] INFO: Accepted tokens: 3 | 'right customers for'
+[17:32:17.675] INFO:   8.  Draft: 0.080s, 1w/4h/4size;  Target: 0.491s, +3 tokens: ['▁right', '▁customers', '▁for'];  inp1:5
+[17:32:17.751] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -2.2138}
+[17:32:17.751] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1228, prefix_len=1229, tree_end=1233, cache_position=[1228, 1229, 1230, 1231, 1232]...[]
+[17:32:18.209] INFO: ==== Draft tree (indented) ====
+[17:32:18.209] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:18.209] INFO: current lowest cumulative log-prob among draft nodes = -1.0503
+[17:32:18.215] INFO: 
 your  (-0.068 | -0.068)  [d=0.9343]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1229
   business  (-0.729 | -0.661)    [PRCD]  idx=1230
     .  (-0.849 | -0.120)    [PRCD]  idx=1231
       
   (-1.050 | -0.201)    [PRCD]  idx=1232
-[17:03:20.257] INFO: Accepted tokens: 2 | 'your robot'
-[17:03:20.270] INFO:   9.  Draft: 0.084s, 1w/4h/4size;  Target: 0.492s, +2 tokens: ['▁your', '▁robot'];  inp1:5
-[17:03:20.346] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -2.2138}
-[17:03:20.347] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1230, prefix_len=1231, tree_end=1235, cache_position=[1230, 1231, 1232, 1233, 1234]...[]
-[17:03:20.803] INFO: ==== Draft tree (indented) ====
-[17:03:20.803] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:20.804] INFO: current lowest cumulative log-prob among draft nodes = -0.9592
-[17:03:20.804] INFO: 
+[17:32:18.244] INFO: Accepted tokens: 2 | 'your robot'
+[17:32:18.257] INFO:   9.  Draft: 0.076s, 1w/4h/4size;  Target: 0.493s, +2 tokens: ['▁your', '▁robot'];  inp1:5
+[17:32:18.335] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -2.2138}
+[17:32:18.335] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1230, prefix_len=1231, tree_end=1235, cache_position=[1230, 1231, 1232, 1233, 1234]...[]
+[17:32:18.792] INFO: ==== Draft tree (indented) ====
+[17:32:18.792] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:18.792] INFO: current lowest cumulative log-prob among draft nodes = -0.9592
+[17:32:18.793] INFO: 
 arm  (-0.136 | -0.136)  [d=0.8729]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1231
   .  (-0.708 | -0.572)    [PRCD]  idx=1232
     
   (-0.899 | -0.191)    [PRCD]  idx=1233
       
   (-0.959 | -0.060)    [PRCD]  idx=1234
-[17:03:20.838] INFO: Accepted tokens: 2 | 'arm product'
-[17:03:20.850] INFO:  10.  Draft: 0.076s, 1w/4h/4size;  Target: 0.491s, +2 tokens: ['▁arm', '▁product'];  inp1:5
-[17:03:20.926] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -2.2138}
-[17:03:20.927] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1232, prefix_len=1233, tree_end=1237, cache_position=[1232, 1233, 1234, 1235, 1236]...[]
-[17:03:21.384] INFO: ==== Draft tree (indented) ====
-[17:03:21.384] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:21.384] INFO: current lowest cumulative log-prob among draft nodes = -0.8748
-[17:03:21.384] INFO: 
+[17:32:18.827] INFO: Accepted tokens: 2 | 'arm product'
+[17:32:18.839] INFO:  10.  Draft: 0.078s, 1w/4h/4size;  Target: 0.492s, +2 tokens: ['▁arm', '▁product'];  inp1:5
+[17:32:18.916] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -2.2138}
+[17:32:18.917] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1232, prefix_len=1233, tree_end=1237, cache_position=[1232, 1233, 1234, 1235, 1236]...[]
+[17:32:19.373] INFO: ==== Draft tree (indented) ====
+[17:32:19.373] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:19.373] INFO: current lowest cumulative log-prob among draft nodes = -0.8748
+[17:32:19.374] INFO: 
 .  (-0.118 | -0.118)  [d=0.8885]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1233
   
   (-0.296 | -0.178)  [d=0.8373]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1234
     
   (-0.355 | -0.059)  [d=0.9425]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1235
       1  (-0.875 | -0.520)    [PRCD]  idx=1236
-[17:03:21.418] INFO: Accepted tokens: 4 | '.
+[17:32:19.408] INFO: Accepted tokens: 4 | '.
 
 So'
-[17:03:21.435] INFO:  11.  Draft: 0.076s, 1w/4h/4size;  Target: 0.492s, +4 tokens: ['.', '<0x0A>', '<0x0A>', 'So'];  inp1:5
-[17:03:21.511] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -2.2138}
-[17:03:21.511] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1236, prefix_len=1237, tree_end=1241, cache_position=[1236, 1237, 1238, 1239, 1240]...[]
-[17:03:21.968] INFO: ==== Draft tree (indented) ====
-[17:03:21.968] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:21.968] INFO: current lowest cumulative log-prob among draft nodes = -0.6481
-[17:03:21.969] INFO: 
+[17:32:19.421] INFO:  11.  Draft: 0.077s, 1w/4h/4size;  Target: 0.492s, +4 tokens: ['.', '<0x0A>', '<0x0A>', 'So'];  inp1:5
+[17:32:19.496] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -2.2138}
+[17:32:19.497] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=1236, prefix_len=1237, tree_end=1241, cache_position=[1236, 1237, 1238, 1239, 1240]...[]
+[17:32:19.954] INFO: ==== Draft tree (indented) ====
+[17:32:19.954] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:19.954] INFO: current lowest cumulative log-prob among draft nodes = -0.6481
+[17:32:19.954] INFO: 
 cial  (-0.053 | -0.053)  [d=0.9487]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1237
   Media  (-0.528 | -0.475)  [d=0.6218]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1238
     Mark  (-0.597 | -0.069)  [d=0.9332]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1239
       eting  (-0.648 | -0.051)  [d=0.9500]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=1240
-[17:03:22.002] INFO: Accepted tokens: 5 | 'cial Media Marketing:'
-[17:03:22.014] INFO:  12.  Draft: 0.076s, 1w/4h/4size;  Target: 0.491s, +5 tokens: ['cial', '▁Media', '▁Mark', 'eting', ':'];  inp1:5
-[97mrun:7  prompt_len:1206  iters:12  tree_h:3.3  tree_w:1  tree_size:4  t0:0.07  t1:0.4875  input_0:7  input_1:5  min_CLP:-1.98  mem_use:7.16  gen_rate:2.9  speed:5.24[0m
-[17:03:22.028] INFO: SpecExecBase starting generation.
-[17:03:22.028] INFO: Max_len reset: draft_max_len=1055, target_max_len=799
-[17:03:22.127] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -2.3017}
-[17:03:22.128] INFO: VAL | input_ids.shape=torch.Size([1, 703]), kv_len_used=0, prefix_len=699, tree_end=703, cache_position=[0, 1, 2, 3, 4]...[698, 699, 700, 701, 702]
-[17:03:22.600] INFO: ==== Draft tree (indented) ====
-[17:03:22.600] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:22.600] INFO: current lowest cumulative log-prob among draft nodes = -2.3017
-[17:03:22.601] INFO: 
+[17:32:19.988] INFO: Accepted tokens: 5 | 'cial Media Marketing:'
+[17:32:20.001] INFO:  12.  Draft: 0.075s, 1w/4h/4size;  Target: 0.492s, +5 tokens: ['cial', '▁Media', '▁Mark', 'eting', ':'];  inp1:5
+[97mrun:7  prompt_len:1206  iters:12  tree_h:3.3  tree_w:1  tree_size:4  t0:0.07  t1:0.49  input_0:7  input_1:5  min_CLP:-1.98  mem_use:7.16  gen_rate:2.9  speed:5.23[0m
+[17:32:20.009] INFO: SpecExecBase starting generation.
+[17:32:20.009] INFO: Max_len reset: draft_max_len=1055, target_max_len=799
+[17:32:20.104] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -2.3017}
+[17:32:20.105] INFO: VAL | input_ids.shape=torch.Size([1, 703]), kv_len_used=0, prefix_len=699, tree_end=703, cache_position=[0, 1, 2, 3, 4]...[698, 699, 700, 701, 702]
+[17:32:20.574] INFO: ==== Draft tree (indented) ====
+[17:32:20.574] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:20.574] INFO: current lowest cumulative log-prob among draft nodes = -2.3017
+[17:32:20.575] INFO: 
 I  (-1.655 | -1.655)    [PRCD]  idx=699
 Mar  (-2.198 | -2.198)    [PRCD]  idx=700
   iju  (-2.250 | -0.052)    [PRCD]  idx=701
     ana  (-2.302 | -0.051)    [PRCD]  idx=702
-[17:03:22.606] INFO: Accepted tokens: 1 | 'C'
-[17:03:22.702] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.373}
-[17:03:22.702] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=699, prefix_len=700, tree_end=704, cache_position=[699, 700, 701, 702, 703]...[]
-[17:03:23.159] INFO: ==== Draft tree (indented) ====
-[17:03:23.159] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:23.159] INFO: current lowest cumulative log-prob among draft nodes = -1.3730
-[17:03:23.159] INFO: 
+[17:32:20.580] INFO: Accepted tokens: 1 | 'C'
+[17:32:20.677] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.373}
+[17:32:20.677] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=699, prefix_len=700, tree_end=704, cache_position=[699, 700, 701, 702, 703]...[]
+[17:32:21.134] INFO: ==== Draft tree (indented) ====
+[17:32:21.134] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:21.134] INFO: current lowest cumulative log-prob among draft nodes = -1.3730
+[17:32:21.134] INFO: 
 ann  (-0.684 | -0.684)    [PRCD]  idx=700
   ab  (-0.737 | -0.052)    [PRCD]  idx=701
     is  (-0.801 | -0.065)    [PRCD]  idx=702
       is  (-1.373 | -0.572)    [PRCD]  idx=703
-[17:03:23.170] INFO: Accepted tokens: 1 | 'ertain'
-[17:03:23.195] INFO:   1.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['ertain'];  inp1:5
-[17:03:23.251] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.8591}
-[17:03:23.251] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=700, prefix_len=701, tree_end=705, cache_position=[700, 701, 702, 703, 704]...[]
-[17:03:23.708] INFO: ==== Draft tree (indented) ====
-[17:03:23.708] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:23.708] INFO: current lowest cumulative log-prob among draft nodes = -1.8591
-[17:03:23.709] INFO: 
+[17:32:21.145] INFO: Accepted tokens: 1 | 'ertain'
+[17:32:21.170] INFO:   1.  Draft: 0.070s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['ertain'];  inp1:5
+[17:32:21.226] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.8591}
+[17:32:21.227] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=700, prefix_len=701, tree_end=705, cache_position=[700, 701, 702, 703, 704]...[]
+[17:32:21.683] INFO: ==== Draft tree (indented) ====
+[17:32:21.683] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:21.683] INFO: current lowest cumulative log-prob among draft nodes = -1.8591
+[17:32:21.684] INFO: 
 ly  (-0.071 | -0.071)  [d=0.9314]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=701
   !  (-0.794 | -0.723)  [d=0.4852]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=702
     Mar  (-1.859 | -1.065)    [PRCD]  idx=704
   ,  (-1.166 | -1.095)    [PRCD]  idx=703
-[17:03:23.731] INFO: Accepted tokens: 3 | 'ly! Here'
-[17:03:23.742] INFO:   2.  Draft: 0.056s, 2w/3h/4size;  Target: 0.485s, +3 tokens: ['ly', '!', '▁Here'];  inp1:5
-[17:03:23.784] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -1.2833}
-[17:03:23.784] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=703, prefix_len=704, tree_end=708, cache_position=[703, 704, 705, 706, 707]...[]
-[17:03:24.241] INFO: ==== Draft tree (indented) ====
-[17:03:24.241] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:24.241] INFO: current lowest cumulative log-prob among draft nodes = -1.2833
-[17:03:24.241] INFO: 
+[17:32:21.708] INFO: Accepted tokens: 3 | 'ly! Here'
+[17:32:21.717] INFO:   2.  Draft: 0.056s, 2w/3h/4size;  Target: 0.485s, +3 tokens: ['ly', '!', '▁Here'];  inp1:5
+[17:32:21.759] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -1.2833}
+[17:32:21.760] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=703, prefix_len=704, tree_end=708, cache_position=[703, 704, 705, 706, 707]...[]
+[17:32:22.217] INFO: ==== Draft tree (indented) ====
+[17:32:22.217] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:22.217] INFO: current lowest cumulative log-prob among draft nodes = -1.2833
+[17:32:22.218] INFO: 
 '  (-0.998 | -0.998)    [PRCD]  idx=704
   s  (-1.050 | -0.051)    [PRCD]  idx=706
 are  (-1.230 | -1.230)    [PRCD]  idx=705
 is  (-1.283 | -1.283)  [d=0.2771]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=707
-[17:03:24.261] INFO: Accepted tokens: 2 | 'is the'
-[17:03:24.277] INFO:   3.  Draft: 0.042s, 3w/2h/4size;  Target: 0.485s, +2 tokens: ['▁is', '▁the'];  inp1:5
-[17:03:24.345] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -0.9984}
-[17:03:24.346] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=705, prefix_len=706, tree_end=710, cache_position=[705, 706, 707, 708, 709]...[]
-[17:03:24.802] INFO: ==== Draft tree (indented) ====
-[17:03:24.803] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:24.803] INFO: current lowest cumulative log-prob among draft nodes = -0.6729
-[17:03:24.803] INFO: 
+[17:32:22.237] INFO: Accepted tokens: 2 | 'is the'
+[17:32:22.252] INFO:   3.  Draft: 0.042s, 3w/2h/4size;  Target: 0.485s, +2 tokens: ['▁is', '▁the'];  inp1:5
+[17:32:22.323] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -0.9984}
+[17:32:22.323] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=705, prefix_len=706, tree_end=710, cache_position=[705, 706, 707, 708, 709]...[]
+[17:32:22.780] INFO: ==== Draft tree (indented) ====
+[17:32:22.780] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:22.780] INFO: current lowest cumulative log-prob among draft nodes = -0.6729
+[17:32:22.780] INFO: 
 legal  (-0.490 | -0.490)    [PRCD]  idx=706
   status  (-0.547 | -0.057)    [PRCD]  idx=707
     of  (-0.614 | -0.067)    [PRCD]  idx=708
       mar  (-0.673 | -0.059)    [PRCD]  idx=709
-[17:03:24.826] INFO: Accepted tokens: 1 | 'current'
-[17:03:24.837] INFO:   4.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['▁current'];  inp1:5
-[17:03:24.906] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -0.9984}
-[17:03:24.907] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=706, prefix_len=707, tree_end=711, cache_position=[706, 707, 708, 709, 710]...[]
-[17:03:25.363] INFO: ==== Draft tree (indented) ====
-[17:03:25.363] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:25.363] INFO: current lowest cumulative log-prob among draft nodes = -0.4492
-[17:03:25.364] INFO: 
+[17:32:22.803] INFO: Accepted tokens: 1 | 'current'
+[17:32:22.814] INFO:   4.  Draft: 0.071s, 1w/4h/4size;  Target: 0.485s, +1 tokens: ['▁current'];  inp1:5
+[17:32:22.884] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -0.9984}
+[17:32:22.884] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=706, prefix_len=707, tree_end=711, cache_position=[706, 707, 708, 709, 710]...[]
+[17:32:23.341] INFO: ==== Draft tree (indented) ====
+[17:32:23.341] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:23.341] INFO: current lowest cumulative log-prob among draft nodes = -0.4492
+[17:32:23.341] INFO: 
 legal  (-0.248 | -0.248)  [d=0.7800]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=707
   status  (-0.311 | -0.062)  [d=0.9396]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=708
     of  (-0.386 | -0.076)  [d=0.9272]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=709
       mar  (-0.449 | -0.063)  [d=0.9390]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=710
-[17:03:25.382] INFO: Accepted tokens: 5 | 'legal status of mariju'
-[17:03:25.399] INFO:   5.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁legal', '▁status', '▁of', '▁mar', 'iju'];  inp1:5
-[17:03:25.467] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.0205}
-[17:03:25.468] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=711, prefix_len=712, tree_end=716, cache_position=[711, 712, 713, 714, 715]...[]
-[17:03:25.924] INFO: ==== Draft tree (indented) ====
-[17:03:25.925] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:25.925] INFO: current lowest cumulative log-prob among draft nodes = -1.0205
-[17:03:25.925] INFO: 
+[17:32:23.360] INFO: Accepted tokens: 5 | 'legal status of mariju'
+[17:32:23.376] INFO:   5.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁legal', '▁status', '▁of', '▁mar', 'iju'];  inp1:5
+[17:32:23.449] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.0205}
+[17:32:23.449] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=711, prefix_len=712, tree_end=716, cache_position=[711, 712, 713, 714, 715]...[]
+[17:32:23.906] INFO: ==== Draft tree (indented) ====
+[17:32:23.906] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:23.906] INFO: current lowest cumulative log-prob among draft nodes = -1.0205
+[17:32:23.906] INFO: 
 ana  (-0.051 | -0.051)  [d=0.9500]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=712
   in  (-0.563 | -0.512)    [PRCD]  idx=713
     all  (-0.833 | -0.270)    [PRCD]  idx=714
         (-1.021 | -0.188)    [PRCD]  idx=715
-[17:03:25.949] INFO: Accepted tokens: 2 | 'ana for'
-[17:03:25.959] INFO:   6.  Draft: 0.068s, 1w/4h/4size;  Target: 0.485s, +2 tokens: ['ana', '▁for'];  inp1:5
-[17:03:26.028] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -0.9984}
-[17:03:26.029] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=713, prefix_len=714, tree_end=718, cache_position=[713, 714, 715, 716, 717]...[]
-[17:03:26.485] INFO: ==== Draft tree (indented) ====
-[17:03:26.485] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:26.485] INFO: current lowest cumulative log-prob among draft nodes = -0.3558
-[17:03:26.486] INFO: 
+[17:32:23.930] INFO: Accepted tokens: 2 | 'ana for'
+[17:32:23.940] INFO:   6.  Draft: 0.073s, 1w/4h/4size;  Target: 0.485s, +2 tokens: ['ana', '▁for'];  inp1:5
+[17:32:24.010] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -0.9984}
+[17:32:24.010] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=713, prefix_len=714, tree_end=718, cache_position=[713, 714, 715, 716, 717]...[]
+[17:32:24.467] INFO: ==== Draft tree (indented) ====
+[17:32:24.467] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:24.467] INFO: current lowest cumulative log-prob among draft nodes = -0.3558
+[17:32:24.467] INFO: 
 all  (-0.091 | -0.091)  [d=0.9129]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=714
     (-0.253 | -0.162)  [d=0.8504]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=715
     5  (-0.305 | -0.051)  [d=0.9500]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=716
       0  (-0.356 | -0.051)  [d=0.9500]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=717
-[17:03:26.505] INFO: Accepted tokens: 5 | 'all 50 US'
-[17:03:26.522] INFO:   7.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁all', '▁', '5', '0', '▁US'];  inp1:5
-[17:03:26.590] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -0.9984}
-[17:03:26.591] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=718, prefix_len=719, tree_end=723, cache_position=[718, 719, 720, 721, 722]...[]
-[17:03:27.047] INFO: ==== Draft tree (indented) ====
-[17:03:27.047] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:27.048] INFO: current lowest cumulative log-prob among draft nodes = -0.4514
-[17:03:27.048] INFO: 
+[17:32:24.486] INFO: Accepted tokens: 5 | 'all 50 US'
+[17:32:24.503] INFO:   7.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁all', '▁', '5', '0', '▁US'];  inp1:5
+[17:32:24.573] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -0.9984}
+[17:32:24.573] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=718, prefix_len=719, tree_end=723, cache_position=[718, 719, 720, 721, 722]...[]
+[17:32:25.030] INFO: ==== Draft tree (indented) ====
+[17:32:25.030] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:25.030] INFO: current lowest cumulative log-prob among draft nodes = -0.4514
+[17:32:25.030] INFO: 
 states  (-0.069 | -0.069)  [d=0.9333]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=719
   :  (-0.307 | -0.238)  [d=0.7885]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=720
     
   (-0.378 | -0.072)  [d=0.9309]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=721
       
   (-0.451 | -0.073)  [d=0.9295]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=722
-[17:03:27.072] INFO: Accepted tokens: 5 | 'states:
+[17:32:25.054] INFO: Accepted tokens: 5 | 'states:
 
 1'
-[17:03:27.082] INFO:   8.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁states', ':', '<0x0A>', '<0x0A>', '1'];  inp1:5
-[17:03:27.150] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.5477}
-[17:03:27.151] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=723, prefix_len=724, tree_end=728, cache_position=[723, 724, 725, 726, 727]...[]
-[17:03:27.607] INFO: ==== Draft tree (indented) ====
-[17:03:27.608] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:27.608] INFO: current lowest cumulative log-prob among draft nodes = -1.5477
-[17:03:27.608] INFO: 
+[17:32:25.064] INFO:   8.  Draft: 0.070s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁states', ':', '<0x0A>', '<0x0A>', '1'];  inp1:5
+[17:32:25.133] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.5477}
+[17:32:25.133] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=723, prefix_len=724, tree_end=728, cache_position=[723, 724, 725, 726, 727]...[]
+[17:32:25.590] INFO: ==== Draft tree (indented) ====
+[17:32:25.590] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:25.590] INFO: current lowest cumulative log-prob among draft nodes = -1.5477
+[17:32:25.591] INFO: 
 .  (-0.101 | -0.101)  [d=0.9040]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=724
   Al  (-0.658 | -0.557)  [d=0.5727]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=725
     aska  (-0.712 | -0.054)  [d=0.9476]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=726
       :  (-1.548 | -0.836)  [d=0.4336]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=727
-[17:03:27.628] INFO: Accepted tokens: 5 | '. Alaska: Leg'
-[17:03:27.644] INFO:   9.  Draft: 0.068s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['.', '▁Al', 'aska', ':', '▁Leg'];  inp1:5
-[17:03:27.714] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 10, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7846}
-[17:03:27.714] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=728, prefix_len=729, tree_end=733, cache_position=[728, 729, 730, 731, 732]...[]
-[17:03:28.171] INFO: ==== Draft tree (indented) ====
-[17:03:28.171] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:28.171] INFO: current lowest cumulative log-prob among draft nodes = -1.7846
-[17:03:28.171] INFO: 
+[17:32:25.609] INFO: Accepted tokens: 5 | '. Alaska: Leg'
+[17:32:25.626] INFO:   9.  Draft: 0.069s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['.', '▁Al', 'aska', ':', '▁Leg'];  inp1:5
+[17:32:25.697] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 10, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7846}
+[17:32:25.697] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=728, prefix_len=729, tree_end=733, cache_position=[728, 729, 730, 731, 732]...[]
+[17:32:26.154] INFO: ==== Draft tree (indented) ====
+[17:32:26.154] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:26.154] INFO: current lowest cumulative log-prob among draft nodes = -1.7846
+[17:32:26.154] INFO: 
 al  (-0.056 | -0.056)  [d=0.9456]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=729
   for  (-0.498 | -0.442)  [d=0.6428]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=730
     medical  (-1.069 | -0.571)    [PRCD]  idx=731
       use  (-1.785 | -0.715)    [PRCD]  idx=732
-[17:03:28.194] INFO: Accepted tokens: 3 | 'al for recre'
-[17:03:28.205] INFO:  10.  Draft: 0.070s, 1w/4h/4size;  Target: 0.485s, +3 tokens: ['al', '▁for', '▁recre'];  inp1:5
-[97mrun:8  prompt_len:699  iters:10  tree_h:3.7  tree_w:1  tree_size:4  t0:0.066  t1:0.48  input_0:8  input_1:5  min_CLP:-1.29  mem_use:6.4  gen_rate:3.2  speed:5.82[0m
-[17:03:28.210] INFO: SpecExecBase starting generation.
-[17:03:28.210] INFO: Max_len reset: draft_max_len=918, target_max_len=662
-[17:03:28.283] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.6577}
-[17:03:28.283] INFO: VAL | input_ids.shape=torch.Size([1, 566]), kv_len_used=0, prefix_len=562, tree_end=566, cache_position=[0, 1, 2, 3, 4]...[561, 562, 563, 564, 565]
-[17:03:28.750] INFO: ==== Draft tree (indented) ====
-[17:03:28.750] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:28.750] INFO: current lowest cumulative log-prob among draft nodes = -2.6577
-[17:03:28.750] INFO: 
+[17:32:26.177] INFO: Accepted tokens: 3 | 'al for recre'
+[17:32:26.188] INFO:  10.  Draft: 0.071s, 1w/4h/4size;  Target: 0.485s, +3 tokens: ['al', '▁for', '▁recre'];  inp1:5
+[97mrun:8  prompt_len:699  iters:10  tree_h:3.7  tree_w:1  tree_size:4  t0:0.066  t1:0.48  input_0:8  input_1:5  min_CLP:-1.29  mem_use:6.4  gen_rate:3.2  speed:5.81[0m
+[17:32:26.193] INFO: SpecExecBase starting generation.
+[17:32:26.194] INFO: Max_len reset: draft_max_len=918, target_max_len=662
+[17:32:26.266] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -2.6577}
+[17:32:26.267] INFO: VAL | input_ids.shape=torch.Size([1, 566]), kv_len_used=0, prefix_len=562, tree_end=566, cache_position=[0, 1, 2, 3, 4]...[561, 562, 563, 564, 565]
+[17:32:26.734] INFO: ==== Draft tree (indented) ====
+[17:32:26.734] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:26.734] INFO: current lowest cumulative log-prob among draft nodes = -2.6577
+[17:32:26.735] INFO: 
 I  (-2.138 | -2.138)    [PRCD]  idx=562
 
   (-2.407 | -2.407)    [PRCD]  idx=563
 If  (-2.557 | -2.557)    [PRCD]  idx=564
   you  (-2.658 | -0.101)    [PRCD]  idx=565
-[17:03:28.755] INFO: Accepted tokens: 1 | 'Gre'
-[17:03:28.835] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.9991}
-[17:03:28.835] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=562, prefix_len=563, tree_end=567, cache_position=[562, 563, 564, 565, 566]...[]
-[17:03:29.292] INFO: ==== Draft tree (indented) ====
-[17:03:29.292] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:29.292] INFO: current lowest cumulative log-prob among draft nodes = -1.9991
-[17:03:29.292] INFO: 
+[17:32:26.740] INFO: Accepted tokens: 1 | 'Gre'
+[17:32:26.818] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 4, 'lowest_cum_log_prob': -1.9991}
+[17:32:26.819] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=562, prefix_len=563, tree_end=567, cache_position=[562, 563, 564, 565, 566]...[]
+[17:32:27.277] INFO: ==== Draft tree (indented) ====
+[17:32:27.277] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:27.277] INFO: current lowest cumulative log-prob among draft nodes = -1.9991
+[17:32:27.278] INFO: 
 at  (-0.057 | -0.057)  [d=0.9446]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=563
   question  (-0.445 | -0.388)  [d=0.6787]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=564
     !  (-0.576 | -0.131)  [d=0.8773]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=565
   choice  (-1.999 | -1.942)    [PRCD]  idx=566
-[17:03:29.306] INFO: Accepted tokens: 4 | 'at question! There'
-[17:03:29.323] INFO:   1.  Draft: 0.053s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['at', '▁question', '!', '▁There'];  inp1:5
-[17:03:29.388] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.0482}
-[17:03:29.388] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=566, prefix_len=567, tree_end=571, cache_position=[566, 567, 568, 569, 570]...[]
-[17:03:29.845] INFO: ==== Draft tree (indented) ====
-[17:03:29.845] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:29.845] INFO: current lowest cumulative log-prob among draft nodes = -1.0482
-[17:03:29.846] INFO: 
+[17:32:27.296] INFO: Accepted tokens: 4 | 'at question! There'
+[17:32:27.307] INFO:   1.  Draft: 0.053s, 2w/3h/4size;  Target: 0.485s, +4 tokens: ['at', '▁question', '!', '▁There'];  inp1:5
+[17:32:27.433] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 9, 'draft_iters': 5, 'lowest_cum_log_prob': -1.0482}
+[17:32:27.433] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=566, prefix_len=567, tree_end=571, cache_position=[566, 567, 568, 569, 570]...[]
+[17:32:27.893] INFO: ==== Draft tree (indented) ====
+[17:32:27.893] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:27.893] INFO: current lowest cumulative log-prob among draft nodes = -1.0482
+[17:32:27.894] INFO: 
 are  (-0.079 | -0.079)  [d=0.9237]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=567
   many  (-0.790 | -0.711)  [d=0.4913]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=568
     beginner  (-0.900 | -0.110)  [d=0.8960]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=569
       -  (-1.048 | -0.148)  [d=0.8621]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=570
-[17:03:29.856] INFO: Accepted tokens: 5 | 'are many beginner-friend'
-[17:03:29.877] INFO:   2.  Draft: 0.065s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁are', '▁many', '▁beginner', '-', 'friend'];  inp1:5
-[17:03:29.944] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 10, 'draft_iters': 5, 'lowest_cum_log_prob': -1.0482}
-[17:03:29.944] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=571, prefix_len=572, tree_end=576, cache_position=[571, 572, 573, 574, 575]...[]
-[17:03:30.400] INFO: ==== Draft tree (indented) ====
-[17:03:30.401] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:30.401] INFO: current lowest cumulative log-prob among draft nodes = -0.2251
-[17:03:30.401] INFO: 
+[17:32:27.909] INFO: Accepted tokens: 5 | 'are many beginner-friend'
+[17:32:27.923] INFO:   2.  Draft: 0.126s, 1w/4h/4size;  Target: 0.486s, +5 tokens: ['▁are', '▁many', '▁beginner', '-', 'friend'];  inp1:5
+[17:32:28.046] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 10, 'draft_iters': 5, 'lowest_cum_log_prob': -1.0482}
+[17:32:28.046] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=571, prefix_len=572, tree_end=576, cache_position=[571, 572, 573, 574, 575]...[]
+[17:32:28.506] INFO: ==== Draft tree (indented) ====
+[17:32:28.506] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:28.506] INFO: current lowest cumulative log-prob among draft nodes = -0.2251
+[17:32:28.507] INFO: 
 ly  (-0.051 | -0.051)  [d=0.9500]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=572
   h  (-0.109 | -0.058)  [d=0.9441]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=573
     obb  (-0.167 | -0.058)  [d=0.9438]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=574
       ies  (-0.225 | -0.058)  [d=0.9433]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=575
-[17:03:30.413] INFO: Accepted tokens: 5 | 'ly hobbies that'
-[17:03:30.434] INFO:   3.  Draft: 0.067s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['ly', '▁h', 'obb', 'ies', '▁that'];  inp1:5
-[17:03:30.487] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.0482}
-[17:03:30.488] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=576, prefix_len=577, tree_end=581, cache_position=[576, 577, 578, 579, 580]...[]
-[17:03:30.944] INFO: ==== Draft tree (indented) ====
-[17:03:30.944] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:30.944] INFO: current lowest cumulative log-prob among draft nodes = -1.0442
-[17:03:30.945] INFO: 
+[17:32:28.524] INFO: Accepted tokens: 5 | 'ly hobbies that'
+[17:32:28.538] INFO:   3.  Draft: 0.123s, 1w/4h/4size;  Target: 0.486s, +5 tokens: ['ly', '▁h', 'obb', 'ies', '▁that'];  inp1:5
+[17:32:28.635] INFO: {'tree_w': 2, 'tree_h': 3, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 4, 'lowest_cum_log_prob': -1.0482}
+[17:32:28.636] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=576, prefix_len=577, tree_end=581, cache_position=[576, 577, 578, 579, 580]...[]
+[17:32:29.094] INFO: ==== Draft tree (indented) ====
+[17:32:29.094] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:29.094] INFO: current lowest cumulative log-prob among draft nodes = -1.0442
+[17:32:29.094] INFO: 
 you  (-0.152 | -0.152)  [d=0.8589]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=577
   could  (-0.787 | -0.635)    [PRCD]  idx=578
     start  (-0.940 | -0.153)    [PRCD]  idx=579
   can  (-1.044 | -0.892)  [d=0.4098]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=580
-[17:03:30.963] INFO: Accepted tokens: 3 | 'you can start'
-[17:03:30.976] INFO:   4.  Draft: 0.054s, 2w/3h/4size;  Target: 0.485s, +3 tokens: ['▁you', '▁can', '▁start'];  inp1:5
-[17:03:31.042] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.286}
-[17:03:31.042] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=579, prefix_len=580, tree_end=584, cache_position=[579, 580, 581, 582, 583]...[]
-[17:03:31.499] INFO: ==== Draft tree (indented) ====
-[17:03:31.499] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:31.499] INFO: current lowest cumulative log-prob among draft nodes = -1.2860
-[17:03:31.500] INFO: 
+[17:32:29.112] INFO: Accepted tokens: 3 | 'you can start'
+[17:32:29.125] INFO:   4.  Draft: 0.097s, 2w/3h/4size;  Target: 0.486s, +3 tokens: ['▁you', '▁can', '▁start'];  inp1:5
+[17:32:29.193] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 8, 'draft_iters': 5, 'lowest_cum_log_prob': -1.286}
+[17:32:29.193] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=579, prefix_len=580, tree_end=584, cache_position=[579, 580, 581, 582, 583]...[]
+[17:32:29.650] INFO: ==== Draft tree (indented) ====
+[17:32:29.650] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:29.650] INFO: current lowest cumulative log-prob among draft nodes = -1.2860
+[17:32:29.650] INFO: 
 now  (-0.331 | -0.331)  [d=0.7185]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=580
   .  (-1.023 | -0.693)    [PRCD]  idx=581
     Here  (-1.225 | -0.202)    [PRCD]  idx=582
       are  (-1.286 | -0.061)    [PRCD]  idx=583
-[17:03:31.513] INFO: Accepted tokens: 2 | 'now,'
-[17:03:31.533] INFO:   5.  Draft: 0.066s, 1w/4h/4size;  Target: 0.485s, +2 tokens: ['▁now', ','];  inp1:5
-[17:03:31.597] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7102}
-[17:03:31.598] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=581, prefix_len=582, tree_end=586, cache_position=[581, 582, 583, 584, 585]...[]
-[17:03:32.054] INFO: ==== Draft tree (indented) ====
-[17:03:32.054] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:32.054] INFO: current lowest cumulative log-prob among draft nodes = -1.7102
-[17:03:32.055] INFO: 
+[17:32:29.664] INFO: Accepted tokens: 2 | 'now,'
+[17:32:29.683] INFO:   5.  Draft: 0.067s, 1w/4h/4size;  Target: 0.485s, +2 tokens: ['▁now', ','];  inp1:5
+[17:32:29.751] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 7, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7102}
+[17:32:29.751] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=581, prefix_len=582, tree_end=586, cache_position=[581, 582, 583, 584, 585]...[]
+[17:32:30.208] INFO: ==== Draft tree (indented) ====
+[17:32:30.208] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:30.208] INFO: current lowest cumulative log-prob among draft nodes = -1.7102
+[17:32:30.208] INFO: 
 depending  (-1.458 | -1.458)  [d=0.2327]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=582
   on  (-1.510 | -0.052)  [d=0.9491]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=583
     your  (-1.623 | -0.113)  [d=0.8930]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=584
       interests  (-1.710 | -0.087)  [d=0.9169]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=585
-[17:03:32.073] INFO: Accepted tokens: 5 | 'depending on your interests and'
-[17:03:32.086] INFO:   6.  Draft: 0.064s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁depending', '▁on', '▁your', '▁interests', '▁and'];  inp1:5
-[17:03:32.128] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -1.794}
-[17:03:32.128] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=586, prefix_len=587, tree_end=591, cache_position=[586, 587, 588, 589, 590]...[]
-[17:03:32.584] INFO: ==== Draft tree (indented) ====
-[17:03:32.585] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:32.585] INFO: current lowest cumulative log-prob among draft nodes = -1.7940
-[17:03:32.585] INFO: 
+[17:32:30.227] INFO: Accepted tokens: 5 | 'depending on your interests and'
+[17:32:30.240] INFO:   6.  Draft: 0.067s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['▁depending', '▁on', '▁your', '▁interests', '▁and'];  inp1:5
+[17:32:30.283] INFO: {'tree_w': 2, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 6, 'draft_iters': 3, 'lowest_cum_log_prob': -1.794}
+[17:32:30.283] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=586, prefix_len=587, tree_end=591, cache_position=[586, 587, 588, 589, 590]...[]
+[17:32:30.740] INFO: ==== Draft tree (indented) ====
+[17:32:30.740] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:30.740] INFO: current lowest cumulative log-prob among draft nodes = -1.7940
+[17:32:30.740] INFO: 
 skills  (-1.679 | -1.679)    [PRCD]  idx=587
   .  (-1.757 | -0.078)    [PRCD]  idx=589
 avail  (-1.742 | -1.742)    [PRCD]  idx=588
   ability  (-1.794 | -0.052)    [PRCD]  idx=590
-[17:03:32.597] INFO: Accepted tokens: 1 | 'prefer'
-[17:03:32.619] INFO:   7.  Draft: 0.041s, 2w/2h/4size;  Target: 0.485s, +1 tokens: ['▁prefer'];  inp1:5
-[17:03:32.686] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 10, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7102}
-[17:03:32.687] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=587, prefix_len=588, tree_end=592, cache_position=[587, 588, 589, 590, 591]...[]
-[17:03:33.143] INFO: ==== Draft tree (indented) ====
-[17:03:33.143] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:33.143] INFO: current lowest cumulative log-prob among draft nodes = -0.3840
-[17:03:33.144] INFO: 
+[17:32:30.753] INFO: Accepted tokens: 1 | 'prefer'
+[17:32:30.774] INFO:   7.  Draft: 0.043s, 2w/2h/4size;  Target: 0.485s, +1 tokens: ['▁prefer'];  inp1:5
+[17:32:30.847] INFO: {'tree_w': 1, 'tree_h': 4, 'tree_size': 4, 'input_len_0': 10, 'draft_iters': 5, 'lowest_cum_log_prob': -1.7102}
+[17:32:30.848] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=587, prefix_len=588, tree_end=592, cache_position=[587, 588, 589, 590, 591]...[]
+[17:32:31.305] INFO: ==== Draft tree (indented) ====
+[17:32:31.305] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:31.305] INFO: current lowest cumulative log-prob among draft nodes = -0.3840
+[17:32:31.306] INFO: 
 ences  (-0.051 | -0.051)  [d=0.9500]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=588
   .  (-0.121 | -0.070)  [d=0.9326]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=589
     Here  (-0.327 | -0.206)  [d=0.8138]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=590
       are  (-0.384 | -0.057)  [d=0.9447]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=591
-[17:03:33.163] INFO: Accepted tokens: 5 | 'ences. Here are some'
-[17:03:33.175] INFO:   8.  Draft: 0.067s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['ences', '.', '▁Here', '▁are', '▁some'];  inp1:5
-[17:03:33.215] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -1.8942}
-[17:03:33.215] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=592, prefix_len=593, tree_end=597, cache_position=[592, 593, 594, 595, 596]...[]
-[17:03:33.672] INFO: ==== Draft tree (indented) ====
-[17:03:33.672] INFO: (budget=4) prune threshold (approx) = 0.0
-[17:03:33.672] INFO: current lowest cumulative log-prob among draft nodes = -1.8942
-[17:03:33.672] INFO: 
+[17:32:31.326] INFO: Accepted tokens: 5 | 'ences. Here are some'
+[17:32:31.336] INFO:   8.  Draft: 0.073s, 1w/4h/4size;  Target: 0.485s, +5 tokens: ['ences', '.', '▁Here', '▁are', '▁some'];  inp1:5
+[17:32:31.377] INFO: {'tree_w': 3, 'tree_h': 2, 'tree_size': 4, 'input_len_0': 5, 'draft_iters': 3, 'lowest_cum_log_prob': -1.8942}
+[17:32:31.378] INFO: VAL | input_ids.shape=torch.Size([1, 5]), kv_len_used=592, prefix_len=593, tree_end=597, cache_position=[592, 593, 594, 595, 596]...[]
+[17:32:31.834] INFO: ==== Draft tree (indented) ====
+[17:32:31.834] INFO: (budget=4) prune threshold (approx) = 0.0
+[17:32:31.834] INFO: current lowest cumulative log-prob among draft nodes = -1.8942
+[17:32:31.835] INFO: 
 options  (-1.502 | -1.502)    [PRCD]  idx=593
 suggestions  (-1.751 | -1.751)    [PRCD]  idx=594
   :  (-1.894 | -0.144)    [PRCD]  idx=596
 popular  (-1.852 | -1.852)  [d=0.1569]  [PRCD] <ACCEPTED> <IN_SEQ>  idx=595
-[17:03:33.683] INFO: Accepted tokens: 2 | 'popular options'
-[17:03:33.706] INFO:   9.  Draft: 0.040s, 3w/2h/4size;  Target: 0.485s, +2 tokens: ['▁popular', '▁options'];  inp1:5
-[97mrun:9  prompt_len:562  iters:9  tree_h:3.3  tree_w:1  tree_size:4  t0:0.0578  t1:0.48  input_0:7  input_1:5  min_CLP:-1.5  mem_use:6.19  gen_rate:3.6  speed:6.56[0m
-[92mmax_n_beams:128  max_beam_len:32  max_budget:4  max_branch_width:32  gen_rate:3.19  gen_rate_micro:3.1  gen_speed:5.858  gen_speed_micro:5.708  t0:0.0594  t1:0.4813  input_0:7.0  input_1:5.0  tree_size:4.0  tree_w:1.1  tree_h:3.3  prompt_len:533.5  min_CLP:-1.75  mem_use:7.16  exp_time:67.13[0m
+[17:32:31.846] INFO: Accepted tokens: 2 | 'popular options'
+[17:32:31.869] INFO:   9.  Draft: 0.041s, 3w/2h/4size;  Target: 0.485s, +2 tokens: ['▁popular', '▁options'];  inp1:5
+[97mrun:9  prompt_len:562  iters:9  tree_h:3.3  tree_w:1  tree_size:4  t0:0.0767  t1:0.4833  input_0:7  input_1:5  min_CLP:-1.5  mem_use:6.19  gen_rate:3.6  speed:6.33[0m
+[92mmax_n_beams:128  max_beam_len:32  max_budget:4  max_branch_width:32  gen_rate:3.19  gen_rate_micro:3.1  gen_speed:5.8  gen_speed_micro:5.645  t0:0.0642  t1:0.4827  input_0:7.0  input_1:5.0  tree_size:4.0  tree_w:1.1  tree_h:3.3  prompt_len:533.5  min_CLP:-1.75  mem_use:7.16  exp_time:65.24[0m
 [32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
        A R G U M E N T S   compare_tree
 [32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
@@ -1452,6 +1452,6 @@ Namespace(exp_name='compare_tree', save_dir='logs', model_0='TinyLlama/TinyLlama
        S U M M A R Y   R E S U L T S   compare_tree 
 [32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
    beams  max_h  budget minLP  branch      t0      t1  tree_h  tree_size  min_CLP  exp_time  gen_rate  gen_speed  mem_use
-0    128     32       4  None      32  0.0594  0.4813     3.3        4.0    -1.75     67.13      3.19      5.858     7.16
+0    128     32       4  None      32  0.0642  0.4827     3.3        4.0    -1.75     65.24      3.19        5.8     7.16
 [32m----------------------------------------------------------------------------------------------------------------------------------------------------------------[0m
-[17:03:33.848] INFO: tests completed in 100.2 s.
+[17:32:32.142] INFO: tests completed in 121.2 s.
