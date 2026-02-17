@@ -471,6 +471,9 @@ def main(args):
                 max_budget=max_budget,
                 max_branch_width=max_branch_width,
                 min_log_prob=min_log_prob,
+                visualize_draft=args.visualize_draft,
+                visualize_max_tokens=args.visualize_max_tokens,
+                visualize_ascii=args.visualize_ascii,
             )
         summary["exp_time"] = round(t.elapsed, 2)
         summaries.append(summary)
@@ -545,6 +548,9 @@ if __name__ == "__main__":
     parser.add_argument("--zero", help="zero speculation", action="store_true")
     parser.add_argument("--draft_engine_class", "--draft_engine", help="EngineStatic or other class", default="EngineRegular")
     parser.add_argument("--ds_off_type", help="Offload type of deepseek when --offload is enabled (now has v1 to v4)", default=None)
+    parser.add_argument("--visualize-draft", action="store_true", help="Print draft tree before validate_tree")
+    parser.add_argument("--visualize-max-tokens", type=int, default=200, help="Max tokens to print for draft tree")
+    parser.add_argument("--visualize-ascii", action="store_true", help="Print a simple ASCII position grouping for the draft tree")
 
     args = parser.parse_args()
 

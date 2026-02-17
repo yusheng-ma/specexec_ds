@@ -136,6 +136,11 @@ class SpecExecBase(SpecBase):
         """validation of the generated sequences with Target model"""
         logger.debug(f"=================  V A L I D A T E   {self.__class__.__name__}   ============================")
         
+        # 新增：條件式在 validate 前 visualize draft tree
+        if kwargs.get("visualize_draft", False):
+            logger.info("Visualizing draft tree before validation (specexec.validate_tree)...")
+            self.visualize_draft_tree(max_tokens=kwargs.get("visualize_max_tokens", 200), show_ascii=kwargs.get("visualize_ascii", False))
+
         target_token_map_bool = self.tree.status[: self.tree.end] >= self.tree.PROCESSED
         target_token_map_bool[: self.tree.prefix_len] = False
         target_token_idxs = torch.where(target_token_map_bool)[0]

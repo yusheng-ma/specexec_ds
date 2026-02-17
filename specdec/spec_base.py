@@ -157,3 +157,60 @@ class SpecBase(ABC):
     def reset_engines(self, **kwargs):
         self.draft_engine.clear_kv()
         self.target_engine.clear_kv()
+
+    # 新增於 SpecBase 類 (或其父類) 中
+    def visualize_draft_tree(self, max_tokens: int = 200, show_ascii: bool = False) -> None:
+        """
+        Print a human-readable snapshot of the current tree (tokens, positions, parents, status).
+        - max_tokens: 最多列出的 token 行數
+        - show_ascii: 顯示簡單的 position -> indices 的 ASCII 層級視圖
+        """
+        try:
+            import torch
+        except Exception:
+            torch = None
+
+        if not hasattr(self, "tree") or self.tree is None:
+            logger.info("visualize_draft_tree: no tree present")
+            return
+
+        end = int(self.tree.end)
+        prefix_len = int(getattr(self.tree, "prefix_len", 0))
+        lines = []
+        for idx in range(end):
+            # token id 轉 int
+            tok_tensor = self.tree.tokens[idx]
+            try:
+                tid = int(tok_tensor.item()) if hasattr(tok_tensor, "item") else int(tok_tensor)
+            except Exception:
+                tid = int(tok_tensor) if isinstance(tok_tensor, (int,)) else None
+
+            # decode token safely
+            try:
+                token_str = self.tokenizer.decode([tid], skip_special_tokens=False) if tid is not None else "<unk>"
+            except Exception:
+                token_str = f"<tok_{tid}>"
+
+            pos = int(self.tree.positions[idx]) if hasattr(self.tree.positions[idx], "item") else int(self.tree.positions[idx])
+            parent = int(self.tree.parents[idx]) if hasattr(self.tree.parents[idx], "item") else int(self.tree.parents[idx])
+            status_val = int(self.tree.status[idx]) if hasattr(self.tree.status[idx], "item") else int(self.tree.status[idx])
+
+            # status label
+            status_label = "PFX" if idx < prefix_len else ("PRCD" if status_val >= getattr(self.tree, "PROCESSED", 1) else "DRFT")
+            line = f"{idx:4d} {status_label:4s} id={tid:6d} pos={pos:3d} par={parent:3d} tok={token_str}"
+            lines.append(line)
+            if len(lines) >= max_tokens:
+                break
+
+        logger.info("==== Draft tree snapshot (first %d tokens) ====", max_tokens)
+        logger.info("\n" + "\n".join(lines))
+
+        if show_ascii:
+            # group by positions to show simple level -> indices listing
+            levels = {}
+            for idx in range(prefix_len, end):
+                pos = int(self.tree.positions[idx])
+                levels.setdefault(pos, []).append(idx)
+            logger.info("---- Simple position grouping ----")
+            for pos in sorted(levels.keys()):
+                logger.info("Pos %3d: %s", pos, " ".join(str(i) for i in levels[pos]))
