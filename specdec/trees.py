@@ -307,6 +307,13 @@ class Tree:
         if torch.any(sequence_mask[self.prefix_len :]):
             source_idxs = sequence_idxs[sequence_idxs >= self.prefix_len]
             dest_idxs = torch.arange(self.prefix_len, new_len, device=self.device)
+            logger.info("---- RESET_TO_SEQUENCE DEBUG CHAIN ----")
+            for src, dst in zip(source_idxs.tolist(), dest_idxs.tolist()):
+                pidx = int(self.data[PARENTS, src].item())
+                tok = int(self.data[TOKENS, src].item())
+                tok_str = self.tokenizer.decode([tok], skip_special_tokens=False) if self.tokenizer else str(tok)
+                logger.info(f"COMMITTING src={src} -> dst={dst} | token={tok}({tok_str}) | parent={pidx}")
+            logger.info("---- END RESET_TO_SEQUENCE DEBUG CHAIN ----")
             self.data[TOKENS, dest_idxs] = self.data[TOKENS, source_idxs]
             self.data[POSITIONS, dest_idxs] = dest_idxs
             self.data[PARENTS, dest_idxs] = dest_idxs - 1

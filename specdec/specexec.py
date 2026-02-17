@@ -294,6 +294,14 @@ class SpecExecBase(SpecBase):
         else:
             best_sequence_mask = (torch.arange(self.tree.end, device=self.device) <= best_sequence_index)
 
+        logger.info(f"best_sequence_index = {best_sequence_index}")
+        logger.info(f"best_sequence_mask indices: {torch.where(best_sequence_mask)[0].tolist()}")
+        logger.info("best_sequence_mask chain:")
+        for idx in torch.where(best_sequence_mask)[0].tolist():
+            parent_idx = int(self.tree.parents[idx].item())
+            tok = int(self.tree.tokens[idx].item())
+            logger.info(f"mask idx={idx} parent={parent_idx} token={tok} ({self.tokenizer.decode([tok], skip_special_tokens=False)})")
+
         fresh_token_idxs = torch.where(best_sequence_mask[self.tree.prefix_len :])[0] + self.tree.prefix_len
         fresh_token_ids = self.tree.tokens[fresh_token_idxs].tolist() if fresh_token_idxs.numel() else []
 
@@ -373,6 +381,7 @@ class SpecExecBase(SpecBase):
                 logger.info("all_target_token_choices (len=%d): %s", len(at_choices), at_choices[:20])
 
                 for i, tree_idx in enumerate(target_token_idxs.tolist()):
+                    parent_idx = int(self.tree.parents[tree_idx].item())
                     tree_idx_int = int(tree_idx)
                     draft_tok = int(self.tree.tokens[tree_idx_int].item())
                     tgt_tok = tgt_choices[i] if i < len(tgt_choices) else None
@@ -385,8 +394,8 @@ class SpecExecBase(SpecBase):
                         tgt_str = self.tokenizer.decode([tgt_tok], skip_special_tokens=False) if tgt_tok is not None else "N/A"
                     except Exception:
                         tgt_str = repr(tgt_tok)
-                    logger.info("cand[%d] tree_idx=%d draft=%d(%s) target_choice=%s(%s) accept=%s",
-                                i, tree_idx_int, draft_tok, draft_str, tgt_tok, tgt_str, flag)
+                    logger.info("cand[%d] tree_idx=%d parent_idx=%d draft=%d(%s) target_choice=%s(%s) accept=%s",
+                                i, tree_idx_int, parent_idx, draft_tok, draft_str, tgt_tok, tgt_str, flag)
 
                 if tprobs_saved is not None:
                     logger.info("Target-probs available: showing per-candidate row/top_prob/draft_prob.")
@@ -447,6 +456,16 @@ class SpecExecBase(SpecBase):
             )
         except Exception:
             logger.exception("visualize_draft_tree failed")
+
+        logger.info("==== ACCEPTED IDX CHAIN DEBUG ====")
+        for idx in accepted_idxs_list:
+            parent_idx = int(self.tree.parents[idx].item()) if hasattr(self.tree.parents[idx], 'item') else int(self.tree.parents[idx])
+            tok = int(self.tree.tokens[idx].item())
+            tok_str = self.tokenizer.decode([tok], skip_special_tokens=False)
+            in_mask = accepted_mask_local[idx] if accepted_mask_local is not None and idx < len(accepted_mask_local) else None
+            logger.info(f"accepted idx={idx}, parent={parent_idx}, token={tok}({tok_str}), accepted_mask={in_mask}")
+        logger.info(f"accepted_mask_local indices: {torch.where(accepted_mask_local)[0].tolist() if accepted_mask_local is not None else 'N/A'}")
+        logger.info("==== END ACCEPTED IDX CHAIN DEBUG ====")
 
         try:
             self.tree.reset_to_sequence(best_sequence_mask, target_engine=self.target_engine)
