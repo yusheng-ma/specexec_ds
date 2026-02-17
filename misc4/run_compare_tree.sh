@@ -8,7 +8,8 @@ python run_exp.py \
     --exp_name="compare_tree" \
     --loglevel INFO \
     --visualize-draft \
-    --visualize-ascii
+    --visualize-ascii \
+    --visualize-accept
 
 # python run_exp.py \
 #     --top_p 0.9 \

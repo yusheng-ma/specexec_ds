@@ -136,10 +136,6 @@ class SpecExecBase(SpecBase):
         """validation of the generated sequences with Target model"""
         logger.debug(f"=================  V A L I D A T E   {self.__class__.__name__}   ============================")
         
-        # 新增：條件式在 validate 前 visualize draft tree
-        if kwargs.get("visualize_draft", False):
-            logger.info("Visualizing draft tree before validation (specexec.validate_tree)...")
-            self.visualize_draft_tree(max_tokens=kwargs.get("visualize_max_tokens", 200), show_ascii=kwargs.get("visualize_ascii", False))
 
         target_token_map_bool = self.tree.status[: self.tree.end] >= self.tree.PROCESSED
         target_token_map_bool[: self.tree.prefix_len] = False
@@ -254,6 +250,78 @@ class SpecExecBase(SpecBase):
 
         fresh_token_idxs = torch.where(best_sequence_mask[self.tree.prefix_len :])[0] + self.tree.prefix_len
         fresh_token_ids = self.tree.tokens[fresh_token_idxs].tolist()
+
+        # --- build maps for visualization ---
+        # accepted indices and mask
+        accepted_idxs_list = fresh_token_idxs.tolist() if isinstance(fresh_token_idxs, torch.Tensor) else list(fresh_token_idxs)
+        accepted_mask_local = best_sequence_mask.clone().to(torch.bool) if isinstance(best_sequence_mask, torch.Tensor) else None
+
+        # draft_prob_map: try compute token-level draft prob if tree.log_probs available
+        draft_prob_map = {}
+        try:
+            for idx in accepted_idxs_list:
+                # local token logprob approximated as cum(idx)-cum(parent)
+                try:
+                    parent = int(self.tree.parents[idx].item()) if hasattr(self.tree.parents[idx], "item") else int(self.tree.parents[idx])
+                    lp = float(self.tree.log_probs[idx].item())
+                    plp = float(self.tree.log_probs[parent].item()) if parent >= 0 else 0.0
+                    token_lp = lp - plp
+                    draft_prob = math.exp(token_lp)
+                    draft_prob_map[idx] = float(draft_prob)
+                except Exception:
+                    continue
+        except Exception:
+            draft_prob_map = {}
+
+        # target_prob_map: try to extract target probability for the draft token at the appropriate logits index
+        target_prob_map = {}
+        try:
+            # obtain target softmax probabilities if not present
+            if "target_softmax_probas" in locals():
+                tprobs = target_softmax_probas  # expected shape [logits_len, vocab]
+            else:
+                # fallback: compute softmax from target_logits if available (squeezing batch)
+                try:
+                    tprobs = torch.softmax(target_logits, dim=-1)  # target_logits from earlier forward, shape [seq, vocab] or [len, vocab]
+                except Exception:
+                    tprobs = None
+
+            if tprobs is not None:
+                # map each accepted idx (absolute tree index) to its logits-row index
+                # for legacy models logits indices offset by logits_offset computed earlier; try to re-use it if available
+                logits_offset_local = locals().get("logits_offset", None)
+                for idx in accepted_idxs_list:
+                    # if logits_offset known and positions available:
+                    try:
+                        pos = int(self.tree.positions[idx].item())
+                        if logits_offset_local is None:
+                            # attempt to infer: for typical code, logits row corresponds to parent index - logits_offset, but safe fallback:
+                            row = pos - (self.tree.prefix_len - (0 if self.target_engine.kv_len_used is None else self.target_engine.kv_len_used))
+                        else:
+                            row = pos - logits_offset_local
+                        tokid = int(self.tree.tokens[idx].item())
+                        if 0 <= row < tprobs.shape[0]:
+                            target_prob_map[idx] = float(tprobs[row, tokid].item())
+                    except Exception:
+                        continue
+        except Exception:
+            target_prob_map = {}
+
+        # call visualize with these maps (backward-compatible kwargs names)
+        try:
+            self.visualize_draft_tree(
+                max_lines=kwargs.get("visualize_max_tokens", kwargs.get("visualize_max_lines", 200)),
+                indent_step=kwargs.get("visualize_indent_step", 2),
+                only_draft=kwargs.get("visualize_only_draft", True),
+                show_threshold=kwargs.get("visualize_show_threshold", True),
+                budget=kwargs.get("visualize_budget", kwargs.get("max_budget", None)),
+                accepted_idxs=accepted_idxs_list,
+                accepted_mask=accepted_mask_local,
+                draft_prob_map=draft_prob_map,
+                target_prob_map=target_prob_map,
+            )
+        except Exception:
+            logger.exception("visualize_draft_tree (post-accept) failed")
 
         last_accepted_token_position = fresh_token_idxs[-1] if fresh_token_idxs.numel() else self.tree.prefix_len - 1
         self.tree.reset_to_sequence(best_sequence_mask, target_engine=self.target_engine)

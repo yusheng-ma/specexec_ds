@@ -158,78 +158,175 @@ class SpecBase(ABC):
         self.draft_engine.clear_kv()
         self.target_engine.clear_kv()
 
-    # 新增或替換 visualize_draft_tree，支援只列出 draft (非 prefix) 節點
-    def visualize_draft_tree(self, max_tokens: int = 200, show_ascii: bool = False, only_draft: bool = True) -> None:
+    # 改寫 / 新增 visualize_draft_tree（放到 SpecBase 類內）
+    def visualize_draft_tree(
+        self,
+        max_lines: int = 200,
+        indent_step: int = 2,
+        only_draft: bool = True,
+        show_threshold: bool = True,
+        budget: int | None = None,
+        accepted_idxs: list | None = None,
+        accepted_mask: torch.Tensor | None = None,
+        draft_prob_map: dict | None = None,
+        target_prob_map: dict | None = None,
+        highlight_best_seq: tuple | None = None,
+    ) -> None:
         """
-        Print a snapshot of the current tree.
-        - max_tokens: maximum lines to print
-        - show_ascii: show simple position grouping
-        - only_draft: if True, print only nodes with idx >= prefix_len (非 prefix 節點)
+        Pretty-print tree as indented list and (optionally) show acceptance info.
+
+        Params:
+        - max_lines: max printed lines
+        - indent_step: spaces per level
+        - only_draft: only show nodes after prefix
+        - show_threshold: call tree.get_best_min_prob(budget) if budget set
+        - budget: int budget to compute threshold
+        - accepted_idxs: list of accepted node indices (fresh_token_idxs)
+        - accepted_mask: boolean mask (length tree.end) for best sequence
+        - draft_prob_map: dict {idx: draft_prob_for_token} (optional)
+        - target_prob_map: dict {idx: target_prob_for_token} (optional)
+        - highlight_best_seq: (best_sequence_index, best_sequence_mask) optional to mark chosen path
         """
+        import math
         try:
             if not hasattr(self, "tree") or self.tree is None:
                 logger.info("visualize_draft_tree: no tree present")
                 return
-
-            end = int(self.tree.end)
             prefix_len = int(getattr(self.tree, "prefix_len", 0))
+            end = int(self.tree.end)
 
-            header = f"==== Draft tree snapshot (first {max_tokens} tokens) ===="
-            logger.info(header)
+            # compute draft-only min cum logprob for quick visibility
+            draft_min = None
+            if end > prefix_len:
+                try:
+                    draft_min = float(self.tree.log_probs[prefix_len:end].min().item())
+                except Exception:
+                    draft_min = None
+
+            # compute threshold via helper if requested
+            threshold = None
+            if show_threshold and budget is not None and hasattr(self.tree, "get_best_min_prob"):
+                try:
+                    threshold = float(self.tree.get_best_min_prob(budget))
+                except Exception:
+                    threshold = None
+
+            # build children map for nodes after prefix_len (stems)
+            children = {}
+            for idx in range(prefix_len, end):
+                try:
+                    p = int(self.tree.parents[idx].item()) if hasattr(self.tree.parents[idx], "item") else int(self.tree.parents[idx])
+                except Exception:
+                    p = -1
+                children.setdefault(p, []).append(idx)
+            for p in children:
+                children[p].sort(key=lambda i: int(self.tree.positions[i].item()) if hasattr(self.tree.positions[i], "item") else int(self.tree.positions[i]))
+
+            # helpers
+            def tok_str(i):
+                try:
+                    tid = int(self.tree.tokens[i].item()) if hasattr(self.tree.tokens[i], "item") else int(self.tree.tokens[i])
+                    return self.tokenizer.decode([tid], skip_special_tokens=False)
+                except Exception:
+                    return f"<tok_{i}>"
+
+            def cum_lp(i):
+                try:
+                    return float(self.tree.log_probs[i].item())
+                except Exception:
+                    return math.nan
+
+            def local_lp(i):
+                try:
+                    p = int(self.tree.parents[i].item()) if hasattr(self.tree.parents[i], "item") else int(self.tree.parents[i])
+                    return float(self.tree.log_probs[i].item()) - float(self.tree.log_probs[p].item())
+                except Exception:
+                    return math.nan
+
+            # root stems are nodes whose parent < prefix_len
+            roots = []
+            for i in range(prefix_len, end):
+                try:
+                    p = int(self.tree.parents[i].item()) if hasattr(self.tree.parents[i], "item") else int(self.tree.parents[i])
+                except Exception:
+                    p = -1
+                if p < prefix_len:
+                    roots.append(i)
+            roots.sort()
+
+            # printer
             lines = []
-
-            for idx in range(end):
-                if only_draft and idx < prefix_len:
-                    continue
-                if len(lines) >= max_tokens:
-                    break
-
-                # token id safe extraction
-                try:
-                    tok = self.tree.tokens[idx]
-                    tid = int(tok.item()) if hasattr(tok, "item") else int(tok)
-                except Exception:
-                    tid = None
-                try:
-                    token_str = self.tokenizer.decode([tid], skip_special_tokens=False) if tid is not None else "<unk>"
-                except Exception:
-                    token_str = f"<tok_{tid}>"
-
-                try:
-                    pos = int(self.tree.positions[idx].item()) if hasattr(self.tree.positions[idx], "item") else int(self.tree.positions[idx])
-                except Exception:
-                    pos = -1
-                try:
-                    parent = int(self.tree.parents[idx].item()) if hasattr(self.tree.parents[idx], "item") else int(self.tree.parents[idx])
-                except Exception:
-                    parent = -1
-                try:
-                    status_val = int(self.tree.status[idx].item()) if hasattr(self.tree.status[idx], "item") else int(self.tree.status[idx])
-                except Exception:
-                    status_val = -1
-
-                status_label = "PFX" if idx < prefix_len else ("PRCD" if status_val >= getattr(self.tree, "PROCESSED", 1) else "DRFT")
-                line = f"{idx:4d} {status_label:4s} id={tid if tid is not None else -1:6d} pos={pos:3d} par={parent:3d} tok={token_str}"
-                lines.append(line)
-
-            if not lines:
-                logger.info("(no nodes to show with current filters)")
-            else:
-                logger.info("\n" + "\n".join(lines))
-
-            if show_ascii:
-                # 只顯示 draft 部分的 position grouping（或全部）
-                levels = {}
-                start_idx = prefix_len if only_draft else 0
-                for idx in range(start_idx, end):
+            printed = 0
+            def walk(idx, depth):
+                nonlocal printed
+                if printed >= max_lines:
+                    return
+                s_label = "PRCD" if (int(self.tree.status[idx].item()) if hasattr(self.tree.status[idx], "item") else int(self.tree.status[idx])) >= getattr(self.tree, "PROCESSED", 1) else "DRFT"
+                text = tok_str(idx)
+                c = cum_lp(idx)
+                l = local_lp(idx)
+                dprob = None
+                if draft_prob_map and idx in draft_prob_map:
+                    dprob = draft_prob_map[idx]
+                tprob = None
+                if target_prob_map and idx in target_prob_map:
+                    tprob = target_prob_map[idx]
+                acc_mark = ""
+                if accepted_idxs and idx in accepted_idxs:
+                    acc_mark = " <ACCEPTED>"
+                if accepted_mask is not None:
                     try:
-                        p = int(self.tree.positions[idx].item()) if hasattr(self.tree.positions[idx], "item") else int(self.tree.positions[idx])
+                        if bool(accepted_mask[idx]):
+                            acc_mark += " <IN_SEQ>"
                     except Exception:
-                        p = -1
-                    levels.setdefault(p, []).append(idx)
-                logger.info("---- Simple position grouping ----")
-                for pos in sorted(levels.keys()):
-                    logger.info("Pos %3d: %s", pos, " ".join(str(i) for i in levels[pos]))
+                        pass
+
+                # formatted line: token (cum | local) [draft_prob tgt_prob] [status] idx
+                prob_part = ""
+                if not math.isnan(c):
+                    if not math.isnan(l):
+                        prob_part = f"({c:.3f} | {l:+.3f})"
+                    else:
+                        prob_part = f"({c:.3f})"
+                extra_probs = []
+                if dprob is not None:
+                    extra_probs.append(f"d={dprob:.4f}")
+                if tprob is not None:
+                    extra_probs.append(f"t={tprob:.4f}")
+                extra = " ".join(extra_probs)
+                line = f"{' ' * (depth * indent_step)}{text}  {prob_part}  {('[' + extra + ']') if extra else ''}  [{s_label}]{acc_mark}  idx={idx}"
+                lines.append(line)
+                printed += 1
+                if printed >= max_lines:
+                    return
+                for ch in children.get(idx, []):
+                    walk(ch, depth + 1)
+
+            logger.info("==== Draft tree (indented) ====")
+            if budget is not None:
+                logger.info(f"(budget={budget}) prune threshold (approx) = {threshold if threshold is not None else 'N/A'}")
+            if draft_min is not None:
+                logger.info(f"current lowest cumulative log-prob among draft nodes = {draft_min:.4f}")
+
+            if only_draft:
+                if not roots:
+                    logger.info("(no draft nodes beyond prefix)")
+                else:
+                    for r in roots:
+                        walk(r, 0)
+                        if printed >= max_lines:
+                            break
+            else:
+                # show draft stems (and could include minimal prefix summary)
+                for r in roots:
+                    walk(r, 0)
+                    if printed >= max_lines:
+                        break
+
+            if lines:
+                logger.info("\n" + "\n".join(lines))
+            else:
+                logger.info("(no nodes printed)")
 
         except Exception:
             logger.exception("visualize_draft_tree failed")

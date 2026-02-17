@@ -474,6 +474,7 @@ def main(args):
                 visualize_draft=args.visualize_draft,
                 visualize_max_tokens=args.visualize_max_tokens,
                 visualize_ascii=args.visualize_ascii,
+                visualize_accept=args.visualize_accept,
             )
         summary["exp_time"] = round(t.elapsed, 2)
         summaries.append(summary)
@@ -551,6 +552,7 @@ if __name__ == "__main__":
     parser.add_argument("--visualize-draft", action="store_true", help="Print draft tree before validate_tree")
     parser.add_argument("--visualize-max-tokens", type=int, default=200, help="Max tokens to print for draft tree")
     parser.add_argument("--visualize-ascii", action="store_true", help="Print a simple ASCII position grouping for the draft tree")
+    parser.add_argument("--visualize-accept", action="store_true", help="After validation, print acceptance reasoning (draft vs target probs, accepted flags)")
 
     args = parser.parse_args()
 
