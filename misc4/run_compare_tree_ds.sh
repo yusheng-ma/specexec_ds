@@ -1,0 +1,33 @@
+python run_exp.py \
+    --top_p 0.9 \
+    --temperature 0.6 \
+    --gen_type SpecExecBase \
+    --model_0 "TechxGenus/DeepSeek-V2-Lite-AWQ" \
+    --model_1 "deepseek-ai/DeepSeek-V2-Lite" \
+    --max_budget="8" \
+    --n_tests=10 \
+    --offload \
+    --ds_off_type "v4" \
+    --device_size 64 \
+    --exp_name="compare_tree" \
+    --loglevel INFO \
+    --visualize-draft \
+    --visualize-ascii \
+    --visualize-accept > temp_compare_tree_ds_8.txt
+
+python run_exp.py \
+    --top_p 0.9 \
+    --temperature 0.6 \
+    --gen_type SpecExecBase \
+    --model_0 "TechxGenus/DeepSeek-V2-Lite-AWQ" \
+    --model_1 "deepseek-ai/DeepSeek-V2-Lite" \
+    --max_budget="4" \
+    --n_tests=10 \
+    --offload \
+    --ds_off_type "v4" \
+    --device_size 64 \
+    --exp_name="compare_tree" \
+    --loglevel INFO \
+    --visualize-draft \
+    --visualize-ascii \
+    --visualize-accept > temp_compare_tree_ds_4.txt

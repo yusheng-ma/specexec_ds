@@ -432,6 +432,22 @@ class SpecExecBase(SpecBase):
         # --- Commit accepted sequence (original behavior) ---
         last_accepted_token_position = fresh_token_idxs[-1] if fresh_token_idxs.numel() else self.tree.prefix_len - 1
 
+        # --- Call visualize_draft_tree right before committing accepted sequence ---
+        try:
+            self.visualize_draft_tree(
+                max_lines=kwargs.get("visualize_max_tokens", 200),
+                indent_step=kwargs.get("visualize_indent_step", 2),
+                only_draft=kwargs.get("visualize_only_draft", True),
+                show_threshold=kwargs.get("visualize_show_threshold", True),
+                budget=kwargs.get("visualize_budget", kwargs.get("max_budget", None)),
+                accepted_idxs=accepted_idxs_list,
+                accepted_mask=accepted_mask_local,
+                draft_prob_map=draft_prob_map,
+                target_prob_map=target_prob_map,
+            )
+        except Exception:
+            logger.exception("visualize_draft_tree failed")
+
         try:
             self.tree.reset_to_sequence(best_sequence_mask, target_engine=self.target_engine)
         except Exception:
