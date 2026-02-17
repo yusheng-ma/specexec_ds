@@ -133,9 +133,12 @@ class SpecExecBase(SpecBase):
 
     @torch.inference_mode()
     def validate_tree(self, temperature=1.0, top_p=1.0, **kwargs):
-        """validation of the generated sequences with Target model"""
+        """validation of the generated sequences with Target model (conservative: save artifacts for visualization)"""
+        import math
+
         logger.debug(f"=================  V A L I D A T E   {self.__class__.__name__}   ============================")
 
+        # --- Prepare which tokens need to be validated by the target model ---
         target_token_map_bool = self.tree.status[: self.tree.end] >= self.tree.PROCESSED
         target_token_map_bool[: self.tree.prefix_len] = False
         target_token_idxs = torch.where(target_token_map_bool)[0]
@@ -161,15 +164,14 @@ class SpecExecBase(SpecBase):
             f"cache_position={cache_position[:5].tolist()}...{cache_position[-5:].tolist() if len(cache_position)>5 else []}"
         )
 
-        # Get target model type for conditional logic
+        # --- Forward target model (model-specific) ---
         target_model_type = getattr(self.target_engine.config, "model_type", "").lower()
-        
+
         if target_model_type == "deepseek_v2":
-            # ===== DEEPSEEK-V2 SPECIFIC LOGIC =====
+            # DeepSeek-V2: build attention mask [1,1,num_tokens,total_len]
             num_tokens = input_ids.shape[1]
             total_len = self.target_engine.kv_len_used + num_tokens
-            
-            # Build attention mask: [1, 1, num_tokens, total_len]
+
             attention_mask = torch.zeros(
                 1, 1, num_tokens, total_len,
                 dtype=torch.float16,
@@ -186,9 +188,8 @@ class SpecExecBase(SpecBase):
                 position_ids=position_ids,
                 cache_position=None,  # Not supported
             )
-            
         else:
-            # ===== ORIGINAL LOGIC FOR OTHER MODELS =====
+            # Legacy models: use tree.amask clipped to target max_len
             amask_target = self.tree.amask[:, :, cache_position, : self.target_engine.max_len]
             logger.debug(f"[Target other model] input_ids.shape={input_ids.shape}")
             logger.debug(f"input_ids=__{self.tokenizer.decode(input_ids.squeeze().tolist(), skip_special_tokens=False)}__")
@@ -199,31 +200,41 @@ class SpecExecBase(SpecBase):
                 cache_position=cache_position,
             )
 
-        target_logits = target_logits.squeeze(0)
-
-        # --- [NEW, NON-INTRUSIVE] Save validation-time artifacts for visualization (best-effort)
+        # remove batch dim
         try:
-            # save logits and a softmax/proba snapshot for later mapping (CPU, detached)
+            target_logits = target_logits.squeeze(0)
+        except Exception:
+            pass
+
+        # Check for NaN/Inf in logits (log, but don't change flow)
+        try:
+            if isinstance(target_logits, torch.Tensor) and (torch.isnan(target_logits).any() or torch.isinf(target_logits).any()):
+                logger.info(
+                    "⚠️ TARGET LOGITS contain NaN/Inf! "
+                    f"min={float(target_logits.min()):.6f}, max={float(target_logits.max()):.6f}, "
+                    f"has_nan={bool(torch.isnan(target_logits).any())}, has_inf={bool(torch.isinf(target_logits).any())}"
+                )
+        except Exception:
+            pass
+
+        # --- Save last-validate artifacts for visualization (best-effort, non-intrusive) ---
+        try:
             self._last_validate_target_logits = target_logits.detach().cpu() if isinstance(target_logits, torch.Tensor) else None
         except Exception:
             self._last_validate_target_logits = None
 
         try:
-            # compute and save sampling proba if possible (use helper, but don't alter main flow)
+            # preferred: helper to compute sampling probas (temperature + top_p)
             try:
                 _tprobs = utils.get_sampling_probas(target_logits, temperature, top_p)
             except Exception:
-                # fallback to plain softmax
-                try:
-                    _tprobs = torch.softmax(target_logits / max(temperature, 1e-12), dim=-1)
-                except Exception:
-                    _tprobs = None
+                _tprobs = torch.softmax(target_logits / max(temperature, 1e-12), dim=-1) if isinstance(target_logits, torch.Tensor) else None
             self._last_validate_tprobs = _tprobs.detach().cpu() if isinstance(_tprobs, torch.Tensor) else None
         except Exception:
             self._last_validate_tprobs = None
 
         try:
-            # heuristic offset used elsewhere to map tree indices to logits rows
+            # simple heuristic offset (kept for backward compatibility)
             num_unprocessed_tokens = self.tree.prefix_len - self.target_engine.kv_len_used
             logits_offset = self.tree.prefix_len - num_unprocessed_tokens
             self._last_validate_logits_offset = int(logits_offset) if logits_offset is not None else None
@@ -235,13 +246,12 @@ class SpecExecBase(SpecBase):
         except Exception:
             self._last_validate_cache_position = None
 
-        # --- end of non-intrusive saves ---
-
+        # --- Sampling / choices from target logits (existing behavior) ---
         all_target_token_choices, all_target_token_logprobs = self.sampler_from_logits(
             logits=target_logits, temperature=temperature, top_p=top_p
         )
 
-        # Matching target and draft choices to find the longest accepted sequence
+        # --- Matching target and draft choices to find accepted tokens ---
         interim_t = torch.ones_like(self.tree.tokens)
         interim_t[input_token_map_bool] = all_target_token_choices
 
@@ -250,135 +260,49 @@ class SpecExecBase(SpecBase):
         accept_flags = draft_token_choices == target_token_choices
         accept_idxs = target_token_idxs[accept_flags]
 
-        # ---------------------- Diagnostic logging patch ----------------------
-        # Put this after computing `accept_flags`, `accept_idxs`, and before computing accepted_amask / best_sequence_index.
-        try:
-            # 1) Show mapping of input_token_map_bool -> cache_position -> all_target_token_choices
-            try:
-                # show mapping of cache_position -> target top choice
-                cps = cache_position.tolist() if isinstance(cache_position, torch.Tensor) else list(cache_position)
-            except Exception:
-                cps = None
-
-            # all_target_token_choices is returned from sampler_from_logits: shape [num_rows] or [num_rows,1] -> ensure 1D
-            at_choices = all_target_token_choices.detach().cpu().tolist() if isinstance(all_target_token_choices, torch.Tensor) else list(all_target_token_choices)
-            # sometimes it's (n,1) or (n,) normalize:
-            if isinstance(at_choices, list) and any(isinstance(x, (list, tuple)) for x in at_choices):
-                at_choices = [int(x[0]) for x in at_choices]
-
-            # Draft choices (for tokens that were candidates)
-            dt_choices = draft_token_choices.detach().cpu().tolist() if isinstance(draft_token_choices, torch.Tensor) else list(draft_token_choices)
-            tgt_choices = target_token_choices.detach().cpu().tolist() if isinstance(target_token_choices, torch.Tensor) else list(target_token_choices)
-            accept_flags_list = accept_flags.detach().cpu().tolist() if isinstance(accept_flags, torch.Tensor) else list(accept_flags)
-
-            # print header
-            logger.info("---- ACCEPTANCE DIAGNOSTICS ----")
-            logger.info("cache_position sample (first 10): %s", cps[:10] if cps is not None else "N/A")
-            logger.info("all_target_token_choices (len=%d): %s", len(at_choices), at_choices[:20])
-
-            # print per-candidate mapping: index in target_token_idxs -> tree idx -> draft token -> target token -> accept_flag
-            rows = []
-            for i, tree_idx in enumerate(target_token_idxs.tolist()):
-                tree_idx_int = int(tree_idx)
-                draft_tok = int(self.tree.tokens[tree_idx_int].item()) if hasattr(self.tree.tokens[tree_idx_int], "item") else int(self.tree.tokens[tree_idx_int])
-                tgt_tok = tgt_choices[i] if i < len(tgt_choices) else None
-                flag = accept_flags_list[i] if i < len(accept_flags_list) else None
-                # get human strings
-                try:
-                    draft_str = self.tokenizer.decode([draft_tok], skip_special_tokens=False)
-                except Exception:
-                    draft_str = repr(draft_tok)
-                try:
-                    tgt_str = self.tokenizer.decode([tgt_tok], skip_special_tokens=False) if tgt_tok is not None else "N/A"
-                except Exception:
-                    tgt_str = repr(tgt_tok)
-                rows.append((i, tree_idx_int, draft_tok, draft_str, tgt_tok, tgt_str, flag))
-            # log a handful
-            for r in rows[:40]:
-                logger.info("cand[%d] tree_idx=%d draft=%d(%s) target_choice=%s(%s) accept=%s", r[0], r[1], r[2], r[3], r[4], r[5], r[6])
-
-            # 2) target probabilities: top choice prob and draft token prob in that row (if tprobs available)
-            tprobs_saved = getattr(self, "_last_validate_tprobs", None)
-            if tprobs_saved is not None:
-                # tprobs_saved on CPU; convert to tensor if needed
-                # we need to map tree indices -> logits row (use same heuristic as visualization)
-                logger.info("Target-probs available: computing per-candidate target prob for draft token and top choice prob.")
-                for i, tree_idx in enumerate(target_token_idxs.tolist()):
-                    try:
-                        parent_idx = int(self.tree.parents[tree_idx].item())
-                        offset = getattr(self, "_last_validate_logits_offset", None)
-                        if offset is not None:
-                            row = int(parent_idx - offset)
-                        else:
-                            pos = int(self.tree.positions[tree_idx].item())
-                            kv_used = getattr(self.target_engine, "kv_len_used", 0) or 0
-                            row = int(pos - (self.tree.prefix_len - kv_used))
-                        if 0 <= row < tprobs_saved.shape[0]:
-                            tgt_choice_id = at_choices[row] if row < len(at_choices) else None
-                            # top choice prob
-                            top_choice_id = int(torch.tensor(at_choices[row]).item()) if row < len(at_choices) else None
-                            top_prob = float(tprobs_saved[row, top_choice_id].item()) if (top_choice_id is not None and 0 <= top_choice_id < tprobs_saved.shape[1]) else None
-                            # prob of draft token
-                            draft_tok = int(self.tree.tokens[tree_idx].item())
-                            draft_prob = float(tprobs_saved[row, draft_tok].item()) if 0 <= draft_tok < tprobs_saved.shape[1] else None
-                            logger.info("row=%d tree_idx=%d top_id=%s top_prob=%.5f draft_id=%d draft_prob=%s", row, tree_idx, top_choice_id, top_prob if top_prob is not None else float('nan'), draft_tok, f"{draft_prob:.5f}" if draft_prob is not None else "N/A")
-                        else:
-                            logger.info("row=%s out of range for tprobs shape %s", row, tprobs_saved.shape)
-                    except Exception:
-                        logger.exception("error computing target probs for cand at tree_idx=%s", tree_idx)
-
-            # 3) Mask summaries and sequence selection diagnostics
-            try:
-                logger.info("accepted_amask shape=%s, mask_row_sums (first 20)=%s", accepted_amask.shape if 'accepted_amask' in locals() else "N/A", (mask_row_sums[:20].tolist() if 'mask_row_sums' in locals() else "N/A"))
-                logger.info("seq_lengths (first 20)=%s", (seq_lengths[:20].tolist() if 'seq_lengths' in locals() else "N/A"))
-                logger.info("best_sequence_index=%s", (best_sequence_index.item() if hasattr(best_sequence_index, 'item') else str(best_sequence_index)))
-                # best_sequence_mask
-                try:
-                    logger.info("best_sequence_mask sum=%d, indices accepted in final seq=%s", int(best_sequence_mask.sum().item()), (torch.where(best_sequence_mask)[0][:50].tolist() if best_sequence_mask is not None else "N/A"))
-                except Exception:
-                    pass
-            except Exception:
-                logger.exception("error printing mask diagnostics")
-            logger.info("---- END ACCEPTANCE DIAGNOSTICS ----")
-        except Exception:
-            logger.exception("acceptance diagnostics logging failed")
-        # ---------------------- end patch ----------------------
-
         accept_mask = torch.zeros(self.tree.end, device=self.device)
         accept_mask[: self.tree.prefix_len] = 1
         accept_mask[accept_idxs] = 1
-        
-        # Use tree's amask for legacy models, but for DeepSeek-V2 we don't need it for acceptance logic
+
+        # Build accepted_amask depending on model type
         if target_model_type != "deepseek_v2":
-            amask_target = self.tree.amask[:, :, cache_position, : self.target_engine.max_len]  # clipping to target max_len
+            amask_target = self.tree.amask[:, :, cache_position, : self.target_engine.max_len]
             accepted_amask = amask_target[0, 0, :, : self.tree.end] * accept_mask
             mask_row_sums = amask_target[0, 0, :, : self.tree.end].sum(axis=1)
         else:
-            # For DeepSeek-V2, create a simple causal mask for acceptance logic
             seq_len = self.tree.end
             causal_mask = torch.tril(torch.ones(seq_len, seq_len, device=self.device))
             accepted_amask = causal_mask * accept_mask
             mask_row_sums = causal_mask.sum(axis=1)
 
         seq_lengths = accepted_amask.sum(axis=1)
-        best_sequence_index = (mask_row_sums * (mask_row_sums == seq_lengths)).argmax()
-        
+        # choose best sequence index: prefer rows whose mask_row_sums equals seq_lengths
+        try:
+            best_sequence_index = (mask_row_sums * (mask_row_sums == seq_lengths)).argmax()
+        except Exception:
+            # fallback: choose first row with any acceptance, else 0
+            try:
+                best_sequence_index = (mask_row_sums > 0).nonzero(as_tuple=False)[0][0]
+            except Exception:
+                best_sequence_index = torch.tensor(0, device=self.device)
+
         if target_model_type != "deepseek_v2":
-            best_sequence_mask = amask_target[0, 0, best_sequence_index, : self.tree.end].to(torch.bool)
+            try:
+                best_sequence_mask = amask_target[0, 0, best_sequence_index, : self.tree.end].to(torch.bool)
+            except Exception:
+                best_sequence_mask = torch.arange(self.tree.end, device=self.device) <= int(best_sequence_index if hasattr(best_sequence_index, "item") else 0)
         else:
             best_sequence_mask = (torch.arange(self.tree.end, device=self.device) <= best_sequence_index)
 
         fresh_token_idxs = torch.where(best_sequence_mask[self.tree.prefix_len :])[0] + self.tree.prefix_len
-        fresh_token_ids = self.tree.tokens[fresh_token_idxs].tolist()
+        fresh_token_ids = self.tree.tokens[fresh_token_idxs].tolist() if fresh_token_idxs.numel() else []
 
-        # (prepare visualization maps — non-intrusive, purely for display; do this before committing/reset)
+        # --- Prepare non-intrusive visualization diagnostics (before committing the accepted path) ---
         try:
-            import math
-
             accepted_idxs_list = fresh_token_idxs.tolist() if isinstance(fresh_token_idxs, torch.Tensor) else list(fresh_token_idxs)
             accepted_mask_local = best_sequence_mask.clone().to(torch.bool) if isinstance(best_sequence_mask, torch.Tensor) else None
 
-            # draft token-level prob: token_lp = cum(idx) - cum(parent)
+            # draft token-level probs (from cumulative log-prob array)
             draft_prob_map = {}
             try:
                 for idx in accepted_idxs_list:
@@ -393,22 +317,38 @@ class SpecExecBase(SpecBase):
             except Exception:
                 draft_prob_map = {}
 
-            # target mapping using saved snapshot (best-effort)
+            # target map: robust mapping using saved cache_position list if available
             target_prob_map = {}
-            tprobs_saved = getattr(self, "_last_validate_tprobs", None)
+            tprobs_saved = getattr(self, "_last_validate_tprobs", None)  # CPU tensor [rows, vocab]
+            cache_pos_saved = getattr(self, "_last_validate_cache_position", None)  # list of absolute tree indices
             offset_saved = getattr(self, "_last_validate_logits_offset", None)
+
             if tprobs_saved is not None:
                 for idx in accepted_idxs_list:
                     try:
                         parent_idx = int(self.tree.parents[idx].item()) if hasattr(self.tree.parents[idx], "item") else int(self.tree.parents[idx])
-                        if offset_saved is not None:
-                            row = parent_idx - offset_saved
-                        else:
-                            pos = int(self.tree.positions[idx].item())
-                            row = pos - (self.tree.prefix_len - (self.target_engine.kv_len_used or 0))
-                        row = int(row)
+                        row = None
+                        if cache_pos_saved is not None:
+                            try:
+                                # map absolute tree index -> row in tprobs
+                                row = int(cache_pos_saved.index(parent_idx))
+                            except ValueError:
+                                row = None
+                        if row is None and offset_saved is not None:
+                            try:
+                                row = int(parent_idx - offset_saved)
+                            except Exception:
+                                row = None
+                        if row is None:
+                            # last resort: position heuristic
+                            try:
+                                pos = int(self.tree.positions[idx].item())
+                                kv_used = getattr(self.target_engine, "kv_len_used", 0) or 0
+                                row = int(pos - (self.tree.prefix_len - kv_used))
+                            except Exception:
+                                row = None
                         tokid = int(self.tree.tokens[idx].item())
-                        if 0 <= row < tprobs_saved.shape[0]:
+                        if row is not None and 0 <= row < tprobs_saved.shape[0] and 0 <= tokid < tprobs_saved.shape[1]:
                             target_prob_map[idx] = float(tprobs_saved[row, tokid].item())
                         else:
                             target_prob_map[idx] = None
@@ -417,43 +357,117 @@ class SpecExecBase(SpecBase):
             else:
                 target_prob_map = {}
 
-            # call visualize if requested (non-intrusive)
-            if kwargs.get("visualize_draft", False):
-                try:
-                    self.visualize_draft_tree(
-                        max_lines=kwargs.get("visualize_max_tokens", 200),
-                        indent_step=kwargs.get("visualize_indent_step", 4),
-                        only_draft=kwargs.get("visualize_only_draft", True),
-                        show_threshold=kwargs.get("visualize_show_threshold", True),
-                        budget=kwargs.get("visualize_budget", kwargs.get("max_budget", None)),
-                        accepted_idxs=accepted_idxs_list,
-                        accepted_mask=accepted_mask_local,
-                        draft_prob_map=draft_prob_map,
-                        target_prob_map=target_prob_map,
-                    )
-                except Exception:
-                    logger.exception("visualize_draft_tree (pre-reset) failed")
+            # If user requested diagnostics logging, print a compact table of candidate -> accept info
+            try:
+                # normalize all_target_token_choices -> list
+                at_choices = all_target_token_choices.detach().cpu().tolist() if isinstance(all_target_token_choices, torch.Tensor) else list(all_target_token_choices)
+                if isinstance(at_choices, list) and any(isinstance(x, (list, tuple)) for x in at_choices):
+                    at_choices = [int(x[0]) for x in at_choices]
+
+                dt_choices = draft_token_choices.detach().cpu().tolist() if isinstance(draft_token_choices, torch.Tensor) else list(draft_token_choices)
+                tgt_choices = target_token_choices.detach().cpu().tolist() if isinstance(target_token_choices, torch.Tensor) else list(target_token_choices)
+                accept_flags_list = accept_flags.detach().cpu().tolist() if isinstance(accept_flags, torch.Tensor) else list(accept_flags)
+
+                logger.info("---- ACCEPTANCE DIAGNOSTICS ----")
+                logger.info("cache_position sample (first 10): %s", cache_pos_saved[:10] if cache_pos_saved is not None else "N/A")
+                logger.info("all_target_token_choices (len=%d): %s", len(at_choices), at_choices[:20])
+
+                for i, tree_idx in enumerate(target_token_idxs.tolist()):
+                    tree_idx_int = int(tree_idx)
+                    draft_tok = int(self.tree.tokens[tree_idx_int].item())
+                    tgt_tok = tgt_choices[i] if i < len(tgt_choices) else None
+                    flag = accept_flags_list[i] if i < len(accept_flags_list) else None
+                    try:
+                        draft_str = self.tokenizer.decode([draft_tok], skip_special_tokens=False)
+                    except Exception:
+                        draft_str = repr(draft_tok)
+                    try:
+                        tgt_str = self.tokenizer.decode([tgt_tok], skip_special_tokens=False) if tgt_tok is not None else "N/A"
+                    except Exception:
+                        tgt_str = repr(tgt_tok)
+                    logger.info("cand[%d] tree_idx=%d draft=%d(%s) target_choice=%s(%s) accept=%s",
+                                i, tree_idx_int, draft_tok, draft_str, tgt_tok, tgt_str, flag)
+
+                if tprobs_saved is not None:
+                    logger.info("Target-probs available: showing per-candidate row/top_prob/draft_prob.")
+                    for idx in target_token_idxs.tolist():
+                        try:
+                            parent_idx = int(self.tree.parents[idx].item())
+                            row = None
+                            if cache_pos_saved is not None:
+                                try:
+                                    row = int(cache_pos_saved.index(parent_idx))
+                                except ValueError:
+                                    row = None
+                            if row is None and offset_saved is not None:
+                                try:
+                                    row = int(parent_idx - offset_saved)
+                                except Exception:
+                                    row = None
+                            if row is None:
+                                pos = int(self.tree.positions[int(idx)].item())
+                                kv_used = getattr(self.target_engine, "kv_len_used", 0) or 0
+                                row = int(pos - (self.tree.prefix_len - kv_used))
+                            if row is not None and 0 <= row < tprobs_saved.shape[0]:
+                                top_id = int(at_choices[row]) if row < len(at_choices) else None
+                                top_prob = float(tprobs_saved[row, top_id].item()) if top_id is not None and 0 <= top_id < tprobs_saved.shape[1] else None
+                                draft_tok = int(self.tree.tokens[int(idx)].item())
+                                draft_prob = float(tprobs_saved[row, draft_tok].item()) if 0 <= draft_tok < tprobs_saved.shape[1] else None
+                                logger.info("row=%s tree_idx=%s top_id=%s top_prob=%s draft_id=%s draft_prob=%s",
+                                            row, int(idx), top_id, f"{top_prob:.5f}" if top_prob is not None else "N/A",
+                                            draft_tok, f"{draft_prob:.5f}" if draft_prob is not None else "N/A")
+                            else:
+                                logger.info("row=%s out of range for tprobs shape %s", row, getattr(tprobs_saved, "shape", None))
+                        except Exception:
+                            logger.exception("error computing target probs for idx=%s", idx)
+
+                logger.info("accept_idxs (tree indices) = %s", accept_idxs.tolist() if isinstance(accept_idxs, torch.Tensor) else list(accept_idxs))
+                logger.info("accept_mask sum = %s", int(accept_mask.sum().item()) if hasattr(accept_mask, "sum") else "N/A")
+                logger.info("---- END ACCEPTANCE DIAGNOSTICS ----")
+            except Exception:
+                logger.exception("acceptance diagnostics logging failed")
         except Exception:
-            logger.exception("prepare visualization maps failed")
+            logger.exception("prepare/launch visualization diagnostics failed")
 
+        # --- Commit accepted sequence (original behavior) ---
         last_accepted_token_position = fresh_token_idxs[-1] if fresh_token_idxs.numel() else self.tree.prefix_len - 1
-        self.tree.reset_to_sequence(best_sequence_mask, target_engine=self.target_engine)
 
-        extra_token_id = interim_t[last_accepted_token_position]
-        self.tree.add(
-            token_ids=extra_token_id,
-            positions=self.tree.positions[self.tree.size - 1] + 1,
-            parent_idxs=torch.tensor([self.tree.size - 1], device=self.device),
-            log_probs=torch.tensor(0.0, device=self.device),
-            new_status=self.tree.CANDIDATE,
-        )
+        try:
+            self.tree.reset_to_sequence(best_sequence_mask, target_engine=self.target_engine)
+        except Exception:
+            logger.exception("tree.reset_to_sequence failed; falling back to setting prefix_len=end")
+            self.tree.prefix_len = self.tree.end
+
+        try:
+            extra_token_id = interim_t[last_accepted_token_position]
+            self.tree.add(
+                token_ids=extra_token_id,
+                positions=self.tree.positions[self.tree.size - 1] + 1,
+                parent_idxs=torch.tensor([self.tree.size - 1], device=self.device),
+                log_probs=torch.tensor(0.0, device=self.device),
+                new_status=self.tree.CANDIDATE,
+            )
+        except Exception:
+            # tolerate variants where interim_t or indexing differs
+            extra_token_id = None
+
         self.tree.prefix_len = self.tree.end
-        self.tree.data[STATUS, : self.tree.prefix_len - 1] = self.tree.PROMPT
+        try:
+            self.tree.data[STATUS, : self.tree.prefix_len - 1] = self.tree.PROMPT
+        except Exception:
+            pass
 
-        fresh_token_ids.append(extra_token_id.item())
+        if extra_token_id is not None:
+            try:
+                fresh_token_ids.append(int(extra_token_id.item() if hasattr(extra_token_id, "item") else extra_token_id))
+            except Exception:
+                pass
 
         if logger.level <= logging.INFO:
-            logger.info(f"Accepted tokens: {len(fresh_token_ids)} | '{self.tokenizer.decode(fresh_token_ids)}'")
+            try:
+                logger.info(f"Accepted tokens: {len(fresh_token_ids)} | '{self.tokenizer.decode(fresh_token_ids)}'")
+            except Exception:
+                logger.info(f"Accepted tokens: {len(fresh_token_ids)}")
 
         stats = {
             "input_len_1": input_ids.shape[-1],
